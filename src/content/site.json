@@ -5,12 +5,16 @@
   "analyticsToken": "30002fc1873b491d9cd9e93faf302d0f",
   "home": {
     "kicker": {
-      "it": "Comunicato della direzione · Pianeta Terra",
-      "en": "Memo from management · Planet Earth"
+      "it": "Dreamspace Ltd · portale del multiverso",
+      "en": "Dreamspace Ltd · multiverse portal"
     },
     "title": {
-      "it": "Storie da giocare al tavolo e da leggere a puntate.",
-      "en": "Stories to play at the table and read in instalments."
+      "it": "Giochi da tavolo e di ruolo dal multiverso",
+      "en": "Board games and RPGs from across the multiverse"
+    },
+    "subtitle": {
+      "it": "Tutti da consultare gratis, e abbinati a romanzi avvincenti da leggere a puntate.",
+      "en": "All free to browse, and paired with gripping novels you can read in instalments."
     },
     "bubble": {
       "it": "Benvenuti, Dreamspacer! La Dreamspace Ltd scrive giochi, avventure e romanzi, li prova con i suoi Dream-tester e ve li condivide su questo portale. Voi scegliete da dove partire, noi vi assicuriamo il divertimento! ",

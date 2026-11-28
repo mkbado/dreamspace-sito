@@ -79,6 +79,7 @@ export interface Game {
 export interface Rpg {
   handouts?: { image: string; title: L<string>; who: L<string> }[];
   omen?: { image: string; alt: L<string>; lines: L<string[]> };
+  valleyMap?: { title: L<string>; intro: L<string>; image: string; full?: string; alt: L<string>; places: { key: string; name: L<string>; image?: string; x: number; y: number; text: L<string> }[] };
   /** citazioni di giocatori e playtester (vere, con il loro permesso) */
   quotes?: Quote[];
   playtest?: Playtest;
@@ -184,7 +185,7 @@ export interface Playtest { testers: string[]; more?: L<string>; text: L<string>
 export interface News { date: string; title: L<string>; text: L<string>; image?: string; link?: L<string> }
 export const site = siteData as {
   kofi?: string; owner?: string; email?: string; analyticsToken?: string;
-  home: { kicker: L<string>; title: L<string>; bubble: L<string>; signature: L<string>; slides: Slide[] };
+  home: { kicker: L<string>; title: L<string>; subtitle?: L<string>; bubble: L<string>; signature: L<string>; slides: Slide[] };
   crew?: { kicker: L<string>; title: L<string>; items: { badge: string; unit: L<string>; title: L<string>; text: L<string> }[] };
   boardgames: { intro: L<string> };
   rpg: { intro: L<string> };

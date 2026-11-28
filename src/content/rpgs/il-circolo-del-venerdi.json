@@ -480,5 +480,303 @@
         "At night, above the graveyard, someone carries lights."
       ]
     }
+  },
+  "valleyMap": {
+    "title": {
+      "it": "La mappa di Fratello Anselmo",
+      "en": "Brother Anselmo’s map"
+    },
+    "intro": {
+      "it": "Il borgo è piccolo, ma di notte ci si perde. Tocca un numero o una lettera per vedere che cosa vi aspetta.",
+      "en": "The village is small, but at night one gets lost. Tap a number or a letter to see what awaits you."
+    },
+    "image": "/img/circolo/ho/mappa-anselmo-pianta.webp",
+    "full": "/img/circolo/ho/mappa-anselmo.webp",
+    "alt": {
+      "it": "Pianta di Valtorva e dell’abbazia di Santa Maria del Silenzio disegnata a penna da Fratello Anselmo",
+      "en": "Ink plan of Valtorva and the abbey of Santa Maria del Silenzio drawn by Brother Anselmo"
+    },
+    "places": [
+      {
+        "key": "1",
+        "name": {
+          "it": "Il Portello",
+          "en": "The Portello"
+        },
+        "image": "/img/circolo/px/il-portello.png",
+        "x": 47.7,
+        "y": 93.0,
+        "text": {
+          "it": "Un arco di pietra nero di muffa chiude la mulattiera. Nella nicchia, una Madonna senza volto e sette fili rossi che il vento muove tutti insieme.",
+          "en": "A mould-black stone arch closes off the mule track. In the niche, a faceless Madonna and seven red threads that the wind stirs all at once."
+        }
+      },
+      {
+        "key": "2",
+        "name": {
+          "it": "Piazza della fontana",
+          "en": "Fountain square"
+        },
+        "image": "/img/circolo/px/piazza-della-fontana.png",
+        "x": 44.7,
+        "y": 75.4,
+        "text": {
+          "it": "La fontana è asciutta, piena di foglie marce. Tutte le imposte sono chiuse, e a ognuna manca la stessa stecca, all’altezza degli occhi.",
+          "en": "The fountain is dry and full of rotting leaves. Every shutter is closed, and each is missing the same slat, at eye level."
+        }
+      },
+      {
+        "key": "3",
+        "name": {
+          "it": "Osteria del Camoscio",
+          "en": "Camoscio inn"
+        },
+        "image": "",
+        "x": 32.5,
+        "y": 75.0,
+        "text": {
+          "it": "Una stanza bassa con le travi nere di fumo. Sei uomini, sei bicchieri pieni, e nessuno che beve.",
+          "en": "A low room with smoke-blackened beams. Six men, six full glasses, and nobody drinking."
+        }
+      },
+      {
+        "key": "4",
+        "name": {
+          "it": "Chiesa di San Rocco",
+          "en": "Church of San Rocco"
+        },
+        "image": "",
+        "x": 52.7,
+        "y": 70.2,
+        "text": {
+          "it": "Piccola, imbiancata a calce, fredda come una ghiacciaia. Le funi delle campane sono annodate in alto, fuori portata.",
+          "en": "Small, whitewashed and cold as an icehouse. The bell ropes are knotted high up, out of reach."
+        }
+      },
+      {
+        "key": "5",
+        "name": {
+          "it": "Casa del sagrestano",
+          "en": "The sexton’s house"
+        },
+        "image": "",
+        "x": 63.2,
+        "y": 74.1,
+        "text": {
+          "it": "Una casa bassa addossata alla chiesa. Sul muro del fienile è inchiodata una pelle di capra, ancora fresca.",
+          "en": "A low house leaning against the church. A goatskin, still fresh, is nailed to the wall of the hayloft."
+        }
+      },
+      {
+        "key": "6",
+        "name": {
+          "it": "La scuola",
+          "en": "The school"
+        },
+        "image": "",
+        "x": 32.5,
+        "y": 65.7,
+        "text": {
+          "it": "Un’aula sola sopra una stalla, con una scala esterna di legno. La porta dell’aula è inchiodata con assi nuove.",
+          "en": "A single classroom above a stable, reached by a wooden outside stair. Its door has been nailed shut with new planks."
+        }
+      },
+      {
+        "key": "7",
+        "name": {
+          "it": "Casa Dalmasso",
+          "en": "Dalmasso house"
+        },
+        "image": "/img/circolo/px/il-borgo.png",
+        "x": 56.5,
+        "y": 55.9,
+        "text": {
+          "it": "L’ultima casa prima del lavatoio. La porta si apre appena di un dito: un occhio, una ciocca grigia, un nastro rosso al polso.",
+          "en": "The last house before the wash-house. The door opens a finger’s width: an eye, a grey lock of hair, a red ribbon at the wrist."
+        }
+      },
+      {
+        "key": "8",
+        "name": {
+          "it": "Casa della levatrice",
+          "en": "Midwife’s house"
+        },
+        "image": "",
+        "x": 61.0,
+        "y": 67.1,
+        "text": {
+          "it": "Dietro il vetro di una finestra bassa c’è una faccia di vecchia, la mattina e la sera. Sul davanzale, sette tazzine capovolte.",
+          "en": "Behind the pane of a low window there is an old woman’s face, morning and evening. On the sill, seven cups turned upside down."
+        }
+      },
+      {
+        "key": "9",
+        "name": {
+          "it": "Il lavatoio",
+          "en": "The wash-house"
+        },
+        "image": "",
+        "x": 80.0,
+        "y": 58.0,
+        "text": {
+          "it": "Tre vasche di pietra sotto una tettoia. L’acqua è così fredda che fuma, e sul filo gocciolano sette camicie da notte, piccole.",
+          "en": "Three stone basins under a roof. The water is so cold it steams, and seven small nightgowns drip on the line."
+        }
+      },
+      {
+        "key": "10",
+        "name": {
+          "it": "Il cimitero",
+          "en": "The cemetery"
+        },
+        "image": "",
+        "x": 71.7,
+        "y": 80.0,
+        "text": {
+          "it": "In fondo al recinto, dove il terreno scende al torrente, sette croci di legno più basse delle altre.",
+          "en": "At the far end of the enclosure, where the ground slopes to the stream, seven wooden crosses lower than the rest."
+        }
+      },
+      {
+        "key": "11",
+        "name": {
+          "it": "Sentiero dell’abbazia",
+          "en": "Abbey path"
+        },
+        "image": "/img/circolo/px/la-mulattiera.png",
+        "x": 38.1,
+        "y": 42.3,
+        "text": {
+          "it": "Venti minuti di tornanti tra muri a secco. A metà c’è una croce di ferro, e ai suoi piedi l’erba non cresce.",
+          "en": "Twenty minutes of hairpin bends between dry-stone walls. Halfway up stands an iron cross, and at its foot no grass grows."
+        }
+      },
+      {
+        "key": "12",
+        "name": {
+          "it": "Bosco di larici",
+          "en": "Larch wood"
+        },
+        "image": "",
+        "x": 69.8,
+        "y": 45.0,
+        "text": {
+          "it": "I larici hanno perso gli aghi e il terreno è arancione. Non canta un uccello, e qualcuno ha segnato i tronchi, uno ogni dieci passi.",
+          "en": "The larches have shed their needles and the ground is orange. No bird sings, and someone has marked the trunks, one every ten paces."
+        }
+      },
+      {
+        "key": "13",
+        "name": {
+          "it": "La cava",
+          "en": "The quarry"
+        },
+        "image": "/img/circolo/px/la-cava.png",
+        "x": 77.5,
+        "y": 31.1,
+        "text": {
+          "it": "Un taglio grigio nella montagna, abbandonato. Sul ciglio, una figura col cappello a larghe tese guarda il borgo.",
+          "en": "A grey cut in the mountain, abandoned. On the edge, a figure in a wide-brimmed hat watches the village."
+        }
+      },
+      {
+        "key": "A",
+        "name": {
+          "it": "Chiesa abbaziale",
+          "en": "Abbey church"
+        },
+        "image": "/img/circolo/px/santa-maria-del-silenzio.png",
+        "x": 51.2,
+        "y": 16.4,
+        "text": {
+          "it": "Una navata sola, senza un affresco né un fiore. Nella cantoria, otto stalli bassi, fatti per gambe corte.",
+          "en": "A single nave, without a fresco or a flower. In the choir loft, eight low stalls, made for short legs."
+        }
+      },
+      {
+        "key": "B",
+        "name": {
+          "it": "Chiostro",
+          "en": "Cloister"
+        },
+        "image": "/img/circolo/px/chiostro.png",
+        "x": 47.2,
+        "y": 24.0,
+        "text": {
+          "it": "Un quadrato di pietra con un pozzo e un nespolo spoglio. Le lastre sono consumate in un solo senso di marcia.",
+          "en": "A square of stone with a well and a bare medlar tree. The flagstones are worn in one direction only."
+        }
+      },
+      {
+        "key": "C",
+        "name": {
+          "it": "Foresteria",
+          "en": "Guesthouse"
+        },
+        "image": "/img/circolo/ill/foresteria.png",
+        "x": 55.9,
+        "y": 24.0,
+        "text": {
+          "it": "Un corridoio, cinque porte, stanze fredde e tutte uguali. Il chiavistello del corridoio sta dalla parte di fuori.",
+          "en": "A corridor, five doors, cold rooms all alike. The bolt on the corridor is on the outside."
+        }
+      },
+      {
+        "key": "D",
+        "name": {
+          "it": "Biblioteca e sala capitolare",
+          "en": "Library and chapter house"
+        },
+        "image": "",
+        "x": 37.8,
+        "y": 24.0,
+        "text": {
+          "it": "Un corridoio di libri. I più antichi sono incatenati agli scaffali, e le catene tintinnano al vostro passaggio.",
+          "en": "A corridor of books. The oldest are chained to the shelves, and the chains chime one after another as you pass."
+        }
+      },
+      {
+        "key": "E",
+        "name": {
+          "it": "Ossario",
+          "en": "Ossuary"
+        },
+        "image": "/img/circolo/px/ossario.png",
+        "x": 50.0,
+        "y": 11.6,
+        "text": {
+          "it": "Una cappella seminterrata con le pareti fatte di teschi. È qui che hanno trovato Fratello Callisto.",
+          "en": "A half-buried chapel whose walls are made of skulls. This is where Brother Callisto was found."
+        }
+      },
+      {
+        "key": "F",
+        "name": {
+          "it": "Infermeria",
+          "en": "Infirmary"
+        },
+        "image": "/img/circolo/px/infermeria.png",
+        "x": 67.6,
+        "y": 19.7,
+        "text": {
+          "it": "Un’ala separata, con tutte le imposte inchiodate. Oltre la porta ferrata, dicono, ci sono delle febbri.",
+          "en": "A separate wing with every shutter nailed shut. Beyond the iron door, they say, there are fevers."
+        }
+      },
+      {
+        "key": "G",
+        "name": {
+          "it": "Orto e celle",
+          "en": "Garden and cells"
+        },
+        "image": "",
+        "x": 28.4,
+        "y": 22.6,
+        "text": {
+          "it": "Un orto ordinato come una pagina. Sopra ci sono le celle dei monaci: nove sono abitate, la decima ha la porta aperta.",
+          "en": "A garden as orderly as a page. Above it are the monks’ cells: nine are lived in, the tenth stands open."
+        }
+      }
+    ]
   }
 }

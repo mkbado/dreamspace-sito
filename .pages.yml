@@ -64,6 +64,16 @@ content:
       - name: en
         label: English
         type: string
+    - name: subtitle
+      label: Sottotitolo
+      type: object
+      fields:
+      - name: it
+        label: Italiano
+        type: text
+      - name: en
+        label: English
+        type: text
     - name: bubble
       label: Messaggio di benvenuto
       type: object
@@ -1545,6 +1555,89 @@ content:
         label: English
         type: string
     list: true
+  - name: valleyMap
+    label: Mappa interattiva (pianta di Fratello Anselmo)
+    type: object
+    fields:
+    - name: title
+      label: Titolo
+      type: object
+      fields:
+      - name: it
+        label: Italiano
+        type: string
+      - name: en
+        label: English
+        type: string
+    - name: intro
+      label: Introduzione
+      type: object
+      fields:
+      - name: it
+        label: Italiano
+        type: text
+      - name: en
+        label: English
+        type: text
+    - name: image
+      label: "Mappa senza legenda (versione EN: -en)"
+      type: image
+      options:
+        media: images
+    - name: full
+      label: "Handout completo (versione EN: -en)"
+      type: image
+      options:
+        media: images
+    - name: alt
+      label: Descrizione della mappa
+      type: object
+      fields:
+      - name: it
+        label: Italiano
+        type: string
+      - name: en
+        label: English
+        type: string
+    - name: places
+      label: Luoghi
+      type: object
+      fields:
+      - name: key
+        label: Numero o lettera sulla mappa
+        type: string
+      - name: name
+        label: Nome
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: string
+        - name: en
+          label: English
+          type: string
+      - name: image
+        label: "Immagine (vuota: dettaglio della mappa)"
+        type: image
+        options:
+          media: images
+      - name: x
+        label: Posizione orizzontale (%)
+        type: number
+      - name: y
+        label: Posizione verticale (%)
+        type: number
+      - name: text
+        label: Descrizione
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: text
+        - name: en
+          label: English
+          type: text
+      list: true
   - name: omen
     label: Fascia inquietante
     type: object

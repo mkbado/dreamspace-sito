@@ -160,6 +160,63 @@ const chHref = (c) => (chapterOnline(c, lang) ? chapterPath(lang, nv!, c) : c.pd
     );
   })()}
 
+  <!-- La mappa di Fratello Anselmo: pianta interattiva del borgo e dell'abbazia -->
+  {r.valleyMap && (() => {
+    const vm = r.valleyMap!;
+    const map = localImg(vm.image, lang)!;
+    const groups = [
+      { name: L('Il borgo', 'The village'), items: vm.places.map((p, i) => [p, i] as const).filter(([p]) => /^\d/.test(p.key)) },
+      { name: L('L’abbazia', 'The abbey'), items: vm.places.map((p, i) => [p, i] as const).filter(([p]) => !/^\d/.test(p.key)) },
+    ];
+    const first = vm.places[0];
+    // posizione dello sfondo che centra il luogo nel riquadro ingrandito (zoom 4,2×, riquadro 4:3)
+    const zpos = (x: number, y: number) => `${Math.min(100, Math.max(0, (4.2 * x / 100 - .5) / 3.2 * 100)).toFixed(1)}% ${Math.min(100, Math.max(0, (4.297 * y / 100 - .375) / 3.547 * 100)).toFixed(1)}%`;
+    return (
+      <section id="mappa" class="nr-map" data-vmap>
+        <div class="container stack" style="gap: 10px;">
+          <p class="nr-type">{L('Handout · all’arrivo, in piazza', 'Handout · on arrival, in the square')}</p>
+          <h2 class="nr-h2">{vm.title[lang]}</h2>
+          <p class="nr-body" style="max-width: 640px;">{vm.intro[lang]}</p>
+        </div>
+        <div class="container nr-map__grid">
+          <div class="nr-map__sheet">
+            <div class="nr-map__paper">
+              <img src={map} alt={vm.alt[lang]} width="1300" height="1330" loading="lazy" />
+              {vm.places.map((p, i) => (
+                <button type="button" class={`nr-spot${i === 0 ? ' is-open' : ''}`} style={`left:${p.x}%;top:${p.y}%`} data-vplace={i} aria-label={`${p.key} · ${p.name[lang]}`}>
+                  <span class="nr-spot__tip" aria-hidden="true">{p.name[lang]}</span>
+                </button>
+              ))}
+            </div>
+            {vm.full && <a class="nr-link nr-map__full" href={localImg(vm.full, lang)} target="_blank" rel="noopener">{L('Apri l’handout completo, con la legenda', 'Open the full handout, with the key')} ↗</a>}
+          </div>
+          <aside class="nr-map__file">
+            <article class="nr-file" aria-live="polite">
+              <div class="nr-file__pic">
+                <img data-vimg src={first.image || ''} alt="" hidden={!first.image} />
+                <div class="nr-file__zoom" data-vzoom hidden={!!first.image} style={`background-image:url(${map});background-position:${zpos(first.x, first.y)}`}></div>
+              </div>
+              <p class="nr-tag" data-vkey>{first.key}</p>
+              <h3 class="nr-file__name" data-vname>{first.name[lang]}</h3>
+              <p class="nr-file__text" data-vtext>{first.text[lang]}</p>
+            </article>
+            {groups.map((g) => (
+              <div class="nr-index">
+                <p class="nr-type">{g.name}</p>
+                <ol>
+                  {g.items.map(([p, i]) => (
+                    <li><button type="button" data-vplace={i} class={i === 0 ? 'is-open' : undefined}><b>{p.key}</b>{p.name[lang]}</button></li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </aside>
+        </div>
+        <script type="application/json" data-vplaces set:html={JSON.stringify(vm.places.map((p) => ({ k: p.key, n: p.name[lang], i: p.image || '', t: p.text[lang], x: p.x, y: p.y })))}></script>
+      </section>
+    );
+  })()}
+
   <!-- Fascicolo da scaricare -->
   <section id="download" class="nr-band nr-band--paper">
     <div class="container stack" style="gap: 28px;">
@@ -287,4 +344,32 @@ const chHref = (c) => (chapterOnline(c, lang) ? chapterPath(lang, nv!, c) : c.pd
     box.showModal();
   }));
   box?.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+</script>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-vmap]').forEach((root) => {
+    const data = JSON.parse(root.querySelector('[data-vplaces]')!.textContent || '[]');
+    const img = root.querySelector<HTMLImageElement>('[data-vimg]')!;
+    const zoom = root.querySelector<HTMLElement>('[data-vzoom]')!;
+    const file = root.querySelector<HTMLElement>('.nr-file')!;
+    const btns = [...root.querySelectorAll<HTMLElement>('[data-vplace]')];
+    const show = (i: number, from: HTMLElement) => {
+      const p = data[i]; if (!p) return;
+      if (p.i) { img.src = p.i; img.hidden = false; zoom.hidden = true; }
+      else { img.hidden = true; zoom.hidden = false; zoom.style.backgroundPosition = `${Math.min(100, Math.max(0, (4.2 * p.x / 100 - .5) / 3.2 * 100))}% ${Math.min(100, Math.max(0, (4.297 * p.y / 100 - .375) / 3.547 * 100))}%`; }
+      root.querySelector('[data-vkey]')!.textContent = p.k;
+      root.querySelector('[data-vname]')!.textContent = p.n;
+      root.querySelector('[data-vtext]')!.textContent = p.t;
+      btns.forEach((b) => b.classList.toggle('is-open', Number(b.dataset.vplace) === i));
+      file.classList.remove('is-new'); void file.offsetWidth; file.classList.add('is-new');
+      if (from.classList.contains('nr-spot') && window.matchMedia('(max-width: 900px)').matches) {
+        const r = file.getBoundingClientRect();
+        if (r.top < 0 || r.bottom > window.innerHeight) file.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    };
+    btns.forEach((b) => {
+      b.addEventListener('click', () => show(Number(b.dataset.vplace), b));
+      if (b.classList.contains('nr-spot')) b.addEventListener('mouseenter', () => { if (window.matchMedia('(hover: hover)').matches) show(Number(b.dataset.vplace), b); });
+    });
+  });
 </script>
