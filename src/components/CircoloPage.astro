@@ -191,14 +191,14 @@ const chHref = (c) => (chapterOnline(c, lang) ? chapterPath(lang, nv!, c) : c.pd
             {vm.full && <a class="nr-link nr-map__full" href={localImg(vm.full, lang)} target="_blank" rel="noopener">{L('Apri l’handout completo, con la legenda', 'Open the full handout, with the key')} ↗</a>}
           </div>
           <aside class="nr-map__file">
-            <article class="nr-file" aria-live="polite">
-              <div class="nr-file__pic">
+            <article class="nr-dossier" aria-live="polite">
+              <div class="nr-dossier__pic">
                 <img data-vimg src={first.image || ''} alt="" hidden={!first.image} />
-                <div class="nr-file__zoom" data-vzoom hidden={!!first.image} style={`background-image:url(${map});background-position:${zpos(first.x, first.y)}`}></div>
+                <div class="nr-dossier__zoom" data-vzoom hidden={!!first.image} style={`background-image:url(${map});background-position:${zpos(first.x, first.y)}`}></div>
               </div>
               <p class="nr-tag" data-vkey>{first.key}</p>
-              <h3 class="nr-file__name" data-vname>{first.name[lang]}</h3>
-              <p class="nr-file__text" data-vtext>{first.text[lang]}</p>
+              <h3 class="nr-dossier__name" data-vname>{first.name[lang]}</h3>
+              <p class="nr-dossier__text" data-vtext>{first.text[lang]}</p>
             </article>
             {groups.map((g) => (
               <div class="nr-index">
@@ -351,7 +351,7 @@ const chHref = (c) => (chapterOnline(c, lang) ? chapterPath(lang, nv!, c) : c.pd
     const data = JSON.parse(root.querySelector('[data-vplaces]')!.textContent || '[]');
     const img = root.querySelector<HTMLImageElement>('[data-vimg]')!;
     const zoom = root.querySelector<HTMLElement>('[data-vzoom]')!;
-    const file = root.querySelector<HTMLElement>('.nr-file')!;
+    const file = root.querySelector<HTMLElement>('.nr-dossier')!;
     const btns = [...root.querySelectorAll<HTMLElement>('[data-vplace]')];
     const show = (i: number, from: HTMLElement) => {
       const p = data[i]; if (!p) return;
