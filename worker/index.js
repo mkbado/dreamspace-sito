@@ -55,7 +55,7 @@ async function iscrizione(request, env) {
   try { d = await leggiModulo(request); } catch { return json({ ok: false, errore: 'modulo' }, 400); }
 
   const email = String(d.email || '').trim().toLowerCase();
-  const giochi = [...new Set(d.giochi.map(String).filter((x) => /^[a-z0-9-]{1,40}$/.test(x)))].slice(0, 8);
+  const giochi = [...new Set(d.giochi.map(String).filter((x) => /^[a-z0-9-]{1,40}$/.test(x)))].slice(0, 24);
   const lingua = d.lingua === 'en' ? 'en' : 'it';
   if (d.sito) return vuoleJson ? json({ ok: true }) : indietro(request, true); // trappola per i bot
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 254) return json({ ok: false, errore: 'email' }, 400);

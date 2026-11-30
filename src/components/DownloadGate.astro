@@ -4,6 +4,7 @@
 import { t, type Lang } from '../i18n/ui';
 import { games, rpgs, settings, oneshots, novels, itemTitle } from '../data/catalog';
 import Consent from './Consent.astro';
+import InterestChecks from './InterestChecks.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const L = (it: string, en: string) => (lang === 'it' ? it : en);
@@ -21,8 +22,7 @@ const msg = { email: t(lang, 'list.errEmail'), privacy: t(lang, 'list.errPrivacy
     <input id="gate-email" name="email" type="email" required autocomplete="email" placeholder={lang === 'it' ? 'nome@esempio.it' : 'name@example.com'} />
     <fieldset class="gate__games">
       <legend class="label">{L('Voglio restare aggiornato su', 'Keep me posted about')}</legend>
-      {items.map((g) => <label class="check"><input type="checkbox" name="giochi" value={g.slug} /> {itemTitle(lang, g)}</label>)}
-      <label class="check"><input type="checkbox" name="giochi" value="novita" /> {t(lang, 'list.news')}</label>
+      <InterestChecks lang={lang} />
     </fieldset>
     <Consent lang={lang} id="privacy-gate" />
     <button class="btn btn--orange btn--big" type="submit">{L('Iscriviti e scarica', 'Sign up and download')}</button>

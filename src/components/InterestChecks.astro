@@ -1,0 +1,19 @@
+---
+// Le caselle «mi interessa»: tutto il multiverso, poi un titolo per gioco (giochi da tavolo e di ruolo, romanzi inclusi), poi le prossime novità
+import { t, type Lang } from '../i18n/ui';
+import { games, rpgs, settings, oneshots, itemTitle } from '../data/catalog';
+interface Props { lang: Lang; preselect?: string }
+const { lang, preselect = '' } = Astro.props;
+const items = [...games, ...rpgs, ...settings, ...oneshots];
+---
+<label class="check check--all"><input type="checkbox" name="giochi" value="tutto" data-all /> <b>{t(lang, 'list.all')}</b></label>
+{items.map((g) => <label class="check"><input type="checkbox" name="giochi" value={g.slug} checked={g.slug === preselect} data-one /> {itemTitle(lang, g)}</label>)}
+<label class="check"><input type="checkbox" name="giochi" value="novita" data-one /> {t(lang, 'list.news')}</label>
+<script>
+  document.querySelectorAll<HTMLInputElement>('input[data-all]').forEach((all) => {
+    const box = all.closest('fieldset');
+    const ones = () => [...(box?.querySelectorAll<HTMLInputElement>('input[data-one]') ?? [])];
+    all.addEventListener('change', () => ones().forEach((x) => { x.checked = all.checked; }));
+    ones().forEach((x) => x.addEventListener('change', () => { all.checked = ones().every((y) => y.checked); }));
+  });
+</script>
