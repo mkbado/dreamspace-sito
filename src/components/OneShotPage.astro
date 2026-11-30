@@ -1,8 +1,10 @@
 ---
-// Pagina di una one-shot: La scomparsa di Babbo Natale. Notte d'inverno in pixel art, con la neve.
+// Pagina di una one-shot: La scomparsa di Babbo Natale. Notte d'inverno in pixel art, con la neve,
+// lucine, alberelli e regali (XmasFX) e il cursore a bastoncino di zucchero.
 import Base from '../layouts/Base.astro';
 import Quotes from './Quotes.astro';
 import Playtest from './Playtest.astro';
+import XmasFX from './XmasFX.astro';
 import { t, sections, type Lang } from '../i18n/ui';
 import { site, tl, type OneShot } from '../data/catalog';
 
@@ -12,6 +14,7 @@ const L = (it: string, en: string) => (lang === 'it' ? it : en);
 const title = tl(lang, o.title, o.titleEn);
 ---
 <Base lang={lang} title={title} description={o.short[lang]} altPath={altPath} bodyClass="skin-neve">
+  <XmasFX />
   <canvas id="ds-snow" aria-hidden="true"></canvas>
 
   <section class="nv-hero">
