@@ -1993,6 +1993,34 @@ content:
       type: image
       options:
         media: images
+    - name: extra
+      label: Secondo file (facoltativo)
+      type: object
+      fields:
+      - name: action
+        label: Testo del pulsante
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: string
+        - name: en
+          label: English
+          type: string
+      - name: file
+        label: File (PDF o link)
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: file
+          options:
+            media: files
+        - name: en
+          label: English
+          type: file
+          options:
+            media: files
     list: true
   - name: heroes
     label: Eroi
@@ -2357,11 +2385,31 @@ content:
         label: English
         type: text
     - name: names
-      label: Creature
+      label: Creature (solo nomi, usate se manca l’elenco con immagini)
       type: string
       list: true
+    - name: gallery
+      label: Creature con immagine (passandoci sopra cambia l’illustrazione)
+      type: object
+      fields:
+      - name: name
+        label: Nome
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: string
+        - name: en
+          label: English
+          type: string
+      - name: image
+        label: Immagine quadrata
+        type: image
+        options:
+          media: images
+      list: true
     - name: image
-      label: Illustrazione
+      label: Illustrazione iniziale
       type: image
       options:
         media: images

@@ -116,7 +116,7 @@ world = common_top + [
     S('novelTitle', 'Titolo del romanzo'), S('novelTitleEn', 'Titolo del romanzo in inglese'),
     L('intro', 'Introduzione (paragrafi)', 'text', lst=True), L('motto', 'Motto'),
     O('sheet', 'Scheda tecnica', [L('label', 'Voce'), L('value', 'Valore')], lst=True, summary='{fields.label.it}'),
-    O('books', 'Libri', [S('n', 'Numero'), L('title', 'Titolo'), L('text', 'Descrizione', 'text'), L('action', 'Testo del pulsante'), L('file', 'File (PDF o link)', 'file'), IMG('cover', 'Copertina del libro')], lst=True, summary='{fields.title.it}'),
+    O('books', 'Libri', [S('n', 'Numero'), L('title', 'Titolo'), L('text', 'Descrizione', 'text'), L('action', 'Testo del pulsante'), L('file', 'File (PDF o link)', 'file'), IMG('cover', 'Copertina del libro'), O('extra', 'Secondo file (facoltativo)', [L('action', 'Testo del pulsante'), L('file', 'File (PDF o link)', 'file')])], lst=True, summary='{fields.title.it}'),
     O('heroes', 'Eroi', [L('title', 'Titolo'), L('note', 'Nota', 'text'),
         O('list', 'Eroi', [S('name', 'Nome'), L('role', 'Ruolo'), IMG('image', 'Ritratto'), L('alt', 'Descrizione immagine'), L('bio', 'Biografia', 'text')], lst=True, summary='{fields.name}')]),
     O('novel', 'Romanzo a puntate (i capitoli si gestiscono in «Romanzi»)', [L('kicker', 'Occhiello'), L('text', 'Presentazione', 'text')]),
@@ -124,7 +124,7 @@ world = common_top + [
     O('peoples', 'Popoli', [L('title', 'Titolo'), O('list', 'Popoli', [L('name', 'Nome'), L('text', 'Testo', 'text'), L('where', 'Dove vivono'), IMG('image', 'Illustrazione'), B('rare', 'Stirpe rara')], lst=True, summary='{fields.name.it}'), L('more', 'Nota finale', 'text')]),
     O('atlas', 'Atlante', [L('title', 'Titolo'), L('note', 'Nota sotto la mappa'), IMG('map', 'Mappa'), L('mapAlt', 'Descrizione mappa'), O('list', 'Regioni', [S('name', 'Nome'), L('dir', 'Direzione'), L('text', 'Testo', 'text'), IMG('image', 'Illustrazione'), N('x', 'Centro sulla mappa: x %'), N('y', 'Centro sulla mappa: y %'), N('zoom', 'Ingrandimento (1 = mappa intera)')], lst=True, summary='{fields.name}'), O('places', 'Luoghi cliccabili sulla mappa', [S('name', 'Nome'), N('region', 'Regione (0 = la prima dell’elenco)'), IMG('image', 'Illustrazione'), N('x', 'Posizione x %'), N('y', 'Posizione y %'), L('text', 'Descrizione', 'text')], lst=True, summary='{fields.name}')]),
     O('quote', 'Citazione', [L('text', 'Testo', 'text'), L('who', 'Autore')]),
-    O('bestiary', 'Bestiario', [L('title', 'Titolo'), L('text', 'Testo', 'text'), S('names', 'Creature', list=True), IMG('image', 'Illustrazione'), L('imageAlt', 'Descrizione illustrazione')]),
+    O('bestiary', 'Bestiario', [L('title', 'Titolo'), L('text', 'Testo', 'text'), S('names', 'Creature (solo nomi, usate se manca l’elenco con immagini)', list=True), O('gallery', 'Creature con immagine (passandoci sopra cambia l’illustrazione)', [L('name', 'Nome'), IMG('image', 'Immagine quadrata')], lst=True, summary='{fields.name.it}'), IMG('image', 'Illustrazione iniziale'), L('imageAlt', 'Descrizione illustrazione')]),
     L('licence', 'Nota di licenza', 'text'),
 ]
 

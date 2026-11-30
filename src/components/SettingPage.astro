@@ -103,6 +103,7 @@ const places = s.atlas.places ?? [];
                 {f
                   ? <a href={f} class="fb-book__dl" download={f.startsWith('#') ? undefined : ''}>{b.action[lang]}</a>
                   : <span class="fb-book__dl fb-book__dl--soon">{b.action[lang]} · {L('in arrivo', 'coming soon')}</span>}
+                {b.extra?.file && (b.extra.file[lang] || b.extra.file.it) && <a href={b.extra.file[lang] || b.extra.file.it} class="fb-book__dl fb-book__dl--alt" download>{b.extra.action[lang]}</a>}
               </div>
             </article>
           );
@@ -348,15 +349,34 @@ const places = s.atlas.places ?? [];
   <!-- Bestiario -->
   <section class="fb-band fb-band--forest">
     <div class="container stack" style="gap: 22px; align-items: center; text-align: center;">
-      {s.bestiary.image && <figure class="mg-beast"><img src={s.bestiary.image} alt={s.bestiary.imageAlt?.[lang] ?? ''} loading="lazy" width="640" height="640" /></figure>}
+      {s.bestiary.image && <figure class="mg-beast" data-beast-fig><img src={s.bestiary.image} alt={s.bestiary.imageAlt?.[lang] ?? ''} loading="lazy" width="640" height="640" data-beast-img />{s.bestiary.gallery?.length ? <figcaption class="mg-beast__name" data-beast-cap>{s.bestiary.gallery[0].name[lang]}</figcaption> : null}</figure>}
       <p class="fb-kicker">{L('Nel bosco, dopo il tramonto che non arriva', 'In the woods, after the sunset that never comes')}</p>
       <h2 class="fb-h2">{s.bestiary.title[lang]}</h2>
       <p class="fb-body" style="max-width: 720px;">{s.bestiary.text[lang]}</p>
       <div class="fb-seals">
-        {s.bestiary.names.map((n) => <span>{n}</span>)}
+        {s.bestiary.gallery?.length
+          ? s.bestiary.gallery.map((g, i) => <button type="button" class={`mg-beast__btn${i === 0 ? ' is-on' : ''}`} data-img={g.image} data-name={g.name[lang]} aria-pressed={i === 0 ? 'true' : 'false'}>{g.name[lang]}</button>)
+          : s.bestiary.names.map((n) => <span>{n}</span>)}
       </div>
     </div>
   </section>
+
+  <script>
+    const fig = document.querySelector('[data-beast-fig]');
+    const img = fig?.querySelector('[data-beast-img]');
+    const cap = fig?.querySelector('[data-beast-cap]');
+    const btns = [...document.querySelectorAll('.mg-beast__btn')];
+    if (img && btns.length) {
+      btns.forEach((b) => { const p = new Image(); p.src = b.dataset.img; });
+      const show = (b) => {
+        if (b.classList.contains('is-on')) return;
+        btns.forEach((x) => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        img.classList.add('is-fading');
+        setTimeout(() => { img.src = b.dataset.img; img.alt = b.dataset.name; if (cap) cap.textContent = b.dataset.name; img.classList.remove('is-fading'); }, 140);
+      };
+      btns.forEach((b) => { b.addEventListener('mouseenter', () => show(b)); b.addEventListener('focus', () => show(b)); b.addEventListener('click', () => show(b)); });
+    }
+  </script>
 
   <!-- Donazioni -->
   <section id="sostienici" class="fb-band fb-band--sun">

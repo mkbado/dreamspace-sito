@@ -111,8 +111,8 @@
         "en": "Languages"
       },
       "value": {
-        "it": "italiano · inglese [IN ARRIVO]",
-        "en": "Italian · English [COMING]"
+        "it": "italiano · inglese",
+        "en": "Italian · English"
       }
     }
   ],
@@ -128,10 +128,14 @@
         "en": "History, atlas, daily life, the ten playable lineages and Meriggio’s own rules. Players can read the first six chapters too."
       },
       "action": {
-        "it": "PDF IT",
-        "en": "PDF IT"
+        "it": "Scarica il PDF",
+        "en": "Download the PDF"
       },
-      "cover": "/img/meriggio/mo/valle.webp"
+      "cover": "/img/meriggio/libri/guida.webp",
+      "file": {
+        "it": "/files/meriggio/Meriggio_Libro_1_Guida_al_mondo.pdf",
+        "en": "/files/meriggio/Meriggio_Book_1_World_Guide.pdf"
+      }
     },
     {
       "n": "2",
@@ -140,14 +144,28 @@
         "en": "The Adventure"
       },
       "text": {
-        "it": "I Guardiani di Primalba, Atto I: otto capitoli, quattro dungeon con mappa e missioni secondarie, dal livello 1 al 5.",
-        "en": "The Guardians of Primalba, Act I: eight chapters, four mapped dungeons and side quests, from level 1 to 5."
+        "it": "I Guardiani di Primalba, Atto I: otto capitoli, quattro dungeon con mappa e missioni secondarie, dal livello 1 al 5. Con i cinque protagonisti del romanzo pronti da giocare.",
+        "en": "The Guardians of Primalba, Act I: eight chapters, four mapped dungeons and side quests, from level 1 to 5. With the five heroes of the novel ready to play."
       },
       "action": {
-        "it": "PDF IT",
-        "en": "PDF IT"
+        "it": "Scarica il PDF",
+        "en": "Download the PDF"
       },
-      "cover": "/img/meriggio/mo/primalba.webp"
+      "cover": "/img/meriggio/libri/avventura.webp",
+      "file": {
+        "it": "/files/meriggio/Meriggio_Libro_2_Avventura.pdf",
+        "en": "/files/meriggio/Meriggio_Book_2_The_Adventure.pdf"
+      },
+      "extra": {
+        "action": {
+          "it": "Personaggi pronti (PDF)",
+          "en": "Ready-to-play characters (PDF)"
+        },
+        "file": {
+          "it": "/files/meriggio/Meriggio_Personaggi_pronti.pdf",
+          "en": "/files/meriggio/Meriggio_Ready_Characters.pdf"
+        }
+      }
     },
     {
       "n": "3",
@@ -157,13 +175,17 @@
       },
       "text": {
         "it": "Oltre 40 schede di creature e personaggi non giocanti, dai lupi della Valle dei Rovi ai monaci di Brace Caduta.",
-        "en": "Over 40 stat blocks of creatures and NPCs, from the wolves of Valle dei Rovi to the monks of Brace Caduta."
+        "en": "Over 40 stat blocks of creatures and NPCs, from the wolves of the Bramble Vale to the monks of Fallen Ember."
       },
       "action": {
-        "it": "PDF IT",
-        "en": "PDF IT"
+        "it": "Scarica il PDF",
+        "en": "Download the PDF"
       },
-      "cover": "/img/meriggio/mo/fossa-del-latrato.webp"
+      "cover": "/img/meriggio/libri/bestiario.webp",
+      "file": {
+        "it": "/files/meriggio/Meriggio_Libro_3_Bestiario.pdf",
+        "en": "/files/meriggio/Meriggio_Book_3_The_Bestiary.pdf"
+      }
     },
     {
       "n": "❦",
@@ -988,8 +1010,8 @@
       "en": "From the bestiary"
     },
     "text": {
-      "it": "Creature di fuoco, d’acqua e di bosco, e la gente che incontrerete per strada.",
-      "en": "Creatures of fire, water and wood, and the folk you will meet on the road."
+      "it": "Creature di fuoco, d’acqua e di bosco, e la gente che incontrerete per strada. Passate sui nomi per vederle.",
+      "en": "Creatures of fire, water and wood, and the folk you will meet on the road. Hover over the names to see them."
     },
     "names": [
       "Bollore",
@@ -1007,11 +1029,111 @@
       "Ginestra del Tasso Vecchio",
       "Sciamana del tuono"
     ],
-    "image": "/img/meriggio/mo/gola-rancida.webp",
+    "image": "/img/meriggio/bestiario/sbuffo-di-lava.webp",
     "imageAlt": {
-      "it": "La Gola Rancida a mosaico: una gola stretta tra pareti di roccia, con una scaletta di legno, una lanterna e le porte tonde delle tane dei grufoli",
-      "en": "The Rancid Gorge as a mosaic: a narrow gorge between rock walls, with a wooden stair, a lantern and the round doors of the grufolo burrows"
-    }
+      "it": "Uno sbuffo di lava a mosaico: una creaturina di fuoco con le ali da pipistrello che vola sorridente sopra le Colline Rosse",
+      "en": "A lava puff as a mosaic: a little fire creature with bat wings flying and smiling over the Red Hills"
+    },
+    "gallery": [
+      {
+        "name": {
+          "it": "Sbuffo di lava",
+          "en": "Lava puff"
+        },
+        "image": "/img/meriggio/bestiario/sbuffo-di-lava.webp"
+      },
+      {
+        "name": {
+          "it": "Bollore",
+          "en": "Boiler"
+        },
+        "image": "/img/meriggio/bestiario/bollore.webp"
+      },
+      {
+        "name": {
+          "it": "Braciaro cinereo",
+          "en": "Ash braciaro"
+        },
+        "image": "/img/meriggio/bestiario/braciaro-cinereo.webp"
+      },
+      {
+        "name": {
+          "it": "Rodiferro",
+          "en": "Ironbiter"
+        },
+        "image": "/img/meriggio/bestiario/rodiferro.webp"
+      },
+      {
+        "name": {
+          "it": "Salmastro torbido",
+          "en": "Murky salmastro"
+        },
+        "image": "/img/meriggio/bestiario/salmastro-torbido.webp"
+      },
+      {
+        "name": {
+          "it": "Sterpo",
+          "en": "Brushwalker"
+        },
+        "image": "/img/meriggio/bestiario/sterpo.webp"
+      },
+      {
+        "name": {
+          "it": "Spiritella",
+          "en": "Pixie"
+        },
+        "image": "/img/meriggio/bestiario/spiritella.webp"
+      },
+      {
+        "name": {
+          "it": "Troll rancido",
+          "en": "Rancid troll"
+        },
+        "image": "/img/meriggio/bestiario/troll-rancido.webp"
+      },
+      {
+        "name": {
+          "it": "Serpente di fuoco",
+          "en": "Fire snake"
+        },
+        "image": "/img/meriggio/bestiario/serpente-di-fuoco.webp"
+      },
+      {
+        "name": {
+          "it": "Grufolo spinoso",
+          "en": "Spiny grufolo"
+        },
+        "image": "/img/meriggio/bestiario/grufolo-spinoso.webp"
+      },
+      {
+        "name": {
+          "it": "Uvak Occhio Sguercio",
+          "en": "Uvak Squint-Eye"
+        },
+        "image": "/img/meriggio/bestiario/uvak-occhio-sguercio.webp"
+      },
+      {
+        "name": {
+          "it": "Madama, la gigantessa",
+          "en": "Madama the giantess"
+        },
+        "image": "/img/meriggio/bestiario/madama-la-gigantessa.webp"
+      },
+      {
+        "name": {
+          "it": "Ginestra del Tasso Vecchio",
+          "en": "Ginestra of the Old Yew"
+        },
+        "image": "/img/meriggio/bestiario/ginestra-del-tasso-vecchio.webp"
+      },
+      {
+        "name": {
+          "it": "Sciamana del tuono",
+          "en": "Thunder shamaness"
+        },
+        "image": "/img/meriggio/bestiario/sciamana-del-tuono.webp"
+      }
+    ]
   },
   "licence": {
     "it": "Meriggio è un’ambientazione non ufficiale ispirata al piano di Lorwyn di Magic: The Gathering. Nomi, luoghi, testi e illustrazioni sono stati riscritti da Dreamspace, e l’avventura è originale. Meriggio is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC. This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC, licensed under the Creative Commons Attribution 4.0 International License (creativecommons.org/licenses/by/4.0).",
