@@ -20,7 +20,7 @@ const nextIdx = win.next;
       <p class="nv__kicker">{n.series[lang]}</p>
       <H class="nv__title"><a href={novelPath(lang, n)}>{n.title[lang]}</a></H>
       <p class="nv__text">{n.text[lang]}</p>
-      <p class="nv__meta">{L(`${out.length} capitoli usciti su ${n.chapters.length}`, `${out.length} of ${n.chapters.length} chapters out`)}{game && <> · <a href={itemPath(lang, game)}>{L('Il gioco di ruolo', 'The roleplaying game')}: {tl(lang, game.title, (game as { titleEn?: string }).titleEn)}</a></>}</p>
+      <p class="nv__meta">{n.ongoing ? L(`${out.length} ${out.length === 1 ? 'capitolo uscito' : 'capitoli usciti'} · la storia continua`, `${out.length} ${out.length === 1 ? 'chapter' : 'chapters'} out · the story continues`) : L(`${out.length} capitoli usciti su ${n.chapters.length}`, `${out.length} of ${n.chapters.length} chapters out`)}{game && <> · <a href={itemPath(lang, game)}>{L('Il gioco di ruolo', 'The roleplaying game')}: {tl(lang, game.title, (game as { titleEn?: string }).titleEn)}</a></>}</p>
       <p class="nv__resume" hidden><a href="#" data-resume>{L('Riprendi dal capitolo', 'Continue from chapter')} <b></b> →</a></p>
     </div>
   </div>
@@ -47,11 +47,11 @@ const nextIdx = win.next;
         </li>
       );
     })}
-    {win.rest > 0 && (
+    {(win.rest > 0 || n.ongoing) && (
       <li class="nv-card nv-card--rest">
         <div class="nv-card__body">
-          <p class="nv-card__label">{L(`Capitoli ${win.from}–${win.to}`, `Chapters ${win.from}–${win.to}`)}</p>
-          <p class="nv-card__title nv-card__title--rest">{L(`Altri ${win.rest} capitoli in arrivo`, `${win.rest} more chapters to come`)}</p>
+          <p class="nv-card__label">{n.ongoing ? L('E poi', 'And then') : L(`Capitoli ${win.from}–${win.to}`, `Chapters ${win.from}–${win.to}`)}</p>
+          <p class="nv-card__title nv-card__title--rest">{n.ongoing ? L('Altri capitoli in arrivo', 'More chapters to come') : L(`Altri ${win.rest} capitoli in arrivo`, `${win.rest} more chapters to come`)}</p>
           <p class="nv-card__actions"><a class="nv-card__pdf" href={`/${lang}/#lista`}>{L('Avvisami', 'Notify me')}</a></p>
         </div>
       </li>

@@ -101,6 +101,7 @@ novel = [
     S('game', 'Gioco collegato (slug, es. il-circolo-del-venerdi)'),
     {'name': 'skin', 'label': 'Stile grafico', 'type': 'select', 'options': {'values': ['noir', 'fiaba', 'stars']}},
     IMG('cover', 'Copertina'), IMG('image', 'Immagine grande'), L('text', 'Presentazione', 'text'),
+    B('ongoing', 'Numero di capitoli non ancora deciso (non mostra il totale)'),
     O('chapters', 'Capitoli', [
         S('slug', 'Indirizzo del capitolo (slug)'), L('label', 'Etichetta (es. Capitolo 1)'), L('title', 'Titolo'),
         L('narrator', 'Protagonista (es. Ruggero Alberti, capitano di fanteria)'), IMG('portrait', 'Ritratto del protagonista (facoltativo)'),

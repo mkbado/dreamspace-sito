@@ -124,10 +124,12 @@ const places = s.atlas.places ?? [];
             <p class="fb-kicker">{s.novel.kicker[lang]}</p>
             <h2 class="fb-h2">{tl(lang, s.novelTitle, s.novelTitleEn)}</h2>
             <p class="fb-body">{s.novel.text[lang]}</p>
-            <div class="fb-progress" role="img" aria-label={L(`${outCount} puntate uscite su ${chapters.length}`, `${outCount} of ${chapters.length} episodes out`)}>
+            {nv?.ongoing
+              ? <p class="fb-progress__txt">{L('Puntate uscite', 'Episodes out')}: <b>{outCount}</b> · {L('la storia continua', 'the story continues')}</p>
+              : <div class="fb-progress" role="img" aria-label={L(`${outCount} puntate uscite su ${chapters.length}`, `${outCount} of ${chapters.length} episodes out`)}>
               <span class="fb-progress__bar"><i style={`width: ${Math.max(2, (outCount / chapters.length) * 100)}%`}></i></span>
               <span class="fb-progress__txt">{L('Puntate uscite', 'Episodes out')}: <b>{outCount}</b> / {chapters.length}</span>
-            </div>
+            </div>}
             <div class="row" style="gap: 12px; padding-top: 4px;">
               {firstOut
                 ? <a class="fb-btn" href={chHref(firstOut)}>{L('Inizia a leggere', 'Start reading')}</a>
@@ -154,11 +156,11 @@ const places = s.atlas.places ?? [];
               </li>
             );
           })}
-          {win.rest > 0 && (
+          {(win.rest > 0 || nv?.ongoing) && (
             <li class="fb-ep fb-ep--rest"><div>
               <span class="fb-ep__n" aria-hidden="true">…</span>
-              <span class="fb-ep__label">{L(`Capitoli ${win.from}–${win.to}`, `Chapters ${win.from}–${win.to}`)}</span>
-              <span class="fb-ep__title">{L(`Altri ${win.rest} capitoli`, `${win.rest} more chapters`)}</span>
+              <span class="fb-ep__label">{nv?.ongoing ? L('E poi', 'And then') : L(`Capitoli ${win.from}–${win.to}`, `Chapters ${win.from}–${win.to}`)}</span>
+              <span class="fb-ep__title">{nv?.ongoing ? L('Altri capitoli', 'More chapters') : L(`Altri ${win.rest} capitoli`, `${win.rest} more chapters`)}</span>
               <span class="fb-ep__state">{L('In arrivo', 'Coming soon')}</span>
             </div></li>
           )}

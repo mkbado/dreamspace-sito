@@ -2022,3 +2022,22 @@ body:not(.skin-fiaba) .nv--fiaba .nv__title { font-family: 'Cinzel', Georgia, se
 .mg-beast__btn:focus-visible { outline: 3px dashed var(--fb-leaf); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .mg-beast img, .mg-beast__btn { transition: none; } }
 .fb-book p.fb-label { flex: 0 0 auto; }
+
+/* Romanzo: apertura d'atto, epigrafe del Libro delle Siepi e scheda personaggio */
+.rd__text .act { text-align: center; margin: 0 0 22px; }
+.rd__text .act p { text-indent: 0; }
+.rd__text .act-n { font-family: 'Cinzel Decorative', Georgia, serif; font-size: 1.6em; letter-spacing: .08em; color: var(--mo-teal, #1d3a37); }
+.rd__text .act-t { font-style: italic; color: var(--mo-rust, #a4461f); }
+.rd__text blockquote { margin: 0 0 34px; padding: 18px 22px; background: var(--mo-cream, #f3e3bd); border: 2px solid var(--mo-grout, #1b1812); box-shadow: inset 0 0 0 3px var(--mo-amber, #e8a23a); font-size: .9em; }
+.rd__text blockquote p { text-indent: 0; margin-bottom: 8px; }
+.rd__text blockquote p:first-child { text-align: center; font-family: 'Cinzel', Georgia, serif; font-size: .82em; letter-spacing: .05em; }
+.rd__text .act + blockquote + p { text-indent: 0; }
+.rd--fiaba .rd__text .act + blockquote + p::first-letter { float: left; font-family: 'Cinzel Decorative', Georgia, serif; font-size: 4.3em; line-height: .82; padding: 6px 10px 0 0; color: #b8862b; }
+.rd__text .sheet { clear: both; margin-top: 44px; padding: 22px 26px; background: var(--mo-cream, #f3e3bd); border: 3px solid var(--mo-grout, #1b1812); box-shadow: inset 0 0 0 3px var(--mo-amber, #e8a23a); font-size: .9em; }
+.rd__text .sheet p { text-indent: 0; margin-bottom: 10px; }
+.rd__text .sheet-k { text-align: center; font-family: 'Cinzel', Georgia, serif; font-size: .75em; letter-spacing: .2em; text-transform: uppercase; color: var(--mo-rust, #a4461f); }
+.rd__text .sheet h2 { text-align: center; margin: 4px 0 16px; font-family: 'Cinzel Decorative', Georgia, serif; }
+.rd__text .sheet blockquote { background: none; border: 0; box-shadow: none; padding: 0; margin: 0 0 14px; }
+.rd__text .sheet blockquote p, .rd__text .sheet blockquote p:first-child { text-align: left; font-family: inherit; font-size: 1em; letter-spacing: 0; margin: 0; padding: 4px 0; border-bottom: 1px dotted var(--mo-ochre, #d18629); }
+.rd__text .sheet .rd-fig { margin-top: 0; margin-right: 0; }
+.rd__text .sheet::after { content: ""; display: block; clear: both; }

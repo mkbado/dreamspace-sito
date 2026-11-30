@@ -2503,6 +2503,9 @@ content:
     - name: en
       label: English
       type: text
+  - name: ongoing
+    label: Numero di capitoli non ancora deciso (non mostra il totale)
+    type: boolean
   - name: chapters
     label: Capitoli
     type: object
