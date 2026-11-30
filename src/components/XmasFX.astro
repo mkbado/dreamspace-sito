@@ -1,7 +1,7 @@
 ---
 // Notte di Natale per "La scomparsa di Babbo Natale": cielo stellato blu notte,
-// una ghirlanda di lucine che lampeggiano sotto il menu, alberelli e regali in pixel
-// lungo il bordo in basso, neve leggera e scintille colorate dove clicchi.
+// due ghirlande di lucine che lampeggiano sotto il menu, neve leggera
+// e scintille colorate dove clicchi.
 // Con "riduci animazioni" attivo la scena viene disegnata una volta sola, ferma.
 ---
 <canvas id="ds-xmas" aria-hidden="true"></canvas>
@@ -9,21 +9,12 @@
 (function () {
   var cv = document.getElementById('ds-xmas'); if (!cv) return;
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var ctx = cv.getContext('2d'), P = 3, W, H, stars = [], flakes = [], sparks = [], trees = [], gifts = [];
+  var ctx = cv.getContext('2d'), P = 3, W, H, stars = [], flakes = [], sparks = [];
   var BULB = ['#ff4d4d', '#ffd34d', '#4dff88', '#5ab4ff', '#ff8af0'];
-  var GIFT = [['#c8312f', '#ffd34d'], ['#2f8a4c', '#ff4d4d'], ['#3a6fd8', '#fff6ea'], ['#ffd34d', '#c8312f'], ['#8a4fd0', '#4dff88']];
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function layout() {
     W = cv.width = Math.ceil(innerWidth / P); H = cv.height = Math.ceil(innerHeight / P);
     stars = []; for (var i = 0; i < W * H / 320; i++) stars.push({ x: rnd(0, W) | 0, y: rnd(0, H * 0.8) | 0, p: rnd(0, 6.28), s: Math.random() < 0.12 ? 2 : 1 });
-    trees = []; gifts = [];
-    var x = rnd(2, 10);
-    while (x < W - 6) {
-      var h = (rnd(12, 24) | 0);
-      trees.push({ x: x | 0, h: h, seed: Math.random() * 1000 });
-      if (Math.random() < 0.75) { var n = 1 + (Math.random() * 2 | 0); for (var g = 0; g < n; g++) gifts.push({ x: (x + h * 0.45 + 3 + g * 7) | 0, w: 4 + (Math.random() * 3 | 0), h: 3 + (Math.random() * 3 | 0), c: GIFT[Math.random() * GIFT.length | 0] }); }
-      x += h * 0.9 + rnd(14, 40);
-    }
     flakes = []; for (var k = 0; k < W * H / 900; k++) flakes.push({ x: rnd(0, W), y: rnd(0, H), v: rnd(0.08, 0.25), p: rnd(0, 6.28) });
   }
   layout(); addEventListener('resize', layout);
@@ -45,32 +36,6 @@
       if (on) { rect(bx - 2, by, 5, 5, c, 0.13); px(bx - 1, by + 1, '#ffffff', 0.7); }
     }
   }
-  function tree(T, t) {
-    var base = H - 4, h = T.h, x = T.x, w = Math.round(h * 0.7);
-    rect(x + w / 2 - 1, base - 2, 2, 3, '#6b3f1d', 0.85);
-    for (var r = 0; r < h - 3; r++) {
-      var half = Math.round((r / (h - 3)) * w / 2 * (0.75 + 0.25 * ((r % 4) / 3)));
-      var yy = base - 2 - (h - 3) + r;
-      rect(x + w / 2 - half, yy, half * 2, 1, r % 4 === 3 ? '#1d6b3a' : '#24854a', 0.9);
-      if (half > 1) px(x + w / 2 + half - 1, yy, '#175a30', 0.9);
-    }
-    // lucine sull'albero
-    for (var k = 0; k < Math.floor(h / 3); k++) {
-      var rr = 3 + ((T.seed * (k + 3)) % (h - 6)) | 0, half2 = Math.round((rr / (h - 3)) * w / 2 * 0.8);
-      var lx = x + w / 2 + (((T.seed * (k + 7)) % (half2 * 2 + 1)) | 0) - half2, ly = base - 2 - (h - 3) + rr;
-      var on = still || Math.sin(t / 300 + k * 1.7 + T.seed) > -0.2;
-      px(lx, ly, BULB[(k + (T.seed | 0)) % BULB.length], on ? 1 : 0.3);
-    }
-    // stella in cima
-    var sx = x + w / 2, sy = base - 2 - (h - 3) - 2, glow = still ? 1 : 0.75 + 0.25 * Math.sin(t / 250 + T.seed);
-    rect(sx - 1, sy, 2, 2, '#ffd34d', glow); px(sx - 2, sy, '#ffd34d', glow * 0.7); px(sx + 1, sy - 1, '#ffd34d', glow * 0.7); px(sx - 1, sy - 1, '#fff6c0', glow);
-  }
-  function gift(G) {
-    var base = H - 4, y = base - G.h;
-    rect(G.x, y, G.w, G.h, G.c[0], 0.92);
-    rect(G.x + (G.w >> 1), y, 1, G.h, G.c[1], 0.95); rect(G.x, y + (G.h >> 1), G.w, 1, G.c[1], 0.95);
-    px(G.x + (G.w >> 1) - 1, y - 1, G.c[1], 0.95); px(G.x + (G.w >> 1) + 1, y - 1, G.c[1], 0.95);
-  }
   function draw(t) {
     ctx.clearRect(0, 0, W, H);
     for (var i = 0; i < stars.length; i++) { var s = stars[i]; var a = still ? 0.6 : 0.35 + 0.35 * Math.sin(t / 700 + s.p); rect(s.x, s.y, s.s, s.s, i % 9 ? '#fff6ea' : '#9fd3ff', a); }
@@ -83,10 +48,6 @@
       if (!still) { fl.y += fl.v; fl.x += Math.sin(t / 1200 + fl.p) * 0.08; if (fl.y > H) { fl.y = -2; fl.x = rnd(0, W); } }
       px(fl.x, fl.y, '#ffffff', 0.55);
     }
-    // terreno innevato, alberelli e regali
-    rect(0, H - 4, W, 4, '#dfe9f7', 0.22); rect(0, H - 4, W, 1, '#ffffff', 0.3);
-    for (var g = 0; g < gifts.length; g++) gift(gifts[g]);
-    for (var k = 0; k < trees.length; k++) tree(trees[k], t);
     // scintille dei clic
     for (var j = sparks.length - 1; j >= 0; j--) {
       var sp = sparks[j]; sp.x += sp.vx; sp.y += sp.vy; sp.vy += 0.03; sp.l -= 0.022;
