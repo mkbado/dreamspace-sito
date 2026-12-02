@@ -118,7 +118,7 @@ const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)
 
   {flag && (
     <section class="flag" aria-labelledby="flag-t">
-      <div class="flag__art"><img src={flag.banner} alt={flag.bannerAlt?.[lang] ?? ''} width="1882" height="836" loading="eager" /></div>
+      <div class="flag__art"><img src={flag.banner} alt={flag.bannerAlt?.[lang] ?? ''} width="1600" height="900" loading="eager" /></div>
       <div class="container flag__in">
         <div class="flag__text">
           <p class="flag__kicker"><span class="flag__dot" aria-hidden="true"></span>{L('Missione di punta · Kickstarter in arrivo', 'Flagship mission · Kickstarter coming')}</p>

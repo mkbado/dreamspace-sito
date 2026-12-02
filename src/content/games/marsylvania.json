@@ -4,13 +4,13 @@
   "title": "Dreamspace: Mission to Marsylvania",
   "image": "/img/marsylvania/card.webp",
   "imageAlt": {
-    "it": "La copertina di Dreamspace: Mission to Marsylvania: i sei Dreamspacer di spalle guardano i canyon rossi, la luna rosa e il castello dei vampiri, in pixel art",
-    "en": "The Dreamspace: Mission to Marsylvania cover: the six Dreamspacers, seen from behind, gaze at the red canyons, the pink moon and the vampire castle, in pixel art"
+    "it": "La copertina di Dreamspace: Mission to Marsylvania: i sei Dreamspacer davanti al portale luminoso tra canyon rossi e foresta, in pixel art",
+    "en": "The Dreamspace: Mission to Marsylvania cover: the six Dreamspacers in front of the glowing portal between red canyons and forest, in pixel art"
   },
   "banner": "/img/marsylvania/banner.webp",
   "bannerAlt": {
-    "it": "I sei Dreamspacer in battaglia su Marsylvania: Prof Giraf lancia fuoco contro i vampiri, Queen Illuminati evoca l’occhio, Lord Caramel affronta il Wormalien, Venusian Ronin e Alligactor respingono soldati dell’Alleanza e lupi mannari, Chat Blob analizza tutto, in pixel art",
-    "en": "The six Dreamspacers in battle on Marsylvania: Prof Giraf hurls fire at vampires, Queen Illuminati summons the eye, Lord Caramel faces the Wormalien, Venusian Ronin and Alligactor fend off Alliance soldiers and werewolves, Chat Blob analyses everything, in pixel art"
+    "it": "I sei Dreamspacer in battaglia su Marsylvania: Prof Giraf lancia fuoco, Alligactor spara carte, Lord Caramel affronta il Wormalien, Queen Illuminati evoca l’occhio contro il vampiro, Venusian Ronin colpisce il lupo mannaro, Chat Blob si protegge nella cupola, in pixel art",
+    "en": "The six Dreamspacers in battle on Marsylvania: Prof Giraf hurls fire, Alligactor fires cards, Lord Caramel faces the Wormalien, Queen Illuminati summons the eye against the vampire, Venusian Ronin strikes the werewolf, Chat Blob shelters in a dome, in pixel art"
   },
   "tag": {
     "it": "Gioco da tavolo · competitivo",
@@ -204,10 +204,10 @@
           "en": "Spells & field control"
         },
         "spot": {
-          "x": 2.1,
-          "y": 13.2,
-          "w": 13.8,
-          "h": 37.1
+          "x": 6.7,
+          "y": 27.4,
+          "w": 14.2,
+          "h": 23
         },
         "equip": {
           "name": {
@@ -330,10 +330,10 @@
           "en": "Attack & life gain"
         },
         "spot": {
-          "x": 20.2,
-          "y": 50.2,
-          "w": 27.6,
-          "h": 42.5
+          "x": 1.7,
+          "y": 69.6,
+          "w": 23.3,
+          "h": 23
         },
         "equip": {
           "name": {
@@ -455,10 +455,10 @@
           "en": "Combo & protection"
         },
         "spot": {
-          "x": 2.1,
-          "y": 57.4,
-          "w": 17.5,
-          "h": 32.3
+          "x": 81.3,
+          "y": 48.9,
+          "w": 18.3,
+          "h": 25.2
         },
         "equip": {
           "name": {
@@ -580,10 +580,10 @@
           "en": "Debuff & mana sink"
         },
         "spot": {
-          "x": 31.9,
-          "y": 3.0,
-          "w": 14.3,
-          "h": 38.3
+          "x": 47.9,
+          "y": 37.8,
+          "w": 16.3,
+          "h": 25.2
         },
         "equip": {
           "name": {
@@ -706,10 +706,10 @@
           "en": "Defensive tank"
         },
         "spot": {
-          "x": 64.3,
-          "y": 19.7,
-          "w": 11.2,
-          "h": 30.5
+          "x": 41.7,
+          "y": 64.4,
+          "w": 18.3,
+          "h": 23.7
         },
         "equip": {
           "name": {
@@ -831,10 +831,10 @@
           "en": "Skills & luck"
         },
         "spot": {
-          "x": 64.6,
-          "y": 54.4,
+          "x": 14.2,
+          "y": 53.3,
           "w": 14.6,
-          "h": 40.1
+          "h": 19.3
         },
         "equip": {
           "name": {
