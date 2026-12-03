@@ -30,7 +30,7 @@ const L = (it: string, en: string) => (lang === 'it' ? it : en);
     (function () {
       var el = document.getElementById('ds-intro');
       var seen = false;
-      try { seen = localStorage.getItem('ds_atterrato') === '1'; } catch (e) {}
+      try { seen = localStorage.getItem('ds_portale') === '1'; } catch (e) {}
       if (seen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) el.remove();
       else document.documentElement.classList.add('ds-intro-on');
     })();
@@ -280,7 +280,7 @@ const L = (it: string, en: string) => (lang === 'it' ? it : en);
   function finish() {
     if (done) return;
     done = true;
-    try { localStorage.setItem('ds_atterrato', '1'); } catch (e) {}
+    try { localStorage.setItem('ds_portale', '1'); } catch (e) {}
     intro.classList.add('is-leaving');
     document.documentElement.classList.remove('ds-intro-on');
     if (useCursor && !ship.show) { ship.x = ship.tx = innerWidth / 2 / C; ship.y = ship.ty = innerHeight * 0.5 / C; ship.a = ship.ta = 0; ship.show = true; }
