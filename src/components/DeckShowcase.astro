@@ -138,18 +138,18 @@ const nm = (n: string | { it: string; en: string }) => (typeof n === 'string' ? 
   .deck { border-top: 4px solid var(--black); background: var(--cream); color: var(--night); }
   .deck--dark { background: var(--night-2); color: var(--cream); }
   .deck img { image-rendering: pixelated; }
-  .deck__kicker { margin: 0; color: var(--orange-ink); }
+  .deck__kicker { margin: 0; color: var(--accent-ink); }
   .deck--dark .deck__kicker { color: var(--teal); }
   .deck__intro { margin: 0; font-size: 17px; }
   .deck__sub { margin: 0; font-family: var(--font-pixel); font-size: 26px; }
   .deck__note { margin: 0; font-size: 15px; opacity: .8; }
-  .deck__note span { color: var(--orange); }
+  .deck__note span { color: var(--accent); }
 
   /* schede per categoria */
   .deck__tabs { display: flex; flex-wrap: wrap; gap: 10px; }
   .deck__tab { display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; background: #fff; color: var(--night); border: 3px solid var(--black); box-shadow: 4px 4px 0 var(--black); font-family: var(--font-pixel); font-size: 18px; cursor: pointer; transition: transform .1s; }
   .deck__tab:hover { transform: translate(-1px, -1px); }
-  .deck__tab[aria-selected='true'] { background: var(--orange); color: var(--black); transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--black); }
+  .deck__tab[aria-selected='true'] { background: var(--accent); color: var(--black); transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--black); }
   .deck__tab:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
   .deck__cattext { margin: 0 0 14px; font-size: 16px; }
   .deck__cattext b { font-family: var(--font-pixel); font-weight: 400; font-size: 18px; }
@@ -159,7 +159,7 @@ const nm = (n: string | { it: string; en: string }) => (typeof n === 'string' ? 
   .deck__cards img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 0 0 3px var(--black), 5px 6px 0 3px var(--black); background: #fff; image-rendering: auto; transition: transform .15s; }
   .deck__cards li:hover img { transform: translateY(-6px) rotate(-1deg); }
   .deck__arrow { flex: none; width: 40px; height: 40px; background: var(--black); color: var(--cream); border: 0; font-size: 16px; cursor: pointer; }
-  .deck__arrow:hover { background: var(--orange); color: var(--black); }
+  .deck__arrow:hover { background: var(--accent); color: var(--black); }
   @media (max-width: 640px) { .deck__arrow { display: none; } }
 
   /* Reliquie: carte d'oro, luccichio olografico, piccole scintille */

@@ -82,7 +82,7 @@ const os = item.kind === 'oneshot' ? item : null;
       <div class="steps">
         {g.features.list.map((f, i) => (
           <div class="step">
-            <b style={`color: ${['var(--orange)', 'var(--teal)', '#f2c230', '#ee7fb0', '#9be15d', '#8a5cd8'][i % 6]}; font-size: 20px;`}>{String(i + 1).padStart(2, '0')}</b>
+            <b style={`color: ${['var(--accent)', 'var(--teal)', '#f2c230', '#ee7fb0', '#9be15d', '#8a5cd8'][i % 6]}; font-size: 20px;`}>{String(i + 1).padStart(2, '0')}</b>
             <h3>{f.title[lang]}</h3>
             <p>{f.text[lang]}</p>
           </div>
@@ -95,14 +95,14 @@ const os = item.kind === 'oneshot' ? item : null;
     <section class="band-cream">
       <div class="container row pad" style="gap: 48px;">
         <div class="stack" style="flex: 1 1 520px; min-width: 0; gap: 16px;">
-          <p class="label" style="margin: 0; color: var(--orange-ink);">{g.briefing.kicker[lang]}</p>
+          <p class="label" style="margin: 0; color: var(--accent-ink);">{g.briefing.kicker[lang]}</p>
           <h2 class="pixel" style="font-size: 40px;">{g.briefing.title[lang]}</h2>
           {g.briefing.paragraphs[lang].map((p) => <p style="margin: 0;">{p}</p>)}
         </div>
         <div class="stack" style="flex: 1 1 360px; min-width: 0; gap: 16px;">
           {g.briefing.areas.map((a) => (
             <div class="panel" style={a.dark ? 'background: var(--night); color: var(--cream);' : 'background: #fff;'}>
-              <p class="label" style={`margin: 0 0 6px; color: ${a.dark ? 'var(--teal)' : 'var(--orange-ink)'};`}>{a.label[lang]}</p>
+              <p class="label" style={`margin: 0 0 6px; color: ${a.dark ? 'var(--teal)' : 'var(--accent-ink)'};`}>{a.label[lang]}</p>
               <h3>{a.title[lang]}</h3>
               <p style={a.dark ? 'color: #dde1f7;' : ''}>{a.text[lang]}</p>
             </div>

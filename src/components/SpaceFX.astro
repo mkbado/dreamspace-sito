@@ -106,7 +106,7 @@ const L = (it: string, en: string) => (lang === 'it' ? it : en);
     var R = 15, cx = W - 34, cy = 64 - scroll * 0.05 / S;
     if (cy < -40) return;
     // anello dietro
-    sctx.fillStyle = '#3fc1b5';
+    sctx.fillStyle = '#c98a2a';
     for (var a = Math.PI; a < Math.PI * 2; a += 0.04) sctx.fillRect(Math.round(cx + Math.cos(a) * R * 1.7), Math.round(cy + Math.sin(a) * R * 0.38), 1, 1);
     for (var y = -R; y <= R; y++) for (var x = -R; x <= R; x++) {
       var d = x * x + y * y;
@@ -115,15 +115,15 @@ const L = (it: string, en: string) => (lang === 'it' ? it : en);
       var lon = Math.atan2(x, z) + t * 0.00025;
       var band = Math.floor((y / R + 1) * 3.5 + Math.sin(lon * 3) * 0.6);
       var light = (-x * 0.5 - y * 0.6 + z) / R;
-      var cols = ['#d9442b', '#f26b1d', '#c23a25', '#f2a33a', '#d9442b', '#9c2f1e', '#f26b1d', '#c23a25'];
+      var cols = ['#f2a33a', '#ffd23f', '#d98a1f', '#f5c542', '#f2a33a', '#b8701a', '#ffd23f', '#d98a1f'];
       var col = cols[((band % cols.length) + cols.length) % cols.length];
-      if (light < 0.35) col = '#5a1e17';
-      else if (light < 0.6 && (x + y) % 2 === 0) col = '#7a2a1c';
+      if (light < 0.35) col = '#6b3f0e';
+      else if (light < 0.6 && (x + y) % 2 === 0) col = '#94591a';
       sctx.fillStyle = col;
       sctx.fillRect(Math.round(cx + x), Math.round(cy + y), 1, 1);
     }
     // anello davanti
-    sctx.fillStyle = '#7fe3d9';
+    sctx.fillStyle = '#ffe08a';
     for (var b = 0; b < Math.PI; b += 0.04) sctx.fillRect(Math.round(cx + Math.cos(b) * R * 1.7), Math.round(cy + Math.sin(b) * R * 0.38), 1, 1);
   }
   function drawSky(t) {
