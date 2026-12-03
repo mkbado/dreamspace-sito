@@ -43,7 +43,7 @@ const OG: Record<string, [string, boolean]> = {
 };
 const ogSlug = Astro.url.pathname.split('/').filter(Boolean)[2];
 const ogEntry = ogSlug ? OG[ogSlug] : undefined;
-const ogPath = ogImage ?? (ogEntry ? `/img/og/${ogEntry[0]}${ogEntry[1] && lang === 'en' ? '-en' : ''}.jpg` : '/img/og/dreamspace.jpg');
+const ogPath = ogImage ?? (ogEntry ? `/img/og/${ogEntry[0]}${ogEntry[1] && lang === 'en' ? '-en' : ''}.jpg` : `/img/og/dreamspace${lang === 'en' ? '-en' : ''}.jpg`);
 const ogUrl = new URL(ogPath, Astro.site);
 const other = otherLang(lang);
 const here = Astro.url.pathname;
