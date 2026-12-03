@@ -4,8 +4,8 @@
   "title": "Dreamspace: Mission to Marsylvania",
   "image": "/img/marsylvania/card.webp",
   "imageAlt": {
-    "it": "La copertina di Dreamspace: Mission to Marsylvania: i sei Dreamspacer davanti al portale luminoso tra canyon rossi e foresta, in pixel art",
-    "en": "The Dreamspace: Mission to Marsylvania cover: the six Dreamspacers in front of the glowing portal between red canyons and forest, in pixel art"
+    "it": "La copertina di Dreamspace: Mission to Marsylvania: i sei Dreamspacer in fila tra il deserto rosso e la foresta, con il gatto Pixel, in pixel art",
+    "en": "The Dreamspace: Mission to Marsylvania cover: the six Dreamspacers lined up between the red desert and the forest, with Pixel the cat, in pixel art"
   },
   "banner": "/img/marsylvania/banner.webp",
   "bannerAlt": {
@@ -204,10 +204,10 @@
           "en": "Spells & field control"
         },
         "spot": {
-          "x": 6.7,
-          "y": 27.4,
-          "w": 14.2,
-          "h": 23
+          "x": 5.7,
+          "y": 18.1,
+          "w": 14.1,
+          "h": 29.2
         },
         "equip": {
           "name": {
@@ -330,10 +330,10 @@
           "en": "Attack & life gain"
         },
         "spot": {
-          "x": 1.7,
-          "y": 69.6,
-          "w": 23.3,
-          "h": 23
+          "x": 1.2,
+          "y": 69.0,
+          "w": 20.3,
+          "h": 28.0
         },
         "equip": {
           "name": {
@@ -456,9 +456,9 @@
         },
         "spot": {
           "x": 81.3,
-          "y": 48.9,
-          "w": 18.3,
-          "h": 25.2
+          "y": 50.0,
+          "w": 17.3,
+          "h": 24.4
         },
         "equip": {
           "name": {
@@ -580,10 +580,10 @@
           "en": "Debuff & mana sink"
         },
         "spot": {
-          "x": 47.9,
-          "y": 37.8,
-          "w": 16.3,
-          "h": 25.2
+          "x": 46.4,
+          "y": 35.6,
+          "w": 15.8,
+          "h": 27.1
         },
         "equip": {
           "name": {
@@ -706,10 +706,10 @@
           "en": "Defensive tank"
         },
         "spot": {
-          "x": 41.7,
-          "y": 64.4,
-          "w": 18.3,
-          "h": 23.7
+          "x": 43.4,
+          "y": 63.8,
+          "w": 17.6,
+          "h": 26.0
         },
         "equip": {
           "name": {
@@ -831,10 +831,10 @@
           "en": "Skills & luck"
         },
         "spot": {
-          "x": 14.2,
-          "y": 53.3,
-          "w": 14.6,
-          "h": 19.3
+          "x": 10.5,
+          "y": 48.0,
+          "w": 14.4,
+          "h": 19.5
         },
         "equip": {
           "name": {
@@ -950,12 +950,305 @@
     "note": {
       "it": "Sul pianeta vi aspettano l’Alleanza, la polizia del multiverso; il popolo di Nuwa; il culto dei Blood Seek; i Werewolves of the Dusk e i vampiri della Terra Oscura.",
       "en": "On the planet await the Alliance, the multiverse police; the people of Nuwa; the Blood Seek cult; the Werewolves of the Dusk and the vampires of the Dark Land."
-    },
-    "image": "/img/carte-nemici.webp",
-    "imageAlt": {
-      "it": "Tre carte Nemico del prototipo: il Wormalien, con 2 vita, 2 attacco, 1 difesa ed effetto veleno",
-      "en": "Three prototype Enemy cards: the Wormalien, with 2 health, 2 attack, 1 defence and a poison effect"
     }
+  },
+  "itemsShow": {
+    "kicker": {
+      "it": "Equipaggiamento aziendale",
+      "en": "Company equipment"
+    },
+    "title": {
+      "it": "Gli ITEM",
+      "en": "The ITEMS"
+    },
+    "intro": {
+      "it": "Armi, armature, incantesimi, alleati e oggetti utili che trovate esplorando Marsylvania. Ogni Dreamspacer li porta nella sua valigetta: ogni posto accetta un tipo di ITEM, quindi scegliete bene cosa tenere.",
+      "en": "Weapons, armour, spells, allies and handy gear you find while exploring Marsylvania. Each Dreamspacer carries them in their briefcase: every slot takes one type of ITEM, so choose carefully what to keep."
+    },
+    "note": {
+      "it": "Le carte ITEM sono in stampa di prova: presto le vedrete qui. Intanto, qualche illustrazione dal mazzo.",
+      "en": "The ITEM cards are at the test-print stage: you will see them here soon. Meanwhile, a few illustrations from the deck."
+    },
+    "categories": [
+      {
+        "icon": "/img/marsylvania/icons/weapon.png",
+        "name": {
+          "it": "Arma",
+          "en": "Weapon"
+        },
+        "text": {
+          "it": "Più attacco, o un effetto quando colpite.",
+          "en": "More attack, or an effect when you hit."
+        }
+      },
+      {
+        "icon": "/img/marsylvania/icons/armor.png",
+        "name": {
+          "it": "Armatura",
+          "en": "Armor"
+        },
+        "text": {
+          "it": "Più difesa, o un effetto quando vi attaccano.",
+          "en": "More defence, or an effect when you are attacked."
+        }
+      },
+      {
+        "icon": "/img/marsylvania/icons/spell.png",
+        "name": {
+          "it": "Incantesimo",
+          "en": "Spell"
+        },
+        "text": {
+          "it": "Costa mana: attacchi magici, cure, potenziamenti e trucchi.",
+          "en": "Costs mana: magic attacks, healing, buffs and tricks."
+        }
+      },
+      {
+        "icon": "/img/marsylvania/icons/ally.png",
+        "name": {
+          "it": "Alleato",
+          "en": "Ally"
+        },
+        "text": {
+          "it": "Un compagno con i suoi punti vita e un bonus finché resta con voi.",
+          "en": "A companion with their own life points and a bonus while they stay with you."
+        }
+      },
+      {
+        "icon": "/img/marsylvania/icons/equip.png",
+        "name": {
+          "it": "Altro",
+          "en": "Other"
+        },
+        "text": {
+          "it": "Gadget, pozioni e consumabili: si usano e si scartano.",
+          "en": "Gadgets, potions and consumables: use them, then discard them."
+        }
+      }
+    ],
+    "examples": [
+      {
+        "image": "/img/marsylvania/items/blessed-blade.png",
+        "name": "Blessed Blade",
+        "type": {
+          "it": "Arma · Livello 2",
+          "en": "Weapon · Level 2"
+        },
+        "text": {
+          "it": "+1 {atk} contro Vampiri e Mannari; se sei un combattente, +1 {atk} in più.",
+          "en": "+1 {atk} against Vampires and Werewolves; if you are a fighter, +1 {atk} extra."
+        }
+      },
+      {
+        "image": "/img/marsylvania/items/alliance-armor.png",
+        "name": "Alliance Armor",
+        "type": {
+          "it": "Armatura · Livello 2",
+          "en": "Armor · Level 2"
+        },
+        "text": {
+          "it": "Ottieni +2 {def}.",
+          "en": "Get +2 {def}."
+        }
+      },
+      {
+        "image": "/img/marsylvania/items/fiery-ray.png",
+        "name": "Fiery Ray",
+        "type": {
+          "it": "Incantesimo · Livello 1",
+          "en": "Spell · Level 1"
+        },
+        "text": {
+          "it": "Costo 1 {mana}: tira 3 {atk}.",
+          "en": "Cost 1 {mana}: roll 3 {atk}."
+        }
+      },
+      {
+        "image": "/img/marsylvania/items/pixel-dreamspace-assistant.png",
+        "name": "Pixel, Dreamspace Assistant",
+        "type": {
+          "it": "Alleato · Livello 1",
+          "en": "Ally · Level 1"
+        },
+        "text": {
+          "it": "1 {life}. I nemici ottengono −1 {def}.",
+          "en": "1 {life}. Enemies get −1 {def}."
+        }
+      },
+      {
+        "image": "/img/marsylvania/items/full-energy-drink.png",
+        "name": "Full-Energy Drink",
+        "type": {
+          "it": "Altro · consumabile",
+          "en": "Other · consumable"
+        },
+        "text": {
+          "it": "Recupera 2 {life} e 4 {mana}.",
+          "en": "Recover 2 {life} and 4 {mana}."
+        }
+      },
+      {
+        "image": "/img/marsylvania/items/yathos-sword.png",
+        "name": "Yatho's Sword",
+        "type": {
+          "it": "Reliquia del Boss",
+          "en": "Boss Relic"
+        },
+        "text": {
+          "it": "Ottieni +1 {atk} e l’abilità Magic.",
+          "en": "Get +1 {atk} and the Magic ability."
+        }
+      }
+    ]
+  },
+  "enemiesShow": {
+    "kicker": {
+      "it": "Fauna locale (e non solo)",
+      "en": "Local wildlife (and then some)"
+    },
+    "title": {
+      "it": "I Nemici",
+      "en": "The Enemies"
+    },
+    "intro": {
+      "it": "Ogni nemico ha un tipo e fino a tre abilità speciali. Alcuni ITEM e alcuni Dreamspacer sono più forti contro certi tipi, quindi conviene sapere chi avete davanti.",
+      "en": "Each enemy has a type and up to three special abilities. Some ITEMS and some Dreamspacers are stronger against certain types, so it pays to know who you are facing."
+    },
+    "note": {
+      "it": "Le carte Nemico sono in lavorazione: presto le vedrete qui.",
+      "en": "The Enemy cards are in the works: you will see them here soon."
+    },
+    "typesTitle": {
+      "it": "Tipi di nemico",
+      "en": "Enemy types"
+    },
+    "types": [
+      {
+        "icon": "/img/marsylvania/enemies/enemy-human.png",
+        "name": {
+          "it": "Umano",
+          "en": "Human"
+        },
+        "text": {
+          "it": "Guardie di Nuwa, banditi e i fanatici del culto dei Blood Seekers.",
+          "en": "Nuwa guards, bandits and the zealots of the Blood Seekers cult."
+        }
+      },
+      {
+        "icon": "/img/marsylvania/enemies/enemy-animal.png",
+        "name": {
+          "it": "Animale",
+          "en": "Animal"
+        },
+        "text": {
+          "it": "Le bestie del deserto, come i Wormalien sempre affamati.",
+          "en": "The desert beasts, like the ever-hungry Wormaliens."
+        }
+      },
+      {
+        "icon": "/img/marsylvania/enemies/enemy-robot.png",
+        "name": {
+          "it": "Androide",
+          "en": "Android"
+        },
+        "text": {
+          "it": "I soldati dell’Alleanza, la polizia del multiverso: quasi sempre corazzati.",
+          "en": "The soldiers of the Alliance, the multiverse police: almost always armoured."
+        }
+      },
+      {
+        "icon": "/img/marsylvania/enemies/enemy-werewolf.png",
+        "name": {
+          "it": "Mannaro",
+          "en": "Werewolf"
+        },
+        "text": {
+          "it": "I maledetti di Nuwa e i Werewolves of the Dusk. Occhio al morso.",
+          "en": "Nuwa’s cursed and the Werewolves of the Dusk. Mind the bite."
+        }
+      },
+      {
+        "icon": "/img/marsylvania/enemies/enemy-vampire.png",
+        "name": {
+          "it": "Vampiro",
+          "en": "Vampire"
+        },
+        "text": {
+          "it": "I signori della Terra Oscura, agli ordini del Lord Vampiro.",
+          "en": "The lords of the Dark Land, at the Vampire Lord’s command."
+        }
+      }
+    ],
+    "abilitiesTitle": {
+      "it": "Abilità speciali",
+      "en": "Special abilities"
+    },
+    "abilities": [
+      {
+        "icon": "/img/marsylvania/enemies/ab-armored.png",
+        "name": "Armored",
+        "text": {
+          "it": "+1 alla difesa contro gli attacchi non magici.",
+          "en": "+1 defence against non-magic attacks."
+        }
+      },
+      {
+        "icon": "/img/marsylvania/enemies/ab-ambusher.png",
+        "name": "Ambusher",
+        "text": {
+          "it": "Il nemico attacca per primo.",
+          "en": "The enemy attacks first."
+        }
+      },
+      {
+        "icon": "/img/marsylvania/enemies/ab-poison.png",
+        "name": "Poison",
+        "text": {
+          "it": "Se ti ferisce tira 1 dado: con la spada perdi un’altra vita.",
+          "en": "If it wounds you, roll 1 die: on a sword you lose another life."
+        }
+      },
+      {
+        "icon": "/img/marsylvania/enemies/ab-hungry.png",
+        "name": "Hungry",
+        "text": {
+          "it": "Se sei ferito, il nemico ottiene +1 all’attacco.",
+          "en": "If you are wounded, the enemy gets +1 attack."
+        }
+      },
+      {
+        "icon": "/img/marsylvania/enemies/ab-fear.png",
+        "name": "Fear",
+        "text": {
+          "it": "Quando il nemico ti attacca ottieni −1 alla difesa.",
+          "en": "When the enemy attacks you, you get −1 defence."
+        }
+      },
+      {
+        "icon": "/img/marsylvania/enemies/ab-magic.png",
+        "name": "Magic",
+        "text": {
+          "it": "Attacca con la magia: la pozione sul dado conta come spada.",
+          "en": "It attacks with magic: the potion on the die counts as a sword."
+        }
+      },
+      {
+        "icon": "/img/marsylvania/enemies/ab-lycanthropy.png",
+        "name": "Lycanthropy",
+        "text": {
+          "it": "Se ti ferisce tira 1 dado: con la spada prendi la Maledizione della Licantropia.",
+          "en": "If it wounds you, roll 1 die: on a sword you take the Lycanthropy Curse."
+        }
+      },
+      {
+        "icon": "/img/marsylvania/enemies/ab-vampires_bite.png",
+        "name": "Vampire's Bite",
+        "text": {
+          "it": "Se ti ferisce recupera 1 vita, fino al suo massimo.",
+          "en": "If it wounds you, it recovers 1 life, up to its maximum."
+        }
+      }
+    ]
   },
   "components": [
     {

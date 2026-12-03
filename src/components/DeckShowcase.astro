@@ -1,0 +1,92 @@
+---
+// Sezioni ITEM e Nemici di Marsylvania: icone di categoria, esempi illustrati, tipi e abilità dei nemici
+import type { Game } from '../data/catalog';
+import type { Lang } from '../i18n/ui';
+import { withIcons } from './dreamspacer';
+interface Props { lang: Lang; g: Game }
+const { lang, g } = Astro.props;
+const it = g.itemsShow;
+const en = g.enemiesShow;
+---
+{it && (
+  <section class="deck" id="item">
+    <div class="container stack pad" style="gap: 32px;">
+      <div class="stack" style="gap: 10px; max-width: 760px;">
+        <p class="label deck__kicker">{it.kicker[lang]}</p>
+        <h2 class="pixel" style="font-size: 40px;">{it.title[lang]}</h2>
+        <p class="deck__intro">{it.intro[lang]}</p>
+      </div>
+      <ul class="deck__cats">
+        {it.categories.map((c) => (
+          <li><img src={c.icon} alt="" width="48" height="48" /><div><b>{c.name[lang]}</b><span>{c.text[lang]}</span></div></li>
+        ))}
+      </ul>
+      <div class="deck__grid">
+        {it.examples.map((x) => (
+          <article class="deck__item">
+            <div class="deck__art"><img src={x.image} alt={x.name} loading="lazy" /></div>
+            <p class="deck__type">{x.type[lang]}</p>
+            <h3>{x.name}</h3>
+            <p set:html={withIcons(x.text[lang], lang)} />
+          </article>
+        ))}
+      </div>
+      {it.note && <p class="deck__note"><span aria-hidden="true">▶</span> {it.note[lang]}</p>}
+    </div>
+  </section>
+)}
+
+{en && (
+  <section class="deck deck--dark" id="nemici">
+    <div class="container stack pad" style="gap: 32px;">
+      <div class="stack" style="gap: 10px; max-width: 760px;">
+        <p class="label deck__kicker">{en.kicker[lang]}</p>
+        <h2 class="pixel" style="font-size: 40px;">{en.title[lang]}</h2>
+        <p class="deck__intro">{en.intro[lang]}</p>
+      </div>
+      <h3 class="deck__sub">{en.typesTitle[lang]}</h3>
+      <ul class="deck__types">
+        {en.types.map((t) => (
+          <li><img src={t.icon} alt="" width="64" height="64" /><b>{t.name[lang]}</b><span>{t.text[lang]}</span></li>
+        ))}
+      </ul>
+      <h3 class="deck__sub">{en.abilitiesTitle[lang]}</h3>
+      <ul class="deck__abils">
+        {en.abilities.map((a) => (
+          <li><img src={a.icon} alt="" width="48" height="48" /><div><b>{a.name}</b><span>{a.text[lang]}</span></div></li>
+        ))}
+      </ul>
+      {en.note && <p class="deck__note"><span aria-hidden="true">▶</span> {en.note[lang]}</p>}
+    </div>
+  </section>
+)}
+
+<style>
+  .deck { border-top: 4px solid var(--black); background: var(--cream); color: var(--night); }
+  .deck--dark { background: var(--night-2); color: var(--cream); }
+  .deck img { image-rendering: pixelated; }
+  .deck__kicker { margin: 0; color: var(--orange-ink); }
+  .deck--dark .deck__kicker { color: var(--teal); }
+  .deck__intro { margin: 0; font-size: 17px; }
+  .deck__sub { margin: 0; font-family: var(--font-pixel); font-size: 26px; }
+  .deck__note { margin: 0; font-size: 15px; opacity: .8; }
+  .deck__note span { color: var(--orange); }
+  .deck__cats, .deck__types, .deck__abils { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .deck__cats { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+  .deck__abils { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+  .deck__types { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+  .deck__cats li, .deck__abils li { display: flex; gap: 12px; align-items: center; padding: 12px; border: 3px solid var(--black); background: #fff; box-shadow: 4px 4px 0 var(--black); }
+  .deck--dark .deck__abils li, .deck--dark .deck__types li { background: var(--night); border-color: var(--line); box-shadow: 4px 4px 0 var(--black); }
+  .deck__cats li div, .deck__abils li div { display: flex; flex-direction: column; gap: 2px; }
+  .deck__cats b, .deck__abils b, .deck__types b { font-family: var(--font-pixel); font-size: 18px; }
+  .deck__cats span, .deck__abils span, .deck__types span { font-size: 14px; line-height: 1.4; }
+  .deck--dark .deck__abils img, .deck--dark .deck__types img { background: #e9ecf7; border: 3px solid var(--black); border-radius: 50%; padding: 6px; box-sizing: content-box; }
+  .deck__types li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 18px 14px; border: 3px solid var(--black); }
+  .deck__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 18px; }
+  .deck__item { border: 4px solid var(--black); background: #fff; box-shadow: 5px 5px 0 var(--black); padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .deck__art { aspect-ratio: 1 / 1; display: grid; place-items: center; background: radial-gradient(circle, #cfe8f6 0 45%, #eef7fc 70%); border: 3px solid var(--black); margin-bottom: 6px; }
+  .deck__art img { width: 62%; height: auto; max-height: 82%; object-fit: contain; }
+  .deck__type { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--orange-ink); }
+  .deck__item h3 { margin: 0; font-family: var(--font-pixel); font-size: 20px; line-height: 1.15; }
+  .deck__item p:last-child { margin: 0; font-size: 14px; }
+</style>

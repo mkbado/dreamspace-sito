@@ -69,6 +69,14 @@ export interface Game {
     blocks: { kicker: L<string>; title: L<string>; text: L<string>; images: { image: string; kind: string; alt: L<string>; caption?: L<string> }[] }[];
   }[];
   howToPlay?: { title: L<string>; steps: L<string[]>; note: L<string>; image?: string; imageAlt?: L<string>; imageBare?: boolean };
+  /** sezione ITEM: categorie con icona ed esempi con illustrazione ({life} {atk} {def} {mana} {speed} diventano icone) */
+  itemsShow?: { kicker: L<string>; title: L<string>; intro: L<string>; note?: L<string>;
+    categories: { icon: string; name: L<string>; text: L<string> }[];
+    examples: { image: string; name: string; type: L<string>; text: L<string> }[] };
+  /** sezione Nemici: tipi e abilità speciali con le loro icone */
+  enemiesShow?: { kicker: L<string>; title: L<string>; intro: L<string>; note?: L<string>;
+    typesTitle: L<string>; types: { icon: string; name: L<string>; text: L<string> }[];
+    abilitiesTitle: L<string>; abilities: { icon: string; name: string; text: L<string> }[] };
   components?: { n: string; label: L<string> }[];
   componentsExtra?: L<string>;
   team?: { title: L<string>; text: L<string> };
