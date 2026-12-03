@@ -625,8 +625,8 @@
                   "en": "Adept Ceremony"
                 },
                 "text": {
-                  "it": "Alla fine del tuo turno tira un {die}: se esce «spada» recupera 1 {life} e 1 {mana}.",
-                  "en": "At the end of your turn roll a {die}: on «sword» recover 1 {life} and 1 {mana}."
+                  "it": "Alla fine del tuo turno tira un {die}: se esce {atk} recupera 1 {life} e 1 {mana}.",
+                  "en": "At the end of your turn roll a {die}: on {atk} recover 1 {life} and 1 {mana}."
                 },
                 "passive": true
               }
@@ -647,8 +647,8 @@
                   "en": "Save the Queen"
                 },
                 "text": {
-                  "it": "Se stai per subire danni tira un {die}: se esce «pozione» il danno viene subito da un altro personaggio a tua scelta.",
-                  "en": "When you are about to take damage, roll a {die}: on «potion» another character of your choice takes it instead."
+                  "it": "Se stai per subire danni tira un {die}: se esce {mana} il danno viene subito da un altro personaggio a tua scelta.",
+                  "en": "When you are about to take damage, roll a {die}: on {mana} another character of your choice takes it instead."
                 },
                 "passive": true
               },
@@ -719,8 +719,8 @@
           "type": "armor",
           "icon": "/img/marsylvania/icons/item-corazza-ronin.png",
           "text": {
-            "it": "Se ti attaccano ma non ti infliggono danni, tira 2 {die}: infliggi 1 danno al nemico per ogni «scudo».",
-            "en": "If you are attacked but take no damage, roll 2 {die}: deal 1 damage to the enemy for every «shield»."
+            "it": "Se ti attaccano ma non ti infliggono danni, tira 2 {die}: infliggi 1 danno al nemico per ogni {def}.",
+            "en": "If you are attacked but take no damage, roll 2 {die}: deal 1 damage to the enemy for every {def}."
           }
         },
         "levels": [
@@ -864,8 +864,8 @@
                   "en": "Poker Player"
                 },
                 "text": {
-                  "it": "Prima di un combattimento tira 1 {die}: se esce «spada» ottieni +1 {atk}, se esce «scudo» +1 {def}, se esce «teschio» perdi 1 {life}.",
-                  "en": "Before a combat roll 1 {die}: on «sword» get +1 {atk}, on «shield» +1 {def}, on «skull» lose 1 {life}."
+                  "it": "Prima di un combattimento tira 1 {die}: se esce {atk} ottieni +1 {atk}, se esce {def} +1 {def}, se esce «teschio» perdi 1 {life}.",
+                  "en": "Before a combat roll 1 {die}: on {atk} get +1 {atk}, on {def} +1 {def}, on «skull» lose 1 {life}."
                 },
                 "cost": "0 {mana}"
               },
@@ -875,8 +875,8 @@
                   "en": "Ace in the Hole"
                 },
                 "text": {
-                  "it": "Tira 1 {die}: se esce «spada» aggiungi 2 al tuo {atk}.",
-                  "en": "Roll 1 {die}: on «sword» add 2 to your {atk}."
+                  "it": "Tira 1 {die}: se esce {atk} aggiungi 2 al tuo {atk}.",
+                  "en": "Roll 1 {die}: on {atk} add 2 to your {atk}."
                 },
                 "cost": "1 {mana}"
               }
@@ -1416,8 +1416,8 @@
           "en": "Armored"
         },
         "text": {
-          "it": "+1 alla difesa contro gli attacchi non magici.",
-          "en": "+1 defence against non-magic attacks."
+          "it": "+1 {def} contro gli attacchi non magici.",
+          "en": "+1 {def} against non-magic attacks."
         }
       },
       {
@@ -1438,8 +1438,8 @@
           "en": "Poison"
         },
         "text": {
-          "it": "Se ti ferisce tira 1 {die}: con la spada perdi un’altra vita.",
-          "en": "If it wounds you, roll 1 {die}: on a sword you lose another life."
+          "it": "Se ti ferisce tira 1 {die}: con {atk} perdi un’altra {life}.",
+          "en": "If it wounds you, roll 1 {die}: on {atk} you lose another {life}."
         }
       },
       {
@@ -1449,8 +1449,8 @@
           "en": "Hungry"
         },
         "text": {
-          "it": "Se sei ferito, il nemico ottiene +1 all’attacco.",
-          "en": "If you are wounded, the enemy gets +1 attack."
+          "it": "Se sei ferito, il nemico ottiene +1 {atk}.",
+          "en": "If you are wounded, the enemy gets +1 {atk}."
         }
       },
       {
@@ -1460,8 +1460,8 @@
           "en": "Fear"
         },
         "text": {
-          "it": "Quando il nemico ti attacca ottieni −1 alla difesa.",
-          "en": "When the enemy attacks you, you get −1 defence."
+          "it": "Quando il nemico ti attacca ottieni −1 {def}.",
+          "en": "When the enemy attacks you, you get −1 {def}."
         }
       },
       {
@@ -1471,8 +1471,8 @@
           "en": "Magic"
         },
         "text": {
-          "it": "Attacca con la magia: la pozione sul {die} conta come spada.",
-          "en": "It attacks with magic: the potion on the {die} counts as a sword."
+          "it": "Attacca con la magia: {mana} sul {die} conta come {atk}.",
+          "en": "It attacks with magic: {mana} on the {die} counts as {atk}."
         }
       },
       {
@@ -1482,8 +1482,8 @@
           "en": "Lycanthropy"
         },
         "text": {
-          "it": "Se ti ferisce tira 1 {die}: con la spada prendi la Maledizione della Licantropia.",
-          "en": "If it wounds you, roll 1 {die}: on a sword you take the Lycanthropy Curse."
+          "it": "Se ti ferisce tira 1 {die}: con {atk} prendi la Maledizione della Licantropia.",
+          "en": "If it wounds you, roll 1 {die}: on {atk} you take the Lycanthropy Curse."
         }
       },
       {
@@ -1493,8 +1493,8 @@
           "en": "Vampire's Bite"
         },
         "text": {
-          "it": "Se ti ferisce recupera 1 vita, fino al suo massimo.",
-          "en": "If it wounds you, it recovers 1 life, up to its maximum."
+          "it": "Se ti ferisce recupera 1 {life}, fino al suo massimo.",
+          "en": "If it wounds you, it recovers 1 {life}, up to its maximum."
         }
       }
     ]
