@@ -1019,6 +1019,384 @@ content:
           label: English
           type: string
       list: true
+  - name: itemsShow
+    label: Sezione ITEM
+    type: object
+    fields:
+    - name: kicker
+      label: Occhiello
+      type: object
+      fields:
+      - name: it
+        label: Italiano
+        type: string
+      - name: en
+        label: English
+        type: string
+    - name: title
+      label: Titolo
+      type: object
+      fields:
+      - name: it
+        label: Italiano
+        type: string
+      - name: en
+        label: English
+        type: string
+    - name: intro
+      label: Introduzione
+      type: object
+      fields:
+      - name: it
+        label: Italiano
+        type: text
+      - name: en
+        label: English
+        type: text
+    - name: note
+      label: Nota (es. carte in arrivo)
+      type: object
+      fields:
+      - name: it
+        label: Italiano
+        type: text
+      - name: en
+        label: English
+        type: text
+    - name: browse
+      label: Etichetta schede categorie (accessibilità)
+      type: object
+      fields:
+      - name: it
+        label: Italiano
+        type: string
+      - name: en
+        label: English
+        type: string
+    - name: categories
+      label: Categorie
+      type: object
+      fields:
+      - name: key
+        label: Chiave (weapon, armor, spell, ally, other)
+        type: string
+      - name: icon
+        label: Icona
+        type: image
+        options:
+          media: images
+      - name: name
+        label: Nome
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: string
+        - name: en
+          label: English
+          type: string
+      - name: text
+        label: Testo
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: text
+        - name: en
+          label: English
+          type: text
+      - name: cards
+        label: Carte (6, a scorrimento)
+        type: object
+        fields:
+        - name: image
+          label: Carta
+          type: image
+          options:
+            media: images
+        - name: name
+          label: Nome (come sulla carta)
+          type: string
+        - name: alt
+          label: Descrizione immagine
+          type: object
+          fields:
+          - name: it
+            label: Italiano
+            type: string
+          - name: en
+            label: English
+            type: string
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+      list: true
+    - name: relics
+      label: Reliquie (effetto speciale)
+      type: object
+      fields:
+      - name: kicker
+        label: Occhiello
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: string
+        - name: en
+          label: English
+          type: string
+      - name: title
+        label: Titolo
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: string
+        - name: en
+          label: English
+          type: string
+      - name: text
+        label: Testo
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: text
+        - name: en
+          label: English
+          type: text
+      - name: cards
+        label: Carte
+        type: object
+        fields:
+        - name: image
+          label: Carta
+          type: image
+          options:
+            media: images
+        - name: name
+          label: Nome (come sulla carta)
+          type: string
+        - name: alt
+          label: Descrizione immagine
+          type: object
+          fields:
+          - name: it
+            label: Italiano
+            type: string
+          - name: en
+            label: English
+            type: string
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+  - name: bannerExtras
+    label: Schede extra sul banner (es. Pixel)
+    type: object
+    fields:
+    - name: name
+      label: Nome
+      type: string
+    - name: spot
+      label: "Posizione nel banner (in % : x, y, larghezza, altezza)"
+      type: object
+      fields:
+      - name: x
+        label: x %
+        type: number
+      - name: y
+        label: y %
+        type: number
+      - name: w
+        label: Larghezza %
+        type: number
+      - name: h
+        label: Altezza %
+        type: number
+    - name: color
+      label: Colore intestazione
+      type: string
+    - name: ink
+      label: Colore testo intestazione
+      type: string
+    - name: image
+      label: Immagine
+      type: image
+      options:
+        media: images
+    - name: role
+      label: Ruolo
+      type: object
+      fields:
+      - name: it
+        label: Italiano
+        type: string
+      - name: en
+        label: English
+        type: string
+    - name: text
+      label: Descrizione
+      type: object
+      fields:
+      - name: it
+        label: Italiano
+        type: text
+      - name: en
+        label: English
+        type: text
+    - name: game
+      label: "Nel gioco ({life} {atk} {def} {mana} {speed} {die} diventano icone)"
+      type: object
+      fields:
+      - name: it
+        label: Italiano
+        type: text
+      - name: en
+        label: English
+        type: text
+    - name: more
+      label: Testo del link
+      type: object
+      fields:
+      - name: it
+        label: Italiano
+        type: string
+      - name: en
+        label: English
+        type: string
+    - name: link
+      label: "Link (es. #tab-ally)"
+      type: string
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{name}"
+  - name: enemiesShow
+    label: Sezione Nemici
+    type: object
+    fields:
+    - name: kicker
+      label: Occhiello
+      type: object
+      fields:
+      - name: it
+        label: Italiano
+        type: string
+      - name: en
+        label: English
+        type: string
+    - name: title
+      label: Titolo
+      type: object
+      fields:
+      - name: it
+        label: Italiano
+        type: string
+      - name: en
+        label: English
+        type: string
+    - name: intro
+      label: Introduzione
+      type: object
+      fields:
+      - name: it
+        label: Italiano
+        type: text
+      - name: en
+        label: English
+        type: text
+    - name: note
+      label: Nota (es. carte in arrivo)
+      type: object
+      fields:
+      - name: it
+        label: Italiano
+        type: text
+      - name: en
+        label: English
+        type: text
+    - name: typesTitle
+      label: Titolo tipi
+      type: object
+      fields:
+      - name: it
+        label: Italiano
+        type: string
+      - name: en
+        label: English
+        type: string
+    - name: types
+      label: Tipi di nemico
+      type: object
+      fields:
+      - name: icon
+        label: Icona
+        type: image
+        options:
+          media: images
+      - name: name
+        label: Nome
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: string
+        - name: en
+          label: English
+          type: string
+      - name: text
+        label: Testo
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: text
+        - name: en
+          label: English
+          type: text
+      list: true
+    - name: abilitiesTitle
+      label: Titolo abilità
+      type: object
+      fields:
+      - name: it
+        label: Italiano
+        type: string
+      - name: en
+        label: English
+        type: string
+    - name: abilities
+      label: Abilità speciali
+      type: object
+      fields:
+      - name: icon
+        label: Icona
+        type: image
+        options:
+          media: images
+      - name: name
+        label: Nome
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: string
+        - name: en
+          label: English
+          type: string
+      - name: text
+        label: "Effetto ({die} diventa l’icona del dado)"
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: text
+        - name: en
+          label: English
+          type: text
+      list: true
   - name: tableSections
     label: Sezioni con carte (Al tavolo, Cibi e Bevande…)
     type: object

@@ -4,8 +4,8 @@
   "title": "Dreamspace: Mission to Marsylvania",
   "image": "/img/marsylvania/card.webp",
   "imageAlt": {
-    "it": "La copertina di Dreamspace: Mission to Marsylvania: i sei Dreamspacer davanti al portale luminoso tra canyon rossi e foresta, in pixel art",
-    "en": "The Dreamspace: Mission to Marsylvania cover: the six Dreamspacers in front of the glowing portal between red canyons and forest, in pixel art"
+    "it": "La copertina di Dreamspace: Mission to Marsylvania: i sei Dreamspacer in fila tra il deserto rosso e la foresta, con il gatto Pixel, in pixel art",
+    "en": "The Dreamspace: Mission to Marsylvania cover: the six Dreamspacers lined up between the red desert and the forest, with Pixel the cat, in pixel art"
   },
   "banner": "/img/marsylvania/banner.webp",
   "bannerAlt": {
@@ -204,10 +204,10 @@
           "en": "Spells & field control"
         },
         "spot": {
-          "x": 6.7,
-          "y": 27.4,
-          "w": 14.2,
-          "h": 23
+          "x": 5.7,
+          "y": 18.1,
+          "w": 14.1,
+          "h": 29.2
         },
         "equip": {
           "name": {
@@ -330,10 +330,10 @@
           "en": "Attack & life gain"
         },
         "spot": {
-          "x": 1.7,
-          "y": 69.6,
-          "w": 23.3,
-          "h": 23
+          "x": 1.2,
+          "y": 69.0,
+          "w": 20.3,
+          "h": 28.0
         },
         "equip": {
           "name": {
@@ -456,9 +456,9 @@
         },
         "spot": {
           "x": 81.3,
-          "y": 48.9,
-          "w": 18.3,
-          "h": 25.2
+          "y": 50.0,
+          "w": 17.3,
+          "h": 24.4
         },
         "equip": {
           "name": {
@@ -488,8 +488,8 @@
                   "en": "Algorithm"
                 },
                 "text": {
-                  "it": "Due volte per turno puoi costringere un nemico a ritirare un dado e ad accettare il secondo risultato.",
-                  "en": "Twice per turn, you can force an enemy to re-roll a die and accept the second result."
+                  "it": "Due volte per turno puoi costringere un nemico a ritirare un {die} e ad accettare il secondo risultato.",
+                  "en": "Twice per turn, you can force an enemy to re-roll a {die} and accept the second result."
                 },
                 "passive": true
               },
@@ -580,10 +580,10 @@
           "en": "Debuff & mana sink"
         },
         "spot": {
-          "x": 47.9,
-          "y": 37.8,
-          "w": 16.3,
-          "h": 25.2
+          "x": 46.4,
+          "y": 35.6,
+          "w": 15.8,
+          "h": 27.1
         },
         "equip": {
           "name": {
@@ -625,8 +625,8 @@
                   "en": "Adept Ceremony"
                 },
                 "text": {
-                  "it": "Alla fine del tuo turno tira un dado: se esce «spada» recupera 1 {life} e 1 {mana}.",
-                  "en": "At the end of your turn roll a die: on «sword» recover 1 {life} and 1 {mana}."
+                  "it": "Alla fine del tuo turno tira un {die}: se esce «spada» recupera 1 {life} e 1 {mana}.",
+                  "en": "At the end of your turn roll a {die}: on «sword» recover 1 {life} and 1 {mana}."
                 },
                 "passive": true
               }
@@ -647,8 +647,8 @@
                   "en": "Save the Queen"
                 },
                 "text": {
-                  "it": "Se stai per subire danni tira un dado: se esce «pozione» il danno viene subito da un altro personaggio a tua scelta.",
-                  "en": "When you are about to take damage, roll a die: on «potion» another character of your choice takes it instead."
+                  "it": "Se stai per subire danni tira un {die}: se esce «pozione» il danno viene subito da un altro personaggio a tua scelta.",
+                  "en": "When you are about to take damage, roll a {die}: on «potion» another character of your choice takes it instead."
                 },
                 "passive": true
               },
@@ -706,10 +706,10 @@
           "en": "Defensive tank"
         },
         "spot": {
-          "x": 41.7,
-          "y": 64.4,
-          "w": 18.3,
-          "h": 23.7
+          "x": 43.4,
+          "y": 63.8,
+          "w": 17.6,
+          "h": 26.0
         },
         "equip": {
           "name": {
@@ -719,8 +719,8 @@
           "type": "armor",
           "icon": "/img/marsylvania/icons/item-corazza-ronin.png",
           "text": {
-            "it": "Se ti attaccano ma non ti infliggono danni, tira 2 dadi: infliggi 1 danno al nemico per ogni «scudo».",
-            "en": "If you are attacked but take no damage, roll 2 dice: deal 1 damage to the enemy for every «shield»."
+            "it": "Se ti attaccano ma non ti infliggono danni, tira 2 {die}: infliggi 1 danno al nemico per ogni «scudo».",
+            "en": "If you are attacked but take no damage, roll 2 {die}: deal 1 damage to the enemy for every «shield»."
           }
         },
         "levels": [
@@ -831,10 +831,10 @@
           "en": "Skills & luck"
         },
         "spot": {
-          "x": 14.2,
-          "y": 53.3,
-          "w": 14.6,
-          "h": 19.3
+          "x": 10.5,
+          "y": 48.0,
+          "w": 14.4,
+          "h": 19.5
         },
         "equip": {
           "name": {
@@ -844,8 +844,8 @@
           "type": "other",
           "icon": "/img/marsylvania/icons/item-cheaters-cards.png",
           "text": {
-            "it": "Due volte per turno puoi ritirare un dado: devi accettare il secondo risultato.",
-            "en": "Twice per turn you can re-roll a die; you have to accept the second result."
+            "it": "Due volte per turno puoi ritirare un {die}: devi accettare il secondo risultato.",
+            "en": "Twice per turn you can re-roll a {die}; you have to accept the second result."
           }
         },
         "levels": [
@@ -864,8 +864,8 @@
                   "en": "Poker Player"
                 },
                 "text": {
-                  "it": "Prima di un combattimento tira 1 dado: se esce «spada» ottieni +1 {atk}, se esce «scudo» +1 {def}, se esce «teschio» perdi 1 {life}.",
-                  "en": "Before a combat roll 1 die: on «sword» get +1 {atk}, on «shield» +1 {def}, on «skull» lose 1 {life}."
+                  "it": "Prima di un combattimento tira 1 {die}: se esce «spada» ottieni +1 {atk}, se esce «scudo» +1 {def}, se esce «teschio» perdi 1 {life}.",
+                  "en": "Before a combat roll 1 {die}: on «sword» get +1 {atk}, on «shield» +1 {def}, on «skull» lose 1 {life}."
                 },
                 "cost": "0 {mana}"
               },
@@ -875,8 +875,8 @@
                   "en": "Ace in the Hole"
                 },
                 "text": {
-                  "it": "Tira 1 dado: se esce «spada» aggiungi 2 al tuo {atk}.",
-                  "en": "Roll 1 die: on «sword» add 2 to your {atk}."
+                  "it": "Tira 1 {die}: se esce «spada» aggiungi 2 al tuo {atk}.",
+                  "en": "Roll 1 {die}: on «sword» add 2 to your {atk}."
                 },
                 "cost": "1 {mana}"
               }
@@ -908,8 +908,8 @@
                   "en": "Grand Finale"
                 },
                 "text": {
-                  "it": "Tira 3 dadi: se ottieni 3 risultati uguali infliggi 4 danni al nemico.",
-                  "en": "Roll 3 dice: if all three match, deal 4 damage to the enemy."
+                  "it": "Tira 3 {die}: se ottieni 3 risultati uguali infliggi 4 danni al nemico.",
+                  "en": "Roll 3 {die}: if all three match, deal 4 damage to the enemy."
                 },
                 "cost": "2 {mana}"
               }
@@ -950,12 +950,554 @@
     "note": {
       "it": "Sul pianeta vi aspettano l’Alleanza, la polizia del multiverso; il popolo di Nuwa; il culto dei Blood Seek; i Werewolves of the Dusk e i vampiri della Terra Oscura.",
       "en": "On the planet await the Alliance, the multiverse police; the people of Nuwa; the Blood Seek cult; the Werewolves of the Dusk and the vampires of the Dark Land."
-    },
-    "image": "/img/carte-nemici.webp",
-    "imageAlt": {
-      "it": "Tre carte Nemico del prototipo: il Wormalien, con 2 vita, 2 attacco, 1 difesa ed effetto veleno",
-      "en": "Three prototype Enemy cards: the Wormalien, with 2 health, 2 attack, 1 defence and a poison effect"
     }
+  },
+  "itemsShow": {
+    "kicker": {
+      "it": "Equipaggiamento aziendale",
+      "en": "Company equipment"
+    },
+    "title": {
+      "it": "Gli ITEM",
+      "en": "The ITEMS"
+    },
+    "intro": {
+      "it": "Armi, armature, incantesimi, alleati e oggetti utili che trovate esplorando Marsylvania. Ogni Dreamspacer li porta nella sua valigetta: ogni posto accetta un tipo di ITEM, quindi scegliete bene cosa tenere.",
+      "en": "Weapons, armour, spells, allies and handy gear you find while exploring Marsylvania. Each Dreamspacer carries them in their briefcase: every slot takes one type of ITEM, so choose carefully what to keep."
+    },
+    "note": {
+      "it": "Carte del prototipo: illustrazioni e valori possono ancora cambiare durante i test.",
+      "en": "Prototype cards: art and values may still change during playtesting."
+    },
+    "categories": [
+      {
+        "icon": "/img/marsylvania/icons/weapon.png",
+        "name": {
+          "it": "Arma",
+          "en": "Weapon"
+        },
+        "text": {
+          "it": "Più attacco, o un effetto quando colpite.",
+          "en": "More attack, or an effect when you hit."
+        },
+        "key": "weapon",
+        "cards": [
+          {
+            "image": "/img/marsylvania/carte/service-rifle-b-43.webp",
+            "name": "Service Rifle B-43",
+            "alt": {
+              "it": "Carta ITEM Service Rifle B-43 (Arma)",
+              "en": "ITEM card Service Rifle B-43 (Weapon)"
+            }
+          },
+          {
+            "image": "/img/marsylvania/carte/breach-carbine.webp",
+            "name": "Breach Carbine",
+            "alt": {
+              "it": "Carta ITEM Breach Carbine (Arma)",
+              "en": "ITEM card Breach Carbine (Weapon)"
+            }
+          },
+          {
+            "image": "/img/marsylvania/carte/blood-seekers-dagger.webp",
+            "name": "Blood Seekers' Dagger",
+            "alt": {
+              "it": "Carta ITEM Blood Seekers' Dagger (Arma)",
+              "en": "ITEM card Blood Seekers' Dagger (Weapon)"
+            }
+          },
+          {
+            "image": "/img/marsylvania/carte/druidic-staff.webp",
+            "name": "Druidic Staff",
+            "alt": {
+              "it": "Carta ITEM Druidic Staff (Arma)",
+              "en": "ITEM card Druidic Staff (Weapon)"
+            }
+          },
+          {
+            "image": "/img/marsylvania/carte/plasma-gun.webp",
+            "name": "Plasma Gun",
+            "alt": {
+              "it": "Carta ITEM Plasma Gun (Arma)",
+              "en": "ITEM card Plasma Gun (Weapon)"
+            }
+          },
+          {
+            "image": "/img/marsylvania/carte/blessed-blade.webp",
+            "name": "Blessed Blade",
+            "alt": {
+              "it": "Carta ITEM Blessed Blade (Arma)",
+              "en": "ITEM card Blessed Blade (Weapon)"
+            }
+          }
+        ]
+      },
+      {
+        "icon": "/img/marsylvania/icons/armor.png",
+        "name": {
+          "it": "Armatura",
+          "en": "Armor"
+        },
+        "text": {
+          "it": "Più difesa, o un effetto quando vi attaccano.",
+          "en": "More defence, or an effect when you are attacked."
+        },
+        "key": "armor",
+        "cards": [
+          {
+            "image": "/img/marsylvania/carte/nuwa-studded-leather.webp",
+            "name": "Nuwa Studded Leather",
+            "alt": {
+              "it": "Carta ITEM Nuwa Studded Leather (Armatura)",
+              "en": "ITEM card Nuwa Studded Leather (Armor)"
+            }
+          },
+          {
+            "image": "/img/marsylvania/carte/guards-helmet.webp",
+            "name": "Guards' Helmet",
+            "alt": {
+              "it": "Carta ITEM Guards' Helmet (Armatura)",
+              "en": "ITEM card Guards' Helmet (Armor)"
+            }
+          },
+          {
+            "image": "/img/marsylvania/carte/nuwa-sandmantle.webp",
+            "name": "Nuwa Sandmantle",
+            "alt": {
+              "it": "Carta ITEM Nuwa Sandmantle (Armatura)",
+              "en": "ITEM card Nuwa Sandmantle (Armor)"
+            }
+          },
+          {
+            "image": "/img/marsylvania/carte/alliance-armor.webp",
+            "name": "Alliance Armor",
+            "alt": {
+              "it": "Carta ITEM Alliance Armor (Armatura)",
+              "en": "ITEM card Alliance Armor (Armor)"
+            }
+          },
+          {
+            "image": "/img/marsylvania/carte/cloak-of-invisibility.webp",
+            "name": "Cloak of Invisibility",
+            "alt": {
+              "it": "Carta ITEM Cloak of Invisibility (Armatura)",
+              "en": "ITEM card Cloak of Invisibility (Armor)"
+            }
+          },
+          {
+            "image": "/img/marsylvania/carte/reactive-shield-harness.webp",
+            "name": "Reactive Shield Harness",
+            "alt": {
+              "it": "Carta ITEM Reactive Shield Harness (Armatura)",
+              "en": "ITEM card Reactive Shield Harness (Armor)"
+            }
+          }
+        ]
+      },
+      {
+        "icon": "/img/marsylvania/icons/spell.png",
+        "name": {
+          "it": "Incantesimo",
+          "en": "Spell"
+        },
+        "text": {
+          "it": "Costa mana: attacchi magici, cure, potenziamenti e trucchi.",
+          "en": "Costs mana: magic attacks, healing, buffs and tricks."
+        },
+        "key": "spell",
+        "cards": [
+          {
+            "image": "/img/marsylvania/carte/fiery-ray.webp",
+            "name": "Fiery Ray",
+            "alt": {
+              "it": "Carta ITEM Fiery Ray (Incantesimo)",
+              "en": "ITEM card Fiery Ray (Spell)"
+            }
+          },
+          {
+            "image": "/img/marsylvania/carte/laser-dart.webp",
+            "name": "Laser Dart",
+            "alt": {
+              "it": "Carta ITEM Laser Dart (Incantesimo)",
+              "en": "ITEM card Laser Dart (Spell)"
+            }
+          },
+          {
+            "image": "/img/marsylvania/carte/alchemical-healing.webp",
+            "name": "Alchemical Healing",
+            "alt": {
+              "it": "Carta ITEM Alchemical Healing (Incantesimo)",
+              "en": "ITEM card Alchemical Healing (Spell)"
+            }
+          },
+          {
+            "image": "/img/marsylvania/carte/plasma-blast.webp",
+            "name": "Plasma Blast",
+            "alt": {
+              "it": "Carta ITEM Plasma Blast (Incantesimo)",
+              "en": "ITEM card Plasma Blast (Spell)"
+            }
+          },
+          {
+            "image": "/img/marsylvania/carte/vampiric-touch.webp",
+            "name": "Vampiric Touch",
+            "alt": {
+              "it": "Carta ITEM Vampiric Touch (Incantesimo)",
+              "en": "ITEM card Vampiric Touch (Spell)"
+            }
+          },
+          {
+            "image": "/img/marsylvania/carte/holy-light.webp",
+            "name": "Holy Light",
+            "alt": {
+              "it": "Carta ITEM Holy Light (Incantesimo)",
+              "en": "ITEM card Holy Light (Spell)"
+            }
+          }
+        ]
+      },
+      {
+        "icon": "/img/marsylvania/icons/ally.png",
+        "name": {
+          "it": "Alleato",
+          "en": "Ally"
+        },
+        "text": {
+          "it": "Un compagno con i suoi punti vita e un bonus finché resta con voi.",
+          "en": "A companion with their own life points and a bonus while they stay with you."
+        },
+        "key": "ally",
+        "cards": [
+          {
+            "image": "/img/marsylvania/carte/pixel-dreamspace-assistant.webp",
+            "name": "Pixel, Dreamspace Assistant",
+            "alt": {
+              "it": "Carta ITEM Pixel, Dreamspace Assistant (Alleato)",
+              "en": "ITEM card Pixel, Dreamspace Assistant (Ally)"
+            }
+          },
+          {
+            "image": "/img/marsylvania/carte/alatar-dreamspace-spellcaster.webp",
+            "name": "Alatar, Dreamspace Spellcaster",
+            "alt": {
+              "it": "Carta ITEM Alatar, Dreamspace Spellcaster (Alleato)",
+              "en": "ITEM card Alatar, Dreamspace Spellcaster (Ally)"
+            }
+          },
+          {
+            "image": "/img/marsylvania/carte/tulipa-forest-dryad.webp",
+            "name": "Tulipa, Forest Dryad",
+            "alt": {
+              "it": "Carta ITEM Tulipa, Forest Dryad (Alleato)",
+              "en": "ITEM card Tulipa, Forest Dryad (Ally)"
+            }
+          },
+          {
+            "image": "/img/marsylvania/carte/kurian-brave-guard.webp",
+            "name": "Kurian, Brave Guard",
+            "alt": {
+              "it": "Carta ITEM Kurian, Brave Guard (Alleato)",
+              "en": "ITEM card Kurian, Brave Guard (Ally)"
+            }
+          },
+          {
+            "image": "/img/marsylvania/carte/bt1084-fearless-android.webp",
+            "name": "BT1084, Fearless Android",
+            "alt": {
+              "it": "Carta ITEM BT1084, Fearless Android (Alleato)",
+              "en": "ITEM card BT1084, Fearless Android (Ally)"
+            }
+          },
+          {
+            "image": "/img/marsylvania/carte/endira-vampire-hunter.webp",
+            "name": "Endira, Vampire Hunter",
+            "alt": {
+              "it": "Carta ITEM Endira, Vampire Hunter (Alleato)",
+              "en": "ITEM card Endira, Vampire Hunter (Ally)"
+            }
+          }
+        ]
+      },
+      {
+        "icon": "/img/marsylvania/icons/equip.png",
+        "name": {
+          "it": "Altro",
+          "en": "Other"
+        },
+        "text": {
+          "it": "Gadget, pozioni e consumabili: si usano e si scartano.",
+          "en": "Gadgets, potions and consumables: use them, then discard them."
+        },
+        "key": "other",
+        "cards": [
+          {
+            "image": "/img/marsylvania/carte/full-energy-drink.webp",
+            "name": "Full-Energy Drink",
+            "alt": {
+              "it": "Carta ITEM Full-Energy Drink (Altro)",
+              "en": "ITEM card Full-Energy Drink (Other)"
+            }
+          },
+          {
+            "image": "/img/marsylvania/carte/multiverse-goggles.webp",
+            "name": "Multiverse Goggles",
+            "alt": {
+              "it": "Carta ITEM Multiverse Goggles (Altro)",
+              "en": "ITEM card Multiverse Goggles (Other)"
+            }
+          },
+          {
+            "image": "/img/marsylvania/carte/surfurius-jetpack.webp",
+            "name": "Surfurius JetPack",
+            "alt": {
+              "it": "Carta ITEM Surfurius JetPack (Altro)",
+              "en": "ITEM card Surfurius JetPack (Other)"
+            }
+          },
+          {
+            "image": "/img/marsylvania/carte/holy-water.webp",
+            "name": "Holy Water",
+            "alt": {
+              "it": "Carta ITEM Holy Water (Altro)",
+              "en": "ITEM card Holy Water (Other)"
+            }
+          },
+          {
+            "image": "/img/marsylvania/carte/mystic-tablet.webp",
+            "name": "Mystic Tablet",
+            "alt": {
+              "it": "Carta ITEM Mystic Tablet (Altro)",
+              "en": "ITEM card Mystic Tablet (Other)"
+            }
+          },
+          {
+            "image": "/img/marsylvania/carte/vial-of-sunlight.webp",
+            "name": "Vial of Sunlight",
+            "alt": {
+              "it": "Carta ITEM Vial of Sunlight (Altro)",
+              "en": "ITEM card Vial of Sunlight (Other)"
+            }
+          }
+        ]
+      }
+    ],
+    "browse": {
+      "it": "Sfoglia le carte",
+      "en": "Browse the cards"
+    },
+    "relics": {
+      "kicker": {
+        "it": "Bottino dei Boss",
+        "en": "Boss loot"
+      },
+      "title": {
+        "it": "Le Reliquie",
+        "en": "The Relics"
+      },
+      "text": {
+        "it": "Solo tre in tutto il gioco, e non si trovano esplorando: le lasciano i Boss di livello quando li sconfiggete. Chi ne prende una se la tiene stretta.",
+        "en": "Only three in the whole game, and you won’t find them by exploring: the level Bosses drop them when you defeat them. Whoever gets one keeps it close."
+      },
+      "cards": [
+        {
+          "image": "/img/marsylvania/carte/yathos-sword.webp",
+          "name": "Yatho's Sword",
+          "alt": {
+            "it": "Carta ITEM Yatho's Sword (Reliquia)",
+            "en": "ITEM card Yatho's Sword (Relic)"
+          }
+        },
+        {
+          "image": "/img/marsylvania/carte/shivas-staff.webp",
+          "name": "Shiva's Staff",
+          "alt": {
+            "it": "Carta ITEM Shiva's Staff (Reliquia)",
+            "en": "ITEM card Shiva's Staff (Relic)"
+          }
+        },
+        {
+          "image": "/img/marsylvania/carte/mamas-magic-bile.webp",
+          "name": "Mama's Magic Bile",
+          "alt": {
+            "it": "Carta ITEM Mama's Magic Bile (Reliquia)",
+            "en": "ITEM card Mama's Magic Bile (Relic)"
+          }
+        }
+      ]
+    }
+  },
+  "enemiesShow": {
+    "kicker": {
+      "it": "Fauna locale (e non solo)",
+      "en": "Local wildlife (and then some)"
+    },
+    "title": {
+      "it": "I Nemici",
+      "en": "The Enemies"
+    },
+    "intro": {
+      "it": "Ogni nemico ha un tipo e fino a tre abilità speciali. Alcuni ITEM e alcuni Dreamspacer sono più forti contro certi tipi, quindi conviene sapere chi avete davanti.",
+      "en": "Each enemy has a type and up to three special abilities. Some ITEMS and some Dreamspacers are stronger against certain types, so it pays to know who you are facing."
+    },
+    "note": {
+      "it": "Le carte Nemico sono in lavorazione: presto le vedrete qui.",
+      "en": "The Enemy cards are in the works: you will see them here soon."
+    },
+    "typesTitle": {
+      "it": "Tipi di nemico",
+      "en": "Enemy types"
+    },
+    "types": [
+      {
+        "icon": "/img/marsylvania/enemies/enemy-human.png",
+        "name": {
+          "it": "Umano",
+          "en": "Human"
+        },
+        "text": {
+          "it": "Guardie di Nuwa, banditi e i fanatici del culto dei Blood Seekers.",
+          "en": "Nuwa guards, bandits and the zealots of the Blood Seekers cult."
+        }
+      },
+      {
+        "icon": "/img/marsylvania/enemies/enemy-animal.png",
+        "name": {
+          "it": "Animale",
+          "en": "Animal"
+        },
+        "text": {
+          "it": "Le bestie del deserto, come i Wormalien sempre affamati.",
+          "en": "The desert beasts, like the ever-hungry Wormaliens."
+        }
+      },
+      {
+        "icon": "/img/marsylvania/enemies/enemy-robot.png",
+        "name": {
+          "it": "Androide",
+          "en": "Android"
+        },
+        "text": {
+          "it": "I soldati dell’Alleanza, la polizia del multiverso: quasi sempre corazzati.",
+          "en": "The soldiers of the Alliance, the multiverse police: almost always armoured."
+        }
+      },
+      {
+        "icon": "/img/marsylvania/enemies/enemy-werewolf.png",
+        "name": {
+          "it": "Mannaro",
+          "en": "Werewolf"
+        },
+        "text": {
+          "it": "I maledetti di Nuwa e i Werewolves of the Dusk. Occhio al morso.",
+          "en": "Nuwa’s cursed and the Werewolves of the Dusk. Mind the bite."
+        }
+      },
+      {
+        "icon": "/img/marsylvania/enemies/enemy-vampire.png",
+        "name": {
+          "it": "Vampiro",
+          "en": "Vampire"
+        },
+        "text": {
+          "it": "I signori della Terra Oscura, agli ordini del Lord Vampiro.",
+          "en": "The lords of the Dark Land, at the Vampire Lord’s command."
+        }
+      }
+    ],
+    "abilitiesTitle": {
+      "it": "Abilità speciali",
+      "en": "Special abilities"
+    },
+    "abilities": [
+      {
+        "icon": "/img/marsylvania/enemies/ab-armored.png",
+        "name": {
+          "it": "Corazzato",
+          "en": "Armored"
+        },
+        "text": {
+          "it": "+1 alla difesa contro gli attacchi non magici.",
+          "en": "+1 defence against non-magic attacks."
+        }
+      },
+      {
+        "icon": "/img/marsylvania/enemies/ab-ambusher.png",
+        "name": {
+          "it": "Imboscata",
+          "en": "Ambusher"
+        },
+        "text": {
+          "it": "Il nemico attacca per primo.",
+          "en": "The enemy attacks first."
+        }
+      },
+      {
+        "icon": "/img/marsylvania/enemies/ab-poison.png",
+        "name": {
+          "it": "Veleno",
+          "en": "Poison"
+        },
+        "text": {
+          "it": "Se ti ferisce tira 1 {die}: con la spada perdi un’altra vita.",
+          "en": "If it wounds you, roll 1 {die}: on a sword you lose another life."
+        }
+      },
+      {
+        "icon": "/img/marsylvania/enemies/ab-hungry.png",
+        "name": {
+          "it": "Affamato",
+          "en": "Hungry"
+        },
+        "text": {
+          "it": "Se sei ferito, il nemico ottiene +1 all’attacco.",
+          "en": "If you are wounded, the enemy gets +1 attack."
+        }
+      },
+      {
+        "icon": "/img/marsylvania/enemies/ab-fear.png",
+        "name": {
+          "it": "Paura",
+          "en": "Fear"
+        },
+        "text": {
+          "it": "Quando il nemico ti attacca ottieni −1 alla difesa.",
+          "en": "When the enemy attacks you, you get −1 defence."
+        }
+      },
+      {
+        "icon": "/img/marsylvania/enemies/ab-magic.png",
+        "name": {
+          "it": "Magia",
+          "en": "Magic"
+        },
+        "text": {
+          "it": "Attacca con la magia: la pozione sul {die} conta come spada.",
+          "en": "It attacks with magic: the potion on the {die} counts as a sword."
+        }
+      },
+      {
+        "icon": "/img/marsylvania/enemies/ab-lycanthropy.png",
+        "name": {
+          "it": "Licantropia",
+          "en": "Lycanthropy"
+        },
+        "text": {
+          "it": "Se ti ferisce tira 1 {die}: con la spada prendi la Maledizione della Licantropia.",
+          "en": "If it wounds you, roll 1 {die}: on a sword you take the Lycanthropy Curse."
+        }
+      },
+      {
+        "icon": "/img/marsylvania/enemies/ab-vampires_bite.png",
+        "name": {
+          "it": "Morso del Vampiro",
+          "en": "Vampire's Bite"
+        },
+        "text": {
+          "it": "Se ti ferisce recupera 1 vita, fino al suo massimo.",
+          "en": "If it wounds you, it recovers 1 life, up to its maximum."
+        }
+      }
+    ]
   },
   "components": [
     {
@@ -1046,5 +1588,36 @@
         "en": "The final Boss fight was epic, and more than once it beat the whole table."
       }
     ]
-  }
+  },
+  "bannerExtras": [
+    {
+      "name": "Pixel",
+      "spot": {
+        "x": 86.0,
+        "y": 81.5,
+        "w": 6.0,
+        "h": 10.5
+      },
+      "color": "#5bb8f0",
+      "ink": "#0A0D24",
+      "image": "/img/marsylvania/items/pixel-dreamspace-assistant.png",
+      "role": {
+        "it": "Assistente Dreamspace · gatto spaziale",
+        "en": "Dreamspace Assistant · space cat"
+      },
+      "text": {
+        "it": "È salito su una Dream-ship per sbaglio, ha trovato la ciotola della mensa e non è più sceso. Sulla carta è l’assistente ufficiale dei Dreamspacer; in pratica vuole solo cibo e coccole. Però nessuno distrae i nemici come lui: anche il mostro più malvagio si ferma a fargli un grattino.",
+        "en": "He boarded a Dream-ship by mistake, found the canteen bowl and never got off. On paper he is the Dreamspacers’ official assistant; in practice he only wants food and cuddles. Still, nobody distracts enemies like him: even the most evil monster stops for a scratch behind his ears."
+      },
+      "game": {
+        "it": "Nel gioco è una carta Alleato: 1 {life}, i nemici ottengono −1 {def}.",
+        "en": "In the game he is an Ally card: 1 {life}, enemies get −1 {def}."
+      },
+      "more": {
+        "it": "Vedi la sua carta ↓",
+        "en": "See his card ↓"
+      },
+      "link": "#tab-ally"
+    }
+  ]
 }

@@ -69,12 +69,25 @@ export interface Game {
     blocks: { kicker: L<string>; title: L<string>; text: L<string>; images: { image: string; kind: string; alt: L<string>; caption?: L<string> }[] }[];
   }[];
   howToPlay?: { title: L<string>; steps: L<string[]>; note: L<string>; image?: string; imageAlt?: L<string>; imageBare?: boolean };
+  /** sezione ITEM: categorie con icona ed esempi con illustrazione ({life} {atk} {def} {mana} {speed} diventano icone) */
+  itemsShow?: { kicker: L<string>; title: L<string>; intro: L<string>; note?: L<string>;
+    browse?: L<string>;
+    categories: { key: string; icon: string; name: L<string>; text: L<string>; cards: DeckCard[] }[];
+    relics?: { kicker: L<string>; title: L<string>; text: L<string>; cards: DeckCard[] } };
+  /** schede piccole aggiuntive sul banner (es. Pixel il gatto) */
+  bannerExtras?: { name: string; spot: { x: number; y: number; w: number; h: number }; color: string; ink: string; image: string; role: L<string>; text: L<string>; game?: L<string>; more?: L<string>; link?: string }[];
+  /** sezione Nemici: tipi e abilità speciali con le loro icone */
+  enemiesShow?: { kicker: L<string>; title: L<string>; intro: L<string>; note?: L<string>;
+    typesTitle: L<string>; types: { icon: string; name: L<string>; text: L<string> }[];
+    abilitiesTitle: L<string>; abilities: { icon: string; name: string | L<string>; text: L<string> }[] };
   components?: { n: string; label: L<string> }[];
   componentsExtra?: L<string>;
   team?: { title: L<string>; text: L<string> };
   fileName?: string;
   cta?: L<string>;
 }
+
+export interface DeckCard { image: string; name: string; alt: L<string> }
 
 export interface Rpg {
   handouts?: { image: string; title: L<string>; who: L<string> }[];

@@ -1,0 +1,202 @@
+---
+// Sezioni ITEM e Nemici di Marsylvania: carte sfogliabili per categoria, Reliquie in evidenza, tipi e abilità dei nemici
+import type { Game } from '../data/catalog';
+import type { Lang } from '../i18n/ui';
+import { withIcons } from './dreamspacer';
+interface Props { lang: Lang; g: Game }
+const { lang, g } = Astro.props;
+const it = g.itemsShow;
+const en = g.enemiesShow;
+const nm = (n: string | { it: string; en: string }) => (typeof n === 'string' ? n : n[lang] || n.it);
+---
+{it && (
+  <section class="deck" id="item">
+    <div class="container stack pad" style="gap: 28px;">
+      <div class="stack" style="gap: 10px; max-width: 760px;">
+        <p class="label deck__kicker">{it.kicker[lang]}</p>
+        <h2 class="pixel" style="font-size: 40px;">{it.title[lang]}</h2>
+        <p class="deck__intro">{it.intro[lang]}</p>
+      </div>
+
+      <div class="deck__tabs" role="tablist" aria-label={it.browse?.[lang]}>
+        {it.categories.map((c, i) => (
+          <button type="button" role="tab" class="deck__tab" id={`tab-${c.key}`} aria-controls={`panel-${c.key}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+            <img src={c.icon} alt="" width="40" height="40" /><span>{c.name[lang]}</span>
+          </button>
+        ))}
+      </div>
+
+      {it.categories.map((c, i) => (
+        <div class="deck__panel" role="tabpanel" id={`panel-${c.key}`} aria-labelledby={`tab-${c.key}`} hidden={i !== 0}>
+          <p class="deck__cattext"><b>{c.name[lang]}</b> · {c.text[lang]}</p>
+          {c.cards?.length > 0 && (
+            <div class="deck__strip">
+              <button type="button" class="deck__arrow deck__arrow--prev" aria-label={lang === 'it' ? 'Carte precedenti' : 'Previous cards'}>◀</button>
+              <ul class="deck__cards">
+                {c.cards.map((k) => <li><img src={k.image} width="420" height="586" alt={k.alt[lang]} loading="lazy" /></li>)}
+              </ul>
+              <button type="button" class="deck__arrow deck__arrow--next" aria-label={lang === 'it' ? 'Carte successive' : 'Next cards'}>▶</button>
+            </div>
+          )}
+        </div>
+      ))}
+
+      {it.relics && (
+        <div class="relics">
+          <div class="relics__text">
+            <p class="label relics__kicker">{it.relics.kicker[lang]}</p>
+            <h3 class="pixel">{it.relics.title[lang]}</h3>
+            <p>{it.relics.text[lang]}</p>
+          </div>
+          <ul class="relics__cards">
+            {it.relics.cards.map((k, i) => (
+              <li style={`--d: ${i * 0.7}s;`}>
+                <div class="relic"><img src={k.image} width="420" height="586" alt={k.alt[lang]} loading="lazy" /><span class="relic__shine" aria-hidden="true"></span></div>
+              </li>
+            ))}
+          </ul>
+          <span class="relics__spark s1" aria-hidden="true"></span><span class="relics__spark s2" aria-hidden="true"></span><span class="relics__spark s3" aria-hidden="true"></span><span class="relics__spark s4" aria-hidden="true"></span>
+        </div>
+      )}
+
+      {it.note && <p class="deck__note"><span aria-hidden="true">▶</span> {it.note[lang]}</p>}
+    </div>
+  </section>
+)}
+
+{en && (
+  <section class="deck deck--dark" id="nemici">
+    <div class="container stack pad" style="gap: 32px;">
+      <div class="stack" style="gap: 10px; max-width: 760px;">
+        <p class="label deck__kicker">{en.kicker[lang]}</p>
+        <h2 class="pixel" style="font-size: 40px;">{en.title[lang]}</h2>
+        <p class="deck__intro">{en.intro[lang]}</p>
+      </div>
+      <h3 class="deck__sub">{en.typesTitle[lang]}</h3>
+      <ul class="deck__types">
+        {en.types.map((t) => (
+          <li><img src={t.icon} alt="" width="64" height="64" /><b>{t.name[lang]}</b><span>{t.text[lang]}</span></li>
+        ))}
+      </ul>
+      <h3 class="deck__sub">{en.abilitiesTitle[lang]}</h3>
+      <ul class="deck__abils">
+        {en.abilities.map((a) => (
+          <li><img src={a.icon} alt="" width="48" height="48" /><div><b>{nm(a.name)}</b><span set:html={withIcons(a.text[lang], lang)} /></div></li>
+        ))}
+      </ul>
+      {en.note && <p class="deck__note"><span aria-hidden="true">▶</span> {en.note[lang]}</p>}
+    </div>
+  </section>
+)}
+
+<script is:inline>
+(() => {
+  const root = document.getElementById('item');
+  if (!root) return;
+  const tabs = [...root.querySelectorAll('.deck__tab')];
+  const select = (t, focus) => {
+    tabs.forEach((x) => {
+      const on = x === t;
+      x.setAttribute('aria-selected', on ? 'true' : 'false');
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) t.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+  // un link a #tab-<categoria> (es. da Pixel sul banner) apre quella scheda
+  const fromHash = () => { const t = tabs.find((x) => '#' + x.id === location.hash); if (t) select(t); };
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+  root.querySelectorAll('.deck__strip').forEach((s) => {
+    const list = s.querySelector('.deck__cards');
+    const step = () => (list.querySelector('li')?.offsetWidth || 220) + 18;
+    s.querySelector('.deck__arrow--prev').addEventListener('click', () => list.scrollBy({ left: -step(), behavior: 'smooth' }));
+    s.querySelector('.deck__arrow--next').addEventListener('click', () => list.scrollBy({ left: step(), behavior: 'smooth' }));
+  });
+  // le Reliquie si inclinano seguendo il puntatore
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  root.querySelectorAll('.relic').forEach((r) => {
+    r.addEventListener('pointermove', (e) => {
+      const b = r.getBoundingClientRect();
+      const x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
+      r.style.transform = `perspective(700px) rotateY(${x * 16}deg) rotateX(${-y * 16}deg) scale(1.04)`;
+      r.style.setProperty('--mx', `${(x + 0.5) * 100}%`);
+    });
+    r.addEventListener('pointerleave', () => { r.style.transform = ''; });
+  });
+})();
+</script>
+
+<style>
+  .deck { border-top: 4px solid var(--black); background: var(--cream); color: var(--night); }
+  .deck--dark { background: var(--night-2); color: var(--cream); }
+  .deck img { image-rendering: pixelated; }
+  .deck__kicker { margin: 0; color: var(--orange-ink); }
+  .deck--dark .deck__kicker { color: var(--teal); }
+  .deck__intro { margin: 0; font-size: 17px; }
+  .deck__sub { margin: 0; font-family: var(--font-pixel); font-size: 26px; }
+  .deck__note { margin: 0; font-size: 15px; opacity: .8; }
+  .deck__note span { color: var(--orange); }
+
+  /* schede per categoria */
+  .deck__tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+  .deck__tab { display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; background: #fff; color: var(--night); border: 3px solid var(--black); box-shadow: 4px 4px 0 var(--black); font-family: var(--font-pixel); font-size: 18px; cursor: pointer; transition: transform .1s; }
+  .deck__tab:hover { transform: translate(-1px, -1px); }
+  .deck__tab[aria-selected='true'] { background: var(--orange); color: var(--black); transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--black); }
+  .deck__tab:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+  .deck__cattext { margin: 0 0 14px; font-size: 16px; }
+  .deck__cattext b { font-family: var(--font-pixel); font-weight: 400; font-size: 18px; }
+  .deck__strip { position: relative; display: flex; align-items: center; gap: 10px; }
+  .deck__cards { list-style: none; margin: 0; padding: 6px 10px 16px 6px; display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; flex: 1; min-width: 0; }
+  .deck__cards li { flex: 0 0 clamp(170px, 22vw, 230px); scroll-snap-align: start; }
+  .deck__cards img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 0 0 3px var(--black), 5px 6px 0 3px var(--black); background: #fff; image-rendering: auto; transition: transform .15s; }
+  .deck__cards li:hover img { transform: translateY(-6px) rotate(-1deg); }
+  .deck__arrow { flex: none; width: 40px; height: 40px; background: var(--black); color: var(--cream); border: 0; font-size: 16px; cursor: pointer; }
+  .deck__arrow:hover { background: var(--orange); color: var(--black); }
+  @media (max-width: 640px) { .deck__arrow { display: none; } }
+
+  /* Reliquie: carte d'oro, luccichio olografico, piccole scintille */
+  .relics { position: relative; overflow: hidden; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; padding: 32px; margin-top: 8px; background: radial-gradient(ellipse at 70% 50%, #4a2a7a 0%, #1b1440 55%, #0d0a24 100%); color: var(--cream); border: 4px solid var(--black); box-shadow: 6px 6px 0 var(--black); }
+  .relics__text { flex: 1 1 260px; min-width: 0; position: relative; z-index: 1; }
+  .relics__text h3 { margin: 4px 0 10px; font-size: 34px; color: #ffd75a; text-shadow: 3px 3px 0 #7a3b00; }
+  .relics__text p { margin: 0; font-size: 16px; }
+  .relics__kicker { margin: 0; color: #ffd75a; }
+  .relics__cards { list-style: none; margin: 0; padding: 10px; flex: 2 1 520px; display: flex; gap: 22px; justify-content: center; position: relative; z-index: 1; }
+  .relics__cards li { flex: 0 1 210px; animation: relic-float 4s ease-in-out infinite; animation-delay: var(--d); }
+  .relic { position: relative; border-radius: 10px; transition: transform .12s; transform-style: preserve-3d; animation: relic-glow 2.6s ease-in-out infinite; animation-delay: var(--d); }
+  .relic img { display: block; width: 100%; height: auto; border-radius: 10px; image-rendering: auto; box-shadow: 0 0 0 3px #ffd75a, 0 0 0 6px var(--black); }
+  .relic__shine { position: absolute; inset: 0; border-radius: 10px; pointer-events: none; mix-blend-mode: color-dodge; opacity: .55;
+    background: linear-gradient(115deg, transparent 20%, rgba(255, 120, 220, .55) 36%, rgba(120, 240, 255, .55) 46%, rgba(255, 240, 140, .6) 56%, transparent 72%) var(--mx, 0%) 0 / 300% 100% no-repeat;
+    animation: relic-sweep 3.6s linear infinite; animation-delay: var(--d); }
+  .relics__spark { position: absolute; width: 10px; height: 10px; background: #ffd75a; box-shadow: 0 0 0 2px #7a3b00; animation: relic-twinkle 1.8s steps(2, end) infinite; }
+  .relics__spark.s1 { left: 6%; top: 14%; } .relics__spark.s2 { right: 8%; top: 10%; animation-delay: .5s; }
+  .relics__spark.s3 { right: 30%; bottom: 8%; animation-delay: .9s; } .relics__spark.s4 { left: 38%; bottom: 12%; animation-delay: 1.3s; }
+  @keyframes relic-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes relic-glow { 0%, 100% { filter: drop-shadow(0 0 6px rgba(255, 215, 90, .45)); } 50% { filter: drop-shadow(0 0 18px rgba(255, 215, 90, .9)); } }
+  @keyframes relic-sweep { 0% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
+  @keyframes relic-twinkle { 0% { transform: scale(1) rotate(45deg); opacity: 1; } 100% { transform: scale(.4) rotate(45deg); opacity: .3; } }
+  @media (max-width: 640px) {
+    .relics { padding: 22px 16px; }
+    .relics__cards { flex-basis: 100%; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; padding: 12px 6px 18px; }
+    .relics__cards li { flex: 0 0 62%; scroll-snap-align: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { .relics__cards li, .relic, .relic__shine, .relics__spark { animation: none; } }
+
+  /* nemici */
+  .deck__types, .deck__abils { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .deck__abils { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+  .deck__types { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+  .deck__abils li { display: flex; gap: 12px; align-items: center; padding: 12px; background: var(--night); border: 3px solid var(--line); box-shadow: 4px 4px 0 var(--black); }
+  .deck__abils li div { display: flex; flex-direction: column; gap: 2px; }
+  .deck__abils b, .deck__types b { font-family: var(--font-pixel); font-size: 18px; }
+  .deck__abils span, .deck__types span { font-size: 14px; line-height: 1.45; }
+  .deck__types li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 18px 14px; background: var(--night); border: 3px solid var(--line); box-shadow: 4px 4px 0 var(--black); }
+  .deck--dark .deck__abils > li > img, .deck--dark .deck__types img { background: #e9ecf7; border: 3px solid var(--black); border-radius: 50%; padding: 6px; box-sizing: content-box; flex: none; }
+</style>

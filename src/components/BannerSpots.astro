@@ -7,6 +7,7 @@ interface Props { lang: Lang; g: Game }
 const { lang, g } = Astro.props;
 const L = (it: string, en: string) => (lang === 'it' ? it : en);
 const spots = (g.characters?.list ?? []).filter((c) => c.spot);
+const extras = g.bannerExtras ?? [];
 ---
 <section class="ds-banner-wrap">
   <div class="ds-banner">
@@ -51,8 +52,36 @@ const spots = (g.characters?.list ?? []).filter((c) => c.spot);
         </div>
       );
     })}
+    {extras.map((x) => {
+      const s = x.spot;
+      const id = slugOf(x.name);
+      return (
+        <button type="button" class="ds-spot ds-spot--extra" data-pop={`pop-${id}`} aria-controls={`pop-${id}`} aria-expanded="false"
+          style={`left: ${s.x}%; top: ${s.y}%; width: ${s.w}%; height: ${s.h}%;`}
+          aria-label={L(`Chi è ${x.name}?`, `Who is ${x.name}?`)}>
+          <span class="ds-spot__ping" aria-hidden="true"></span>
+        </button>
+      );
+    })}
+    {extras.map((x) => {
+      const id = slugOf(x.name);
+      return (
+        <div class="ds-pop ds-pop--mini" id={`pop-${id}`} role="dialog" aria-label={x.name} hidden style={`--c: ${x.color}; --ink: ${x.ink};`}>
+          <header class="ds-pop__head">
+            <div><b>{x.name}</b><span>{x.role[lang]}</span></div>
+            <button type="button" class="ds-pop__x" aria-label={L('Chiudi', 'Close')}>×</button>
+          </header>
+          <div class="ds-pop__pet">
+            <img src={x.image} alt="" width="72" height="72" />
+            <p class="ds-pop__bio">{x.text[lang]}</p>
+          </div>
+          {x.game && <p class="ds-pop__game" set:html={withIcons(x.game[lang], lang)} />}
+          <a class="ds-pop__more" href={x.link ?? '#item'}>{x.more?.[lang] ?? L('Scopri di più ↓', 'Learn more ↓')}</a>
+        </div>
+      );
+    })}
   </div>
-  {g.bannerHint && spots.length > 0 && <p class="ds-banner__hint"><span aria-hidden="true">▶</span> {g.bannerHint[lang]}</p>}
+  {g.bannerHint && (spots.length > 0 || extras.length > 0) && <p class="ds-banner__hint"><span aria-hidden="true">▶</span> {g.bannerHint[lang]}</p>}
 </section>
 
 <script is:inline>
