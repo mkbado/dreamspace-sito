@@ -21,12 +21,14 @@ export const typeLabel: Record<string, { it: string; en: string }> = {
 
 const ICON = '/img/marsylvania/icons/';
 const tokens: Record<string, StatKey> = { life: 'life', atk: 'attack', attack: 'attack', def: 'defense', defense: 'defense', mana: 'mana', speed: 'speed' };
+const dieLabel = { it: 'dado', en: 'die' };
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-/** Testo con {life} {atk} {def} {mana} {speed} trasformati in icone pixel */
+/** Testo con {life} {atk} {def} {mana} {speed} {die} trasformati in icone pixel */
 export function withIcons(text: string, lang: 'it' | 'en'): string {
   return esc(text || '').replace(/\{(\w+)\}/g, (m, k) => {
+    if (k.toLowerCase() === 'die') return `<img class="ds-ico" src="${ICON}die.png" alt="${dieLabel[lang]}" title="${dieLabel[lang]}" width="20" height="20">`;
     const key = tokens[k.toLowerCase()];
     if (!key) return m;
     const label = statLabel[key][lang];

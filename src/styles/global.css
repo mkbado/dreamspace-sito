@@ -2041,3 +2041,12 @@ body:not(.skin-fiaba) .nv--fiaba .nv__title { font-family: 'Cinzel', Georgia, se
 .rd__text .sheet blockquote p, .rd__text .sheet blockquote p:first-child { text-align: left; font-family: inherit; font-size: 1em; letter-spacing: 0; margin: 0; padding: 4px 0; border-bottom: 1px dotted var(--mo-ochre, #d18629); }
 .rd__text .sheet .rd-fig { margin-top: 0; margin-right: 0; }
 .rd__text .sheet::after { content: ""; display: block; clear: both; }
+
+/* schede piccole extra sul banner (Pixel) */
+.ds-pop--mini { width: 270px; }
+.ds-pop__pet { display: flex; gap: 10px; align-items: flex-start; padding: 0 12px 0 0; }
+.ds-pop__pet img { flex: none; margin: 10px 0 0 10px; width: 64px; height: 64px; image-rendering: pixelated; background: #e9ecf7; border: 3px solid var(--black); }
+.ds-pop__pet .ds-pop__bio { margin: 8px 0 0; font-size: 13px; }
+.ds-pop__game { margin: 10px 12px 0; padding: 6px 8px; background: var(--night); border: 2px solid var(--line); font-size: 13px; }
+.ds-pop__game .ds-ico { width: 18px; height: 18px; vertical-align: -4px; }
+.ds-spot--extra .ds-spot__ping { background: #5bb8f0; }
