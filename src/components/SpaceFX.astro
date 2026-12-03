@@ -1,6 +1,6 @@
 ---
 // Effetti spaziali delle pagine Dreamspace:
-// 1. atterraggio della navicella (solo in home, solo alla prima visita)
+// 1. il portale d'ingresso (solo in home, solo alla prima visita): toccandolo si entra
 // 2. cielo stellato vivo (stelle che brillano, stelle cadenti, pianeta che ruota, parallasse)
 // 3. cursore a forma di navicella con scia di luce (solo su computer)
 // Chi ha chiesto al sistema di ridurre le animazioni non vede nulla di tutto questo.
@@ -15,8 +15,13 @@ const L = (it: string, en: string) => (lang === 'it' ? it : en);
 
 {intro && (
   <div id="ds-intro" aria-hidden="true">
-    <canvas id="ds-intro-canvas"></canvas>
-    <p class="ds-intro__msg" data-msg={L('ATTERRAGGIO COMPLETATO. BENVENUTO SULLA TERRA.', 'TOUCHDOWN CONFIRMED. WELCOME TO EARTH.')}></p>
+    <img class="ds-intro__img" src="/img/home/portale.webp" alt="" width="1600" height="837" fetchpriority="high" />
+    <div class="ds-intro__text">
+      <p class="ds-intro__logo pixel">Dreamspace<small>Ltd</small></p>
+      <p class="ds-intro__line">{L('Giochi da tavolo, giochi di ruolo e romanzi dal multiverso.', 'Board games, roleplaying games and novels from across the multiverse.')}</p>
+      <p class="ds-intro__cta">{L('Tocca il portale per entrare', 'Touch the portal to enter')} ›</p>
+    </div>
+    <span class="ds-intro__flash"></span>
     <button type="button" class="ds-intro__skip">{L('Salta', 'Skip')} ›</button>
   </div>
 )}
@@ -252,71 +257,49 @@ const L = (it: string, en: string) => (lang === 'it' ? it : en);
     requestAnimationFrame(fframe);
   }
 
-  // ---------- 1. atterraggio (solo home, prima visita) ----------
+  // ---------- 1. il portale (solo home, prima visita): si tocca e si entra ----------
   var intro = document.getElementById('ds-intro');
   if (!intro) return;
-  var ic = document.getElementById('ds-intro-canvas'), ictx = ic.getContext('2d');
-  var msg = intro.querySelector('.ds-intro__msg');
-  var IS = 4, iw, ih, t0 = null, done = false, dust = [], typed = 0;
-  function isize() { iw = Math.ceil(innerWidth / IS); ih = Math.ceil(innerHeight / IS); ic.width = iw; ic.height = ih; }
-  isize();
-  var istars = [];
-  for (var q = 0; q < 140; q++) istars.push({ x: Math.random(), y: Math.random(), c: PALETTE[q % PALETTE.length] });
+  var img = intro.querySelector('.ds-intro__img');
+  var done = false, going = false;
+  // centro del portale nell'immagine (in proporzione) e sua posizione sullo schermo
+  var PX = 0.70, PY = 0.48;
+  function portalPoint() {
+    var r = intro.getBoundingClientRect(), W = r.width, H = r.height;
+    var cs = getComputedStyle(img);
+    if (cs.objectFit !== 'cover') {
+      var b = img.getBoundingClientRect();
+      return { x: b.left - r.left + b.width * PX, y: b.top - r.top + b.height * PY };
+    }
+    var nw = 1600, nh = 837, k = Math.max(W / nw, H / nh), dw = nw * k, dh = nh * k;
+    var pos = cs.objectPosition.split(' ');
+    var fx = parseFloat(pos[0]) / 100, fy = parseFloat(pos[1] || '50%') / 100;
+    if (isNaN(fx)) fx = 0.5; if (isNaN(fy)) fy = 0.5;
+    return { x: (W - dw) * fx + dw * PX, y: (H - dh) * fy + dh * PY };
+  }
   function finish() {
     if (done) return;
     done = true;
     try { localStorage.setItem('ds_atterrato', '1'); } catch (e) {}
     intro.classList.add('is-leaving');
     document.documentElement.classList.remove('ds-intro-on');
-    // la navicella diventa il cursore: parte dal punto di atterraggio
-    if (useCursor && !ship.show) { ship.x = ship.tx = innerWidth / 2 / C; ship.y = ship.ty = innerHeight * 0.72 / C; ship.a = ship.ta = 0; ship.show = true; }
-    setTimeout(function () { intro.remove(); }, 650);
+    if (useCursor && !ship.show) { ship.x = ship.tx = innerWidth / 2 / C; ship.y = ship.ty = innerHeight * 0.5 / C; ship.a = ship.ta = 0; ship.show = true; }
+    setTimeout(function () { intro.remove(); }, 700);
   }
-  intro.querySelector('.ds-intro__skip').addEventListener('click', finish);
-  intro.addEventListener('click', finish);
-  addEventListener('keydown', function k(e) { if (!done) { finish(); removeEventListener('keydown', k); } });
-  function ease(x) { return 1 - Math.pow(1 - x, 3); }
-  function iframe(t) {
-    if (done) return;
-    if (t0 === null) t0 = t;
-    var e = t - t0;
-    ictx.fillStyle = '#12163a'; ictx.fillRect(0, 0, iw, ih);
-    for (var i = 0; i < istars.length; i++) {
-      var s = istars[i];
-      ictx.fillStyle = s.c;
-      ictx.globalAlpha = 0.5 + 0.5 * Math.sin(e * 0.004 + i);
-      ictx.fillRect(Math.round(s.x * iw), Math.round(s.y * ih * 0.75), 1, 1);
-    }
-    ictx.globalAlpha = 1;
-    // suolo marziano
-    var ground = Math.round(ih * 0.78);
-    for (var gx = 0; gx < iw; gx++) {
-      var hgt = Math.round(Math.sin(gx * 0.09) * 1.5 + Math.sin(gx * 0.23) * 1);
-      ictx.fillStyle = '#d9442b'; ictx.fillRect(gx, ground + hgt, 1, ih);
-      ictx.fillStyle = '#9c2f1e'; ictx.fillRect(gx, ground + hgt + 4 + ((gx * 7) % 3), 1, ih);
-    }
-    ictx.fillStyle = '#f2a33a'; ictx.fillRect(Math.round(iw / 2) - 8, ground - 1, 16, 1);
-    // discesa
-    var land = 1700, cx = iw / 2;
-    var p = Math.min(1, e / land);
-    var y = -24 + (ground - 11 + 24) * ease(p);
-    var wob = p < 1 ? Math.sin(e * 0.02) * 0.6 * (1 - p) : 0;
-    drawShip(ictx, Math.round(cx + wob), Math.round(y), 0, 2, p < 1 ? 3 + ((e / 60) | 0) % 3 : 0, false);
-    if (p >= 1 && !dust.length) for (var d = 0; d < 26; d++) dust.push({ x: cx, y: ground - 1, vx: (Math.random() - 0.5) * 1.6, vy: -Math.random() * 0.8, l: 1 });
-    for (var j = 0; j < dust.length; j++) {
-      var u = dust[j]; u.x += u.vx; u.y += u.vy; u.vy += 0.04; u.l -= 0.02;
-      if (u.l > 0) { ictx.globalAlpha = u.l; ictx.fillStyle = '#f2a33a'; ictx.fillRect(Math.round(u.x), Math.round(u.y), 1, 1); }
-    }
-    ictx.globalAlpha = 1;
-    if (p >= 1) {
-      var full = msg.dataset.msg;
-      typed = Math.min(full.length, Math.floor((e - land) / 28));
-      msg.textContent = full.slice(0, typed);
-      if (e > land + full.length * 28 + 700) { finish(); return; }
-    }
-    requestAnimationFrame(iframe);
+  function enter() {
+    if (going || done) return;
+    going = true;
+    var pt = portalPoint();
+    intro.style.setProperty('--px', pt.x + 'px');
+    intro.style.setProperty('--py', pt.y + 'px');
+    intro.classList.add('is-entering');
+    setTimeout(finish, 1500);
   }
-  addEventListener('resize', isize);
-  requestAnimationFrame(iframe);
+  intro.querySelector('.ds-intro__skip').addEventListener('click', function (e) { e.stopPropagation(); finish(); });
+  intro.addEventListener('click', enter);
+  addEventListener('keydown', function k(e) {
+    if (done) { removeEventListener('keydown', k); return; }
+    if (e.key === 'Escape') finish(); else enter();
+  });
 })();
 </script>
