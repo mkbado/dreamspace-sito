@@ -75,7 +75,7 @@ const year = new Date().getFullYear();
   {bodyClass === 'stars' && <SpaceFX lang={lang} intro={spaceIntro} />}
   <header class="site-header">
     <div class="container">
-      <a class="logo" href={`/${lang}/`} aria-label="Dreamspace Ltd, Home"><b>DREAMSPACE</b><span>LTD</span></a>
+      <a class="logo" href={`/${lang}/`} aria-label="Dreamspace Ltd, Home"><img src="/img/logo-dreamspace.svg" alt="" width="228" height="48" /></a>
       <nav class="nav" aria-label={t(lang, 'nav.menu')}>
         <a href={`/${lang}/${sections[lang].games}/`} aria-current={here.startsWith(`/${lang}/${sections[lang].games}/`) ? 'page' : undefined}>{t(lang, 'nav.games')}</a>
         <a href={`/${lang}/${sections[lang].rpg}/`} aria-current={here.startsWith(`/${lang}/${sections[lang].rpg}/`) ? 'page' : undefined}>{t(lang, 'nav.rpg')}</a>

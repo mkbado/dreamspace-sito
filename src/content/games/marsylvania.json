@@ -4,13 +4,13 @@
   "title": "Dreamspace: Mission to Marsylvania",
   "image": "/img/marsylvania/card.webp",
   "imageAlt": {
-    "it": "La copertina di Dreamspace: Mission to Marsylvania: i sei Dreamspacer visti di spalle tra il deserto rosso e la foresta scura, con il gatto Pixel, in pixel art",
-    "en": "The Dreamspace: Mission to Marsylvania cover: the six Dreamspacers seen from behind between the red desert and the dark forest, with Pixel the cat, in pixel art"
+    "it": "La copertina di Dreamspace: Mission to Marsylvania: i sei Dreamspacer visti di spalle tra il deserto di Marte col sole e la foresta con la luna, con il gatto Pixel, in pixel art",
+    "en": "The Dreamspace: Mission to Marsylvania cover: the six Dreamspacers seen from behind between the sunlit Martian desert and the moonlit forest, with Pixel the cat, in pixel art"
   },
   "banner": "/img/marsylvania/banner.webp",
   "bannerAlt": {
-    "it": "I sei Dreamspacer visti di spalle su Marsylvania, tra il deserto rosso e la foresta scura: Venusian Ronin, Prof Giraf, Lord Caramel, Chat Blob, Queen Illuminati e Alligactor, con il gatto Pixel accanto, in pixel art",
-    "en": "The six Dreamspacers seen from behind on Marsylvania, between the red desert and the dark forest: Venusian Ronin, Prof Giraf, Lord Caramel, Chat Blob, Queen Illuminati and Alligactor, with Pixel the cat beside them, in pixel art"
+    "it": "Il titolo Dreamspace: Mission to Marsylvania sopra i sei Dreamspacer visti di spalle, tra il deserto di Marte col sole e la foresta di Marsylvania con la luna: Venusian Ronin, Prof Giraf, Lord Caramel, Chat Blob, Queen Illuminati e Alligactor, con il gatto Pixel su una roccia, in pixel art",
+    "en": "The Dreamspace: Mission to Marsylvania title above the six Dreamspacers seen from behind, between the sunlit Martian desert and the moonlit Marsylvanian forest: Venusian Ronin, Prof Giraf, Lord Caramel, Chat Blob, Queen Illuminati and Alligactor, with Pixel the cat on a rock, in pixel art"
   },
   "tag": {
     "it": "Gioco da tavolo · competitivo",
@@ -204,10 +204,10 @@
           "en": "Spells & field control"
         },
         "spot": {
-          "x": 32.3,
-          "y": 48.4,
-          "w": 6.0,
-          "h": 36.7
+          "x": 17.9,
+          "y": 47.3,
+          "w": 8.7,
+          "h": 44.1
         },
         "equip": {
           "name": {
@@ -330,10 +330,10 @@
           "en": "Attack & life gain"
         },
         "spot": {
-          "x": 38.3,
-          "y": 53.7,
-          "w": 11.4,
-          "h": 31.9
+          "x": 28.1,
+          "y": 52.1,
+          "w": 15.0,
+          "h": 39.3
         },
         "equip": {
           "name": {
@@ -455,10 +455,10 @@
           "en": "Combo & protection"
         },
         "spot": {
-          "x": 49.9,
-          "y": 61.1,
-          "w": 6.9,
-          "h": 23.9
+          "x": 42.8,
+          "y": 59.0,
+          "w": 14.1,
+          "h": 32.4
         },
         "equip": {
           "name": {
@@ -580,10 +580,10 @@
           "en": "Debuff & mana sink"
         },
         "spot": {
-          "x": 56.8,
-          "y": 53.7,
-          "w": 11.1,
-          "h": 31.3
+          "x": 58.3,
+          "y": 51.5,
+          "w": 13.5,
+          "h": 40.4
         },
         "equip": {
           "name": {
@@ -706,10 +706,10 @@
           "en": "Defensive tank"
         },
         "spot": {
-          "x": 19.4,
-          "y": 55.3,
-          "w": 12.6,
-          "h": 29.8
+          "x": 5.1,
+          "y": 52.6,
+          "w": 10.8,
+          "h": 38.8
         },
         "equip": {
           "name": {
@@ -831,10 +831,10 @@
           "en": "Skills & luck"
         },
         "spot": {
-          "x": 68.5,
-          "y": 54.7,
-          "w": 10.2,
-          "h": 30.3
+          "x": 73.0,
+          "y": 51.0,
+          "w": 15.0,
+          "h": 40.4
         },
         "equip": {
           "name": {
@@ -1593,10 +1593,10 @@
     {
       "name": "Pixel",
       "spot": {
-        "x": 76.1,
-        "y": 83.4,
-        "w": 6.0,
-        "h": 10.6
+        "x": 88.5,
+        "y": 70.7,
+        "w": 7.2,
+        "h": 13.3
       },
       "color": "#5bb8f0",
       "ink": "#0A0D24",
