@@ -2111,3 +2111,22 @@ body:not(.skin-fiaba) .nv--fiaba .nv__title { font-family: 'Cinzel', Georgia, se
 @media (max-aspect-ratio: 1/1) { .ds-intro__line { font-size: clamp(22px, 6.4vw, 32px); } }
 /* banner di Marsylvania in home: si taglia il titolo già scritto nell'immagine, restano i Dreamspacer */
 @media (min-width: 761px) { .flag__art { overflow: hidden; } .flag__art { background: #14133a; } .flag__art img { object-position: 60% 100%; transform: translateX(15%); -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%); mask-image: linear-gradient(90deg, transparent 0, #000 14%); } }
+/* home: niente stacco tra il portale e il riquadro di Marsylvania */
+.portal-hero { border-bottom: 0; }
+.portal-hero + .flag, .portal-hero ~ .flag { border-top: 0; background: #14133a; }
+@media (min-width: 761px) {
+  .flag__art img {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%), linear-gradient(180deg, transparent 0, transparent 20%, rgba(0, 0, 0, .5) 36%, #000 56%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent 0, #000 14%), linear-gradient(180deg, transparent 0, transparent 20%, rgba(0, 0, 0, .5) 36%, #000 56%);
+    mask-composite: intersect;
+  }
+}
+@media (max-width: 760px) { .flag__art img { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 30%); mask-image: linear-gradient(180deg, transparent 0, #000 30%); } .portal-hero ~ .flag .flag__art { background: #14133a; } }
+/* Marsylvania: la sezione dei nemici lascia vedere il cielo stellato */
+#nemici.deck--dark { background: transparent; }
+.portal-hero::before { background: linear-gradient(90deg, rgba(20, 19, 58, .92) 0%, rgba(20, 19, 58, .75) 38%, rgba(20, 19, 58, 0) 62%),
+  linear-gradient(0deg, #14133a 0%, rgba(20, 19, 58, .8) 14%, rgba(20, 19, 58, 0) 50%); }
+@media (max-width: 900px) { .portal-hero::before { background: linear-gradient(180deg, rgba(20, 19, 58, .55) 0%, rgba(20, 19, 58, .7) 35%, #14133a min(62vw, 560px)); } }
+.portal-hero ~ .flag .flag__art::after { background: linear-gradient(90deg, rgba(20, 19, 58, .96) 0%, rgba(20, 19, 58, .88) 38%, rgba(20, 19, 58, .2) 70%, rgba(20, 19, 58, 0) 100%); }
+@media (max-width: 760px) { .portal-hero ~ .flag .flag__art::after { background: linear-gradient(0deg, #14133a 0%, rgba(20, 19, 58, 0) 60%); } }
