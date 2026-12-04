@@ -797,9 +797,10 @@ html.ds-intro-on body { overflow: hidden; }
 .pixel, .h1, .h2, .h3, [class*='pixel'] { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'clig' 0; }
 
 /* ===== Marsylvania: banner con Dreamspacer cliccabili ===== */
-.ds-banner-wrap { background: var(--black); border-bottom: 4px solid var(--black); }
-/* banner contenuto: tutta la scena in una schermata, dettagli meno ingranditi */
-.ds-banner { position: relative; max-width: min(1120px, calc((100svh - 190px) * 16 / 9)); margin-inline: auto; }
+.ds-banner-wrap { position: relative; isolation: isolate; overflow: hidden; background: var(--black); border-bottom: 4px solid var(--black); }
+/* banner a tutto schermo: occupa la finestra sotto l'intestazione; sugli schermi più larghi i lati mostrano il banner sfocato */
+.ds-banner-wrap::before { content: ''; position: absolute; inset: -40px; z-index: -1; background: var(--bn) center / cover no-repeat; filter: blur(22px) brightness(.45) saturate(1.1); }
+.ds-banner { position: relative; max-width: min(100%, calc((100svh - 124px) * 16 / 9)); margin-inline: auto; box-shadow: 0 0 0 4px var(--black); }
 .ds-banner > img { width: 100%; height: auto; display: block; }
 .ds-spot { position: absolute; padding: 0; margin: 0; background: transparent; border: 3px dashed transparent; cursor: pointer; transition: border-color .15s, background-color .15s; }
 .ds-spot:hover, .ds-spot:focus-visible, .ds-spot.is-on { border-color: var(--cream); background: rgba(255, 244, 220, .08); outline: none; box-shadow: 0 0 0 3px var(--black), inset 0 0 0 3px var(--black); }
@@ -2157,3 +2158,7 @@ body:not(.skin-fiaba) .nv--fiaba .nv__title { font-family: 'Cinzel', Georgia, se
 /* «In lavorazione» nei colori del sito: blu notte, turchese e oro */
 .wip__tag b { background: var(--night); color: var(--gold); border: 3px solid var(--accent); box-shadow: 4px 4px 0 var(--black), 0 0 0 3px var(--black); transform: none; }
 .wip__tag small { color: var(--accent); }
+
+/* intro: l'insegna blu notte con la stellina */
+.ds-intro__logo img { width: clamp(280px, 38vw, 560px); height: auto; filter: none; }
+@media (max-aspect-ratio: 1/1) { .ds-intro__logo img { width: min(84vw, 420px); height: auto; } }

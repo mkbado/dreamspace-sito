@@ -9,7 +9,7 @@ const L = (it: string, en: string) => (lang === 'it' ? it : en);
 const spots = (g.characters?.list ?? []).filter((c) => c.spot);
 const extras = g.bannerExtras ?? [];
 ---
-<section class="ds-banner-wrap">
+<section class="ds-banner-wrap" style={`--bn: url(${g.banner});`}>
   <div class="ds-banner">
     <img src={g.banner} width="1600" height="900" alt={g.bannerAlt![lang]} fetchpriority="high" />
     {spots.map((c) => {
