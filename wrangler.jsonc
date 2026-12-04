@@ -9,7 +9,7 @@
   "keep_vars": true,
   // Database delle iscrizioni alla lista d'attesa. Cloudflare lo crea da solo al primo deploy.
   // Si consulta da dash.cloudflare.com → Storage & Databases → D1 → dreamspace-sito-db.
-  "d1_databases": [{ "binding": "DB", "database_name": "dreamspace-sito-db" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "dreamspace-sito-db", "database_id": "62df89e4-ab88-4a24-96f9-2b4e8c82ef08" }],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
@@ -20,7 +20,7 @@
   // Su Cloudflare è il Worker «dreamspace-sito-pubblico» (comando di deploy: npx wrangler deploy --env pubblico).
   "env": {
     "pubblico": {
-      "d1_databases": [{ "binding": "DB", "database_name": "dreamspace-sito-db" }]
+      "d1_databases": [{ "binding": "DB", "database_name": "dreamspace-sito-db", "database_id": "62df89e4-ab88-4a24-96f9-2b4e8c82ef08" }]
     }
   }
 }
