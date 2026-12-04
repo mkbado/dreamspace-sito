@@ -2166,7 +2166,7 @@ body:not(.skin-fiaba) .nv--fiaba .nv__title { font-family: 'Cinzel', Georgia, se
 .ds-banner { max-width: none; box-shadow: none; }
 
 /* ===== Briefing di missione: testo a tutta pagina e le due aree del pianeta sotto ===== */
-.brief { border-top: 4px solid var(--black); }
+.brief { border-top: 0; }
 .brief__cols { columns: 2 380px; column-gap: 48px; }
 .brief__cols p { margin: 0 0 16px; font-size: 18px; break-inside: avoid; }
 .brief__route { position: relative; display: flex; align-items: stretch; gap: 0; margin-top: 8px; }
