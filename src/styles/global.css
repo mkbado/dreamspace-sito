@@ -2243,3 +2243,15 @@ body:not(.skin-fiaba) .nv--fiaba .nv__title { font-family: 'Cinzel', Georgia, se
 }
 @media (max-width: 760px) { .brief--percorso .brief__area--day .brief__tiles, .brief--percorso .brief__area--night .brief__tiles { padding-inline: 14px; } }
 .brief--tessere .brief__gate-label { color: var(--cream); }
+
+/* Racconti di Dreamspace: copertina intera, titoli pixel in crema e oro */
+.nv--stars .nv__cover img { aspect-ratio: 2 / 3; object-fit: cover; object-position: top; image-rendering: pixelated; border: 4px solid var(--black); box-shadow: 0 0 0 3px var(--teal), 8px 8px 0 3px var(--black); }
+.nv--stars .nv__kicker { color: var(--teal); font-family: var(--font-label); letter-spacing: .1em; }
+.nv--stars .nv__title { font-family: var(--font-pixel); color: var(--cream); font-size: clamp(32px, 4.4vw, 52px); line-height: 1.05; }
+.nv--stars .nv__title a { color: inherit; text-decoration: none; }
+.nv--stars .nv-card { border: 3px solid var(--line); background: rgba(20, 19, 58, .7); }
+.nv--stars .nv-card__title { font-family: var(--font-pixel); color: var(--gold); }
+.rd--stars .rd__title { font-family: var(--font-pixel); color: var(--night); }
+.rd--stars .rd__kicker a { color: #1c9c91; }
+.rd--stars .rd__kicker { color: #1c9c91; }
+.nv-toc__i--stars img { object-fit: cover; object-position: top; }

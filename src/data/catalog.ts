@@ -252,7 +252,7 @@ export const oneshots: OneShot[] = load<OneShot>(import.meta.glob('../content/on
 
 /* ---------- Romanzi a puntate: un file per romanzo, capitoli leggibili online ---------- */
 export interface NovelChapter { apre?: string; slug: string; label: L<string>; title: L<string>; narrator: L<string>; portrait?: string; image?: string; intro: L<string>; pdf: L<string>; text: L<string> }
-export interface Novel { kind: 'novel'; pubblico?: Uscita; order?: number; slug: string; title: L<string>; series: L<string>; game: string; skin: 'noir' | 'fiaba' | 'stars'; ongoing?: boolean; cover: string; image?: string; text: L<string>; chapters: NovelChapter[] }
+export interface Novel { kind: 'novel'; pubblico?: Uscita; order?: number; slug: string; title: L<string>; series: L<string>; game: string; skin: 'noir' | 'fiaba' | 'stars'; ongoing?: boolean; /** romanzo breve diviso in parti (Racconti di Dreamspace) */ breve?: boolean; cover: string; image?: string; text: L<string>; chapters: NovelChapter[] }
 export const novels: Novel[] = load<Novel>(import.meta.glob('../content/novels/*.json', { eager: true }), 'novel');
 export const novelFor = (game: string) => novels.find((n) => n.game === game);
 /** un capitolo è uscito in quella lingua se ha il testo (si legge online) o almeno il PDF */

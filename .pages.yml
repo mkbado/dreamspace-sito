@@ -2918,6 +2918,9 @@ content:
   - name: ongoing
     label: Numero di capitoli non ancora deciso (non mostra il totale)
     type: boolean
+  - name: breve
+    label: Romanzo breve diviso in parti (Racconti di Dreamspace)
+    type: boolean
   - name: chapters
     label: Capitoli
     type: object

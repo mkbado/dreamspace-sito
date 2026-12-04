@@ -121,6 +121,7 @@ novel = [
     {'name': 'skin', 'label': 'Stile grafico', 'type': 'select', 'options': {'values': ['noir', 'fiaba', 'stars']}},
     IMG('cover', 'Copertina'), IMG('image', 'Immagine grande'), L('text', 'Presentazione', 'text'),
     B('ongoing', 'Numero di capitoli non ancora deciso (non mostra il totale)'),
+    B('breve', 'Romanzo breve diviso in parti (Racconti di Dreamspace)'),
     O('chapters', 'Capitoli', [
         S('slug', 'Indirizzo del capitolo (slug)'), {'name': 'apre', 'label': 'Esce sul sito pubblico il giorno (vuoto = subito)', 'type': 'date'}, L('label', 'Etichetta (es. Capitolo 1)'), L('title', 'Titolo'),
         L('narrator', 'Protagonista (es. Ruggero Alberti, capitano di fanteria)'), IMG('portrait', 'Ritratto del protagonista (facoltativo)'),
