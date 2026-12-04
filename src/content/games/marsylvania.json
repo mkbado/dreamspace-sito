@@ -1024,8 +1024,8 @@
           "en": "Weapon"
         },
         "text": {
-          "it": "Più attacco, o un effetto quando colpite.",
-          "en": "More attack, or an effect when you hit."
+          "it": "Vi piace tirare tanti dadi per colpire i nemici? Allora armatevi con spade e pistole laser e partite!",
+          "en": "Do you like rolling lots of dice to hit enemies? Then arm yourself with swords and laser guns and go!"
         },
         "cards": [
           {
@@ -1086,8 +1086,8 @@
           "en": "Armor"
         },
         "text": {
-          "it": "Più difesa, o un effetto quando vi attaccano.",
-          "en": "More defence, or an effect when you are attacked."
+          "it": "Se in piedi durante la missione vuoi restare, un'armatura dovrai pur usare.",
+          "en": "To stay on your feet through the fight, strap on your armor and buckle it tight."
         },
         "cards": [
           {
@@ -1148,8 +1148,8 @@
           "en": "Spell"
         },
         "text": {
-          "it": "Costa mana: attacchi magici, cure, potenziamenti e trucchi.",
-          "en": "Costs mana: magic attacks, healing, buffs and tricks."
+          "it": "Se ti piace essere quello intelligente del gruppo le magie fanno al caso tuo. Certo, costano mana, ma garantiscono attacchi magici, effetti di cura, potenziamenti e trucchetti!",
+          "en": "If you like being the smart one in the group, magic is for you. Sure, they cost mana, but they grant magic attacks, healing effects, power-ups, and cheats!"
         },
         "cards": [
           {
@@ -1210,8 +1210,8 @@
           "en": "Ally"
         },
         "text": {
-          "it": "Un compagno con i suoi punti vita e un bonus finché resta con voi.",
-          "en": "A companion with their own life points and a bonus while they stay with you."
+          "it": "Un compagno con i suoi punti vita e un bonus finché resta con voi. Vi prego, non sacrificate Pixel alla mercé dei Lupi Mannari!",
+          "en": "A companion with his life points and a bonus while he stays with you. Please don't sacrifice Pixel to the mercy of the Werewolves!"
         },
         "cards": [
           {
@@ -1272,8 +1272,8 @@
           "en": "Other"
         },
         "text": {
-          "it": "Gadget, pozioni e consumabili: si usano e si scartano.",
-          "en": "Gadgets, potions and consumables: use them, then discard them."
+          "it": "Gadget, pozioni e consumabili. Occupano qualsiasi slot senza problemi, quindi male non fanno.",
+          "en": "Gadgets, potions, and consumables. They take up any slot without any problems, so they don't do any harm."
         },
         "cards": [
           {
