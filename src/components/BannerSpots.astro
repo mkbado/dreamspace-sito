@@ -11,7 +11,7 @@ const extras = g.bannerExtras ?? [];
 ---
 <section class="ds-banner-wrap" style={`--bn: url(${g.banner});`}>
   <div class="ds-banner">
-    <img src={g.banner} width="1600" height="900" alt={g.bannerAlt![lang]} fetchpriority="high" />
+    <img src={g.banner} width="1600" height="720" alt={g.bannerAlt![lang]} fetchpriority="high" />
     {spots.map((c) => {
       const s = c.spot!;
       const id = slugOf(c.name);

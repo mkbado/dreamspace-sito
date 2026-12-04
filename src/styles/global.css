@@ -2121,13 +2121,13 @@ body:not(.skin-fiaba) .nv--fiaba .nv__title { font-family: 'Cinzel', Georgia, se
 .portal-hero + .flag, .portal-hero ~ .flag { border-top: 0; background: #14133a; }
 @media (min-width: 761px) {
   .flag__art img {
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%), linear-gradient(180deg, transparent 0, transparent 20%, rgba(0, 0, 0, .5) 36%, #000 56%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%), linear-gradient(180deg, transparent 0, transparent 38%, rgba(0, 0, 0, .5) 48%, #000 64%);
     -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(90deg, transparent 0, #000 14%), linear-gradient(180deg, transparent 0, transparent 20%, rgba(0, 0, 0, .5) 36%, #000 56%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 14%), linear-gradient(180deg, transparent 0, transparent 38%, rgba(0, 0, 0, .5) 48%, #000 64%);
     mask-composite: intersect;
   }
 }
-@media (max-width: 760px) { .flag__art img { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 30%); mask-image: linear-gradient(180deg, transparent 0, #000 30%); } .portal-hero ~ .flag .flag__art { background: #14133a; } }
+@media (max-width: 760px) { .flag__art img { -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent 40%, #000 58%); mask-image: linear-gradient(180deg, transparent 0, transparent 40%, #000 58%); } .portal-hero ~ .flag .flag__art { background: #14133a; } }
 /* Marsylvania: la sezione dei nemici lascia vedere il cielo stellato */
 #nemici.deck--dark { background: transparent; }
 .portal-hero::before { background: linear-gradient(90deg, rgba(20, 19, 58, .92) 0%, rgba(20, 19, 58, .75) 38%, rgba(20, 19, 58, 0) 62%),
@@ -2162,3 +2162,5 @@ body:not(.skin-fiaba) .nv--fiaba .nv__title { font-family: 'Cinzel', Georgia, se
 /* intro: l'insegna blu notte con la stellina */
 .ds-intro__logo img { width: clamp(280px, 38vw, 560px); height: auto; filter: none; }
 @media (max-aspect-ratio: 1/1) { .ds-intro__logo img { width: min(84vw, 420px); height: auto; } }
+/* banner di Marsylvania largo quanto lo schermo (formato più basso, niente bordi laterali) */
+.ds-banner { max-width: none; box-shadow: none; }
