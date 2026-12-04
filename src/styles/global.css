@@ -2255,3 +2255,4 @@ body:not(.skin-fiaba) .nv--fiaba .nv__title { font-family: 'Cinzel', Georgia, se
 .rd--stars .rd__kicker a { color: #1c9c91; }
 .rd--stars .rd__kicker { color: #1c9c91; }
 .nv-toc__i--stars img { object-fit: cover; object-position: top; }
+.nv--stars .nv-card__img img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 64%; image-rendering: pixelated; }
