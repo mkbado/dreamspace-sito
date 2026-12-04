@@ -46,7 +46,7 @@ game = common_top + [
     L('short', 'Descrizione breve (scheda)', 'text'), L('pitch', 'Presentazione', 'text'),
     S('waiting', 'Numero in lista d’attesa'), L('waitingWho', 'Chi aspetta (es. Dreamspacer)'), L('cta', 'Testo del pulsante finale'),
     S('fileName', 'Nome file (finestra pixel)'),
-    O('briefing', 'Briefing', [L('kicker', 'Occhiello'), L('title', 'Titolo'), L('paragraphs', 'Paragrafi', 'text', lst=True),
+    O('briefing', 'Briefing', [L('kicker', 'Occhiello'), L('title', 'Titolo'), L('paragraphs', 'Paragrafi', 'text', lst=True), {'name': 'layout', 'label': 'Aree: tessere o percorso', 'type': 'select', 'options': {'values': ['tessere', 'percorso']}},
         O('areas', 'Aree', [L('label', 'Etichetta'), L('title', 'Titolo'), L('text', 'Testo', 'text'), B('dark', 'Scura')], lst=True, summary='{fields.title.it}')]),
     O('features', 'Caratteristiche', [L('title', 'Titolo'), O('list', 'Elenco', [L('title', 'Titolo'), L('text', 'Testo', 'text')], lst=True, summary='{fields.title.it}')]),
     O('characters', 'Personaggi', [L('title', 'Titolo'), L('note', 'Nota', 'text'), L('abilityLabel', 'Etichetta abilità (es. Oggetto iniziale)'),

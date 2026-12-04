@@ -114,6 +114,7 @@
         "Your final task, however, is even more arduous: finding the vampire fortress and defeating the Vampire Lord. The bounty is 13 million kron. It won't go to you, of course, but the company will appoint you Employee of the Month. How exciting!"
       ]
     },
+    "layout": "percorso",
     "areas": [
       {
         "label": {

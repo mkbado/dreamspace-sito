@@ -592,6 +592,13 @@ content:
         label: English
         type: text
         list: true
+    - name: layout
+      label: "Aree: tessere o percorso"
+      type: select
+      options:
+        values:
+        - tessere
+        - percorso
     - name: areas
       label: Aree
       type: object
