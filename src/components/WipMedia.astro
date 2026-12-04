@@ -9,7 +9,7 @@ const L = (it: string, en: string) => (lang === 'it' ? it : en);
 <div class="card__media wip" aria-hidden="true">
   {src && <img src={src} width={width} height={height} alt="" loading="lazy" />}
   <span class="wip__tag">
-    <b class="pixel">{L('In lavorazione', 'In the works')}</b>
+    <b class="pixel">{L('In lavorazione', 'In progress')}</b>
     {apre && <small>{L('Esce il', 'Out on')} {dataBreve(apre, lang)}</small>}
   </span>
 </div>
