@@ -60,6 +60,8 @@ export interface Game {
     kicker: L<string>;
     title: L<string>;
     paragraphs: L<string[]>;
+    /** come mostrare le due aree: «tessere» (due carte) o «percorso» (striscia giorno/notte) */
+    layout?: 'tessere' | 'percorso';
     areas: { label: L<string>; title: L<string>; text: L<string>; dark: boolean }[];
   };
   features?: { title: L<string>; list: { title: L<string>; text: L<string> }[] };

@@ -94,20 +94,25 @@ const os = item.kind === 'oneshot' ? item : null;
   )}
 
   {g.briefing && (
-    <section class="band-cream">
-      <div class="container row pad" style="gap: 48px;">
-        <div class="stack" style="flex: 1 1 520px; min-width: 0; gap: 16px;">
-          <p class="label" style="margin: 0; color: var(--accent-ink);">{g.briefing.kicker[lang]}</p>
+    <section class={`brief brief--${g.briefing.layout ?? 'tessere'}`} data-brief>
+      <div class="container stack pad" style="gap: 28px;">
+        <div class="stack brief__text" style="gap: 14px;">
+          <p class="label" style="margin: 0; color: var(--teal);">{g.briefing.kicker[lang]}</p>
           <h2 class="pixel" style="font-size: 40px;">{g.briefing.title[lang]}</h2>
-          {g.briefing.paragraphs[lang].map((p) => <p style="margin: 0;">{p}</p>)}
+          <div class="brief__cols">{g.briefing.paragraphs[lang].map((p) => <p>{p}</p>)}</div>
         </div>
-        <div class="stack" style="flex: 1 1 360px; min-width: 0; gap: 16px;">
-          {g.briefing.areas.map((a) => (
-            <div class="panel" style={a.dark ? 'background: var(--night); color: var(--cream);' : 'background: #fff;'}>
-              <p class="label" style={`margin: 0 0 6px; color: ${a.dark ? 'var(--teal)' : 'var(--accent-ink)'};`}>{a.label[lang]}</p>
-              <h3>{a.title[lang]}</h3>
-              <p style={a.dark ? 'color: #dde1f7;' : ''}>{a.text[lang]}</p>
-            </div>
+        <div class="brief__route">
+          {g.briefing.areas.map((a, i) => (
+            <>
+              {i > 0 && <div class="brief__gate" aria-hidden="true"><span class="brief__gate-arrow">▶</span><span class="brief__gate-label">{L('Boss di Nuwa', 'Nuwa Boss')}</span></div>}
+              <article class={`brief__area ${a.dark ? 'brief__area--night' : 'brief__area--day'}`} style={`--k: ${i};`}>
+                <span class="brief__sky" aria-hidden="true"><i class="brief__orb"></i></span>
+                <p class="brief__label">{a.label[lang]}</p>
+                <h3 class="pixel">{a.title[lang]}</h3>
+                <p class="brief__desc">{a.text[lang]}</p>
+                <span class="brief__tiles" aria-hidden="true">{Array.from({ length: 7 }, (_, t) => <i style={`--t: ${t};`}></i>)}</span>
+              </article>
+            </>
           ))}
         </div>
       </div>
@@ -261,5 +266,14 @@ const os = item.kind === 'oneshot' ? item : null;
   </section>
 </Base>
 )}
+
+<script>
+  // il percorso del briefing si «posa» quando arriva sullo schermo
+  const br = document.querySelector('[data-brief]');
+  if (br && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { br.classList.add('is-in'); io.disconnect(); } }), { threshold: 0.25 });
+    io.observe(br);
+  } else br?.classList.add('is-in');
+</script>
 
 {r && <CircoloPage lang={lang} r={r} altPath={alt} />}

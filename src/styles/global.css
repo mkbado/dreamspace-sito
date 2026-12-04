@@ -2164,3 +2164,82 @@ body:not(.skin-fiaba) .nv--fiaba .nv__title { font-family: 'Cinzel', Georgia, se
 @media (max-aspect-ratio: 1/1) { .ds-intro__logo img { width: min(84vw, 420px); height: auto; } }
 /* banner di Marsylvania largo quanto lo schermo (formato più basso, niente bordi laterali) */
 .ds-banner { max-width: none; box-shadow: none; }
+
+/* ===== Briefing di missione: testo a tutta pagina e le due aree del pianeta sotto ===== */
+.brief { border-top: 4px solid var(--black); }
+.brief__cols { columns: 2 380px; column-gap: 48px; }
+.brief__cols p { margin: 0 0 16px; font-size: 18px; break-inside: avoid; }
+.brief__route { position: relative; display: flex; align-items: stretch; gap: 0; margin-top: 8px; }
+.brief__area { position: relative; overflow: hidden; flex: 1 1 0; min-width: 0; padding: 26px 28px 70px; border: 4px solid var(--black); box-shadow: 6px 6px 0 var(--black); }
+.brief__area h3 { margin: 6px 0 10px; font-size: 30px; line-height: 1.1; }
+.brief__desc { margin: 0; font-size: 16px; max-width: 46ch; position: relative; z-index: 1; }
+.brief__label { display: inline-block; margin: 0; padding: 6px 10px; font-family: var(--font-label); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; border: 3px solid var(--black); position: relative; z-index: 1; }
+.brief__area > * { position: relative; z-index: 1; }
+/* giorno: oro e blu notte */
+.brief__area--day { background: linear-gradient(160deg, #ffd56a 0%, var(--gold) 55%, #e8a93a 100%); color: var(--night); }
+.brief__area--day .brief__label { background: var(--night); color: var(--gold); }
+.brief__area--day h3 { color: var(--night); }
+/* notte: blu notte, turchese e stelle */
+.brief__area--night { background: radial-gradient(ellipse at 80% 0%, #2b2f6e 0%, var(--night) 60%, #0b0e2a 100%); color: var(--cream); }
+.brief__area--night .brief__label { background: var(--teal); color: var(--night); }
+.brief__area--night .brief__desc { color: #dde1f7; }
+/* sole e luna pixel */
+.brief__sky { position: absolute !important; right: 22px; top: 18px; z-index: 0 !important; }
+.brief__orb { display: block; width: 64px; height: 64px; image-rendering: pixelated; }
+.brief__area--day .brief__orb { background: #fff4c2; clip-path: polygon(30% 0, 70% 0, 70% 10%, 90% 10%, 90% 30%, 100% 30%, 100% 70%, 90% 70%, 90% 90%, 70% 90%, 70% 100%, 30% 100%, 30% 90%, 10% 90%, 10% 70%, 0 70%, 0 30%, 10% 30%, 10% 10%, 30% 10%); box-shadow: 0 0 0 8px rgba(255, 244, 194, .35); }
+.brief__area--night .brief__orb { background: radial-gradient(circle at 70% 35%, transparent 36%, #d7c9ff 37%); clip-path: polygon(30% 0, 70% 0, 70% 10%, 90% 10%, 90% 30%, 100% 30%, 100% 70%, 90% 70%, 90% 90%, 70% 90%, 70% 100%, 30% 100%, 30% 90%, 10% 90%, 10% 70%, 0 70%, 0 30%, 10% 30%, 10% 10%, 30% 10%); }
+.brief__area--night::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .8;
+  background-image: radial-gradient(2px 2px at 12% 30%, #fff 50%, transparent 51%), radial-gradient(2px 2px at 35% 72%, #9be7df 50%, transparent 51%), radial-gradient(2px 2px at 58% 22%, #fff 50%, transparent 51%), radial-gradient(2px 2px at 75% 60%, #fff 50%, transparent 51%), radial-gradient(2px 2px at 90% 85%, #9be7df 50%, transparent 51%); }
+/* caselle del tabellone in fondo a ogni area */
+.brief__tiles { position: absolute !important; left: 0; right: 0; bottom: 0; display: flex; gap: 6px; padding: 0 14px 14px; z-index: 1; }
+.brief__tiles i { flex: 1; height: 28px; border: 3px solid var(--black); }
+.brief__area--day .brief__tiles i { background: #c9772e; box-shadow: inset 0 -5px 0 #a05a1e; }
+.brief__area--night .brief__tiles i { background: #3a4590; box-shadow: inset 0 -5px 0 #262e6a; }
+/* il passaggio fra le due aree */
+.brief__gate { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; z-index: 2; }
+.brief__gate-arrow { display: grid; place-items: center; width: 44px; height: 44px; background: var(--mars); color: var(--cream); border: 3px solid var(--black); box-shadow: 3px 3px 0 var(--black); font-size: 16px; }
+.brief__gate-label { font-family: var(--font-label); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--mars); text-align: center; max-width: 90px; }
+
+/* --- Prova A: «tessere» — due carte un po' ruotate che si raddrizzano e scorrono in posizione --- */
+.brief--tessere .brief__area { transform: rotate(calc(-1.6deg + var(--k) * 3.2deg)); transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .5s; }
+.brief--tessere .brief__area:hover { transform: rotate(0) translateY(-6px); }
+.brief--tessere:not(.is-in) .brief__area--day { transform: translateX(-60px) rotate(-6deg); opacity: 0; }
+.brief--tessere:not(.is-in) .brief__area--night { transform: translateX(60px) rotate(6deg); opacity: 0; }
+.brief--tessere .brief__area--night { transition-delay: .15s; }
+
+/* --- Prova B: «percorso» — una sola striscia giorno → notte, con le caselle che si accendono una dopo l'altra --- */
+.brief--percorso .brief__route { border: 4px solid var(--black); box-shadow: 6px 6px 0 var(--black); }
+.brief--percorso .brief__area { border: 0; box-shadow: none; }
+.brief--percorso .brief__area--day { clip-path: polygon(0 0, 100% 0, calc(100% - 40px) 100%, 0 100%); padding-right: 70px; }
+.brief--percorso .brief__area--night { margin-left: -40px; clip-path: polygon(40px 0, 100% 0, 100% 100%, 0 100%); padding-left: 70px; }
+.brief--percorso .brief__gate { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 0; }
+.brief--percorso .brief__tiles i { opacity: 0; transform: translateY(10px); transition: opacity .25s, transform .25s; transition-delay: calc((var(--t) + var(--k, 0) * 7) * 70ms); }
+.brief--percorso .brief__area--night .brief__tiles i { transition-delay: calc((var(--t) + 7) * 70ms); }
+.brief--percorso.is-in .brief__tiles i { opacity: 1; transform: none; }
+
+@media (max-width: 760px) {
+  .brief__route { flex-direction: column; }
+  .brief__gate { flex-direction: row; padding: 12px 0; }
+  .brief__gate-arrow { transform: rotate(90deg); }
+  .brief__gate-label { max-width: none; }
+  .brief--percorso .brief__area--day, .brief--percorso .brief__area--night { clip-path: none; margin-left: 0; padding: 26px 24px 70px; }
+  .brief--percorso .brief__gate { position: static; transform: none; background: var(--black); padding: 10px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .brief__area, .brief__tiles i { transition: none !important; } }
+.brief--percorso .brief__gate-label { background: var(--black); color: var(--cream); padding: 4px 6px; max-width: none; white-space: nowrap; }
+.brief--percorso .brief__area--day .brief__tiles { padding-right: 50px; }
+.brief--percorso .brief__area--night .brief__tiles { padding-left: 50px; }
+@media (max-width: 760px) { .brief--percorso .brief__area--day .brief__tiles, .brief--percorso .brief__area--night .brief__tiles { padding-inline: 14px; } }
+.brief--percorso .brief__gate { top: auto; bottom: 8px; transform: translateX(-50%); gap: 4px; }
+.brief--percorso .brief__gate-arrow { width: 38px; height: 38px; }
+.brief--percorso .brief__area--day .brief__tiles { padding-right: 80px; }
+.brief--percorso .brief__area--night .brief__tiles { padding-left: 80px; }
+.brief--percorso .brief__area { padding-bottom: 96px; }
+.brief--percorso .brief__tiles { bottom: 0; }
+@media (max-width: 760px) {
+  .brief__area { flex: none; }
+  .brief--percorso .brief__area { padding-bottom: 70px; }
+  .brief--percorso .brief__gate { bottom: auto; transform: none; }
+}
+@media (max-width: 760px) { .brief--percorso .brief__area--day .brief__tiles, .brief--percorso .brief__area--night .brief__tiles { padding-inline: 14px; } }
+.brief--tessere .brief__gate-label { color: var(--cream); }
