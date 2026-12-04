@@ -2,6 +2,9 @@
   "order": 1,
   "draft": false,
   "slug": "la-notte-del-coro",
+  "pubblico": {
+    "stato": "in-lavorazione"
+  },
   "title": {
     "it": "La Notte del Coro",
     "en": "The Night of the Choir"

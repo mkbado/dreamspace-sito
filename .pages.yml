@@ -307,11 +307,35 @@ content:
     type: string
     required: true
   - &id004
+    name: pubblico
+    label: "Sito pubblico: quando si vede questa pagina"
+    type: object
+    fields:
+    - name: stato
+      label: Stato sul sito pubblico (vuoto = in lavorazione)
+      type: select
+      options:
+        values:
+        - aperto
+        - in-lavorazione
+        - nascosto
+    - name: apre
+      label: Si apre da sola il giorno (vuoto = solo a mano)
+      type: date
+    - name: nascondi
+      label: Parti da non mostrare ancora sul pubblico (nomi tecnici, es. howToPlay, enemiesShow, itemsShow.relics)
+      type: string
+      list: true
+    - name: carte
+      label: Solo queste carte ITEM sul pubblico (nome esatto della carta)
+      type: string
+      list: true
+  - &id005
     name: title
     label: Titolo
     type: string
     required: true
-  - &id005
+  - &id006
     name: playtest
     label: "Dream-tester: com’è andata al tavolo di prova"
     type: object
@@ -354,7 +378,7 @@ content:
         collapsible:
           collapsed: true
           summary: "{it}"
-  - &id006
+  - &id007
     name: quotes
     label: Citazioni di giocatori e playtester
     type: object
@@ -1629,6 +1653,7 @@ content:
   - *id004
   - *id005
   - *id006
+  - *id007
   - name: titleEn
     label: Titolo in inglese
     type: string
@@ -2182,6 +2207,7 @@ content:
   - *id004
   - *id005
   - *id006
+  - *id007
   - name: image
     label: Immagine della scheda (960×600)
     type: image
@@ -2830,6 +2856,7 @@ content:
     label: Indirizzo (slug) — non cambiarlo dopo la pubblicazione
     type: string
     required: true
+  - *id004
   - name: title
     label: Titolo del romanzo
     type: object
@@ -2891,6 +2918,9 @@ content:
     - name: slug
       label: Indirizzo del capitolo (slug)
       type: string
+    - name: apre
+      label: Esce sul sito pubblico il giorno (vuoto = subito)
+      type: date
     - name: label
       label: Etichetta (es. Capitolo 1)
       type: object
@@ -2981,6 +3011,7 @@ content:
   - *id004
   - *id005
   - *id006
+  - *id007
   - name: titleEn
     label: Titolo in inglese
     type: string

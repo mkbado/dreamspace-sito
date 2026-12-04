@@ -3,14 +3,20 @@ import { t, type Lang } from '../i18n/ui';
 import type { Game } from '../data/catalog';
 import { localImg, itemTitle } from '../data/catalog';
 import { itemPath } from '../data/paths';
-import Consent from './Consent.astro';
+import CardNotify from './CardNotify.astro';
+import WipMedia from './WipMedia.astro';
+import { aperto, apreIl } from '../data/edition';
 interface Props { lang: Lang; g: Game }
 const { lang, g } = Astro.props;
 const L = (it: string, en: string) => (lang === 'it' ? it : en);
 const fid = `nf-${g.slug}`;
+// edizione pubblica: i giochi non ancora aperti hanno la copertina sfocata e solo l'iscrizione
+const wip = !aperto(g);
 ---
-<article class="card">
-  <a class="card__media" href={itemPath(lang, g)} tabindex="-1" aria-hidden="true"><img src={localImg(g.image, lang)} width="960" height="600" alt={g.imageAlt?.[lang] ?? ''} loading="lazy" /></a>
+<article class={wip ? 'card card--wip' : 'card'}>
+  {wip
+    ? <WipMedia lang={lang} src={localImg(g.image, lang)} apre={apreIl(g)} />
+    : <a class="card__media" href={itemPath(lang, g)} tabindex="-1" aria-hidden="true"><img src={localImg(g.image, lang)} width="960" height="600" alt={g.imageAlt?.[lang] ?? ''} loading="lazy" /></a>}
   <div class="card__body">
     <p class="card__tag">{g.tag[lang]}</p>
     <h3 class="pixel h3">{itemTitle(lang, g)}</h3>
@@ -19,35 +25,12 @@ const fid = `nf-${g.slug}`;
     <div class="card__foot">
       <span class="card__wait" data-count={g.slug} data-who={g.waitingWho[lang]} data-line={t(lang, 'card.waiting')} data-short>{/^\d+$/.test(g.waiting) ? `${g.waiting} ${g.waitingWho[lang]} ${t(lang, 'card.waiting')}` : (lang === 'it' ? 'Lista d’attesa aperta' : 'Waiting list open')}</span>
       <div class="card__btns">
-        <a class="btn btn--teal card__notify-btn" href={`${itemPath(lang, g)}#avvisami`} aria-controls={fid} aria-expanded="false" data-notify={fid}>{t(lang, 'card.notify')}</a>
-        <a class="btn btn--orange" href={itemPath(lang, g)}>{t(lang, 'card.discover')}</a>
+        {wip
+          ? <button type="button" class="btn btn--teal card__notify-btn" aria-controls={fid} aria-expanded="false" data-notify={fid}>{lang === 'it' ? 'Avvisami quando apre' : 'Notify me when it opens'}</button>
+          : <><a class="btn btn--teal card__notify-btn" href={`${itemPath(lang, g)}#avvisami`} aria-controls={fid} aria-expanded="false" data-notify={fid}>{t(lang, 'card.notify')}</a>
+             <a class="btn btn--orange" href={itemPath(lang, g)}>{t(lang, 'card.discover')}</a></>}
       </div>
     </div>
-    <form id={fid} class="js-interest card__notify" action="/api/iscrizione" method="post" hidden>
-      <p class="card__notify-title">{L(`Ti scriviamo quando ${itemTitle(lang, g)} è pronto: lancio, playtest e novità. Niente spam.`, `We'll write when ${itemTitle(lang, g)} is ready: launch, playtests and news. No spam.`)}</p>
-      <label class="sr-only" for={`${fid}-email`}>{t(lang, 'list.email')}</label>
-      <div class="card__notify-row">
-        <input id={`${fid}-email`} name="email" type="email" required autocomplete="email" placeholder={t(lang, 'list.email')} />
-        <button class="btn btn--orange" type="submit">{L('Iscrivimi', 'Sign me up')}</button>
-      </div>
-      <input type="hidden" name="giochi" value={g.slug} />
-      <Consent lang={lang} id={`${fid}-privacy`} dark />
-      <p class="form-msg" role="status" aria-live="polite"></p>
-    </form>
+    <CardNotify lang={lang} slug={g.slug} title={itemTitle(lang, g)} wip={wip} />
   </div>
 </article>
-
-<script>
-  // "Avvisami" sulla card: apre il modulo d'iscrizione dentro la card stessa
-  document.querySelectorAll<HTMLAnchorElement>('[data-notify]').forEach((b) => {
-    b.addEventListener('click', (e) => {
-      const f = document.getElementById(b.dataset.notify!) as HTMLFormElement | null;
-      if (!f) return;
-      e.preventDefault();
-      const open = f.hidden;
-      f.hidden = !open;
-      b.setAttribute('aria-expanded', String(open));
-      if (open) f.querySelector<HTMLInputElement>('input[type="email"]')?.focus();
-    });
-  });
-</script>

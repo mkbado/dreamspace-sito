@@ -8,6 +8,9 @@ import { t, langs, otherLang, sections, type Lang } from '../../../i18n/ui';
 import { games, rpgs, settings, oneshots, site, tl, localImg, novels as allNovels } from '../../../data/catalog';
 import { itemPath, novelsPath, novelPath } from '../../../data/paths';
 import NovelList from '../../../components/NovelList.astro';
+import WipMedia from '../../../components/WipMedia.astro';
+import CardNotify from '../../../components/CardNotify.astro';
+import { aperto, apreIl } from '../../../data/edition';
 
 export function getStaticPaths() {
   return langs.flatMap((lang) => [
@@ -22,6 +25,9 @@ const { kind } = Astro.props;
 const L = (it: string, en: string) => (lang === 'it' ? it : en);
 const other = otherLang(lang);
 const alt = `/${other}/${sections[other][kind]}/`;
+// edizione pubblica: i romanzi non ancora aperti diventano copertine «in lavorazione»
+const openNovels = allNovels.filter((n) => aperto(n));
+const wipNovels = allNovels.filter((n) => !aperto(n));
 const title = kind === 'games' ? t(lang, 'nav.games') : kind === 'rpg' ? t(lang, 'nav.rpg') : t(lang, 'nav.novels');
 const intro = kind === 'games' ? site.boardgames.intro[lang] : kind === 'rpg' ? site.rpg.intro[lang]
   : L('Romanzi a puntate, gratis, nati dai nostri giochi di ruolo. Ogni capitolo si legge qui online oppure si scarica in PDF; quando ne esce uno nuovo, lo trovi qui sotto nella sua serie.', 'Free serial novels born from our roleplaying games. Read every chapter here online or download it as a PDF; new chapters appear right here, in their series.');
@@ -35,12 +41,34 @@ const intro = kind === 'games' ? site.boardgames.intro[lang] : kind === 'rpg' ? 
     <p style="margin: 0; max-width: 720px; font-size: 19px; color: var(--soft);">{intro}</p>
   </section>
 
-  {kind === 'novels' && (
+  {kind === 'novels' && openNovels.length > 0 && (
     <nav class="container nv-toc" aria-label={L('Romanzi disponibili', 'Available novels')}>
-      {allNovels.map((n) => <a href={`#${n.slug}`} class={`nv-toc__i nv-toc__i--${n.skin}`}><img src={localImg(n.cover, lang)} alt="" width="80" height="80" /><span><b>{n.title[lang]}</b><small>{n.series[lang]}</small></span></a>)}
+      {openNovels.map((n) => <a href={`#${n.slug}`} class={`nv-toc__i nv-toc__i--${n.skin}`}><img src={localImg(n.cover, lang)} alt="" width="80" height="80" /><span><b>{n.title[lang]}</b><small>{n.series[lang]}</small></span></a>)}
     </nav>
   )}
-  {kind === 'novels' && allNovels.map((n) => <NovelList lang={lang} n={n} />)}
+  {kind === 'novels' && openNovels.map((n) => <NovelList lang={lang} n={n} />)}
+  {kind === 'novels' && wipNovels.length > 0 && (
+    <section class="band-cream">
+      <div class="container stack pad" style="gap: 32px;">
+        <div class="cards">
+          {wipNovels.map((n) => (
+            <article class="card card--wip">
+              <WipMedia lang={lang} src={n.cover} width={1024} height={1536} apre={apreIl(n)} />
+              <div class="card__body">
+                <p class="card__tag card__tag--light">{n.series[lang]}</p>
+                <h3 class="pixel h3">{n.title[lang]}</h3>
+                <p>{n.text[lang]}</p>
+                <div class="card__foot" style="justify-content: flex-start;">
+                  <button type="button" class="btn btn--teal card__notify-btn" aria-controls={`nf-${n.slug}`} aria-expanded="false" data-notify={`nf-${n.slug}`}>{L('Avvisami al primo capitolo', 'Notify me at chapter one')}</button>
+                </div>
+                <CardNotify lang={lang} slug={n.slug} title={n.title[lang]} wip />
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
   {kind !== 'novels' && <section class="band-cream">
     <div class="container stack pad" style="gap: 32px;">
       <div class="cards">
@@ -51,13 +79,13 @@ const intro = kind === 'games' ? site.boardgames.intro[lang] : kind === 'rpg' ? 
     </div>
   </section>}
 
-  {kind === 'rpg' && (
+  {kind === 'rpg' && openNovels.length > 0 && (
     <section id="romanzi" class="container stack" style="padding-block: 72px; gap: 24px;">
       <p class="label" style="margin: 0; color: var(--teal);">{L('Da leggere', 'To read')}</p>
       <h2 class="pixel h2">{t(lang, 'nav.novels')}</h2>
       <p style="margin: 0; max-width: 680px; color: var(--soft);">{L('Ogni gioco di ruolo ha il suo romanzo: si legge gratis, anche senza giocare.', 'Every roleplaying game has its own novel: free to read, even if you never play.')}</p>
       <div class="novels">
-        {allNovels.map((n) => (
+        {openNovels.map((n) => (
           <a class="novel" href={novelPath(lang, n)}>
             <span class="label">{n.series[lang]}</span>
             <strong>{n.title[lang]}</strong>

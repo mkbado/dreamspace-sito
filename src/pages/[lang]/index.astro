@@ -5,6 +5,7 @@ import KofiBand from '../../components/KofiBand.astro';
 import { t, langs, otherLang, sections, type Lang } from '../../i18n/ui';
 import { games, rpgs, settings, oneshots, novels, news, site, tl, localImg, itemTitle, chapterOnline, readingMinutes } from '../../data/catalog';
 import { itemPath, novelPath, novelsPath, chapterPath } from '../../data/paths';
+import { aperto } from '../../data/edition';
 
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
@@ -27,7 +28,7 @@ const slides = h.slides?.length ? h.slides : [...games, ...rpgs, ...settings].ma
 }));
 const fmt = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString(lang === 'it' ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const flag = games.find((g) => g.slug === 'marsylvania');
-const tested = [...games, ...rpgs, ...settings, ...oneshots].filter((x) => x.playtest?.testers?.length);
+const tested = [...games, ...rpgs, ...settings, ...oneshots].filter((x) => aperto(x) && x.playtest?.testers?.length);
 const testers = new Set(tested.flatMap((x) => x.playtest!.testers));
 const voices = tested.flatMap((x) => (x.playtest!.moments || []).slice(0, 1).map((m) => ({ text: m[lang], game: x, who: x.playtest!.testers })));
 
@@ -56,6 +57,9 @@ const doors = [
     desc: L('Le storie dietro le avventure, un capitolo alla settimana, da leggere online.', 'The stories behind the adventures, a chapter a week, to read online.'),
     cta: L('Leggi online', 'Read online') },
 ];
+// edizione pubblica: niente novità che portano a pagine non ancora aperte
+const closedSlugs = new Set([...games, ...rpgs, ...settings, ...oneshots, ...novels].filter((x) => !aperto(x)).map((x) => x.slug));
+const newsShown = news.filter((n) => !n.link?.[lang] || !n.link[lang].split('/').some((part) => closedSlugs.has(part)));
 const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)));
 ---
 <Base lang={lang} title="Dreamspace Ltd" altPath={`/${otherLang(lang)}/`} spaceIntro>
@@ -131,7 +135,7 @@ const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)
           </div>
           <p class="tonight__soon">{L('Ti è piaciuto?', 'Enjoyed it?')} <a href={site.kofi || '#sostienici'} target={site.kofi ? '_blank' : undefined} rel={site.kofi ? 'noopener' : undefined}>{L('Offri un caffè alla Dreamspace', 'Buy Dreamspace a coffee')} ☕</a></p>
           {soon.length > 0 && (
-            <p class="tonight__soon">{L('In arrivo', 'Coming soon')}: {soon.map((n, i) => <>{i > 0 && ', '}<a href={novelPath(lang, n)}>{n.title[lang]}</a></>)}</p>
+            <p class="tonight__soon">{L('In arrivo', 'Coming soon')}: {soon.map((n, i) => <>{i > 0 && ', '}{aperto(n) ? <a href={novelPath(lang, n)}>{n.title[lang]}</a> : n.title[lang]}</>)}</p>
           )}
         </div>
       </div>
@@ -142,7 +146,7 @@ const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)
     <p class="label home-kicker">{L('Dagli archivi', 'From the archives')}</p>
     <h2 id="news-t" class="pixel h2">{L('Novità', 'News')}</h2>
     <div class="news__grid">
-      {news.map((n) => (
+      {newsShown.map((n) => (
         <article class="ncard">
           {n.image && (n.link?.[lang]
             ? <a class="ncard__media" href={n.link[lang]} tabindex="-1" aria-hidden="true"><img src={localImg(n.image, lang)} width="960" height="600" alt="" loading="lazy" /></a>

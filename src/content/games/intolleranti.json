@@ -2,6 +2,9 @@
   "order": 2,
   "draft": false,
   "slug": "intolleranti",
+  "pubblico": {
+    "stato": "in-lavorazione"
+  },
   "title": "Intolleranti!",
   "playtest": {
     "testers": [

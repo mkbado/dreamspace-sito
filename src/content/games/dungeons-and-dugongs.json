@@ -2,6 +2,9 @@
   "order": 3,
   "draft": false,
   "slug": "dungeons-and-dugongs",
+  "pubblico": {
+    "stato": "in-lavorazione"
+  },
   "title": "Dungeons & Dugongs",
   "skin": "abissi",
   "image": "/img/dugongs/card.webp",

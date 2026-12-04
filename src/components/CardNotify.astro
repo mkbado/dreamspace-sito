@@ -1,0 +1,38 @@
+---
+// Modulo d'iscrizione dentro una card: si apre con il pulsante che ha data-notify={id}
+import { t, type Lang } from '../i18n/ui';
+import Consent from './Consent.astro';
+interface Props { lang: Lang; slug: string; title: string; open?: boolean; wip?: boolean }
+const { lang, slug, title, open = false, wip = false } = Astro.props;
+const L = (it: string, en: string) => (lang === 'it' ? it : en);
+const fid = `nf-${slug}`;
+---
+<form id={fid} class="js-interest card__notify" action="/api/iscrizione" method="post" hidden={!open}>
+  <p class="card__notify-title">{wip
+    ? L(`Ti scriviamo quando ${title} apre: uscita, anteprime e novità. Niente spam.`, `We'll write when ${title} opens: release, previews and news. No spam.`)
+    : L(`Ti scriviamo quando ${title} è pronto: lancio, playtest e novità. Niente spam.`, `We'll write when ${title} is ready: launch, playtests and news. No spam.`)}</p>
+  <label class="sr-only" for={`${fid}-email`}>{t(lang, 'list.email')}</label>
+  <div class="card__notify-row">
+    <input id={`${fid}-email`} name="email" type="email" required autocomplete="email" placeholder={t(lang, 'list.email')} />
+    <button class="btn btn--orange" type="submit">{L('Iscrivimi', 'Sign me up')}</button>
+  </div>
+  <input type="hidden" name="giochi" value={slug} />
+  <Consent lang={lang} id={`${fid}-privacy`} dark />
+  <p class="form-msg" role="status" aria-live="polite"></p>
+</form>
+<script>
+  // "Avvisami" sulla card: apre il modulo d'iscrizione dentro la card stessa
+  document.querySelectorAll<HTMLElement>('[data-notify]').forEach((b) => {
+    if (b.dataset.bound) return;
+    b.dataset.bound = '1';
+    b.addEventListener('click', (e) => {
+      const f = document.getElementById(b.dataset.notify!) as HTMLFormElement | null;
+      if (!f) return;
+      e.preventDefault();
+      const open = f.hidden;
+      f.hidden = !open;
+      b.setAttribute('aria-expanded', String(open));
+      if (open) f.querySelector<HTMLInputElement>('input[type="email"]')?.focus();
+    });
+  });
+</script>

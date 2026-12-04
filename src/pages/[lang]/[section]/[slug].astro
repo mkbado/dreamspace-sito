@@ -17,15 +17,17 @@ import { itemPath, novelPath } from '../../../data/paths';
 import TableFX from '../../../components/TableFX.astro';
 import SeaFX from '../../../components/SeaFX.astro';
 import NovelHome from '../../../components/NovelHome.astro';
+import { aperto } from '../../../data/edition';
 
 export function getStaticPaths() {
+  // edizione pubblica: si costruiscono solo le pagine aperte
   return langs.flatMap((lang) => [
     ...games.map((item) => ({ params: { lang, section: sections[lang].games, slug: item.slug }, props: { item } })),
     ...rpgs.map((item) => ({ params: { lang, section: sections[lang].rpg, slug: item.slug }, props: { item } })),
     ...settings.map((item) => ({ params: { lang, section: sections[lang].rpg, slug: item.slug }, props: { item } })),
     ...oneshots.map((item) => ({ params: { lang, section: sections[lang].rpg, slug: item.slug }, props: { item } })),
     ...novels.map((item) => ({ params: { lang, section: sections[lang].novels, slug: item.slug }, props: { item } })),
-  ]);
+  ].filter((p) => aperto(p.props.item)));
 }
 
 const lang = Astro.params.lang as Lang;

@@ -1,0 +1,15 @@
+---
+// Copertina sfocata con la scritta IN LAVORAZIONE (edizione pubblica, contenuti non ancora aperti)
+import type { Lang } from '../i18n/ui';
+import { dataBreve } from '../data/edition';
+interface Props { lang: Lang; src?: string; width?: number; height?: number; apre?: string }
+const { lang, src, width = 960, height = 600, apre } = Astro.props;
+const L = (it: string, en: string) => (lang === 'it' ? it : en);
+---
+<div class="card__media wip" aria-hidden="true">
+  {src && <img src={src} width={width} height={height} alt="" loading="lazy" />}
+  <span class="wip__tag">
+    <b class="pixel">{L('In lavorazione', 'In the works')}</b>
+    {apre && <small>{L('Esce il', 'Out on')} {dataBreve(apre, lang)}</small>}
+  </span>
+</div>

@@ -1,4 +1,5 @@
 import type { Lang } from '../i18n/ui';
+import { perEdizione, aperto, inLavorazione, type Uscita } from './edition';
 
 type L<T> = Record<Lang, T>;
 
@@ -32,6 +33,7 @@ export interface Game {
   quotes?: Quote[];
   playtest?: Playtest;
   kind: 'game';
+  pubblico?: Uscita;
   slug: string;
   title: string;
   titleEn?: string;
@@ -97,6 +99,7 @@ export interface Rpg {
   quotes?: Quote[];
   playtest?: Playtest;
   kind: 'rpg';
+  pubblico?: Uscita;
   slug: string;
   title: string;
   series: L<string>;
@@ -140,6 +143,7 @@ export interface Setting {
   quotes?: Quote[];
   playtest?: Playtest;
   kind: 'setting';
+  pubblico?: Uscita;
   slug: string;
   title: string;
   image: string;
@@ -181,6 +185,9 @@ function load<T>(mods: Record<string, unknown>, kind: string): T[] {
     .map((m) => (m as { default: Raw }).default)
     .map((x) => (kind === 'game' ? prune(x) : x))
     .filter((x) => !x.draft)
+    // edizione pubblica: solo quello che è aperto, il resto come copertina «in lavorazione» (o niente, se nascosto)
+    .filter((x) => aperto(x) || inLavorazione(x))
+    .map((x) => perEdizione(x) as Raw)
     .sort((a, b) => (a.order ?? 99) - (b.order ?? 99))
     .map((x) => ({ ...x, kind }) as T);
 }
@@ -227,7 +234,7 @@ export const tl = (lang: Lang, it?: string, en?: string) => (lang === 'en' && en
 export const itemTitle = (lang: Lang, x: { title: string; titleEn?: string }) => tl(lang, x.title, x.titleEn);
 
 export interface OneShot {
-  kind: 'oneshot'; order?: number; slug: string; title: string; titleEn?: string;
+  kind: 'oneshot'; pubblico?: Uscita; order?: number; slug: string; title: string; titleEn?: string;
   quotes?: Quote[];
   playtest?: Playtest;
   tag: L<string>; short: L<string>; cardMeta: L<string>; cardButton?: L<string>;
@@ -242,8 +249,8 @@ export interface OneShot {
 export const oneshots: OneShot[] = load<OneShot>(import.meta.glob('../content/oneshots/*.json', { eager: true }), 'oneshot');
 
 /* ---------- Romanzi a puntate: un file per romanzo, capitoli leggibili online ---------- */
-export interface NovelChapter { slug: string; label: L<string>; title: L<string>; narrator: L<string>; portrait?: string; image?: string; intro: L<string>; pdf: L<string>; text: L<string> }
-export interface Novel { kind: 'novel'; order?: number; slug: string; title: L<string>; series: L<string>; game: string; skin: 'noir' | 'fiaba' | 'stars'; ongoing?: boolean; cover: string; image?: string; text: L<string>; chapters: NovelChapter[] }
+export interface NovelChapter { apre?: string; slug: string; label: L<string>; title: L<string>; narrator: L<string>; portrait?: string; image?: string; intro: L<string>; pdf: L<string>; text: L<string> }
+export interface Novel { kind: 'novel'; pubblico?: Uscita; order?: number; slug: string; title: L<string>; series: L<string>; game: string; skin: 'noir' | 'fiaba' | 'stars'; ongoing?: boolean; cover: string; image?: string; text: L<string>; chapters: NovelChapter[] }
 export const novels: Novel[] = load<Novel>(import.meta.glob('../content/novels/*.json', { eager: true }), 'novel');
 export const novelFor = (game: string) => novels.find((n) => n.game === game);
 /** un capitolo è uscito in quella lingua se ha il testo (si legge online) o almeno il PDF */

@@ -1,6 +1,21 @@
 {
   "order": 1,
   "slug": "marsylvania",
+  "pubblico": {
+    "stato": "aperto",
+    "nascondi": [
+      "howToPlay",
+      "enemiesShow",
+      "itemsShow.relics",
+      "components",
+      "componentsExtra"
+    ],
+    "carte": [
+      "Pixel, Dreamspace Assistant",
+      "Plasma Gun",
+      "Fiery Ray"
+    ]
+  },
   "title": "Dreamspace: Mission to Marsylvania",
   "image": "/img/marsylvania/card.webp",
   "imageAlt": {

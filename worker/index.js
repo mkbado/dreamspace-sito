@@ -1,27 +1,48 @@
-// Sito aperto a tutti, ma ancora fuori dai motori di ricerca (robots.txt e X-Robots-Tag).
-// Quando sarà il momento di farsi trovare su Google: cambiare NOINDEX in false.
-
-const NOINDEX = true;
+// Lo stesso Worker serve le due edizioni del sito (vedi src/data/edition.ts e README):
+// - STUDIO PRIVATO: sul pannello di Cloudflare c'è il segreto PASSWORD_STUDIO → tutto il sito chiede la password
+//   ed è sempre fuori dai motori di ricerca.
+// - SITO PUBBLICO: niente password. Resta fuori dai motori di ricerca finché la variabile INDICIZZA non vale "si".
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const privato = !!env.PASSWORD_STUDIO;
+    const noindex = privato || env.INDICIZZA !== 'si';
+
+    if (privato && !autorizzato(request, env.PASSWORD_STUDIO)) {
+      return new Response('Studio Dreamspace: accesso riservato.', {
+        status: 401,
+        headers: { 'WWW-Authenticate': 'Basic realm="Studio Dreamspace", charset="UTF-8"', 'X-Robots-Tag': 'noindex, nofollow', 'Content-Type': 'text/plain; charset=utf-8' },
+      });
+    }
 
     // Iscrizioni alla lista d'attesa
     if (url.pathname === '/api/iscrizione') return iscrizione(request, env);
     if (url.pathname === '/api/conteggio') return conteggio(env);
     if (url.pathname === '/admin/iscritti.csv') return esporta(url, env);
-    if (url.pathname === '/robots.txt' && NOINDEX) {
+    if (url.pathname === '/robots.txt' && noindex) {
       return new Response('User-agent: *\nDisallow: /\n', { headers: { 'Content-Type': 'text/plain' } });
     }
 
     const asset = await env.ASSETS.fetch(request);
-    if (!NOINDEX) return asset;
+    if (!noindex) return asset;
     const res = new Response(asset.body, asset);
     res.headers.set('X-Robots-Tag', 'noindex, nofollow');
     return res;
   },
 };
+
+// Password dello studio privato (nome utente qualsiasi)
+function autorizzato(request, password) {
+  const h = request.headers.get('Authorization') || '';
+  if (!h.startsWith('Basic ')) return false;
+  try {
+    const [, ...rest] = atob(h.slice(6)).split(':');
+    return rest.join(':') === password;
+  } catch {
+    return false;
+  }
+}
 
 // ---------- Lista d'attesa (database D1 "DB") ----------
 

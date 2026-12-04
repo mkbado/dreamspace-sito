@@ -2,6 +2,10 @@
   "order": 1,
   "draft": false,
   "slug": "la-scomparsa-di-babbo-natale",
+  "pubblico": {
+    "stato": "in-lavorazione",
+    "apre": "2026-12-21"
+  },
   "title": "La scomparsa di Babbo Natale",
   "titleEn": "Santa Claus Is Missing",
   "tag": {

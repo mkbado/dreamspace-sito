@@ -2,6 +2,9 @@
   "order": 1,
   "draft": false,
   "slug": "meriggio",
+  "pubblico": {
+    "stato": "in-lavorazione"
+  },
   "title": "Meriggio",
   "playtest": {
     "testers": [

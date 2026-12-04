@@ -15,5 +15,12 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "run_worker_first": true
+  },
+  // Sito pubblico: stesso codice e stesso database delle iscrizioni, pagine costruite con «npm run build:pubblica».
+  // Su Cloudflare è il Worker «dreamspace-sito-pubblico» (comando di deploy: npx wrangler deploy --env pubblico).
+  "env": {
+    "pubblico": {
+      "d1_databases": [{ "binding": "DB", "database_name": "dreamspace-sito-db" }]
+    }
   }
 }

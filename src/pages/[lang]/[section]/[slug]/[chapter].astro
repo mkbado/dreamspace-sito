@@ -6,9 +6,10 @@ import Base from '../../../../layouts/Base.astro';
 import { t, langs, otherLang, sections, type Lang } from '../../../../i18n/ui';
 import { novels, chapterOnline, chapterOut, readingMinutes, type Novel, type NovelChapter } from '../../../../data/catalog';
 import { novelsPath, novelPath, chapterPath } from '../../../../data/paths';
+import { aperto } from '../../../../data/edition';
 
 export function getStaticPaths() {
-  return langs.flatMap((lang) => novels.flatMap((n) => n.chapters
+  return langs.flatMap((lang) => novels.filter((n) => aperto(n)).flatMap((n) => n.chapters
     .filter((c) => chapterOnline(c, lang))
     .map((c) => ({ params: { lang, section: sections[lang].novels, slug: n.slug, chapter: c.slug }, props: { n, c } }))));
 }

@@ -19,10 +19,17 @@ def L(name, label, kind='string', lst=False):
     if lst: a['list'] = True; b['list'] = True
     return O(name, label, [a, b])
 
+PUB = O('pubblico', 'Sito pubblico: quando si vede questa pagina', [
+    {'name': 'stato', 'label': 'Stato sul sito pubblico (vuoto = in lavorazione)', 'type': 'select', 'options': {'values': ['aperto', 'in-lavorazione', 'nascosto']}},
+    {'name': 'apre', 'label': 'Si apre da sola il giorno (vuoto = solo a mano)', 'type': 'date'},
+    {'name': 'nascondi', 'label': 'Parti da non mostrare ancora sul pubblico (nomi tecnici, es. howToPlay, enemiesShow, itemsShow.relics)', 'type': 'string', 'list': True},
+    {'name': 'carte', 'label': 'Solo queste carte ITEM sul pubblico (nome esatto della carta)', 'type': 'string', 'list': True},
+])
+
 common_top = [
     N('order', 'Ordine (1 = primo)'),
     B('draft', 'Nascosto (bozza)'),
-    S('slug', "Indirizzo (slug) — non cambiarlo dopo la pubblicazione", required=True),
+    S('slug', "Indirizzo (slug) — non cambiarlo dopo la pubblicazione", required=True), PUB,
     S('title', 'Titolo', required=True),
     O('playtest', 'Dream-tester: com’è andata al tavolo di prova', [{'name': 'testers', 'label': 'Nomi dei Dream-tester', 'type': 'string', 'list': True}, L('more', 'Dopo i nomi (es. «e molti altri»)'), L('text', 'Racconto breve', 'text'), O('moments', 'Momenti memorabili', [{'name': 'it', 'label': 'Italiano', 'type': 'text'}, {'name': 'en', 'label': 'English', 'type': 'text'}], lst=True, summary='{fields.it}')]),
     O('quotes', 'Citazioni di giocatori e playtester', [L('text', 'Citazione', 'text'), S('who', 'Chi l’ha detta (nome o personaggio)'), L('role', 'Ruolo (es. playtester, giocatrice al tavolo)')], lst=True, summary='{fields.who}'),
@@ -108,14 +115,14 @@ rpg = common_top + [
 
 novel = [
     N('order', 'Ordine (1 = primo)'), B('draft', 'Nascosto (bozza)'),
-    S('slug', "Indirizzo (slug) — non cambiarlo dopo la pubblicazione", required=True),
+    S('slug', "Indirizzo (slug) — non cambiarlo dopo la pubblicazione", required=True), PUB,
     L('title', 'Titolo del romanzo'), L('series', 'Occhiello (gioco e capitolo)'),
     S('game', 'Gioco collegato (slug, es. il-circolo-del-venerdi)'),
     {'name': 'skin', 'label': 'Stile grafico', 'type': 'select', 'options': {'values': ['noir', 'fiaba', 'stars']}},
     IMG('cover', 'Copertina'), IMG('image', 'Immagine grande'), L('text', 'Presentazione', 'text'),
     B('ongoing', 'Numero di capitoli non ancora deciso (non mostra il totale)'),
     O('chapters', 'Capitoli', [
-        S('slug', 'Indirizzo del capitolo (slug)'), L('label', 'Etichetta (es. Capitolo 1)'), L('title', 'Titolo'),
+        S('slug', 'Indirizzo del capitolo (slug)'), {'name': 'apre', 'label': 'Esce sul sito pubblico il giorno (vuoto = subito)', 'type': 'date'}, L('label', 'Etichetta (es. Capitolo 1)'), L('title', 'Titolo'),
         L('narrator', 'Protagonista (es. Ruggero Alberti, capitano di fanteria)'), IMG('portrait', 'Ritratto del protagonista (facoltativo)'),
         IMG('image', 'Illustrazione d’apertura (facoltativa)'), L('intro', 'Presentazione breve', 'text'), L('pdf', 'PDF da scaricare', 'file'),
         O('text', 'Testo del capitolo (vuoto = in arrivo)', [{'name': 'it', 'label': 'Italiano (Markdown: * * * = cambio scena; ![didascalia](immagine "largo|destra|sinistra"))', 'type': 'text'}, {'name': 'en', 'label': 'English (Markdown)', 'type': 'text'}]),

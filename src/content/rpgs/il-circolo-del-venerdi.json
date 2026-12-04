@@ -2,6 +2,9 @@
   "order": 1,
   "draft": false,
   "slug": "il-circolo-del-venerdi",
+  "pubblico": {
+    "stato": "in-lavorazione"
+  },
   "title": "Il Circolo del Venerdì",
   "chapterTitle": "La Notte del Coro",
   "chapterSeries": {
