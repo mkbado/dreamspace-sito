@@ -4,10 +4,12 @@ import { t, type Lang } from '../i18n/ui';
 import { games, rpgs, settings, oneshots, itemTitle } from '../data/catalog';
 interface Props { lang: Lang; preselect?: string }
 const { lang, preselect = '' } = Astro.props;
-const items = [...games, ...rpgs, ...settings, ...oneshots];
+// le one-shot hanno una lista sola: «One-shot GDR» (ne usciranno altre, non solo quella di Natale)
+const items = [...games, ...rpgs, ...settings];
 ---
 <label class="check check--all"><input type="checkbox" name="giochi" value="tutto" data-all /> <b>{t(lang, 'list.all')}</b></label>
 {items.map((g) => <label class="check"><input type="checkbox" name="giochi" value={g.slug} checked={g.slug === preselect} data-one /> {itemTitle(lang, g)}</label>)}
+{oneshots.length > 0 && <label class="check"><input type="checkbox" name="giochi" value="one-shot" checked={preselect === 'one-shot'} data-one /> {lang === 'it' ? 'One-shot GDR (avventure da una serata)' : 'RPG one-shots (one-evening adventures)'}</label>}
 <label class="check"><input type="checkbox" name="giochi" value="novita" data-one /> {t(lang, 'list.news')}</label>
 <script>
   document.querySelectorAll<HTMLInputElement>('input[data-all]').forEach((all) => {

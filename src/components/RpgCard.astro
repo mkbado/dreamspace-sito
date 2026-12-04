@@ -13,7 +13,7 @@ const alt = item.kind === 'rpg' ? item.cardAlt[lang] : item.imageAlt[lang];
 const title = tl(lang, item.title, 'titleEn' in item ? item.titleEn : undefined);
 // edizione pubblica: non ancora aperto → copertina sfocata e iscrizione
 const wip = !aperto(item);
-const fid = `nf-${item.slug}`;
+const fid = `nf-${item.kind === 'oneshot' ? 'one-shot' : item.slug}`;
 ---
 <article class={wip ? 'card card--wip' : 'card'}>
   {wip
@@ -29,6 +29,6 @@ const fid = `nf-${item.slug}`;
         ? <button type="button" class="btn btn--teal card__notify-btn" aria-controls={fid} aria-expanded="false" data-notify={fid}>{lang === 'it' ? 'Avvisami quando esce' : 'Notify me when it’s out'}</button>
         : <a class="btn btn--orange" href={path}>{item.cardButton?.[lang] || t(lang, 'card.discover')}</a>}
     </div>
-    {wip && <CardNotify lang={lang} slug={item.slug} title={title} wip />}
+    {wip && <CardNotify lang={lang} slug={item.kind === 'oneshot' ? 'one-shot' : item.slug} title={item.kind === 'oneshot' ? (lang === 'it' ? 'la prossima one-shot' : 'the next one-shot') : title} wip />}
   </div>
 </article>

@@ -8,6 +8,11 @@ const { lang, g } = Astro.props;
 const it = g.itemsShow;
 const en = g.enemiesShow;
 const nm = (n: string | { it: string; en: string }) => (typeof n === 'string' ? n : n[lang] || n.it);
+// poche carte (una per tipo, come sul sito pubblico): niente schede, un mazzo da girare con il tipo sopra
+const fan = !!it && it.categories.every((c) => (c.cards?.length ?? 0) <= 1);
+const fanCards = fan ? it!.categories.filter((c) => c.cards?.length).map((c) => ({ ...c.cards[0], key: c.key, icon: c.icon, type: c.name[lang], text: c.text[lang] })) : [];
+const startAt = Math.max(0, fanCards.findIndex((c) => c.key === 'ally'));
+const posOf = (i: number) => { const n = fanCards.length; let p = (i - startAt + n) % n; if (p > n / 2) p -= n; return p; };
 ---
 {it && (
   <section class="deck" id="item">
@@ -18,6 +23,23 @@ const nm = (n: string | { it: string; en: string }) => (typeof n === 'string' ? 
         <p class="deck__intro">{it.intro[lang]}</p>
       </div>
 
+      {fan ? (
+        <div class="dfan" data-fan data-start={startAt}>
+          <p class="dfan__type" aria-live="polite"><img src={fanCards[startAt].icon} alt="" width="40" height="40" /><b>{fanCards[startAt].type}</b><span>{fanCards[startAt].text}</span></p>
+          <div class="dfan__cards">
+            {fanCards.map((k, i) => (
+              <button type="button" class="dfan__card" id={`tab-${k.key}`} data-i={i} data-pos={posOf(i)} tabindex={posOf(i) === 0 ? 0 : -1} data-type={k.type} data-text={k.text} data-icon={k.icon} aria-label={k.alt[lang]}>
+                <img src={k.image} width="420" height="586" alt={k.alt[lang]} loading="lazy" />
+              </button>
+            ))}
+          </div>
+          <div class="dfan__nav">
+            <button type="button" class="deck__arrow" data-dir="-1" aria-label={lang === 'it' ? 'Carta precedente' : 'Previous card'}>◀</button>
+            <span class="dfan__dots">{fanCards.map((_, i) => <i data-i={i} class={i === startAt ? 'on' : undefined}></i>)}</span>
+            <button type="button" class="deck__arrow" data-dir="1" aria-label={lang === 'it' ? 'Carta successiva' : 'Next card'}>▶</button>
+          </div>
+        </div>
+      ) : (<>
       <div class="deck__tabs" role="tablist" aria-label={it.browse?.[lang]}>
         {it.categories.map((c, i) => (
           <button type="button" role="tab" class="deck__tab" id={`tab-${c.key}`} aria-controls={`panel-${c.key}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
@@ -40,6 +62,8 @@ const nm = (n: string | { it: string; en: string }) => (typeof n === 'string' ? 
           )}
         </div>
       ))}
+
+      </>)}
 
       {it.relics && (
         <div class="relics">
@@ -93,6 +117,30 @@ const nm = (n: string | { it: string; en: string }) => (typeof n === 'string' ? 
 (() => {
   const root = document.getElementById('item');
   if (!root) return;
+  // mazzo a ventaglio: la carta davanti cambia con le frecce, con un clic o con #tab-<tipo>
+  const fanEl = root.querySelector('[data-fan]');
+  if (fanEl) {
+    const cards = [...fanEl.querySelectorAll('.dfan__card')], dots = [...fanEl.querySelectorAll('.dfan__dots i')];
+    const lab = fanEl.querySelector('.dfan__type'), n = cards.length;
+    let a = +fanEl.dataset.start || 0;
+    const show = () => {
+      cards.forEach((c, i) => {
+        let p = (i - a + n) % n; if (p > n / 2) p -= n;
+        c.dataset.pos = String(p); c.tabIndex = p === 0 ? 0 : -1;
+      });
+      dots.forEach((d, i) => d.classList.toggle('on', i === a));
+      const c = cards[a];
+      lab.querySelector('img').src = c.dataset.icon; lab.querySelector('b').textContent = c.dataset.type; lab.querySelector('span').textContent = c.dataset.text;
+    };
+    const go = (i) => { a = (i + n) % n; show(); };
+    cards.forEach((c, i) => c.addEventListener('click', () => go(i === a ? a + 1 : i)));
+    fanEl.querySelectorAll('[data-dir]').forEach((b) => b.addEventListener('click', () => go(a + +b.dataset.dir)));
+    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+    fanEl.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') go(a + 1); if (e.key === 'ArrowLeft') go(a - 1); });
+    const fromHash = () => { const i = cards.findIndex((c) => '#' + c.id === location.hash); if (i > -1) go(i); };
+    window.addEventListener('hashchange', fromHash);
+    fromHash(); show();
+  }
   const tabs = [...root.querySelectorAll('.deck__tab')];
   const select = (t, focus) => {
     tabs.forEach((x) => {
@@ -135,7 +183,30 @@ const nm = (n: string | { it: string; en: string }) => (typeof n === 'string' ? 
 </script>
 
 <style>
-  .deck { border-top: 4px solid var(--black); background: var(--cream); color: var(--night); }
+  .deck { border-top: 4px solid var(--black); background: transparent; color: var(--cream); }
+  .deck .deck__kicker { color: var(--teal); }
+  /* mazzo a ventaglio */
+  .dfan { display: grid; justify-items: center; gap: 18px; }
+  .dfan__type { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 12px; text-align: center; min-height: 48px; }
+  .dfan__type b { font-family: var(--font-pixel); font-weight: 400; font-size: 28px; color: var(--gold); }
+  .dfan__type span { flex-basis: 100%; font-size: 16px; color: var(--soft); }
+  .dfan__cards { position: relative; width: min(100%, 760px); height: clamp(330px, 46vw, 440px); }
+  .dfan__card { --w: clamp(200px, 26vw, 290px); position: absolute; left: 50%; top: 0; width: var(--w); margin-left: calc(var(--w) / -2); padding: 0; border: 0; background: none; cursor: pointer;
+    transition: transform .45s cubic-bezier(.2,.8,.2,1), filter .45s, opacity .45s; transform-origin: 50% 90%; }
+  .dfan__card img { display: block; width: 100%; height: auto; border-radius: 10px; image-rendering: auto; box-shadow: 0 0 0 3px var(--black), 6px 8px 0 3px var(--black); }
+  .dfan__card[data-pos='0'] { z-index: 5; transform: translateY(0) scale(1); }
+  .dfan__card[data-pos='1'] { z-index: 4; transform: translateX(46%) translateY(16px) rotate(8deg) scale(.86); filter: brightness(.7); }
+  .dfan__card[data-pos='-1'] { z-index: 4; transform: translateX(-46%) translateY(16px) rotate(-8deg) scale(.86); filter: brightness(.7); }
+  .dfan__card[data-pos='2'] { z-index: 3; transform: translateX(82%) translateY(40px) rotate(15deg) scale(.72); filter: brightness(.5); }
+  .dfan__card[data-pos='-2'] { z-index: 3; transform: translateX(-82%) translateY(40px) rotate(-15deg) scale(.72); filter: brightness(.5); }
+  .dfan__card[data-pos='0']:hover { transform: translateY(-6px) scale(1.01); }
+  .dfan__card:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; border-radius: 12px; }
+  .dfan__nav { display: flex; align-items: center; gap: 16px; }
+  .dfan__dots { display: flex; gap: 8px; }
+  .dfan__dots i { width: 12px; height: 12px; background: var(--line); border: 2px solid var(--black); cursor: pointer; }
+  .dfan__dots i.on { background: var(--teal); }
+  @media (max-width: 640px) { .dfan__card[data-pos='2'], .dfan__card[data-pos='-2'] { opacity: 0; } .dfan .deck__arrow { display: inline-block; } }
+  @media (prefers-reduced-motion: reduce) { .dfan__card { transition: none; } }
   .deck--dark { background: var(--night-2); color: var(--cream); }
   .deck img { image-rendering: pixelated; }
   .deck__kicker { margin: 0; color: var(--accent-ink); }
