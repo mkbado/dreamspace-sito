@@ -43,8 +43,14 @@ for (const para of paras) { excerpt.push(para); if (excerpt.join(' ').length > 6
 // Le tre porte della home: cosa si trova nel portale, con le copertine di ogni sezione
 const plural = (n: number, one: [string, string], many: [string, string]) => `${n} ${n === 1 ? L(...one) : L(...many)}`;
 const rpgItems = [...rpgs, ...settings, ...oneshots];
+// il titolo in evidenza va davanti nel ventaglio (l'ultima delle tre copertine è quella in primo piano)
+const inFront = <T extends { slug: string }>(list: T[], slug: string) => {
+  const lead = list.find((x) => x.slug === slug);
+  const rest = list.filter((x) => x !== lead).slice(0, lead ? 2 : 3);
+  return lead ? [...rest, lead] : rest;
+};
 const doors = [
-  { key: 'games', href: `/${lang}/${sections[lang].games}/`, title: t(lang, 'nav.games'), thumbs: games.map((g) => localImg(g.image, lang)),
+  { key: 'games', href: `/${lang}/${sections[lang].games}/`, title: t(lang, 'nav.games'), thumbs: inFront(games, 'marsylvania').map((g) => localImg(g.image, lang)),
     count: plural(games.length, ['gioco', 'game'], ['giochi', 'games']),
     desc: L('Party game e giochi di carte: regole, carte e personaggi, in attesa del lancio.', 'Party and card games: rules, cards and characters, ahead of launch.'),
     cta: L('Scopri i giochi', 'Discover the games') },
@@ -52,7 +58,7 @@ const doors = [
     count: plural(rpgItems.length, ['titolo', 'title'], ['titoli', 'titles']),
     desc: L('Campagne, mondi e avventure da scaricare gratis, pronte per il vostro tavolo.', 'Campaigns, worlds and adventures to download for free, ready for your table.'),
     cta: L('Scarica e gioca', 'Download & play') },
-  { key: 'novels', href: novelsPath(lang), title: t(lang, 'nav.novels'), thumbs: novels.map((n) => n.cover),
+  { key: 'novels', href: novelsPath(lang), title: t(lang, 'nav.novels'), thumbs: inFront(novels, 'la-notte-del-coro').map((n) => n.cover),
     count: plural(novels.length, ['romanzo', 'novel'], ['romanzi', 'novels']),
     desc: L('Le storie dietro le avventure, un capitolo alla settimana, da leggere online.', 'The stories behind the adventures, a chapter a week, to read online.'),
     cta: L('Leggi online', 'Read online') },
