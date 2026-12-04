@@ -78,11 +78,11 @@
   "age": "14+",
   "short": {
     "it": "Entra nella compagnia di cacciatori di taglie, esplora Marsylvania e batti il Lord Vampiro prima dei tuoi colleghi. In palio: il titolo di Impiegato del Mese.",
-    "en": "Join the bounty hunters’ company, explore Marsylvania and beat the Vampire Lord before your colleagues do. The prize: Employee of the Month."
+    "en": "Join the bounty hunters’ company, explore Marsylvania and beat the Vampire Lord before your colleagues. The prize: Employee of the Month."
   },
   "pitch": {
-    "it": "Un gioco da tavolo competitivo in cui fantascienza e gotico hanno avuto un figlio inaspettato. Siete cacciatori di taglie della Dreamspace Ltd: esplorate Marsylvania, potenziatevi e battete il Lord Vampiro prima dei colleghi.",
-    "en": "A competitive board game where sci-fi and gothic had an unexpected baby. You are Dreamspace Ltd bounty hunters: explore Marsylvania, power up and beat the Vampire Lord before your colleagues."
+    "it": "Un gioco da tavolo competitivo in cui fantascienza e gotico hanno avuto un figlio inaspettato. Siete cacciatori di taglie della Dreamspace Ltd: esplorate Marsylvania, potenziatevi e battete il Lord Vampiro prima dei colleghi. In palio: il titolo di Impiegato del Mese!",
+    "en": "A competitive board game where sci-fi and gothic had an unexpected baby. You are Dreamspace Ltd bounty hunters: explore Marsylvania, power up and beat the Vampire Lord before your colleagues. The prize: Employee of the Month!"
   },
   "waiting": "[N]",
   "waitingWho": {
