@@ -38,7 +38,10 @@ const reads = novels
   .map((n) => ({ n, c: n.chapters.find((c) => chapterOnline(c, lang)), online: n.chapters.filter((c) => chapterOnline(c, lang)).length }))
   .filter((r) => r.c);
 const read = reads[0];
-const paras = read ? read.c!.text[lang].split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean) : [];
+// solo il testo: niente titoletti (###), illustrazioni, separatori o asterischi del markdown
+const paras = read ? read.c!.text[lang].split(/\n\s*\n/).map((s) => s.trim())
+  .filter((s) => s && !/^(#{1,6}\s|!\[|---+$|\*\*\*$)/.test(s))
+  .map((s) => s.replace(/\*\*?([^*]+)\*\*?/g, '$1').replace(/_([^_]+)_/g, '$1')) : [];
 const excerpt: string[] = [];
 for (const para of paras) { excerpt.push(para); if (excerpt.join(' ').length > 650) break; }
 // Le tre porte della home: cosa si trova nel portale, con le copertine di ogni sezione
@@ -138,7 +141,7 @@ const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)
           </div>
           <div class="tonight__foot">
             <a class="btn btn--teal btn--big" href={chapterPath(lang, read.n, read.c!)}>{L(`Continua a leggere · ${readingMinutes(read.c!.text[lang])} min`, `Keep reading · ${readingMinutes(read.c!.text[lang])} min`)}</a>
-            <span>{L(`${read.online} capitoli già online, gratis`, `${read.online} chapters already online, free`)}</span>
+            <span>{read.online === 1 ? L('1 capitolo già online, gratis', '1 chapter already online, free') : L(`${read.online} capitoli già online, gratis`, `${read.online} chapters already online, free`)}</span>
           </div>
           <p class="tonight__soon">{L('Ti è piaciuto?', 'Enjoyed it?')} <a href={site.kofi || '#sostienici'} target={site.kofi ? '_blank' : undefined} rel={site.kofi ? 'noopener' : undefined}>{L('Offri un caffè alla Dreamspace', 'Buy Dreamspace a coffee')} ☕</a></p>
           {soon.length > 0 && (

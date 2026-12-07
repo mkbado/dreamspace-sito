@@ -2119,6 +2119,8 @@ body:not(.skin-fiaba) .nv--fiaba .nv__title { font-family: 'Cinzel', Georgia, se
 /* home: niente stacco tra il portale e il riquadro di Marsylvania */
 .portal-hero { border-bottom: 0; }
 .portal-hero + .flag, .portal-hero ~ .flag { border-top: 0; background: #14133a; }
+.flag + .tonight, .flag ~ .tonight { border-top: 0; }
+.flag { border-bottom: 0; }
 @media (min-width: 761px) {
   .flag__art img {
     -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%), linear-gradient(180deg, transparent 0, transparent 38%, rgba(0, 0, 0, .5) 48%, #000 64%);
