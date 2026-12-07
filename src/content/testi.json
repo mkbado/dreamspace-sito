@@ -127,6 +127,102 @@
       "en": "How it went"
     },
     {
+      "chiave": "Scegli il tuo Dreamspacer",
+      "zona": "DreamspacerSelect",
+      "it": "Scegli il tuo Dreamspacer",
+      "en": "Choose your Dreamspacer"
+    },
+    {
+      "chiave": "Dreamspacer precedente",
+      "zona": "DreamspacerSelect",
+      "it": "Dreamspacer precedente",
+      "en": "Previous Dreamspacer"
+    },
+    {
+      "chiave": "Pianeta",
+      "zona": "DreamspacerSelect",
+      "it": "Pianeta",
+      "en": "Planet"
+    },
+    {
+      "chiave": "Pronto!",
+      "zona": "DreamspacerSelect",
+      "it": "Pronto!",
+      "en": "Ready!"
+    },
+    {
+      "chiave": "Livello",
+      "zona": "DreamspacerSelect",
+      "it": "Livello",
+      "en": "Level"
+    },
+    {
+      "chiave": "Equipaggiamento iniziale",
+      "zona": "DreamspacerSelect",
+      "it": "Equipaggiamento iniziale",
+      "en": "Starting equip"
+    },
+    {
+      "chiave": "Abilità",
+      "zona": "DreamspacerSelect",
+      "it": "Abilità",
+      "en": "Abilities"
+    },
+    {
+      "chiave": "Passiva",
+      "zona": "DreamspacerSelect",
+      "it": "Passiva",
+      "en": "Passive"
+    },
+    {
+      "chiave": "Dreamspacer successivo",
+      "zona": "DreamspacerSelect",
+      "it": "Dreamspacer successivo",
+      "en": "Next Dreamspacer"
+    },
+    {
+      "chiave": "scansione",
+      "zona": "EnemyLab",
+      "it": "scansione",
+      "en": "scanning"
+    },
+    {
+      "chiave": "Tipo rilevato",
+      "zona": "EnemyLab",
+      "it": "Tipo rilevato",
+      "en": "Type detected"
+    },
+    {
+      "chiave": "Incontro casuale",
+      "zona": "EnemyLab",
+      "it": "Incontro casuale",
+      "en": "Random encounter"
+    },
+    {
+      "chiave": "Cosa vi aspetta dietro la prossima casella coperta? Tirate i dadi e scopritelo.",
+      "zona": "EnemyLab",
+      "it": "Cosa vi aspetta dietro la prossima casella coperta? Tirate i dadi e scopritelo.",
+      "en": "What is waiting behind the next face-down tile? Roll the dice and find out."
+    },
+    {
+      "chiave": "🎲 Un altro incontro",
+      "zona": "EnemyLab",
+      "it": "🎲 Un altro incontro",
+      "en": "🎲 Another encounter"
+    },
+    {
+      "chiave": "Genera un incontro",
+      "zona": "EnemyLab",
+      "it": "Genera un incontro",
+      "en": "Generate an encounter"
+    },
+    {
+      "chiave": "girale per leggerle",
+      "zona": "EnemyLab",
+      "it": "girale per leggerle",
+      "en": "flip them to read"
+    },
+    {
       "chiave": "Apri la bustina",
       "zona": "FeaturePack",
       "it": "Apri la bustina",
@@ -199,24 +295,6 @@
       "en": "Open the sheets: stats, equipment and abilities"
     },
     {
-      "chiave": "Pianeta",
-      "zona": "Gioco da tavolo: schede dei Dreamspacer",
-      "it": "Pianeta",
-      "en": "Planet"
-    },
-    {
-      "chiave": "Livello",
-      "zona": "Gioco da tavolo: schede dei Dreamspacer",
-      "it": "Livello",
-      "en": "Level"
-    },
-    {
-      "chiave": "Equipaggiamento iniziale",
-      "zona": "Gioco da tavolo: schede dei Dreamspacer",
-      "it": "Equipaggiamento iniziale",
-      "en": "Starting equip"
-    },
-    {
       "chiave": "Briefcase · slot oggetti",
       "zona": "Gioco da tavolo: schede dei Dreamspacer",
       "it": "Briefcase · slot oggetti",
@@ -245,12 +323,6 @@
       "zona": "Gioco da tavolo: schede dei Dreamspacer",
       "it": "Gli oggetti «Altro» possono andare in qualsiasi slot.",
       "en": "«Other» items can go in any slot."
-    },
-    {
-      "chiave": "Abilità",
-      "zona": "Gioco da tavolo: schede dei Dreamspacer",
-      "it": "Abilità",
-      "en": "Abilities"
     },
     {
       "chiave": "Party game e giochi di carte: regole, carte e personaggi, in attesa del lancio.",
@@ -1049,6 +1121,24 @@
       "zona": "Pagina di un gioco da tavolo",
       "it": "Boss di Nuwa",
       "en": "Nuwa Boss"
+    },
+    {
+      "chiave": "Vista",
+      "zona": "Pagina di un gioco da tavolo",
+      "it": "Vista",
+      "en": "View"
+    },
+    {
+      "chiave": "Uno alla volta",
+      "zona": "Pagina di un gioco da tavolo",
+      "it": "Uno alla volta",
+      "en": "One at a time"
+    },
+    {
+      "chiave": "Tutti affiancati",
+      "zona": "Pagina di un gioco da tavolo",
+      "it": "Tutti affiancati",
+      "en": "All side by side"
     },
     {
       "chiave": "[Una riga su chi è e da dove viene]",

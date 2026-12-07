@@ -362,7 +362,11 @@
               }
             ]
           }
-        ]
+        ],
+        "motto": {
+          "it": "Prendete appunti!",
+          "en": "Take notes!"
+        }
       },
       {
         "name": "Lord Caramel",
@@ -490,7 +494,11 @@
               }
             ]
           }
-        ]
+        ],
+        "motto": {
+          "it": "Dolce vittoria!",
+          "en": "Sweet victory!"
+        }
       },
       {
         "name": "Chat Blob",
@@ -618,7 +626,11 @@
               }
             ]
           }
-        ]
+        ],
+        "motto": {
+          "it": "Ho fame di dati!",
+          "en": "Hungry for data!"
+        }
       },
       {
         "name": "Queen Illuminati",
@@ -746,7 +758,11 @@
               }
             ]
           }
-        ]
+        ],
+        "motto": {
+          "it": "In ginocchio!",
+          "en": "Kneel!"
+        }
       },
       {
         "name": "Venusian Ronin",
@@ -874,7 +890,11 @@
               }
             ]
           }
-        ]
+        ],
+        "motto": {
+          "it": "La lama è pronta.",
+          "en": "My blade is ready."
+        }
       },
       {
         "name": "Alligactor",
@@ -1002,7 +1022,12 @@
               }
             ]
           }
-        ]
+        ],
+        "motto": {
+          "it": "Chi vuole giocare?",
+          "en": "Fancy a game?"
+        },
+        "spriteWide": true
       }
     ]
   },

@@ -855,6 +855,7 @@ html.ds-intro-on body { overflow: hidden; }
 .ds-sheet:target { box-shadow: 0 0 0 4px var(--c), 5px 5px 0 4px var(--black); }
 .ds-sheet__scene { position: relative; aspect-ratio: 3 / 2; background: var(--night) center / cover no-repeat; image-rendering: pixelated; overflow: hidden; border-bottom: 3px solid var(--black); }
 .ds-sheet__sprite { position: absolute; left: 6%; bottom: 5%; height: 82%; width: auto; max-width: 62%; object-fit: contain; object-position: left bottom; filter: drop-shadow(4px 4px 0 rgba(10, 13, 36, .55)); }
+.ds-sheet__sprite.is-wide { left: 0; width: 104%; max-width: none; height: auto; max-height: 86%; }
 .ds-sheet__planet { position: absolute; right: 8px; top: 8px; padding: 3px 8px; background: var(--black); color: var(--cream); font-family: var(--font-label); font-size: 11px; text-transform: uppercase; }
 .ds-sheet__name { padding: 8px 14px; background: var(--c); color: var(--ink); border-bottom: 3px solid var(--black); }
 .ds-sheet__name h3 { margin: 0; font-family: var(--font-pixel); font-size: 26px; line-height: 1.1; }

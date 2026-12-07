@@ -21,7 +21,7 @@ const L = makeL(lang);
     return (
       <article class="ds-sheet" id={id} data-lv="1" style={`--c: ${c.color}; --ink: ${c.ink};`}>
         <div class="ds-sheet__scene" style={c.scene ? `background-image: url(${c.scene});` : ''}>
-          <img class="ds-sheet__sprite" src={c.image} alt={c.alt[lang]} loading="lazy" />
+          <img class={`ds-sheet__sprite${c.spriteWide ? ' is-wide' : ''}`} src={c.image} alt={c.alt[lang]} loading="lazy" />
           {c.planet && <span class="ds-sheet__planet">{L('Pianeta', 'Planet')} · {c.planet[lang]}</span>}
         </div>
         <header class="ds-sheet__name">

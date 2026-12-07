@@ -884,6 +884,19 @@ content:
         type: image
         options:
           media: images
+      - name: motto
+        label: Frase quando viene scelto (es. Prendete appunti!)
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: string
+        - name: en
+          label: English
+          type: string
+      - name: spriteWide
+        label: Sprite in posa larga (lo ingrandisce come gli altri)
+        type: boolean
       - name: briefcase
         label: "Briefcase: slot oggetti (weapon, armor, spell, ally, other)"
         type: select
