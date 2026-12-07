@@ -831,6 +831,26 @@ html.ds-intro-on body { overflow: hidden; }
 
 /* ===== Marsylvania: schede tecniche ===== */
 .ds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; align-items: start; }
+/* le righe delle schede affiancate sono allineate: ogni parte occupa la stessa riga in tutte (subgrid) */
+.ds-grid { row-gap: 0; }
+.ds-grid .ds-sheet { display: grid; grid-row: span 8; grid-template-rows: subgrid; row-gap: 0; align-self: stretch; margin-bottom: 24px; }
+.ds-grid .ds-sheet__body { display: contents; }
+.ds-grid .ds-sheet__body > * { margin: 14px 14px 0; }
+.ds-grid .ds-sheet__body > :last-child { margin-bottom: 14px; }
+.ds-grid .ds-sheet__bio { align-self: start; }
+.ds-grid .ds-lv { justify-self: start; align-self: start; }
+.ds-grid .ds-empty { margin: 0 !important; border: 0; min-height: 0; }
+.ds-grid .ds-abil { align-self: start; }
+/* chiuse: solo scena, nome e presentazione */
+.ds-grid.is-closed .ds-sheet__body > :not(.ds-sheet__bio) { display: none; }
+.ds-grid.is-closed .ds-sheet__bio { margin-bottom: 14px; }
+.ds-toggle { display: flex; justify-content: flex-end; margin-bottom: -6px; }
+.ds-toggle__btn { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; font-family: var(--font-label); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--black); background: var(--accent); border: 3px solid var(--black); box-shadow: 4px 4px 0 var(--black); cursor: pointer; transition: transform .12s, box-shadow .12s; }
+.ds-toggle__btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--black); }
+.ds-toggle__btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--black); }
+.ds-toggle__ico { display: inline-block; transition: transform .2s; }
+.ds-toggle__btn[aria-expanded="true"] { background: var(--night); color: var(--cream); }
+.ds-toggle__btn[aria-expanded="true"] .ds-toggle__ico { transform: rotate(90deg); }
 .ds-sheet { border: 3px solid var(--black); background: var(--night-2); box-shadow: 5px 5px 0 var(--black); scroll-margin-top: 90px; }
 .ds-sheet:target { box-shadow: 0 0 0 4px var(--c), 5px 5px 0 4px var(--black); }
 .ds-sheet__scene { position: relative; aspect-ratio: 3 / 2; background: var(--night) center / cover no-repeat; image-rendering: pixelated; overflow: hidden; border-bottom: 3px solid var(--black); }
