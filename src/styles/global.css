@@ -2256,5 +2256,8 @@ body:not(.skin-fiaba) .nv--fiaba .nv__title { font-family: 'Cinzel', Georgia, se
 .rd--stars .rd__title { font-family: var(--font-pixel); color: var(--night); }
 .rd--stars .rd__kicker a { color: #1c9c91; }
 .rd--stars .rd__kicker { color: #1c9c91; }
+/* stacco di scena: una striscia di pixel che si sfalda, con la fiammella dalla base blu */
+.rd--stars .rd-break { height: 44px; max-width: 256px; margin-inline: auto !important; background: url(/img/racconti/separatore.png) center / contain no-repeat; image-rendering: pixelated; }
+.rd--stars .rd-break span { display: none; }
 .nv-toc__i--stars img { object-fit: cover; object-position: top; }
 .nv--stars .nv-card__img img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 64%; image-rendering: pixelated; }
