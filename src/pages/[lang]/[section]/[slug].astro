@@ -11,6 +11,7 @@ import DreamspacerSheets from '../../../components/DreamspacerSheets.astro';
 import DreamspacerSelect from '../../../components/DreamspacerSelect.astro';
 import DeckShowcase from '../../../components/DeckShowcase.astro';
 import FeaturePack from '../../../components/FeaturePack.astro';
+import BriefingMission from '../../../components/BriefingMission.astro';
 import { t, langs, otherLang, sections, type Lang } from '../../../i18n/ui';
 import { games, rpgs, settings, type Game, type Rpg, type Setting, oneshots, type OneShot, localImg, itemTitle, novels, type Novel } from '../../../data/catalog';
 import SettingPage from '../../../components/SettingPage.astro';
@@ -97,7 +98,8 @@ const os = item.kind === 'oneshot' ? item : null;
     </section>
   )}
 
-  {g.briefing && (
+  {g.briefing?.layout === 'mappa' && <BriefingMission lang={lang} b={g.briefing} />}
+  {g.briefing && g.briefing.layout !== 'mappa' && (
     <section class={`brief brief--${g.briefing.layout ?? 'tessere'}`} data-brief>
       <div class="container stack pad" style="gap: 28px;">
         <div class="stack brief__text" style="gap: 14px;">

@@ -62,9 +62,11 @@ export interface Game {
     kicker: L<string>;
     title: L<string>;
     paragraphs: L<string[]>;
+    paragraphTitles?: L<string[]>;
     /** come mostrare le due aree: «tessere» (due carte) o «percorso» (striscia giorno/notte) */
-    layout?: 'tessere' | 'percorso';
+    layout?: 'tessere' | 'percorso' | 'mappa';
     areas: { label: L<string>; title: L<string>; text: L<string>; dark: boolean }[];
+    stops?: { label: L<string>; title: L<string>; text: L<string>; icon?: string; dark: boolean }[];
   };
   features?: { title: L<string>; bustina?: boolean; hint?: L<string>; cover?: string; list: { title: L<string>; text: L<string>; icon?: string }[] };
   characters?: { title: L<string>; note: L<string>; abilityLabel?: L<string>; list: Character[] };

@@ -635,6 +635,18 @@ content:
       - name: en
         label: English
         type: string
+    - name: paragraphTitles
+      label: Titoletti dei paragrafi (uno per paragrafo)
+      type: object
+      fields:
+      - name: it
+        label: Italiano
+        type: string
+        list: true
+      - name: en
+        label: English
+        type: string
+        list: true
     - name: paragraphs
       label: Paragrafi
       type: object
@@ -648,12 +660,13 @@ content:
         type: text
         list: true
     - name: layout
-      label: "Aree: tessere o percorso"
+      label: "Aree: tessere, percorso o mappa"
       type: select
       options:
         values:
         - tessere
         - percorso
+        - mappa
     - name: areas
       label: Aree
       type: object
@@ -690,6 +703,49 @@ content:
           type: text
       - name: dark
         label: Scura
+        type: boolean
+      list: true
+    - name: stops
+      label: Tappe della mappa (vista «mappa»)
+      type: object
+      fields:
+      - name: label
+        label: Etichetta
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: string
+        - name: en
+          label: English
+          type: string
+      - name: title
+        label: Titolo
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: string
+        - name: en
+          label: English
+          type: string
+      - name: text
+        label: Testo
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: text
+        - name: en
+          label: English
+          type: text
+      - name: icon
+        label: Icona
+        type: image
+        options:
+          media: images
+      - name: dark
+        label: Lato notte
         type: boolean
       list: true
   - name: features

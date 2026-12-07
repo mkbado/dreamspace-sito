@@ -101,6 +101,18 @@
       "it": "Pianeta 197, Universo G",
       "en": "Planet 197, Universe G"
     },
+    "paragraphTitles": {
+      "it": [
+        "Il pianeta",
+        "La rotta",
+        "L’obiettivo"
+      ],
+      "en": [
+        "The planet",
+        "The route",
+        "The objective"
+      ]
+    },
     "paragraphs": {
       "it": [
         "Benvenuti, stagisti. Marsylvania è come il Marte della Via Lattea, ma qui l'ha colonizzato un'antica civiltà umana, i Nuwa, e una maledizione ha trasformato parte degli abitanti in lupi mannari e vampiri.",
@@ -113,7 +125,7 @@
         "Your final task, however, is even more arduous: finding the vampire fortress and defeating the Vampire Lord. The bounty is 13 million kron. It won't go to you, of course, but the company will appoint you Employee of the Month. How exciting!"
       ]
     },
-    "layout": "tessere",
+    "layout": "mappa",
     "areas": [
       {
         "label": {
@@ -143,6 +155,88 @@
           "it": "Il sole non sorge mai e da qui non si torna indietro. Appena qualcuno entra parte il conto alla rovescia: se ve la prendete comoda, sarà il Lord Vampiro a trovare voi.",
           "en": "The sun never rises and there is no way back. As soon as someone enters, the countdown starts: take your time, and the Vampire Lord will find you first."
         },
+        "dark": true
+      }
+    ],
+    "stops": [
+      {
+        "label": {
+          "it": "Partenza",
+          "en": "Start"
+        },
+        "title": {
+          "it": "Il Dream-Portal",
+          "en": "The Dream-Portal"
+        },
+        "text": {
+          "it": "Il portale della Dreamspace vi lascia ai margini del deserto. È anche il punto in cui i droni riportano chi cade nell’Area 1.",
+          "en": "The Dreamspace portal drops you at the edge of the desert. It is also where the drones bring back anyone who falls in Area 1."
+        },
+        "icon": "/img/home/portale.webp",
+        "dark": false
+      },
+      {
+        "label": {
+          "it": "Area 1 · sempre giorno",
+          "en": "Area 1 · always day"
+        },
+        "title": {
+          "it": "Il Deserto di Nuwa",
+          "en": "The Nuwa Desert"
+        },
+        "text": {
+          "it": "Qui arrivate con il Dream-Portal. Caldo allucinante, ma il posto giusto per trovare oggetti e potenziamenti. Se cadete qui, i droni vi riportano alla partenza.",
+          "en": "You arrive here through the Dream-Portal. Blistering heat, but the right place to find items and upgrades. Fall here and the drones bring you back to the start."
+        },
+        "dark": false,
+        "icon": "/img/marsylvania/enemies/enemy-animal.png"
+      },
+      {
+        "label": {
+          "it": "Il passaggio",
+          "en": "The crossing"
+        },
+        "title": {
+          "it": "Il Boss di Nuwa",
+          "en": "The Nuwa Boss"
+        },
+        "text": {
+          "it": "Fra il giorno e la notte c’è lui. Trovatelo e battetelo: solo così si passa nella Terra Oscura.",
+          "en": "Between day and night stands the Boss. Find and beat him: it is the only way into the Dark Land."
+        },
+        "icon": "/img/marsylvania/enemies/enemy-human.png",
+        "dark": false
+      },
+      {
+        "label": {
+          "it": "Area 2 · sempre notte",
+          "en": "Area 2 · always night"
+        },
+        "title": {
+          "it": "La Terra Oscura",
+          "en": "The Dark Land"
+        },
+        "text": {
+          "it": "Il sole non sorge mai e da qui non si torna indietro. Appena qualcuno entra parte il conto alla rovescia: se ve la prendete comoda, sarà il Lord Vampiro a trovare voi.",
+          "en": "The sun never rises and there is no way back. As soon as someone enters, the countdown starts: take your time, and the Vampire Lord will find you first."
+        },
+        "dark": true,
+        "icon": "/img/marsylvania/enemies/enemy-werewolf.png"
+      },
+      {
+        "label": {
+          "it": "Obiettivo finale",
+          "en": "Final objective"
+        },
+        "title": {
+          "it": "La fortezza del Lord Vampiro",
+          "en": "The Vampire Lord’s fortress"
+        },
+        "text": {
+          "it": "Sconfiggete il Lord Vampiro. Taglia: 13 milioni di Kron. Per voi: il titolo di Impiegato del Mese.",
+          "en": "Defeat the Vampire Lord. Bounty: 13 million kron. Your reward: Employee of the Month."
+        },
+        "icon": "/img/marsylvania/enemies/enemy-vampire.png",
         "dark": true
       }
     ]
@@ -892,8 +986,8 @@
           }
         ],
         "motto": {
-          "it": "La lama è pronta.",
-          "en": "My blade is ready."
+          "it": "Sei pronto a batterti?",
+          "en": "Ready to fight?"
         }
       },
       {

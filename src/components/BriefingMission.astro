@@ -1,0 +1,237 @@
+---
+// Briefing di Marsylvania in versione dinamica:
+// 1) i paragrafi arrivano come una trasmissione, un messaggio alla volta, scritti a macchina;
+// 2) la rotta è una mappa giorno/notte con le tappe, e un Dreamspacer che la percorre.
+import { makeL } from '../data/testi';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang; b: any; walker?: string }
+const { lang, b, walker = '/img/marsylvania/sprite-prof-giraf.webp' } = Astro.props;
+const L = makeL(lang);
+const paras: string[] = b.paragraphs[lang];
+const heads: string[] = b.paragraphTitles?.[lang] ?? [];
+const stops = (b.stops?.length ? b.stops : b.areas) as any[];
+const n = stops.length;
+const x = (i: number) => (n === 1 ? 50 : 8 + (84 * i) / (n - 1));
+const firstNight = stops.findIndex((s) => s.dark);
+const split = firstNight > 0 ? (x(firstNight - 1) + x(firstNight)) / 2 : 100;
+---
+<section class="bm" data-bm>
+  <div class="container stack pad" style="gap: 30px;">
+    <div class="stack" style="gap: 10px;">
+      <p class="label" style="margin: 0; color: var(--teal);">{b.kicker[lang]}</p>
+      <h2 class="pixel" style="font-size: 40px;">{b.title[lang]}</h2>
+    </div>
+
+    <!-- trasmissione -->
+    <div class="bm-tx" data-tx>
+      <header class="bm-tx__bar">
+        <span class="bm-tx__rec" aria-hidden="true"></span>
+        <span>{L('Trasmissione in arrivo', 'Incoming transmission')} · ELIT-043</span>
+        <span class="bm-tx__steps" aria-hidden="true">{paras.map((_, i) => <i data-i={i} class={i === 0 ? 'on' : undefined}></i>)}</span>
+      </header>
+      <div class="bm-tx__body">
+        {paras.map((p, i) => (
+          <div class={`bm-tx__msg${i === 0 ? ' is-on' : ''}`} data-i={i} hidden={i !== 0}>
+            <p class="bm-tx__head"><b>{String(i + 1).padStart(2, '0')}</b>{heads[i] ?? ''}</p>
+            <p class="bm-tx__txt" data-full={p}>{p}</p>
+          </div>
+        ))}
+      </div>
+      <footer class="bm-tx__nav">
+        <button type="button" class="bm-tx__btn bm-tx__btn--ghost" data-go="-1" disabled>◀ {L('Indietro', 'Back')}</button>
+        <span class="bm-tx__count"><span data-n>1</span> / {paras.length}</span>
+        <button type="button" class="bm-tx__btn" data-go="1" data-last={L('Mostra la rotta ▼', 'Show the route ▼')} data-next={L('Avanti ▶', 'Next ▶')}>{paras.length > 1 ? L('Avanti ▶', 'Next ▶') : L('Mostra la rotta ▼', 'Show the route ▼')}</button>
+      </footer>
+    </div>
+
+    <!-- mappa della rotta -->
+    <div class="bm-map" data-map style={`--split: ${split}%;`}>
+      <div class="bm-map__world" aria-hidden="true">
+        <span class="bm-map__day"><i class="bm-map__sun"></i></span>
+        <span class="bm-map__night"><i class="bm-map__moon"></i></span>
+        <span class="bm-map__line"></span>
+        <span class="bm-map__walked"></span>
+        <img class="bm-map__walker" src={walker} alt="" width="64" height="72" />
+      </div>
+      <ol class="bm-map__stops">
+        {stops.map((s, i) => (
+          <li style={`--x: ${x(i)}%;`}>
+            <button type="button" class={`bm-map__stop${s.dark ? ' is-night' : ''}${i === 0 ? ' is-on' : ''}`} data-i={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={s.title[lang]}>
+              {s.icon ? <img src={s.icon} alt="" width="40" height="40" loading="lazy" /> : <span>{i + 1}</span>}
+            </button>
+            <span class="bm-map__name">{s.title[lang]}</span>
+          </li>
+        ))}
+      </ol>
+      <div class="bm-map__info" aria-live="polite">
+        {stops.map((s, i) => (
+          <article class={`bm-map__card${s.dark ? ' is-night' : ''}${i === 0 ? ' is-on' : ''}`} data-i={i} hidden={i !== 0}>
+            <p class="bm-map__label">{s.label[lang]}</p>
+            <h3 class="pixel">{s.title[lang]}</h3>
+            <p>{s.text[lang]}</p>
+          </article>
+        ))}
+        <div class="bm-map__nav">
+          <button type="button" class="bm-tx__btn bm-tx__btn--ghost" data-step="-1">◀</button>
+          <button type="button" class="bm-tx__btn" data-play data-play-txt={L('▶ Percorri la rotta', '▶ Walk the route')} data-stop-txt={L('■ Ferma', '■ Stop')}>{L('▶ Percorri la rotta', '▶ Walk the route')}</button>
+          <button type="button" class="bm-tx__btn bm-tx__btn--ghost" data-step="1">▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bm { position: relative; }
+  /* trasmissione */
+  .bm-tx { max-width: 860px; border: 3px solid var(--black); box-shadow: 6px 6px 0 var(--black); background: #0b1233; }
+  .bm-tx__bar { display: flex; align-items: center; gap: 10px; padding: 8px 14px; background: var(--black); font-family: var(--font-label); font-size: 11px; text-transform: uppercase; color: var(--teal); }
+  .bm-tx__rec { width: 10px; height: 10px; background: #ff5a4e; animation: bmBlink 1s steps(2) infinite; }
+  .bm-tx__steps { margin-left: auto; display: flex; gap: 6px; }
+  .bm-tx__steps i { width: 22px; height: 6px; background: #1d2450; transition: background .3s; }
+  .bm-tx__steps i.on { background: var(--teal); }
+  .bm-tx__body { position: relative; padding: 22px 24px 8px; min-height: 170px; background-image: repeating-linear-gradient(transparent 0 3px, rgba(0, 0, 0, .16) 3px 4px); }
+  .bm-tx__msg[hidden] { display: none; }
+  .bm-tx__msg.is-on { animation: bmIn .35s ease-out; }
+  .bm-tx__head { margin: 0 0 10px; display: flex; align-items: center; gap: 10px; font-family: var(--font-pixel); font-size: 22px; color: #fff4dd; }
+  .bm-tx__head b { font-family: var(--font-label); font-weight: 400; font-size: 14px; color: var(--black); background: var(--teal); padding: 2px 7px; }
+  .bm-tx__txt { margin: 0; font-size: 18px; line-height: 1.6; color: var(--cream); }
+  .bm-tx__txt.is-typing::after { content: '▌'; color: var(--teal); animation: bmBlink .6s steps(2) infinite; }
+  .bm-tx__nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 24px 18px; }
+  .bm-tx__count { font-family: var(--font-label); font-size: 12px; color: var(--mute); }
+  .bm-tx__btn { padding: 9px 14px; font-family: var(--font-label); font-size: 12px; text-transform: uppercase; color: var(--black); background: var(--accent); border: 3px solid var(--black); box-shadow: 3px 3px 0 var(--black); cursor: pointer; }
+  .bm-tx__btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--black); }
+  .bm-tx__btn--ghost { background: var(--night); color: var(--cream); }
+  .bm-tx__btn:disabled { opacity: .35; cursor: default; }
+
+  /* mappa */
+  .bm-map { border: 3px solid var(--black); box-shadow: 6px 6px 0 var(--black); background: #0b1233; }
+  .bm-map__world { position: relative; height: 180px; overflow: hidden; }
+  .bm-map__day, .bm-map__night { position: absolute; top: 0; bottom: 0; }
+  .bm-map__day { left: 0; width: var(--split); background: linear-gradient(#ffcf7a, #f19a4a 55%, #c9672f 56%, #b7562a); }
+  .bm-map__night { right: 0; left: var(--split); background: linear-gradient(#0d0b2e, #251a5c 55%, #2b2149 56%, #1c1533);
+    background-image: radial-gradient(#fff 1px, transparent 1.5px), linear-gradient(#0d0b2e, #251a5c 55%, #2b2149 56%, #1c1533); background-size: 37px 29px, 100% 100%; }
+  .bm-map__day::after { content: ''; position: absolute; right: -40px; top: 0; bottom: 0; width: 80px; background: linear-gradient(90deg, transparent, #4a2f6d 50%, transparent); opacity: .7; z-index: 1; }
+  .bm-map__sun { position: absolute; left: 14%; top: 18px; width: 36px; height: 36px; background: #fff3c4; box-shadow: 0 0 0 6px rgba(255, 243, 196, .35); animation: bmPulse 3s ease-in-out infinite; }
+  .bm-map__moon { position: absolute; right: 12%; top: 18px; width: 30px; height: 30px; background: #e7e3ff; box-shadow: -8px 0 0 #b8aef0 inset; }
+  .bm-map__line { position: absolute; left: 8%; right: 8%; top: 132px; height: 0; border-top: 4px dashed rgba(255, 255, 255, .5); }
+  .bm-map__walked { position: absolute; left: 8%; top: 130px; height: 8px; width: 0; background: var(--teal); box-shadow: 0 0 10px var(--teal); transition: width .9s steps(12); }
+  .bm-map__walker { position: absolute; top: 58px; left: 8%; width: 64px; height: 72px; object-fit: contain; object-position: bottom; margin-left: -32px; image-rendering: pixelated; filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, .5)); transition: left .9s steps(12); animation: bmBob .5s steps(2) infinite; z-index: 2; }
+  .bm-map__walker.is-left { transform: scaleX(-1); }
+  .bm-map__stops { position: relative; list-style: none; margin: -66px 0 0; padding: 0; height: 104px; z-index: 3; }
+  .bm-map__stops li { position: absolute; left: var(--x); top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; width: 120px; }
+  .bm-map__stop { display: grid; place-items: center; width: 52px; height: 52px; padding: 0; background: #e9ecf7; border: 3px solid var(--black); box-shadow: 3px 3px 0 var(--black); cursor: pointer; transition: transform .2s; }
+  .bm-map__stop img { width: 38px; height: 38px; object-fit: contain; image-rendering: pixelated; }
+  .bm-map__stop.is-night { background: #c9c3ef; }
+  .bm-map__stop:hover { transform: translateY(-3px); }
+  .bm-map__stop.is-on { background: var(--teal); transform: translateY(-4px) scale(1.08); }
+  .bm-map__stop.is-done { background: #9fe6dc; }
+  .bm-map__name { font-family: var(--font-label); font-size: 10px; text-transform: uppercase; text-align: center; line-height: 1.2; color: var(--mute); }
+  .bm-map__stop.is-on + .bm-map__name { color: var(--cream); }
+  .bm-map__info { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: end; padding: 16px 22px 22px; border-top: 3px solid var(--black); }
+  .bm-map__card[hidden] { display: none; }
+  .bm-map__card { animation: bmIn .35s ease-out; border-left: 5px solid #f19a4a; padding-left: 14px; }
+  .bm-map__card.is-night { border-left-color: #8a5cd8; }
+  .bm-map__label { margin: 0; font-family: var(--font-label); font-size: 11px; text-transform: uppercase; color: var(--teal); }
+  .bm-map__card h3 { margin: 4px 0 6px; font-size: 26px; color: #fff4dd; }
+  .bm-map__card p:last-child { margin: 0; font-size: 16px; line-height: 1.55; color: var(--cream); max-width: 680px; }
+  .bm-map__nav { display: flex; gap: 8px; }
+
+  @keyframes bmBlink { 50% { opacity: .2; } }
+  @keyframes bmIn { from { opacity: 0; transform: translateY(8px); } }
+  @keyframes bmBob { 50% { margin-top: -3px; } }
+  @keyframes bmPulse { 50% { box-shadow: 0 0 0 10px rgba(255, 243, 196, .2); } }
+
+  @media (max-width: 760px) {
+    .bm-tx__body { padding: 18px 16px 6px; min-height: 230px; }
+    .bm-tx__txt { font-size: 16px; }
+    .bm-tx__nav { padding: 10px 16px 16px; }
+    .bm-tx__bar > span:nth-child(2) { font-size: 9px; }
+    .bm-map__world { height: 150px; }
+    .bm-map__line { top: 108px; } .bm-map__walked { top: 106px; }
+    .bm-map__walker { top: 44px; width: 52px; height: 58px; margin-left: -26px; }
+    .bm-map__stops { margin-top: -58px; height: 66px; }
+    .bm-map__stops li { width: 64px; }
+    .bm-map__stop { width: 40px; height: 40px; }
+    .bm-map__stop img { width: 28px; height: 28px; }
+    .bm-map__name { display: none; }
+    .bm-map__info { grid-template-columns: 1fr; padding: 14px 16px 18px; }
+    .bm-map__card h3 { font-size: 22px; }
+    .bm-map__nav { justify-content: space-between; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bm *, .bm *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+
+<script is:inline>
+  document.querySelectorAll('[data-bm]').forEach((root) => {
+    const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // --- trasmissione: un messaggio alla volta, scritto a macchina (clic sul testo per vederlo subito) ---
+    const tx = root.querySelector('[data-tx]');
+    const msgs = [...tx.querySelectorAll('.bm-tx__msg')], steps = [...tx.querySelectorAll('.bm-tx__steps i')];
+    const back = tx.querySelector('[data-go="-1"]'), next = tx.querySelector('[data-go="1"]'), num = tx.querySelector('[data-n]');
+    let m = 0, typer, started = false;
+    const type = (el) => {
+      clearInterval(typer);
+      const full = el.dataset.full;
+      if (quick) { el.textContent = full; return; }
+      let k = 0; el.textContent = ''; el.classList.add('is-typing');
+      typer = setInterval(() => {
+        k += 3; el.textContent = full.slice(0, k);
+        if (k >= full.length) { clearInterval(typer); el.classList.remove('is-typing'); }
+      }, 22);
+    };
+    const finish = () => { const el = msgs[m].querySelector('.bm-tx__txt'); clearInterval(typer); el.textContent = el.dataset.full; el.classList.remove('is-typing'); };
+    const showMsg = (i) => {
+      finish();
+      m = Math.max(0, Math.min(msgs.length - 1, i));
+      msgs.forEach((el, j) => { el.hidden = j !== m; el.classList.toggle('is-on', j === m); });
+      steps.forEach((s, j) => s.classList.toggle('on', j <= m));
+      num.textContent = m + 1;
+      back.disabled = m === 0;
+      next.textContent = m === msgs.length - 1 ? next.dataset.last : next.dataset.next;
+      type(msgs[m].querySelector('.bm-tx__txt'));
+    };
+    back.addEventListener('click', () => showMsg(m - 1));
+    next.addEventListener('click', () => {
+      if (m < msgs.length - 1) return showMsg(m + 1);
+      map.scrollIntoView({ behavior: quick ? 'auto' : 'smooth', block: 'center' });
+      setTimeout(play, quick ? 0 : 500);
+    });
+    tx.querySelector('.bm-tx__body').addEventListener('click', finish);
+
+    // --- mappa: tappe, Dreamspacer che cammina, «percorri la rotta» ---
+    const map = root.querySelector('[data-map]');
+    const btns = [...map.querySelectorAll('.bm-map__stop')], cards = [...map.querySelectorAll('.bm-map__card')];
+    const walker = map.querySelector('.bm-map__walker'), walked = map.querySelector('.bm-map__walked');
+    const xs = btns.map((b) => b.closest('li').style.getPropertyValue('--x'));
+    const playBtn = map.querySelector('[data-play]');
+    let s = 0, timer = null;
+    const go = (i) => {
+      const prev = s;
+      s = (i + btns.length) % btns.length;
+      btns.forEach((b, j) => { b.classList.toggle('is-on', j === s); b.classList.toggle('is-done', j < s); b.setAttribute('aria-pressed', String(j === s)); });
+      cards.forEach((c, j) => { c.hidden = j !== s; });
+      walker.classList.toggle('is-left', s < prev);
+      walker.style.left = xs[s];
+      walked.style.width = `calc(${xs[s]} - 8%)`;
+    };
+    const stop = () => { clearInterval(timer); timer = null; playBtn.textContent = playBtn.dataset.playTxt; };
+    const play = () => {
+      if (timer) return stop();
+      go(0); playBtn.textContent = playBtn.dataset.stopTxt;
+      timer = setInterval(() => { if (s >= btns.length - 1) return stop(); go(s + 1); }, quick ? 1200 : 2600);
+    };
+    btns.forEach((b, j) => b.addEventListener('click', () => { stop(); go(j); }));
+    map.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => { stop(); go(s + +b.dataset.step); }));
+    playBtn.addEventListener('click', play);
+
+    // la trasmissione parte quando arriva sullo schermo
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !started) { started = true; type(msgs[0].querySelector('.bm-tx__txt')); io.disconnect(); } }), { threshold: 0.4 });
+      io.observe(tx);
+    }
+  });
+</script>
