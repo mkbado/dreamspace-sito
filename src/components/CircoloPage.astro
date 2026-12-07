@@ -1,4 +1,5 @@
 ---
+import { makeL, img as testiImg } from '../data/testi';
 // Pagina della campagna Il Circolo del Venerdì: grafica in bianco e nero, tono thriller/horror.
 import '@fontsource/vt323/400.css';
 import Base from '../layouts/Base.astro';
@@ -10,7 +11,7 @@ import { chapterPath, novelPath } from '../data/paths';
 
 interface Props { lang: Lang; r: Rpg; altPath: string }
 const { lang, r, altPath } = Astro.props;
-const L = (it: string, en: string) => (lang === 'it' ? it : en);
+const L = makeL(lang);
 const title = tl(lang, r.title, r.titleEn);
 const chapterTitle = tl(lang, r.chapterTitle, r.chapterTitleEn);
 const nv = novelFor(r.slug);
@@ -271,7 +272,7 @@ const chHref = (c) => (chapterOnline(c, lang) ? chapterPath(lang, nv!, c) : c.pd
 
   <!-- Romanzo -->
   <section id="romanzo" class="nr-band nr-band--ink nr-novel">
-    <div class="nr-novel__art px-frame" aria-hidden="true"><img src="/img/circolo/px/la-carrozza.png" alt="" width="704" height="523" loading="lazy" /></div>
+    <div class="nr-novel__art px-frame" aria-hidden="true"><img src={testiImg.carrozza} alt="" width="704" height="523" loading="lazy" /></div>
     <div class="container row" style="gap: 48px; position: relative;">
       <div class="stack" style="flex: 1 1 440px; min-width: 0; gap: 16px;">
         <p class="nr-type">{t(lang, 'rpg.novel.kicker')}</p>

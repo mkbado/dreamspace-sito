@@ -1,10 +1,11 @@
 ---
+import { makeL, img as testiImg } from '../data/testi';
 import { t, type Lang } from '../i18n/ui';
 import type { Game } from '../data/catalog';
 import Consent from './Consent.astro';
 interface Props { lang: Lang; game: Game }
 const { lang, game: g } = Astro.props;
-const L = (it: string, en: string) => (lang === 'it' ? it : en);
+const L = makeL(lang);
 ---
 <div class="notify" id="avvisami">
           <p class="label" style="color: var(--teal);">{t(lang, 'game.status')}: {g.status[lang]}</p>

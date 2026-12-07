@@ -1,10 +1,11 @@
 ---
+import { makeL, img as testiImg } from '../data/testi';
 // Citazioni di giocatori e playtester. Compare solo se ce n'è almeno una.
 import type { Lang } from '../i18n/ui';
 import type { Quote } from '../data/catalog';
 interface Props { lang: Lang; quotes?: Quote[]; skin?: 'pixel' | 'noir' | 'fiaba' }
 const { lang, quotes = [], skin = 'pixel' } = Astro.props;
-const L = (it: string, en: string) => (lang === 'it' ? it : en);
+const L = makeL(lang);
 const list = quotes.filter((q) => q.text?.[lang] || q.text?.it);
 ---
 {list.length > 0 && (

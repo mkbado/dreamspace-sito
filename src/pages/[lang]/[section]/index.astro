@@ -1,4 +1,5 @@
 ---
+import { makeL, img as testiImg } from '../../../data/testi';
 import Base from '../../../layouts/Base.astro';
 import GameCard from '../../../components/GameCard.astro';
 import RpgCard from '../../../components/RpgCard.astro';
@@ -22,7 +23,7 @@ export function getStaticPaths() {
 
 const lang = Astro.params.lang as Lang;
 const { kind } = Astro.props;
-const L = (it: string, en: string) => (lang === 'it' ? it : en);
+const L = makeL(lang);
 const other = otherLang(lang);
 const alt = `/${other}/${sections[other][kind]}/`;
 // edizione pubblica: i romanzi non ancora aperti diventano copertine «in lavorazione»

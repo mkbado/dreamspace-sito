@@ -1,5 +1,6 @@
-import json, sys, yaml, os
+import json, sys, yaml, os, subprocess
 os.chdir(os.path.join(os.path.dirname(__file__), '..'))
+if __name__ == '__main__': subprocess.run([sys.executable, 'tools/estrai_testi.py'], check=True)
 
 def S(name, label, **kw):  return {'name': name, 'label': label, 'type': 'string', **kw}
 def T(name, label, **kw):  return {'name': name, 'label': label, 'type': 'text', **kw}
@@ -162,6 +163,12 @@ site = [
     O('boardgames', 'Pagina Giochi da tavolo', [L('intro', 'Introduzione', 'text')]),
     O('rpg', 'Pagina Giochi di ruolo', [L('intro', 'Introduzione', 'text')]),
 ]
+testi = [
+    O('voci', 'Testi (pulsanti, titoletti, avvisi scritti nelle pagine)', [S('zona', 'Dove si trova'), T('it', 'Italiano'), T('en', 'English'),
+        S('chiave', 'Codice di riconoscimento — non modificarlo')], lst=True, summary='{fields.zona} · {fields.it}'),
+    O('immagini', 'Immagini fisse', [IMG('logo', 'Logo nel menu e nel piè di pagina'), IMG('portale', 'Portale (intro e home)'), IMG('insegna', 'Insegna dell’intro'),
+        IMG('carrozza', 'Circolo del Venerdì: la carrozza'), IMG('monete', 'Meriggio: le monete (donazioni)')]),
+]
 news = [
     {'name': 'date', 'label': 'Data', 'type': 'date'},
     L('title', 'Titolo'), L('text', 'Testo', 'text'), IMG('image', 'Immagine'),
@@ -179,6 +186,7 @@ cfg = {
     ],
     'content': [
         {'name': 'site', 'label': 'Impostazioni del sito', 'type': 'file', 'path': 'src/content/site.json', 'format': 'json', 'fields': site},
+        {'name': 'testi', 'label': 'Testi delle pagine (pulsanti, titoletti, avvisi)', 'type': 'file', 'path': 'src/content/testi.json', 'format': 'json', 'fields': testi},
         {'name': 'news', 'label': 'Novità', 'type': 'file', 'path': 'src/content/news.json', 'format': 'json', 'list': True, 'fields': news},
         coll('games', 'Giochi da tavolo', 'src/content/games', game),
         coll('rpgs', 'Giochi di ruolo: campagne', 'src/content/rpgs', rpg),
@@ -226,6 +234,7 @@ for p in glob.glob('src/content/oneshots/*.json'): problems += check(json.load(o
 problems += check(json.load(open('src/content/site.json')), site, 'site')
 for p in glob.glob('src/content/pages/*.json'): problems += check(json.load(open(p)), [{'name':k,'type':'string'} for k in ('order','slug','path','title','kicker','body','team')], p)
 problems += check(json.load(open('src/content/news.json')), news, 'news')
+problems += check(json.load(open('src/content/testi.json')), testi, 'testi')
 print('uncovered:', problems or 'none')
 
 class D(yaml.SafeDumper): pass

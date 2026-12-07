@@ -1,10 +1,11 @@
 ---
+import { makeL, img as testiImg } from '../data/testi';
 // Finestrella di ringraziamento dopo un download, con il link a Ko-fi.
 import { type Lang } from '../i18n/ui';
 import { site } from '../data/catalog';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const L = (it: string, en: string) => (lang === 'it' ? it : en);
+const L = makeL(lang);
 ---
 {site.kofi && (
   <dialog class="thanks" id="grazie-download" aria-labelledby="grazie-titolo">

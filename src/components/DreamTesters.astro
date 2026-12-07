@@ -1,11 +1,12 @@
 ---
+import { makeL, img as testiImg } from '../data/testi';
 // Tutti i Dream-tester, con i giochi che hanno provato
 import type { Lang } from '../i18n/ui';
 import { games, rpgs, settings, oneshots, itemTitle } from '../data/catalog';
 import { itemPath } from '../data/paths';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const L = (it: string, en: string) => (lang === 'it' ? it : en);
+const L = makeL(lang);
 const all = [...games, ...rpgs, ...settings, ...oneshots].filter((x) => x.playtest?.testers?.length);
 const people = new Map<string, typeof all>();
 for (const g of all) for (const n of g.playtest!.testers) people.set(n, [...(people.get(n) || []), g]);

@@ -1,4 +1,5 @@
 ---
+import { makeL, img as testiImg } from '../data/testi';
 // Pagina di una one-shot: La scomparsa di Babbo Natale. Notte d'inverno in pixel art, con la neve,
 // lucine di Natale (XmasFX) e il cursore a bastoncino di zucchero.
 import Base from '../layouts/Base.astro';
@@ -10,7 +11,7 @@ import { site, tl, type OneShot } from '../data/catalog';
 
 interface Props { lang: Lang; o: OneShot; altPath: string }
 const { lang, o, altPath } = Astro.props;
-const L = (it: string, en: string) => (lang === 'it' ? it : en);
+const L = makeL(lang);
 const title = tl(lang, o.title, o.titleEn);
 ---
 <Base lang={lang} title={title} description={o.short[lang]} altPath={altPath} bodyClass="skin-neve">

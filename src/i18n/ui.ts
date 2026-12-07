@@ -185,8 +185,9 @@ export const ui = {
 
 export type UiKey = keyof (typeof ui)['it'];
 
+import { uiText } from '../data/testi';
 export function t(lang: Lang, key: UiKey): string {
-  return ui[lang][key] ?? ui.it[key];
+  return uiText(key, lang) ?? ui[lang][key] ?? ui.it[key];
 }
 
 export function otherLang(lang: Lang): Lang {

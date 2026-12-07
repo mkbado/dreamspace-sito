@@ -1,4 +1,5 @@
 ---
+import { makeL, img as testiImg } from '../../../data/testi';
 import Base from '../../../layouts/Base.astro';
 import PixelTable from '../../../components/PixelTable.astro';
 import KofiBand from '../../../components/KofiBand.astro';
@@ -34,7 +35,7 @@ const lang = Astro.params.lang as Lang;
 const { item } = Astro.props as { item: Game | Rpg | Setting | OneShot | Novel };
 const alt = item.kind === 'novel' ? novelPath(otherLang(lang), item) : itemPath(otherLang(lang), item);
 const nv = item.kind === 'novel' ? item : null;
-const L = (it: string, en: string) => (lang === 'it' ? it : en);
+const L = makeL(lang);
 const g = item.kind === 'game' ? item : null;
 const r = item.kind === 'rpg' ? item : null;
 const st = item.kind === 'setting' ? item : null;

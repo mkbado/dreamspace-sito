@@ -1,11 +1,12 @@
 ---
+import { makeL, img as testiImg } from '../data/testi';
 // Schede tecniche dei Dreamspacer: scena, statistiche per livello, equipaggiamento e abilità
 import type { Character } from '../data/catalog';
 import type { Lang } from '../i18n/ui';
 import { statKeys, statLabel, typeLabel, withIcons, statIcon, typeIcon, slugOf, nameOf } from './dreamspacer';
 interface Props { lang: Lang; list: Character[] }
 const { lang, list } = Astro.props;
-const L = (it: string, en: string) => (lang === 'it' ? it : en);
+const L = makeL(lang);
 ---
 <div class="ds-grid">
   {list.map((c) => {

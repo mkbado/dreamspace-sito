@@ -239,6 +239,61 @@ content:
       - name: en
         label: English
         type: text
+- name: testi
+  label: Testi delle pagine (pulsanti, titoletti, avvisi)
+  type: file
+  path: src/content/testi.json
+  format: json
+  fields:
+  - name: voci
+    label: Testi (pulsanti, titoletti, avvisi scritti nelle pagine)
+    type: object
+    fields:
+    - name: zona
+      label: Dove si trova
+      type: string
+    - name: it
+      label: Italiano
+      type: text
+    - name: en
+      label: English
+      type: text
+    - name: chiave
+      label: Codice di riconoscimento — non modificarlo
+      type: string
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{zona} · {it}"
+  - name: immagini
+    label: Immagini fisse
+    type: object
+    fields:
+    - name: logo
+      label: Logo nel menu e nel piè di pagina
+      type: image
+      options:
+        media: images
+    - name: portale
+      label: Portale (intro e home)
+      type: image
+      options:
+        media: images
+    - name: insegna
+      label: Insegna dell’intro
+      type: image
+      options:
+        media: images
+    - name: carrozza
+      label: "Circolo del Venerdì: la carrozza"
+      type: image
+      options:
+        media: images
+    - name: monete
+      label: "Meriggio: le monete (donazioni)"
+      type: image
+      options:
+        media: images
 - name: news
   label: Novità
   type: file

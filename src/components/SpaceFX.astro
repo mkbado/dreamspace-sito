@@ -1,4 +1,5 @@
 ---
+import { makeL, img as testiImg } from '../data/testi';
 // Effetti spaziali delle pagine Dreamspace:
 // 1. il portale d'ingresso (solo in home, solo alla prima visita): toccandolo si entra
 // 2. cielo stellato vivo (stelle che brillano, stelle cadenti, pianeta che ruota, parallasse)
@@ -7,7 +8,7 @@
 import { type Lang } from '../i18n/ui';
 interface Props { lang: Lang; intro?: boolean }
 const { lang, intro = false } = Astro.props;
-const L = (it: string, en: string) => (lang === 'it' ? it : en);
+const L = makeL(lang);
 ---
 <canvas id="ds-sky" aria-hidden="true"></canvas>
 <canvas id="ds-cursor" aria-hidden="true"></canvas>
@@ -15,9 +16,9 @@ const L = (it: string, en: string) => (lang === 'it' ? it : en);
 
 {intro && (
   <div id="ds-intro" aria-hidden="true">
-    <img class="ds-intro__img" src="/img/home/portale.webp" alt="" width="1600" height="837" fetchpriority="high" />
+    <img class="ds-intro__img" src={testiImg.portale} alt="" width="1600" height="837" fetchpriority="high" />
     <div class="ds-intro__text">
-      <p class="ds-intro__logo"><img src="/img/home/insegna.svg" alt="Dreamspace Ltd" width="1152" height="396" /></p>
+      <p class="ds-intro__logo"><img src={testiImg.insegna} alt="Dreamspace Ltd" width="1152" height="396" /></p>
       <p class="ds-intro__line">{L('Giochi da tavolo, giochi di ruolo e romanzi dal multiverso.', 'Board games, roleplaying games and novels from across the multiverse.')}</p>
       <p class="ds-intro__cta">{L('Tocca il portale per entrare', 'Touch the portal to enter')} ›</p>
     </div>

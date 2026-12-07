@@ -8,9 +8,12 @@ const { lang, g } = Astro.props;
 const it = g.itemsShow;
 const en = g.enemiesShow;
 const nm = (n: string | { it: string; en: string }) => (typeof n === 'string' ? n : n[lang] || n.it);
-// poche carte (una per tipo, come sul sito pubblico): niente schede, un mazzo da girare con il tipo sopra
-const fan = !!it && it.categories.every((c) => (c.cards?.length ?? 0) <= 1);
-const fanCards = fan ? it!.categories.filter((c) => c.cards?.length).map((c) => ({ ...c.cards[0], key: c.key, icon: c.icon, type: c.name[lang], text: c.text[lang] })) : [];
+// carte a ventaglio con il tipo sopra, sia nel sito pubblico (una per tipo) sia nello studio (tutte le carte di ogni tipo)
+const fan = !!it;
+const una = !!it && it.categories.every((c) => (c.cards?.length ?? 0) <= 1);
+const cats = it ? it.categories.filter((c) => c.cards?.length) : [];
+const fanCards = cats.flatMap((c) => c.cards.map((k, j) => ({ ...k, key: c.key, id: j === 0 ? `tab-${c.key}` : `carta-${c.key}-${j + 1}`, n: j + 1, tot: c.cards.length, icon: c.icon, type: c.name[lang], text: c.text[lang] })));
+const primo = (key: string) => fanCards.findIndex((c) => c.key === key);
 const startAt = Math.max(0, fanCards.findIndex((c) => c.key === 'ally'));
 const posOf = (i: number) => { const n = fanCards.length; let p = (i - startAt + n) % n; if (p > n / 2) p -= n; return p; };
 ---
@@ -28,14 +31,21 @@ const posOf = (i: number) => { const n = fanCards.length; let p = (i - startAt +
           <p class="dfan__type" aria-live="polite"><img src={fanCards[startAt].icon} alt="" width="40" height="40" /><b>{fanCards[startAt].type}</b><span>{fanCards[startAt].text}</span></p>
           <div class="dfan__cards">
             {fanCards.map((k, i) => (
-              <button type="button" class="dfan__card" id={`tab-${k.key}`} data-i={i} data-pos={posOf(i)} tabindex={posOf(i) === 0 ? 0 : -1} data-type={k.type} data-text={k.text} data-icon={k.icon} aria-label={k.alt[lang]}>
+              <button type="button" class="dfan__card" id={k.id} data-i={i} data-key={k.key} data-n={k.n} data-tot={k.tot} data-pos={posOf(i)} tabindex={posOf(i) === 0 ? 0 : -1} data-type={k.type} data-text={k.text} data-icon={k.icon} aria-label={k.alt[lang]}>
                 <img src={k.image} width="420" height="586" alt={k.alt[lang]} loading="lazy" />
               </button>
             ))}
           </div>
           <div class="dfan__nav">
             <button type="button" class="deck__arrow" data-dir="-1" aria-label={lang === 'it' ? 'Carta precedente' : 'Previous card'}>◀</button>
-            <span class="dfan__dots">{fanCards.map((_, i) => <i data-i={i} class={i === startAt ? 'on' : undefined}></i>)}</span>
+            {una ? (
+              <span class="dfan__dots">{fanCards.map((k, i) => <i data-i={i} data-key={k.key} class={i === startAt ? 'on' : undefined}></i>)}</span>
+            ) : (
+              <span class="dfan__chips">
+                {cats.map((c) => <button type="button" data-i={primo(c.key)} data-key={c.key} class={c.key === fanCards[startAt].key ? 'on' : undefined} aria-label={c.name[lang]} title={c.name[lang]}><img src={c.icon} alt="" width="32" height="32" /></button>)}
+                <small class="dfan__count">{fanCards[startAt].n} / {fanCards[startAt].tot}</small>
+              </span>
+            )}
             <button type="button" class="deck__arrow" data-dir="1" aria-label={lang === 'it' ? 'Carta successiva' : 'Next card'}>▶</button>
           </div>
         </div>
@@ -120,7 +130,8 @@ const posOf = (i: number) => { const n = fanCards.length; let p = (i - startAt +
   // mazzo a ventaglio: la carta davanti cambia con le frecce, con un clic o con #tab-<tipo>
   const fanEl = root.querySelector('[data-fan]');
   if (fanEl) {
-    const cards = [...fanEl.querySelectorAll('.dfan__card')], dots = [...fanEl.querySelectorAll('.dfan__dots i')];
+    const cards = [...fanEl.querySelectorAll('.dfan__card')], dots = [...fanEl.querySelectorAll('.dfan__dots i, .dfan__chips button')];
+    const count = fanEl.querySelector('.dfan__count');
     const lab = fanEl.querySelector('.dfan__type'), n = cards.length;
     let a = +fanEl.dataset.start || 0;
     const show = () => {
@@ -128,14 +139,15 @@ const posOf = (i: number) => { const n = fanCards.length; let p = (i - startAt +
         let p = (i - a + n) % n; if (p > n / 2) p -= n;
         c.dataset.pos = String(p); c.tabIndex = p === 0 ? 0 : -1;
       });
-      dots.forEach((d, i) => d.classList.toggle('on', i === a));
       const c = cards[a];
+      dots.forEach((d) => d.classList.toggle('on', d.dataset.key === c.dataset.key));
+      if (count) count.textContent = c.dataset.n + ' / ' + c.dataset.tot;
       lab.querySelector('img').src = c.dataset.icon; lab.querySelector('b').textContent = c.dataset.type; lab.querySelector('span').textContent = c.dataset.text;
     };
     const go = (i) => { a = (i + n) % n; show(); };
     cards.forEach((c, i) => c.addEventListener('click', () => go(i === a ? a + 1 : i)));
     fanEl.querySelectorAll('[data-dir]').forEach((b) => b.addEventListener('click', () => go(a + +b.dataset.dir)));
-    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+    dots.forEach((d) => d.addEventListener('click', () => go(+d.dataset.i)));
     fanEl.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') go(a + 1); if (e.key === 'ArrowLeft') go(a - 1); });
     const fromHash = () => { const i = cards.findIndex((c) => '#' + c.id === location.hash); if (i > -1) go(i); };
     window.addEventListener('hashchange', fromHash);
@@ -205,7 +217,14 @@ const posOf = (i: number) => { const n = fanCards.length; let p = (i - startAt +
   .dfan__dots { display: flex; gap: 8px; }
   .dfan__dots i { width: 12px; height: 12px; background: var(--line); border: 2px solid var(--black); cursor: pointer; }
   .dfan__dots i.on { background: var(--teal); }
-  @media (max-width: 640px) { .dfan__card[data-pos='2'], .dfan__card[data-pos='-2'] { opacity: 0; } .dfan .deck__arrow { display: inline-block; } }
+  .dfan__card:not([data-pos='0']):not([data-pos='1']):not([data-pos='-1']):not([data-pos='2']):not([data-pos='-2']) { opacity: 0; pointer-events: none; transform: translateY(40px) scale(.6); }
+  .dfan__chips { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+  .dfan__chips button { width: 46px; height: 46px; padding: 5px; display: grid; place-items: center; background: var(--navy, #13234a); border: 2px solid var(--black); border-radius: 8px; cursor: pointer; opacity: .55; transition: opacity .2s, transform .2s; }
+  .dfan__chips button img { width: 32px; height: 32px; }
+  .dfan__chips button.on { opacity: 1; border-color: var(--teal); transform: translateY(-2px); }
+  .dfan__chips button:hover { opacity: .9; }
+  .dfan__count { flex-basis: 100%; text-align: center; font-family: var(--font-pixel); font-size: 16px; color: var(--soft); }
+  @media (max-width: 640px) { .dfan__chips { gap: 6px; } .dfan__chips button { width: 38px; height: 38px; padding: 3px; } .dfan__chips button img { width: 28px; height: 28px; } .dfan__card[data-pos='2'], .dfan__card[data-pos='-2'] { opacity: 0; } .dfan .deck__arrow { display: inline-block; } }
   @media (prefers-reduced-motion: reduce) { .dfan__card { transition: none; } }
   .deck--dark { background: var(--night-2); color: var(--cream); }
   .deck img { image-rendering: pixelated; }

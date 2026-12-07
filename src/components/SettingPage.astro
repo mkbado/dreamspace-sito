@@ -1,4 +1,5 @@
 ---
+import { makeL, img as testiImg } from '../data/testi';
 // Pagina di Meriggio: stile a mosaico, tessere d’ocra, verde petrolio e oro.
 import Base from '../layouts/Base.astro';
 import Quotes from './Quotes.astro';
@@ -10,7 +11,7 @@ import { chapterPath, novelPath } from '../data/paths';
 
 interface Props { lang: Lang; s: Setting; altPath: string }
 const { lang, s, altPath } = Astro.props;
-const L = (it: string, en: string) => (lang === 'it' ? it : en);
+const L = makeL(lang);
 const novelBook = s.books.find((b) => b.n === '❦');
 const gameBooks = s.books.filter((b) => b.n !== '❦');
 const roman = ['I', 'II', 'III', 'IV', 'V'];
@@ -383,7 +384,7 @@ const places = s.atlas.places ?? [];
   <!-- Donazioni -->
   <section id="sostienici" class="fb-band fb-band--sun">
     <div class="container stack" style="gap: 14px; align-items: center; text-align: center;">
-      <img class="mo-coins" src="/img/meriggio/mo/monete.webp" alt="" loading="lazy" width="640" height="640" />
+      <img class="mo-coins" src={testiImg.monete} alt="" loading="lazy" width="640" height="640" />
       <p class="fb-kicker">{L('Una moneta per il cantastorie', 'A coin for the storyteller')}</p>
       <h2 class="fb-h2">{L('Ti è piaciuta la fiaba?', 'Enjoyed the fairy tale?')}</h2>
       <p class="fb-body" style="max-width: 600px;">{L('Offri un caffè agli autori: aiuta a scrivere l’Atto II.', 'Buy the authors a coffee: it helps write Act II.')}</p>

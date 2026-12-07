@@ -1,4 +1,5 @@
 ---
+import { makeL, img as testiImg } from '../../data/testi';
 import Base from '../../layouts/Base.astro';
 import InterestForm from '../../components/InterestForm.astro';
 import KofiBand from '../../components/KofiBand.astro';
@@ -12,7 +13,7 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.lang as Lang;
-const L = (it: string, en: string) => (lang === 'it' ? it : en);
+const L = makeL(lang);
 const h = site.home;
 // Se le finestre del carosello mancano (per esempio salvate da una versione vecchia del pannello),
 // le ricostruiamo dal catalogo: una per gioco.
@@ -70,7 +71,7 @@ const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)
 ---
 <Base lang={lang} title="Dreamspace Ltd" altPath={`/${otherLang(lang)}/`} spaceIntro>
   <section class="portal-hero">
-   <img class="portal-hero__bg" src="/img/home/portale.webp" alt="" width="1600" height="837" fetchpriority="high" />
+   <img class="portal-hero__bg" src={testiImg.portale} alt="" width="1600" height="837" fetchpriority="high" />
    <div class="container hero-wrap">
    <div class="hero">
     <p class="label hero__kicker">{h.kicker[lang]}</p>

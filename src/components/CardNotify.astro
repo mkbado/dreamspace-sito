@@ -1,10 +1,11 @@
 ---
+import { makeL, img as testiImg } from '../data/testi';
 // Modulo d'iscrizione dentro una card: si apre con il pulsante che ha data-notify={id}
 import { t, type Lang } from '../i18n/ui';
 import Consent from './Consent.astro';
 interface Props { lang: Lang; slug: string; title: string; open?: boolean; wip?: boolean }
 const { lang, slug, title, open = false, wip = false } = Astro.props;
-const L = (it: string, en: string) => (lang === 'it' ? it : en);
+const L = makeL(lang);
 const fid = `nf-${slug}`;
 ---
 <form id={fid} class="js-interest card__notify" action="/api/iscrizione" method="post" hidden={!open}>
