@@ -49,7 +49,7 @@ game = common_top + [
     S('fileName', 'Nome file (finestra pixel)'),
     O('briefing', 'Briefing', [L('kicker', 'Occhiello'), L('title', 'Titolo'), L('paragraphs', 'Paragrafi', 'text', lst=True), {'name': 'layout', 'label': 'Aree: tessere o percorso', 'type': 'select', 'options': {'values': ['tessere', 'percorso']}},
         O('areas', 'Aree', [L('label', 'Etichetta'), L('title', 'Titolo'), L('text', 'Testo', 'text'), B('dark', 'Scura')], lst=True, summary='{fields.title.it}')]),
-    O('features', 'Caratteristiche', [L('title', 'Titolo'), O('list', 'Elenco', [L('title', 'Titolo'), L('text', 'Testo', 'text')], lst=True, summary='{fields.title.it}')]),
+    O('features', 'Caratteristiche', [L('title', 'Titolo'), B('bustina', 'Mostra come bustina di carte da aprire'), L('hint', 'Invito sotto la bustina'), IMG('cover', 'Illustrazione della bustina'), O('list', 'Elenco', [L('title', 'Titolo'), L('text', 'Testo', 'text'), IMG('icon', 'Icona della carta (facoltativa)')], lst=True, summary='{fields.title.it}')]),
     O('characters', 'Personaggi', [L('title', 'Titolo'), L('note', 'Nota', 'text'), L('abilityLabel', 'Etichetta abilità (es. Oggetto iniziale)'),
         O('list', 'Personaggi', [S('name', 'Nome'), L('title', 'Nome tradotto (facoltativo)'), L('role', 'Ruolo (facoltativo)'), S('home', 'Provenienza'), L('ability', 'Abilità'), IMG('image', 'Ritratto'),
             S('color', 'Colore sfondo (#hex)'), S('ink', 'Colore testo (#hex)'), L('alt', 'Descrizione immagine'), L('bio', 'Biografia', 'text'),

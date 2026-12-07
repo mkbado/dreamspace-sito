@@ -127,6 +127,42 @@
       "en": "How it went"
     },
     {
+      "chiave": "Apri la bustina",
+      "zona": "FeaturePack",
+      "it": "Apri la bustina",
+      "en": "Open the pack"
+    },
+    {
+      "chiave": "Strappa qui",
+      "zona": "FeaturePack",
+      "it": "Strappa qui",
+      "en": "Tear here"
+    },
+    {
+      "chiave": "carte",
+      "zona": "FeaturePack",
+      "it": "carte",
+      "en": "cards"
+    },
+    {
+      "chiave": "Carta precedente",
+      "zona": "FeaturePack",
+      "it": "Carta precedente",
+      "en": "Previous card"
+    },
+    {
+      "chiave": "Carta successiva",
+      "zona": "FeaturePack",
+      "it": "Carta successiva",
+      "en": "Next card"
+    },
+    {
+      "chiave": "Rimetti le carte nella bustina",
+      "zona": "FeaturePack",
+      "it": "Rimetti le carte nella bustina",
+      "en": "Put the cards back in the pack"
+    },
+    {
       "chiave": "Chiudi",
       "zona": "Gioco da tavolo: banner con i personaggi",
       "it": "Chiudi",
@@ -149,6 +185,18 @@
       "zona": "Gioco da tavolo: banner con i personaggi",
       "it": "Scopri di più ↓",
       "en": "Learn more ↓"
+    },
+    {
+      "chiave": "Nascondi le schede",
+      "zona": "Gioco da tavolo: schede dei Dreamspacer",
+      "it": "Nascondi le schede",
+      "en": "Hide the sheets"
+    },
+    {
+      "chiave": "Apri le schede: statistiche, equipaggiamento e abilità",
+      "zona": "Gioco da tavolo: schede dei Dreamspacer",
+      "it": "Apri le schede: statistiche, equipaggiamento e abilità",
+      "en": "Open the sheets: stats, equipment and abilities"
     },
     {
       "chiave": "Pianeta",
@@ -287,6 +335,12 @@
       "zona": "Home",
       "it": "narra",
       "en": "told by"
+    },
+    {
+      "chiave": "1 capitolo già online, gratis",
+      "zona": "Home",
+      "it": "1 capitolo già online, gratis",
+      "en": "1 chapter already online, free"
     },
     {
       "chiave": "Ti è piaciuto?",

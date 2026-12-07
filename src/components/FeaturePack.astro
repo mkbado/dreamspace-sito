@@ -1,0 +1,201 @@
+---
+// "Cosa troviamo": una bustina di carte da spacchettare. Al clic si strappa la linguetta,
+// escono le carte a ventaglio e si sfogliano (frecce, puntini, tastiera, swipe).
+import { makeL } from '../data/testi';
+import type { Lang } from '../i18n/ui';
+interface Item { title: Record<string, string>; text: Record<string, string>; icon?: string }
+interface Props { lang: Lang; title: string; hint?: string; list: Item[]; cover: string; game: string }
+const { lang, title, hint, list, cover, game } = Astro.props;
+const L = makeL(lang);
+const colors = ['#e8743b', '#2fc4b2', '#f2c230', '#ee7fb0', '#9be15d', '#8a5cd8'];
+// bordo dentellato della bustina (crimpatura), disegnato una volta sola
+const W = 300, H = 18, step = 10;
+const crimpTop = `M0 ${H} L0 6 ${Array.from({ length: W / step + 1 }, (_, i) => `L${i * step} 6 L${i * step + step / 2} 0`).join(' ')} L${W} 6 L${W} ${H} Z`;
+const crimpBot = `M0 0 L${W} 0 L${W} 12 ${Array.from({ length: W / step + 1 }, (_, i) => `L${W - i * step} 12 L${W - i * step - step / 2} ${H}`).join(' ')} L0 12 Z`;
+const n = list.length;
+---
+<section class="fpk" data-fpk>
+  <div class="container stack" style="gap: 22px; align-items: center;">
+    <h2 class="pixel fpk__h">{title}</h2>
+
+    <div class="fpk__stage">
+      <button type="button" class="fpk__pack" aria-label={L('Apri la bustina', 'Open the pack')} aria-controls="fpk-deck" aria-expanded="false">
+        <span class="fpk__lid" aria-hidden="true">
+          <svg class="fpk__crimp" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none"><defs><pattern id="fpk-rib" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="2" height="4" fill="#d9d3e6" /><rect x="2" width="2" height="4" fill="#9b92b6" /></pattern></defs><path d={crimpTop} fill="url(#fpk-rib)" /></svg>
+          <span class="fpk__tear"><span>✂ {L('Strappa qui', 'Tear here')}</span></span>
+        </span>
+        <span class="fpk__body" aria-hidden="true">
+          <span class="fpk__sky">
+            <span class="fpk__kicker">{game}</span>
+            <span class="fpk__title">{title}</span>
+            <span class="fpk__count">{n} {L('carte', 'cards')}</span>
+          </span>
+          <img class="fpk__art" src={cover} alt="" width="900" height="900" loading="lazy" />
+          <span class="fpk__gloss"></span>
+          <svg class="fpk__crimp fpk__crimp--bot" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none"><path d={crimpBot} fill="url(#fpk-rib)" /></svg>
+        </span>
+      </button>
+
+      <div class="fpk__deck" id="fpk-deck" hidden>
+        <div class="fpk__fan" tabindex="0" aria-roledescription={L('carte', 'cards')} aria-label={title}>
+          {list.map((f, i) => (
+            <article class="fpk__card" data-i={i} data-pos={i} style={`--c: ${colors[i % colors.length]}; --d: ${i * 90}ms;`} aria-hidden={i === 0 ? 'false' : 'true'}>
+              <div class="fpk__frame">
+                <header class="fpk__top"><b>{String(i + 1).padStart(2, '0')}</b><span>{i + 1} / {n}</span></header>
+                <div class="fpk__icon">{f.icon ? <img src={f.icon} alt="" width="72" height="72" loading="lazy" /> : <span>✦</span>}</div>
+                <h3>{f.title[lang]}</h3>
+                <p>{f.text[lang]}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div class="fpk__nav">
+          <button type="button" class="fpk__arrow" data-go="-1" aria-label={L('Carta precedente', 'Previous card')}>◀</button>
+          <span class="fpk__dots">{list.map((_, i) => <i data-i={i} class={i === 0 ? 'on' : undefined}></i>)}</span>
+          <button type="button" class="fpk__arrow" data-go="1" aria-label={L('Carta successiva', 'Next card')}>▶</button>
+        </div>
+        <button type="button" class="fpk__again">↺ {L('Rimetti le carte nella bustina', 'Put the cards back in the pack')}</button>
+      </div>
+      {hint && <p class="fpk__hint">{hint}</p>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .fpk { padding: 8px 0 80px; overflow: hidden; }
+  .fpk__h { font-size: 40px; text-align: center; margin: 0; }
+  .fpk__stage { position: relative; width: 100%; min-height: 560px; display: grid; place-items: center; }
+  .fpk__hint { position: absolute; bottom: 0; left: 0; right: 0; margin: 0; text-align: center; font-family: var(--font-label); font-size: 12px; text-transform: uppercase; color: var(--teal); animation: fpkBlink 1.6s steps(2) infinite; }
+  .fpk.is-open .fpk__hint { display: none; }
+
+  /* --- la bustina --- */
+  .fpk__pack { position: relative; width: 300px; padding: 0; border: 0; background: none; cursor: pointer; filter: drop-shadow(8px 10px 0 rgba(5, 6, 20, .65)); animation: fpkFloat 3.2s ease-in-out infinite; transition: transform .25s; }
+  .fpk__pack:hover { transform: rotate(-3deg) translateY(-6px) scale(1.02); }
+  .fpk__pack:focus-visible { outline: 3px dashed var(--teal); outline-offset: 8px; }
+  .fpk__lid, .fpk__body { display: block; position: relative; }
+  .fpk__crimp { display: block; width: 100%; height: 18px; }
+  .fpk__tear { display: block; height: 34px; background: #2a1d6e; border-bottom: 2px dashed rgba(255, 255, 255, .55); position: relative; }
+  .fpk__tear span { position: absolute; right: 10px; bottom: 7px; font-family: var(--font-label); font-size: 9px; text-transform: uppercase; color: rgba(255, 255, 255, .7); letter-spacing: .06em; }
+  .fpk__body { background: linear-gradient(100deg, #6b45e8 0%, #520daa 60%); overflow: hidden; }
+  .fpk__sky { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 16px 4px; text-align: center; position: relative; z-index: 1;
+    background-image: radial-gradient(#fff 1px, transparent 1.5px), radial-gradient(#fff 1px, transparent 1.5px); background-size: 47px 37px, 71px 53px; background-position: 7px 9px, 30px 22px; }
+  .fpk__kicker { font-family: var(--font-label); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #c9f5ef; }
+  .fpk__title { font-family: var(--font-pixel); font-size: 27px; line-height: 1.05; color: #fff4dd; text-shadow: 3px 3px 0 #1a0f4a; }
+  .fpk__count { margin-top: 4px; padding: 3px 10px; background: #f2c230; color: #1a0f4a; font-family: var(--font-label); font-size: 11px; text-transform: uppercase; border: 2px solid #1a0f4a; }
+  .fpk__art { display: block; width: 100%; height: auto; image-rendering: pixelated; margin-top: -40px; -webkit-mask-image: linear-gradient(transparent, #000 16%); mask-image: linear-gradient(transparent, #000 16%); }
+  .fpk__gloss { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .28) 42%, transparent 52%); transform: translateX(-80%); animation: fpkGloss 4s ease-in-out infinite; pointer-events: none; }
+  .fpk__crimp--bot { position: relative; }
+  .fpk__body::before, .fpk__body::after { content: ''; position: absolute; top: 0; bottom: 18px; width: 6px; background: linear-gradient(90deg, rgba(255, 255, 255, .25), transparent); z-index: 2; }
+  .fpk__body::before { left: 0; } .fpk__body::after { right: 0; transform: scaleX(-1); }
+
+  /* apertura: la linguetta vola via, la bustina scende, le carte salgono */
+  .fpk.is-open .fpk__pack { animation: none; pointer-events: none; }
+  .fpk.is-open .fpk__lid { animation: fpkLid .55s ease-in forwards; }
+  .fpk.is-open .fpk__body { animation: fpkBody .7s .25s ease-in forwards; }
+  .fpk.is-done .fpk__pack { display: none; }
+  .fpk__deck { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+  .fpk__deck[hidden] { display: none; }
+
+  /* --- le carte a ventaglio --- */
+  .fpk__fan { position: relative; width: 100%; height: 430px; outline: none; touch-action: pan-y; }
+  .fpk__card { position: absolute; left: 50%; top: 0; width: 280px; height: 410px; margin-left: -140px; background: #10163a; border: 3px solid var(--black); box-shadow: 6px 6px 0 var(--black); padding: 8px; transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .35s; cursor: pointer; }
+  .fpk__card[data-pos='0'] { transform: none; z-index: 5; cursor: default; }
+  .fpk__card[data-pos='1'] { transform: translateX(66%) translateY(26px) rotate(7deg) scale(.86); z-index: 4; }
+  .fpk__card[data-pos='-1'] { transform: translateX(-66%) translateY(26px) rotate(-7deg) scale(.86); z-index: 4; }
+  .fpk__card[data-pos='2'] { transform: translateX(118%) translateY(64px) rotate(13deg) scale(.74); z-index: 3; }
+  .fpk__card[data-pos='-2'] { transform: translateX(-118%) translateY(64px) rotate(-13deg) scale(.74); z-index: 3; }
+  .fpk__card:not([data-pos='0']):not([data-pos='1']):not([data-pos='-1']):not([data-pos='2']):not([data-pos='-2']) { transform: translateY(90px) scale(.6); opacity: 0; pointer-events: none; z-index: 1; }
+  .fpk__card:not([data-pos='0']) .fpk__frame { filter: brightness(.7); }
+  .fpk.is-open .fpk__card { animation: fpkOut .6s var(--d) cubic-bezier(.2, .9, .3, 1.2) backwards; }
+  .fpk__frame { height: 100%; display: flex; flex-direction: column; gap: 10px; padding: 12px 14px 14px; border: 3px solid var(--c); background: linear-gradient(#1b2150, #141a44); transition: filter .35s; }
+  .fpk__top { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-label); }
+  .fpk__top b { font-size: 20px; font-weight: 400; color: var(--black); background: var(--c); padding: 2px 8px; }
+  .fpk__top span { font-size: 11px; color: var(--mute); }
+  .fpk__icon { display: grid; place-items: center; height: 96px; background: #0a0d24 radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--c) 35%, transparent), transparent 65%); border: 2px solid var(--black); }
+  .fpk__icon img { width: 72px; height: 72px; image-rendering: pixelated; }
+  .fpk__icon span { font-size: 40px; color: var(--c); }
+  .fpk__card h3 { margin: 2px 0 0; font-family: var(--font-pixel); font-size: 22px; line-height: 1.1; color: var(--c); }
+  .fpk__card p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--cream); }
+
+  .fpk__nav { display: flex; align-items: center; gap: 16px; }
+  .fpk__arrow { width: 44px; height: 44px; border: 3px solid var(--black); background: var(--accent); color: var(--black); font-size: 16px; cursor: pointer; box-shadow: 3px 3px 0 var(--black); }
+  .fpk__arrow:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--black); }
+  .fpk__dots { display: flex; gap: 8px; }
+  .fpk__dots i { width: 12px; height: 12px; background: var(--line); cursor: pointer; }
+  .fpk__dots i.on { background: var(--teal); }
+  .fpk__again { border: 0; background: none; color: var(--mute); font-family: var(--font-label); font-size: 11px; text-transform: uppercase; cursor: pointer; }
+  .fpk__again:hover { color: var(--teal); }
+
+  @keyframes fpkFloat { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-8px) rotate(1deg); } }
+  @keyframes fpkGloss { 0%, 55% { transform: translateX(-90%); } 85%, 100% { transform: translateX(90%); } }
+  @keyframes fpkBlink { 50% { opacity: .35; } }
+  @keyframes fpkLid { 40% { transform: translate(10px, -14px) rotate(6deg); } 100% { transform: translate(120px, -160px) rotate(38deg); opacity: 0; } }
+  @keyframes fpkBody { 100% { transform: translateY(160px) scale(.9); opacity: 0; } }
+  @keyframes fpkOut { from { transform: translateY(150px) scale(.45) rotate(0); opacity: 0; } }
+
+  @media (max-width: 640px) {
+    .fpk__stage { min-height: 520px; }
+    .fpk__pack { width: 260px; }
+    .fpk__title { font-size: 23px; }
+    .fpk__fan { height: 400px; }
+    .fpk__card { width: 250px; height: 380px; margin-left: -125px; }
+    .fpk__card p { font-size: 14px; }
+    .fpk__card[data-pos='1'] { transform: translateX(34%) translateY(22px) rotate(6deg) scale(.86); }
+    .fpk__card[data-pos='-1'] { transform: translateX(-34%) translateY(22px) rotate(-6deg) scale(.86); }
+    .fpk__card[data-pos='2'], .fpk__card[data-pos='-2'] { opacity: 0; pointer-events: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fpk__pack, .fpk__gloss, .fpk__hint { animation: none; }
+    .fpk.is-open .fpk__card { animation: none; }
+  }
+</style>
+
+<script is:inline>
+  document.querySelectorAll('[data-fpk]').forEach((root) => {
+    const pack = root.querySelector('.fpk__pack'), deck = root.querySelector('.fpk__deck');
+    const fan = root.querySelector('.fpk__fan');
+    const cards = [...root.querySelectorAll('.fpk__card')], dots = [...root.querySelectorAll('.fpk__dots i')];
+    const n = cards.length;
+    let cur = 0;
+    const show = (i) => {
+      cur = (i + n) % n;
+      cards.forEach((c, j) => {
+        let p = j - cur;
+        if (p > n / 2) p -= n;
+        if (p < -n / 2) p += n;
+        c.dataset.pos = p;
+        c.setAttribute('aria-hidden', String(p !== 0));
+      });
+      dots.forEach((d, j) => d.classList.toggle('on', j === cur));
+    };
+    const open = () => {
+      root.classList.add('is-open');
+      pack.setAttribute('aria-expanded', 'true');
+      show(0);
+      const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setTimeout(() => { deck.hidden = false; root.classList.add('is-done'); fan.focus({ preventScroll: true }); }, quick ? 0 : 650);
+    };
+    const close = () => {
+      root.classList.remove('is-open', 'is-done');
+      deck.hidden = true;
+      pack.setAttribute('aria-expanded', 'false');
+      pack.focus({ preventScroll: true });
+    };
+    pack.addEventListener('click', open);
+    root.querySelector('.fpk__again').addEventListener('click', close);
+    root.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => show(cur + +b.dataset.go)));
+    dots.forEach((d) => d.addEventListener('click', () => show(+d.dataset.i)));
+    cards.forEach((c) => c.addEventListener('click', () => { if (c.dataset.pos !== '0') show(+c.dataset.i); }));
+    fan.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { show(cur + 1); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { show(cur - 1); e.preventDefault(); }
+    });
+    let x0 = null;
+    fan.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+    fan.addEventListener('pointerup', (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    });
+  });
+</script>

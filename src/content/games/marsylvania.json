@@ -149,69 +149,81 @@
   },
   "features": {
     "title": {
-      "it": "Perché giocarci",
-      "en": "Why play it"
+      "it": "Cosa troviamo in Dreamspace?",
+      "en": "What’s inside Dreamspace?"
     },
+    "bustina": true,
+    "hint": {
+      "it": "Clicca sulla bustina per aprirla",
+      "en": "Click the pack to open it"
+    },
+    "cover": "/img/marsylvania/cover.webp",
     "list": [
       {
         "title": {
-          "it": "Un tema mai visto",
-          "en": "A theme like no other"
+          "it": "Un mondo pixel fra vampiri e laser",
+          "en": "A pixel world of vampires and lasers"
         },
         "text": {
-          "it": "Vampiri contro pistole laser e armature medievali. E tutto in pixel art, perché carte e caselle sono l’archivio del computer aziendale: la Dreamspace non ha investito molto in innovazione.",
-          "en": "Vampires versus laser guns and medieval armour. All in pixel art, because the cards and tiles are the company’s computer database: Dreamspace Ltd didn’t invest much in innovation."
-        }
+          "it": "Vampiri contro pistole laser e armature medievali, tutto in pixel art. Carte e caselle vengono dall’archivio del computer aziendale: la Dreamspace non ha investito molto in innovazione.",
+          "en": "Vampires versus laser guns and medieval armour, all in pixel art. The cards and tiles come straight from the company computer’s archive: Dreamspace Ltd didn’t invest much in innovation."
+        },
+        "icon": "/img/marsylvania/icons/weapon.png"
       },
       {
         "title": {
-          "it": "Un pianeta da esplorare",
-          "en": "A planet to explore"
+          "it": "Un pianeta tutto da scoprire",
+          "en": "A planet waiting to be uncovered"
         },
         "text": {
-          "it": "Due aree da 12 caselle, da posizionare coperte finché non ci mettete piede. Dietro potreste trovare ricompense, nemici o trappole. Prestate attenzione!",
-          "en": "Two areas of 12 tiles, to be placed covered until you set foot in them.  Behind you may find rewards, enemies or traps. Watch out!"
-        }
+          "it": "Due aree da 12 caselle, coperte finché non ci mettete piede. Sotto ognuna può esserci una ricompensa, un nemico o una trappola: occhi aperti!",
+          "en": "Two areas of 12 tiles, face down until you step onto them. Under each one there may be a reward, an enemy or a trap: keep your eyes open!"
+        },
+        "icon": "/img/marsylvania/icons/speed.png"
       },
       {
         "title": {
-          "it": "Il nemico è il tuo vicino",
-          "en": "Your neighbour is the enemy"
+          "it": "Un nemico seduto accanto a te",
+          "en": "An enemy sitting right next to you"
         },
         "text": {
-          "it": "I nemici li interpreta il giocatore alla tua sinistra, e tira i dadi per loro. Prova a immaginarlo trasformato in un Wormalien affamato.",
-          "en": "Enemies are played by the player on your left, who rolls their dice. Picture them as a hungry Wormalien."
-        }
+          "it": "I nemici li muove il giocatore alla tua sinistra, che tira i dadi per loro. Prova a immaginarlo trasformato in un Wormalien affamato.",
+          "en": "Enemies are played by the player on your left, who rolls the dice for them. Try picturing them as a hungry Wormalien."
+        },
+        "icon": "/img/marsylvania/enemies/enemy-animal.png"
       },
       {
         "title": {
           "it": "La Fase del Mascalzone",
-          "en": "The Rascal phase"
+          "en": "The Rascal Phase"
         },
         "text": {
-          "it": "Finisci sulla casella di un collega? Puoi scambiare, rubare, distrarlo o sfidarlo a duello. Ricorda che a vincere è solo uno, come si dice su un pianeta lontano: Mors tua, vita mea.",
-          "en": "Land on a colleague’s tile? Trade, steal, distract them or challenge them to a duel.  Remember that only one wins, as they say on a distant planet: Mors tua, vita mea."
-        }
+          "it": "Finisci sulla casella di un collega? Puoi scambiare, rubare, distrarlo o sfidarlo a duello. Del resto vince uno solo, e su un pianeta lontano dicono: Mors tua, vita mea.",
+          "en": "Land on a colleague’s tile? Trade, steal, distract them or challenge them to a duel. After all, only one can win, and on a distant planet they say: Mors tua, vita mea."
+        },
+        "icon": "/img/marsylvania/icons/item-cheaters-cards.png"
       },
       {
         "title": {
-          "it": "Da stagista a capo in un'ora?",
-          "en": "From intern to boss in one hour?"
+          "it": "Da stagista a capo in un’ora",
+          "en": "From intern to boss in an hour"
         },
         "text": {
-          "it": "Ogni area conquistata fa salire di livello il tuo Dreamspacer, con nuove abilità e statistiche migliori. Arriverai dal Lord Vampiro al massimo del tuo splendore!",
-          "en": "Each area you conquer levels up your Dreamspacer, with new skills and improved stats. You will arrive at the Vampire Lord at your most brilliant!"
-        }
+          "it": "Ogni area conquistata fa salire di livello il tuo Dreamspacer, con nuove abilità e statistiche migliori. Dal Lord Vampiro arriverai al massimo del tuo splendore!",
+          "en": "Every area you conquer levels up your Dreamspacer, with new abilities and better stats. You’ll reach the Vampire Lord at the height of your powers!"
+        },
+        "icon": "/img/marsylvania/icons/mana.png"
       },
       {
         "title": {
-          "it": "Corsa contro il Lord",
-          "en": "A race against the Lord"
+          "it": "Una corsa contro il Lord Vampiro",
+          "en": "A race against the Vampire Lord"
         },
         "text": {
-          "it": "Nella Terra Oscura ogni turno avvicina il Lord Vampiro. Chi arriva preparato vince, chi tentenna viene trovato, e fidati, non vuoi essere trovato.",
-          "en": "In the Dark Land every turn brings the Vampire Lord closer. The prepared win, the hesitant get found, and trust me, you don't want to be found."
-        }
+          "it": "Nella Terra Oscura ogni turno lo porta più vicino. Chi arriva preparato vince, chi tentenna viene trovato. E fidati: non vuoi essere trovato.",
+          "en": "In the Dark Land every turn brings him closer. The prepared win, the hesitant get found. And trust us: you don’t want to be found."
+        },
+        "icon": "/img/marsylvania/enemies/enemy-vampire.png"
       }
     ]
   },

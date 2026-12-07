@@ -9,6 +9,7 @@ import Playtest from '../../../components/Playtest.astro';
 import BannerSpots from '../../../components/BannerSpots.astro';
 import DreamspacerSheets from '../../../components/DreamspacerSheets.astro';
 import DeckShowcase from '../../../components/DeckShowcase.astro';
+import FeaturePack from '../../../components/FeaturePack.astro';
 import { t, langs, otherLang, sections, type Lang } from '../../../i18n/ui';
 import { games, rpgs, settings, type Game, type Rpg, type Setting, oneshots, type OneShot, localImg, itemTitle, novels, type Novel } from '../../../data/catalog';
 import SettingPage from '../../../components/SettingPage.astro';
@@ -79,7 +80,8 @@ const os = item.kind === 'oneshot' ? item : null;
     </div>
   </section>
 
-  {g.features && (
+  {g.features?.bustina && <FeaturePack lang={lang} title={g.features.title[lang]} hint={g.features.hint?.[lang]} list={g.features.list} cover={g.features.cover || g.image} game={g.title} />}
+  {g.features && !g.features.bustina && (
     <section class="container stack" style="padding-bottom: 72px; gap: 28px;">
       <h2 class="pixel" style="font-size: 40px;">{g.features.title[lang]}</h2>
       <div class="steps">

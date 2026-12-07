@@ -64,7 +64,7 @@ export interface Game {
     layout?: 'tessere' | 'percorso';
     areas: { label: L<string>; title: L<string>; text: L<string>; dark: boolean }[];
   };
-  features?: { title: L<string>; list: { title: L<string>; text: L<string> }[] };
+  features?: { title: L<string>; bustina?: boolean; hint?: L<string>; cover?: string; list: { title: L<string>; text: L<string>; icon?: string }[] };
   characters?: { title: L<string>; note: L<string>; abilityLabel?: L<string>; list: Character[] };
   gallery?: { title: L<string>; note: L<string>; ratio?: string; items: { name: L<string>; image: string; alt: L<string>; quote: L<string> }[] };
   roster?: { title: L<string>; note: L<string>; items: { name: L<string>; role: L<string> }[] };

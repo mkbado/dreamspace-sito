@@ -706,6 +706,24 @@ content:
       - name: en
         label: English
         type: string
+    - name: bustina
+      label: Mostra come bustina di carte da aprire
+      type: boolean
+    - name: hint
+      label: Invito sotto la bustina
+      type: object
+      fields:
+      - name: it
+        label: Italiano
+        type: string
+      - name: en
+        label: English
+        type: string
+    - name: cover
+      label: Illustrazione della bustina
+      type: image
+      options:
+        media: images
     - name: list
       label: Elenco
       type: object
@@ -730,6 +748,11 @@ content:
         - name: en
           label: English
           type: text
+      - name: icon
+        label: Icona della carta (facoltativa)
+        type: image
+        options:
+          media: images
       list: true
   - name: characters
     label: Personaggi
