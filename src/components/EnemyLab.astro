@@ -1,0 +1,235 @@
+---
+// Nemici di Marsylvania, in versione da giocare: uno scanner che passa in rassegna i tipi,
+// un generatore di «incontri casuali» a rulli e le abilità come tessere che si girano.
+import { makeL } from '../data/testi';
+import type { Lang } from '../i18n/ui';
+import { withIcons } from './dreamspacer';
+interface Props { lang: Lang; en: any }
+const { lang, en } = Astro.props;
+const L = makeL(lang);
+const nm = (n: string | { it: string; en: string }) => (typeof n === 'string' ? n : n[lang] || n.it);
+const key = (icon: string) => (icon.split('/').pop() || '').replace(/\.\w+$/, '').replace(/^(enemy|ab)-/, '');
+const types = en.types.map((t: any) => ({ k: key(t.icon), icon: t.icon, name: t.name[lang], text: t.text[lang] }));
+const abils = en.abilities.map((a: any) => ({ k: key(a.icon), icon: a.icon, name: nm(a.name), html: withIcons(a.text[lang], lang) }));
+const data = JSON.stringify({ types, abils });
+---
+<div class="foe" data-foe>
+  <div class="foe__top">
+    <!-- scanner dei tipi -->
+    <div class="foe-scan" data-scan>
+      <p class="foe__k">{en.typesTitle[lang]} · <span>{L('scansione', 'scanning')}</span><i class="foe__blink">_</i></p>
+      <div class="foe-scan__screen">
+        <span class="foe-scan__radar" aria-hidden="true"></span>
+        {types.map((t: any, i: number) => (
+          <div class={`foe-scan__item${i === 0 ? ' is-on' : ''}`} data-i={i} aria-hidden={i !== 0 ? 'true' : 'false'}>
+            <img src={t.icon} alt="" width="128" height="128" />
+            <div>
+              <p class="foe-scan__lbl">{L('Tipo rilevato', 'Type detected')}</p>
+              <h4>{t.name}</h4>
+              <p class="foe-scan__txt">{t.text}</p>
+            </div>
+          </div>
+        ))}
+        <span class="foe-scan__lines" aria-hidden="true"></span>
+      </div>
+      <div class="foe-scan__tabs" role="tablist" aria-label={en.typesTitle[lang]}>
+        {types.map((t: any, i: number) => (
+          <button type="button" role="tab" data-i={i} aria-selected={i === 0 ? 'true' : 'false'} title={t.name}><img src={t.icon} alt={t.name} width="40" height="40" /></button>
+        ))}
+      </div>
+    </div>
+
+    <!-- generatore di incontri -->
+    <div class="foe-gen" data-gen>
+      <p class="foe__k">{L('Incontro casuale', 'Random encounter')}</p>
+      <div class="foe-gen__card">
+        <div class="foe-gen__reels">
+          <span class="foe-gen__slot foe-gen__slot--type" data-slot="type"><img src={types[0].icon} alt="" width="96" height="96" /><b>?</b></span>
+          <span class="foe-gen__abs">
+            <span class="foe-gen__slot" data-slot="0"><b>?</b></span>
+            <span class="foe-gen__slot" data-slot="1"><b>?</b></span>
+            <span class="foe-gen__slot" data-slot="2"><b>?</b></span>
+          </span>
+        </div>
+        <div class="foe-gen__out" aria-live="polite">
+          <p class="foe-gen__idle">{L('Cosa vi aspetta dietro la prossima casella coperta? Tirate i dadi e scopritelo.', 'What is waiting behind the next face-down tile? Roll the dice and find out.')}</p>
+        </div>
+        <button type="button" class="foe-gen__go" data-again={L('🎲 Un altro incontro', '🎲 Another encounter')}>🎲 {L('Genera un incontro', 'Generate an encounter')}</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- abilità: tessere che si girano -->
+  <div class="stack" style="gap: 14px;">
+    <p class="foe__k">{en.abilitiesTitle[lang]} · <span>{L('girale per leggerle', 'flip them to read')}</span></p>
+    <ul class="foe-flip">
+      {abils.map((a: any) => (
+        <li>
+          <button type="button" class="foe-flip__tile" aria-pressed="false">
+            <span class="foe-flip__front"><img src={a.icon} alt="" width="48" height="48" /><b>{a.name}</b></span>
+            <span class="foe-flip__back"><b>{a.name}</b><span set:html={a.html} /></span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <script type="application/json" data-foe-json set:html={data} />
+</div>
+
+<style>
+  .foe { display: flex; flex-direction: column; gap: 40px; }
+  .foe__k { margin: 0; font-family: var(--font-label); font-size: 12px; text-transform: uppercase; color: var(--teal); }
+  .foe__k span { color: var(--mute); }
+  .foe__blink { font-style: normal; animation: foeBlink 1s steps(2) infinite; }
+  .foe__top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: stretch; }
+
+  /* scanner */
+  .foe-scan { display: flex; flex-direction: column; gap: 12px; }
+  .foe-scan__screen { position: relative; flex: 1; min-height: 250px; overflow: hidden; border: 3px solid var(--black); box-shadow: 5px 5px 0 var(--black); background: radial-gradient(circle at 28% 50%, #12304a 0, #0a1426 55%, #070b1c 100%); }
+  .foe-scan__radar { position: absolute; left: 28%; top: 50%; width: 260px; height: 260px; margin: -130px 0 0 -130px; border-radius: 50%; background: repeating-radial-gradient(circle, transparent 0 38px, rgba(47, 196, 178, .25) 38px 40px), conic-gradient(from 0deg, rgba(47, 196, 178, .45), transparent 70deg); animation: foeSweep 3s linear infinite; }
+  .foe-scan__item { position: absolute; inset: 0; display: grid; grid-template-columns: 56% 1fr; align-items: center; padding: 18px 22px 18px 0; opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .foe-scan__item.is-on { opacity: 1; pointer-events: auto; }
+  .foe-scan__item img { justify-self: center; width: 150px; height: 150px; image-rendering: pixelated; filter: drop-shadow(0 0 12px rgba(47, 196, 178, .55)); }
+  .foe-scan__item.is-on img { animation: foeMaterialize .6s steps(6) backwards; }
+  .foe-scan__lbl { margin: 0; font-family: var(--font-label); font-size: 10px; text-transform: uppercase; color: var(--teal); }
+  .foe-scan__item h4 { margin: 4px 0 8px; font-family: var(--font-pixel); font-size: 30px; color: #fff4dd; }
+  .foe-scan__txt { margin: 0; font-size: 15px; line-height: 1.5; color: var(--cream); }
+  .foe-scan__item.is-on .foe-scan__txt { animation: foeType .7s .2s steps(12) backwards; }
+  .foe-scan__lines { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(transparent 0 3px, rgba(0, 0, 0, .22) 3px 4px); }
+  .foe-scan__tabs { display: flex; gap: 10px; }
+  .foe-scan__tabs button { flex: 1; display: grid; place-items: center; padding: 6px; background: var(--night); border: 3px solid var(--black); box-shadow: 3px 3px 0 var(--black); cursor: pointer; opacity: .6; transition: opacity .2s, transform .2s; }
+  .foe-scan__tabs button img { width: 40px; height: 40px; image-rendering: pixelated; }
+  .foe-scan__tabs button[aria-selected='true'] { opacity: 1; border-color: var(--teal); transform: translateY(-3px); }
+
+  /* generatore */
+  .foe-gen { display: flex; flex-direction: column; gap: 12px; }
+  .foe-gen__card { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 16px; background: var(--night); border: 3px solid var(--black); box-shadow: 5px 5px 0 var(--black); }
+  .foe-gen__reels { display: flex; gap: 12px; align-items: center; }
+  .foe-gen__slot { position: relative; display: grid; place-items: center; width: 64px; height: 64px; background: #e9ecf7; border: 3px solid var(--black); border-radius: 50%; overflow: hidden; }
+  .foe-gen__slot img { width: 44px; height: 44px; image-rendering: pixelated; }
+  .foe-gen__slot b { position: absolute; font-family: var(--font-pixel); font-size: 26px; color: var(--black); }
+  .foe-gen__slot:has(img) b { display: none; }
+  .foe-gen .foe-gen__slot--type b { display: block; }
+  .foe-gen.has-run .foe-gen__slot--type b { display: none; }
+  .foe-gen__slot--type { width: 104px; height: 104px; border-radius: 0; background: #0a1426; border-color: var(--black); box-shadow: inset 0 0 0 3px #2fc4b2; }
+  .foe-gen__slot--type img { width: 80px; height: 80px; opacity: .25; }
+  .foe-gen__slot--type b { color: var(--teal); font-size: 40px; }
+  .foe-gen.has-run .foe-gen__slot--type img { opacity: 1; }
+  .foe-gen__slot.is-spin { animation: foeShake .1s steps(2) infinite; }
+  .foe-gen__slot.is-off { opacity: .25; }
+  .foe-gen__slot.is-stop { animation: foeStop .3s ease-out; }
+  .foe-gen__abs { display: flex; gap: 10px; }
+  .foe-gen__out { min-height: 120px; }
+  .foe-gen__idle { margin: 0; font-size: 15px; color: var(--soft); }
+  :global(.foe-gen__res h4) { margin: 0 0 8px; font-family: var(--font-pixel); font-size: 24px; color: #fff4dd; }
+  :global(.foe-gen__res ul) { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  :global(.foe-gen__res li) { padding: 6px 10px; background: var(--night-2); border-left: 4px solid var(--accent); font-size: 14px; animation: foePop .3s calc(var(--k) * 120ms) ease-out backwards; }
+  :global(.foe-gen__res li b) { display: block; font-family: var(--font-pixel); font-size: 15px; }
+  .foe-gen__go { align-self: flex-start; margin-top: auto; padding: 10px 16px; font-family: var(--font-label); font-size: 13px; text-transform: uppercase; color: var(--black); background: var(--accent); border: 3px solid var(--black); box-shadow: 4px 4px 0 var(--black); cursor: pointer; }
+  .foe-gen__go:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--black); }
+  .foe-gen__go:disabled { opacity: .6; cursor: wait; }
+
+  /* tessere abilità */
+  .foe-flip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .foe-flip__tile { position: relative; display: block; width: 100%; height: 132px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; perspective: 800px; text-align: left; }
+  .foe-flip__front, .foe-flip__back { position: absolute; inset: 0; display: flex; padding: 12px; border: 3px solid var(--line); box-shadow: 4px 4px 0 var(--black); background: var(--night); backface-visibility: hidden; transition: transform .45s cubic-bezier(.3, .8, .3, 1.1); }
+  .foe-flip__front { flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; }
+  .foe-flip__front img { width: 48px; height: 48px; padding: 6px; box-sizing: content-box; background: #e9ecf7; border: 3px solid var(--black); border-radius: 50%; image-rendering: pixelated; }
+  .foe-flip__front b, .foe-flip__back b { font-family: var(--font-pixel); font-size: 17px; }
+  .foe-flip__back { flex-direction: column; gap: 6px; transform: rotateY(180deg); border-color: var(--teal); background: #0e1a3d; font-size: 14px; line-height: 1.45; }
+  .foe-flip__tile[aria-pressed='true'] .foe-flip__front { transform: rotateY(-180deg); }
+  .foe-flip__tile[aria-pressed='true'] .foe-flip__back { transform: rotateY(0); }
+  @media (hover: hover) {
+    .foe-flip__tile:hover .foe-flip__front { transform: rotateY(-180deg); }
+    .foe-flip__tile:hover .foe-flip__back { transform: rotateY(0); }
+  }
+  .foe-flip__tile:focus-visible { outline: 3px dashed var(--teal); outline-offset: 4px; }
+
+  @keyframes foeBlink { 50% { opacity: 0; } }
+  @keyframes foeSweep { to { transform: rotate(360deg); } }
+  @keyframes foeMaterialize { from { opacity: 0; transform: scale(.6); filter: brightness(3); } }
+  @keyframes foeType { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes foeShake { 50% { transform: translateY(-3px); } }
+  @keyframes foeStop { 0% { transform: scale(1.25); } 100% { transform: scale(1); } }
+  @keyframes foePop { from { opacity: 0; transform: translateX(-10px); } }
+
+  @media (max-width: 860px) {
+    .foe__top { grid-template-columns: 1fr; }
+    .foe-scan__screen { min-height: 300px; }
+    .foe-scan__item { grid-template-columns: 1fr; grid-template-rows: auto 1fr; justify-items: center; text-align: center; padding: 18px; }
+    .foe-scan__item img { width: 110px; height: 110px; }
+    .foe-scan__radar { left: 50%; top: 32%; width: 200px; height: 200px; margin: -100px 0 0 -100px; }
+    .foe-scan__item h4 { font-size: 24px; margin: 2px 0 6px; }
+    .foe-gen__slot--type { width: 84px; height: 84px; }
+    .foe-gen__slot { width: 54px; height: 54px; }
+    .foe-gen__slot img { width: 36px; height: 36px; }
+    .foe-gen__slot--type img { width: 64px; height: 64px; }
+    .foe-flip { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .foe-flip__tile { height: 150px; }
+    .foe-flip__back { font-size: 13px; padding: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .foe *, .foe *::before { animation: none !important; transition: none !important; }
+  }
+</style>
+
+<script is:inline>
+  document.querySelectorAll('[data-foe]').forEach((root) => {
+    const D = JSON.parse(root.querySelector('[data-foe-json]').textContent);
+    const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // --- scanner: gira da solo finché non lo si tocca ---
+    const items = [...root.querySelectorAll('.foe-scan__item')], tabs = [...root.querySelectorAll('.foe-scan__tabs button')];
+    let si = 0, auto = !quick, timer;
+    const scan = (i) => {
+      si = (i + items.length) % items.length;
+      items.forEach((el, j) => { const on = j === si; el.classList.toggle('is-on', on); el.setAttribute('aria-hidden', String(!on)); });
+      tabs.forEach((b, j) => b.setAttribute('aria-selected', String(j === si)));
+    };
+    const tick = () => { clearTimeout(timer); if (auto) timer = setTimeout(() => { scan(si + 1); tick(); }, 3800); };
+    tabs.forEach((b, j) => b.addEventListener('click', () => { auto = false; clearTimeout(timer); scan(j); }));
+    const scanBox = root.querySelector('[data-scan]');
+    scanBox.addEventListener('mouseenter', () => clearTimeout(timer));
+    scanBox.addEventListener('mouseleave', tick);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) tick(); else clearTimeout(timer); })).observe(scanBox);
+    }
+
+    // --- generatore di incontri a rulli ---
+    const gen = root.querySelector('[data-gen]'), go = gen.querySelector('.foe-gen__go'), out = gen.querySelector('.foe-gen__out');
+    const slotT = gen.querySelector('[data-slot="type"]'), slots = [0, 1, 2].map((k) => gen.querySelector(`[data-slot="${k}"]`));
+    const setImg = (slot, src) => {
+      let im = slot.querySelector('img');
+      if (!im) { im = document.createElement('img'); im.alt = ''; im.width = 44; im.height = 44; slot.prepend(im); }
+      im.src = src;
+    };
+    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    // abilità che hanno senso per il tipo: la licantropia solo ai mannari, il morso solo ai vampiri
+    const allowed = (t) => D.abils.filter((a) => (a.k !== 'lycanthropy' || t.k === 'werewolf') && (a.k !== 'vampires_bite' || t.k === 'vampire'));
+    const spin = (slot, pool, ms) => new Promise((res) => {
+      slot.classList.remove('is-off', 'is-stop'); slot.classList.add('is-spin');
+      const iv = setInterval(() => setImg(slot, pick(pool).icon), 70);
+      setTimeout(() => { clearInterval(iv); slot.classList.remove('is-spin'); res(); }, quick ? 0 : ms);
+    });
+    go.addEventListener('click', async () => {
+      go.disabled = true; gen.classList.add('has-run');
+      out.innerHTML = '';
+      const t = pick(D.types);
+      const pool = allowed(t).sort(() => Math.random() - .5);
+      const n = 1 + Math.floor(Math.random() * 3);
+      const got = pool.slice(0, n);
+      await spin(slotT, D.types, 700); setImg(slotT, t.icon); slotT.classList.add('is-stop');
+      for (let k = 0; k < 3; k++) {
+        if (k < n) { await spin(slots[k], D.abils, 380); setImg(slots[k], got[k].icon); slots[k].classList.add('is-stop'); }
+        else { slots[k].querySelector('img')?.remove(); slots[k].classList.add('is-off'); }
+      }
+      const box = document.createElement('div'); box.className = 'foe-gen__res';
+      box.innerHTML = `<h4>${t.name}</h4><ul>${got.map((a, k) => `<li style="--k:${k}"><b>${a.name}</b><span>${a.html}</span></li>`).join('')}</ul>`;
+      out.append(box);
+      go.disabled = false; go.textContent = go.dataset.again;
+    });
+
+    // --- tessere: al tocco si girano (su computer anche al passaggio del mouse) ---
+    root.querySelectorAll('.foe-flip__tile').forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'))));
+  });
+</script>

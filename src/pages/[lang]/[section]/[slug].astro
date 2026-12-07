@@ -8,6 +8,7 @@ import Quotes from '../../../components/Quotes.astro';
 import Playtest from '../../../components/Playtest.astro';
 import BannerSpots from '../../../components/BannerSpots.astro';
 import DreamspacerSheets from '../../../components/DreamspacerSheets.astro';
+import DreamspacerSelect from '../../../components/DreamspacerSelect.astro';
 import DeckShowcase from '../../../components/DeckShowcase.astro';
 import FeaturePack from '../../../components/FeaturePack.astro';
 import { t, langs, otherLang, sections, type Lang } from '../../../i18n/ui';
@@ -128,7 +129,16 @@ const os = item.kind === 'oneshot' ? item : null;
         <h2 class="pixel" style="font-size: 40px;">{g.characters.title[lang]}</h2>
         {g.characters.note?.[lang] && <p class="muted" style="margin: 0; font-size: 14px;">{g.characters.note[lang]}</p>}
       </div>
-      {g.characters.list.some((c) => c.levels?.length) ? <DreamspacerSheets lang={lang} list={g.characters.list} /> :
+      {g.characters.list.some((c) => c.levels?.length) ? (
+        <div class="dsv" data-dsv>
+          <div class="dsv__switch" role="group" aria-label={L('Vista', 'View')}>
+            <button type="button" data-view="sel" aria-pressed="true">▶ {L('Uno alla volta', 'One at a time')}</button>
+            <button type="button" data-view="all" aria-pressed="false">▦ {L('Tutti affiancati', 'All side by side')}</button>
+          </div>
+          <div class="dsv__sel"><DreamspacerSelect lang={lang} list={g.characters.list} /></div>
+          <div class="dsv__all" hidden><DreamspacerSheets lang={lang} list={g.characters.list} /></div>
+        </div>
+      ) :
       <div class="row hero-row" style="gap: 20px;">
         {g.characters.list.map((c) => (
           <article class="hero-card">
@@ -277,6 +287,16 @@ const os = item.kind === 'oneshot' ? item : null;
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { br.classList.add('is-in'); io.disconnect(); } }), { threshold: 0.25 });
     io.observe(br);
   } else br?.classList.add('is-in');
+
+  // Dreamspacer: passa da «uno alla volta» a «tutti affiancati»
+  document.querySelectorAll('[data-dsv]').forEach((v) => {
+    const sel = v.querySelector('.dsv__sel') as HTMLElement, all = v.querySelector('.dsv__all') as HTMLElement;
+    v.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((b) => b.addEventListener('click', () => {
+      const showAll = b.dataset.view === 'all';
+      all.hidden = !showAll; sel.hidden = showAll;
+      v.querySelectorAll('[data-view]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    }));
+  });
 </script>
 
 {r && <CircoloPage lang={lang} r={r} altPath={alt} />}

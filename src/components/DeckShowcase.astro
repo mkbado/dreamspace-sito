@@ -3,6 +3,7 @@
 import type { Game } from '../data/catalog';
 import type { Lang } from '../i18n/ui';
 import { withIcons } from './dreamspacer';
+import EnemyLab from './EnemyLab.astro';
 interface Props { lang: Lang; g: Game }
 const { lang, g } = Astro.props;
 const it = g.itemsShow;
@@ -106,18 +107,7 @@ const posOf = (i: number) => { const n = fanCards.length; let p = (i - startAt +
         <h2 class="pixel" style="font-size: 40px;">{en.title[lang]}</h2>
         <p class="deck__intro">{en.intro[lang]}</p>
       </div>
-      <h3 class="deck__sub">{en.typesTitle[lang]}</h3>
-      <ul class="deck__types">
-        {en.types.map((t) => (
-          <li><img src={t.icon} alt="" width="64" height="64" /><b>{t.name[lang]}</b><span>{t.text[lang]}</span></li>
-        ))}
-      </ul>
-      <h3 class="deck__sub">{en.abilitiesTitle[lang]}</h3>
-      <ul class="deck__abils">
-        {en.abilities.map((a) => (
-          <li><img src={a.icon} alt="" width="48" height="48" /><div><b>{nm(a.name)}</b><span set:html={withIcons(a.text[lang], lang)} /></div></li>
-        ))}
-      </ul>
+      <EnemyLab lang={lang} en={en} />
       {en.note && <p class="deck__note"><span aria-hidden="true">▶</span> {en.note[lang]}</p>}
     </div>
   </section>

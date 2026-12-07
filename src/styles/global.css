@@ -2281,3 +2281,11 @@ body:not(.skin-fiaba) .nv--fiaba .nv__title { font-family: 'Cinzel', Georgia, se
 .rd--stars .rd-break span { display: none; }
 .nv-toc__i--stars img { object-fit: cover; object-position: top; }
 .nv--stars .nv-card__img img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 64%; image-rendering: pixelated; }
+
+/* Dreamspacer: vista «uno alla volta» (selezione) o «tutti affiancati» (schede) */
+.dsv { display: flex; flex-direction: column; gap: 34px; }
+.dsv__switch { display: flex; align-self: flex-end; border: 3px solid var(--black); box-shadow: 4px 4px 0 var(--black); }
+.dsv__switch button { font-family: var(--font-label); font-size: 12px; text-transform: uppercase; padding: 8px 14px; border: 0; background: var(--night); color: var(--mute); cursor: pointer; }
+.dsv__switch button + button { border-left: 3px solid var(--black); }
+.dsv__switch button[aria-pressed='true'] { background: var(--accent); color: var(--black); }
+.dsv__all[hidden], .dsv__sel[hidden] { display: none; }

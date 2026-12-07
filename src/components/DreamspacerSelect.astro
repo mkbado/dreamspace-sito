@@ -1,0 +1,214 @@
+---
+// Selezione del personaggio, come nei giochi arcade: riga di ritratti, scena grande
+// con lo sprite che entra, statistiche a barre che si riempiono, LV 1 / LV 2.
+import { makeL } from '../data/testi';
+import type { Character } from '../data/catalog';
+import type { Lang } from '../i18n/ui';
+import { statKeys, statLabel, typeLabel, withIcons, statIcon, typeIcon, slugOf, nameOf } from './dreamspacer';
+interface Props { lang: Lang; list: Character[] }
+const { lang, list } = Astro.props;
+const L = makeL(lang);
+const MAX = 10;
+---
+<div class="dsel" data-dsel>
+  <div class="dsel__roster" role="tablist" aria-label={L('Scegli il tuo Dreamspacer', 'Choose your Dreamspacer')}>
+    {list.map((c, i) => (
+      <button type="button" role="tab" class="dsel__pick" data-i={i} data-slug={slugOf(c.name)} aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`dsel-${slugOf(c.name)}`} style={`--c: ${c.color}; --ink: ${c.ink};`}>
+        <span class="dsel__face"><img src={c.image} alt="" width="80" height="80" loading="lazy" /></span>
+        <span class="dsel__pname">{c.name}</span>
+        <span class="dsel__p1" aria-hidden="true">P1</span>
+      </button>
+    ))}
+  </div>
+
+  <div class="dsel__stage">
+    <button type="button" class="dsel__arrow dsel__arrow--l" data-go="-1" aria-label={L('Dreamspacer precedente', 'Previous Dreamspacer')}>◀</button>
+    {list.map((c, i) => {
+      const lv = c.levels!;
+      const l1 = lv[0], l2 = lv[1];
+      return (
+        <article class={`dsel__panel${i === 0 ? ' is-on' : ''}`} id={`dsel-${slugOf(c.name)}`} role="tabpanel" data-lv="1" hidden={i !== 0} style={`--c: ${c.color}; --ink: ${c.ink};`}>
+          <div class="dsel__scene" style={c.scene ? `background-image: url(${c.scene});` : ''}>
+            <img class="dsel__sprite" src={c.image} alt={c.alt[lang]} loading="lazy" />
+            {c.planet && <span class="dsel__planet">{L('Pianeta', 'Planet')} · {c.planet[lang]}</span>}
+            <span class="dsel__ready" aria-hidden="true">{L('Pronto!', 'Ready!')}</span>
+          </div>
+          <div class="dsel__info">
+            <header>
+              <h3>{c.name}</h3>
+              <p>{c.role?.[lang]}{c.focus && <> · {c.focus[lang]}</>}</p>
+            </header>
+            {c.bio[lang] && <p class="dsel__bio">{c.bio[lang]}</p>}
+            {l2 && (
+              <div class="ds-lv dsel__lv" role="group" aria-label={L('Livello', 'Level')}>
+                <button type="button" data-set="1" aria-pressed="true">LV 1</button>
+                <button type="button" data-set="2" aria-pressed="false">LV 2</button>
+              </div>
+            )}
+            <ul class="dsel__stats">
+              {statKeys.map((k) => {
+                const a = l1.stats[k], b = l2 ? l2.stats[k] : a;
+                return (
+                  <li style={`--a: ${a}; --b: ${b};`}>
+                    <img src={statIcon(k)} alt="" width="22" height="22" />
+                    <span class="lbl">{statLabel[k][lang]}</span>
+                    <span class="bar" aria-hidden="true">{Array.from({ length: MAX }, (_, j) => <i class={j < a ? 'f1' : j < b ? 'f2' : undefined} style={`--j: ${j}`}></i>)}</span>
+                    <b><span class="v1">{a}</span>{l2 && <span class={`v2${b > a ? ' up' : ''}`}>{b}</span>}</b>
+                  </li>
+                );
+              })}
+            </ul>
+            {c.equip && (
+              <div class="dsel__equip">
+                {c.equip.icon && <img src={c.equip.icon} alt="" width="56" height="56" loading="lazy" />}
+                <div>
+                  <p class="dsel__k"><img src={typeIcon(c.equip.type)} alt="" width="14" height="14" />{L('Equipaggiamento iniziale', 'Starting equip')}{c.equip.type && !['equip', 'other'].includes(c.equip.type) && <> · {typeLabel[c.equip.type]?.[lang]}</>}</p>
+                  <h4>{c.equip.name[lang]}{c.equip.cost && <span class="ds-cost" set:html={withIcons(c.equip.cost, lang)} />}</h4>
+                  {c.equip.text?.[lang] && <p set:html={withIcons(c.equip.text[lang], lang)} />}
+                </div>
+              </div>
+            )}
+            <div class="dsel__abil">
+              <p class="dsel__k">{L('Abilità', 'Abilities')}</p>
+              <ul>
+                {lv.map((level, li) => level.abilities.map((a) => (
+                  <li class={li > 0 ? 'lv2only' : ''}>
+                    <b>{nameOf(a.name, lang)}{li > 0 && <span class="ds-new">LV 2</span>}{a.cost ? <span class="ds-cost" set:html={withIcons(a.cost, lang)} /> : a.passive && <span class="ds-cost ds-cost--passive">{L('Passiva', 'Passive')}</span>}</b>
+                    {a.text?.[lang] && <span set:html={withIcons(a.text[lang], lang)} />}
+                  </li>
+                )))}
+              </ul>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+    <button type="button" class="dsel__arrow dsel__arrow--r" data-go="1" aria-label={L('Dreamspacer successivo', 'Next Dreamspacer')}>▶</button>
+  </div>
+</div>
+
+<style>
+  .dsel { display: flex; flex-direction: column; gap: 22px; }
+  .dsel__roster { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .dsel__pick { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 6px 10px; background: var(--night-2); border: 3px solid var(--black); box-shadow: 4px 4px 0 var(--black); cursor: pointer; color: var(--cream); transition: transform .15s, background .15s; }
+  .dsel__pick:hover { transform: translateY(-3px); }
+  .dsel__face { width: 72px; height: 72px; display: block; overflow: hidden; background: color-mix(in srgb, var(--c) 30%, #0a0d24); border: 3px solid var(--black); }
+  .dsel__face img { width: 100%; height: 160%; object-fit: cover; object-position: 50% 0; image-rendering: pixelated; filter: grayscale(.6) brightness(.8); transition: filter .2s, transform .2s; }
+  .dsel__pname { font-family: var(--font-label); font-size: 10px; text-transform: uppercase; text-align: center; line-height: 1.2; }
+  .dsel__p1 { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-family: var(--font-label); font-size: 11px; color: var(--black); background: var(--c); padding: 1px 6px; border: 2px solid var(--black); opacity: 0; }
+  .dsel__pick[aria-selected='true'] { background: var(--c); color: var(--ink); transform: translateY(-6px); }
+  .dsel__pick[aria-selected='true'] .dsel__face img { filter: none; transform: scale(1.08); }
+  .dsel__pick[aria-selected='true'] .dsel__p1 { opacity: 1; animation: dselBob .8s steps(2) infinite; }
+  .dsel__pick:focus-visible { outline: 3px dashed var(--teal); outline-offset: 3px; }
+
+  .dsel__stage { position: relative; }
+  .dsel__panel { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); border: 3px solid var(--black); background: var(--night-2); box-shadow: 6px 6px 0 var(--black); }
+  .dsel__panel[hidden] { display: none; }
+  .dsel__scene { position: relative; min-height: 380px; background: var(--night) center / cover no-repeat; image-rendering: pixelated; overflow: hidden; border-right: 3px solid var(--black); }
+  .dsel__sprite { position: absolute; left: 8%; bottom: 5%; height: 84%; width: auto; max-width: 70%; object-fit: contain; object-position: left bottom; image-rendering: pixelated; filter: drop-shadow(5px 5px 0 rgba(10, 13, 36, .55)); animation: dselIdle 1.6s steps(2) infinite; }
+  .dsel__panel.is-on .dsel__sprite { animation: dselIn .5s cubic-bezier(.2, .9, .3, 1.3) backwards, dselIdle 1.6s .5s steps(2) infinite; }
+  .dsel__panel.is-on .dsel__scene { animation: dselScene .45s ease-out backwards; }
+  .dsel__planet { position: absolute; right: 10px; top: 10px; padding: 3px 8px; background: var(--black); color: var(--cream); font-family: var(--font-label); font-size: 11px; text-transform: uppercase; }
+  .dsel__ready { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); font-family: var(--font-pixel); font-size: 44px; color: #fff4dd; text-shadow: 4px 4px 0 var(--black); opacity: 0; pointer-events: none; }
+  .dsel__panel.is-on .dsel__ready { animation: dselReady .9s .15s ease-out; }
+
+  .dsel__info { display: flex; flex-direction: column; gap: 14px; padding: 20px 22px 22px; }
+  .dsel__info header h3 { margin: 0; font-family: var(--font-pixel); font-size: 34px; line-height: 1.05; color: var(--c); }
+  .dsel__info header p { margin: 4px 0 0; font-family: var(--font-label); font-size: 11px; text-transform: uppercase; color: var(--mute); }
+  .dsel__bio { margin: 0; font-size: 15px; line-height: 1.55; color: var(--cream); }
+  .dsel__lv { align-self: flex-start; }
+  .dsel__stats { list-style: none; margin: 0; padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; background: var(--black); }
+  .dsel__stats li { display: grid; grid-template-columns: 22px 78px 1fr 38px; align-items: center; gap: 10px; }
+  .dsel__stats .lbl { font-family: var(--font-label); font-size: 10px; text-transform: uppercase; color: var(--mute); }
+  .dsel__stats .bar { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; height: 14px; }
+  .dsel__stats .bar i { background: #1d2450; }
+  .dsel__stats .bar i.f1 { background: var(--c); }
+  [data-lv='2'] .dsel__stats .bar i.f2 { background: #9be15d; }
+  .dsel__panel.is-on .dsel__stats .bar i.f1, .dsel__panel.is-lvup .dsel__stats .bar i.f2 { animation: dselFill .25s calc(var(--j) * 45ms + .2s) backwards steps(2); }
+  .dsel__stats b { font-family: var(--font-label); font-size: 18px; text-align: right; }
+  .dsel__stats .v2.up { color: #9be15d; }
+  [data-lv='1'] .v2, [data-lv='1'] .lv2only, [data-lv='2'] .v1 { display: none; }
+  .dsel__k { margin: 0; display: flex; align-items: center; gap: 6px; font-family: var(--font-label); font-size: 10px; text-transform: uppercase; color: var(--teal); }
+  .dsel__equip { display: flex; gap: 12px; align-items: center; padding: 10px; background: var(--night); border: 3px solid var(--black); }
+  .dsel__equip > img { flex: none; width: 56px; height: 56px; padding: 5px; background: var(--black); image-rendering: pixelated; }
+  .dsel__equip h4 { margin: 3px 0 0; font-size: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .dsel__equip p:not(.dsel__k) { margin: 3px 0 0; font-size: 13px; color: var(--soft); }
+  .dsel__abil { display: flex; flex-direction: column; gap: 8px; }
+  .dsel__abil ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .dsel__abil li { display: flex; flex-direction: column; gap: 2px; padding: 6px 10px; background: var(--night); border: 2px solid var(--black); border-left: 4px solid var(--c); }
+  .dsel__abil li b { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; }
+  .dsel__abil li > span { font-size: 13px; color: var(--soft); }
+  .dsel__panel.is-lvup .lv2only { animation: dselPop .4s ease-out backwards; }
+
+  .dsel__arrow { position: absolute; top: 50%; z-index: 3; width: 44px; height: 44px; margin-top: -22px; border: 3px solid var(--black); background: var(--accent); color: var(--black); font-size: 16px; cursor: pointer; box-shadow: 3px 3px 0 var(--black); }
+  .dsel__arrow--l { left: -22px; } .dsel__arrow--r { right: -22px; }
+  .dsel__arrow:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--black); }
+
+  @keyframes dselBob { 50% { transform: translate(-50%, -3px); } }
+  @keyframes dselIdle { 50% { transform: translateY(-3px); } }
+  @keyframes dselIn { from { transform: translateX(-60%) scale(.8); opacity: 0; } }
+  @keyframes dselScene { from { filter: brightness(2.2) saturate(.2); } }
+  @keyframes dselReady { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.4); } 30% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -70%) scale(1); } }
+  @keyframes dselFill { from { background: #1d2450; } }
+  @keyframes dselPop { from { transform: translateX(-12px); opacity: 0; } }
+
+  @media (max-width: 860px) {
+    .dsel__roster { grid-template-columns: repeat(3, 1fr); gap: 22px 8px; padding-top: 14px; }
+    .dsel__face { width: 52px; height: 52px; }
+    .dsel__pname { font-size: 8px; }
+    .dsel__panel { grid-template-columns: 1fr; }
+    .dsel__scene { border-right: 0; border-bottom: 3px solid var(--black); aspect-ratio: 3 / 2; min-height: 0; }
+    .dsel__arrow { top: 0; margin-top: calc(min(100vw - 48px, 760px) / 3 - 22px); }
+    .dsel__arrow--l { left: -10px; } .dsel__arrow--r { right: -10px; }
+    .dsel__info { padding: 16px; }
+    .dsel__info header h3 { font-size: 28px; }
+    .dsel__stats li { grid-template-columns: 20px 64px 1fr 34px; gap: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dsel *, .dsel *::before { animation: none !important; }
+  }
+</style>
+
+<script is:inline>
+  document.querySelectorAll('[data-dsel]').forEach((root) => {
+    const picks = [...root.querySelectorAll('.dsel__pick')], panels = [...root.querySelectorAll('.dsel__panel')];
+    let cur = 0;
+    const show = (i, focus) => {
+      cur = (i + panels.length) % panels.length;
+      panels.forEach((p, j) => {
+        const on = j === cur;
+        p.hidden = !on;
+        p.classList.remove('is-on', 'is-lvup');
+        if (on) { void p.offsetWidth; p.classList.add('is-on'); }
+      });
+      picks.forEach((b, j) => b.setAttribute('aria-selected', String(j === cur)));
+      if (focus) picks[cur].focus({ preventScroll: true });
+    };
+    picks.forEach((b, j) => b.addEventListener('click', () => show(j)));
+    root.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => show(cur + +b.dataset.go)));
+    root.querySelector('.dsel__roster').addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { show(cur + 1, true); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { show(cur - 1, true); e.preventDefault(); }
+    });
+    panels.forEach((p) => p.querySelectorAll('.dsel__lv button').forEach((b) => b.addEventListener('click', () => {
+      p.dataset.lv = b.dataset.set;
+      p.querySelectorAll('.dsel__lv button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      p.classList.remove('is-lvup', 'is-on');
+      if (b.dataset.set === '2') { void p.offsetWidth; p.classList.add('is-lvup'); }
+    })));
+    // swipe sulla scena (telefono)
+    let x0 = null;
+    root.querySelector('.dsel__stage').addEventListener('pointerdown', (e) => { if (e.target.closest('.dsel__scene')) x0 = e.clientX; });
+    root.querySelector('.dsel__stage').addEventListener('pointerup', (e) => {
+      if (x0 === null) return; const dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    });
+    // link diretto a un personaggio (#ds-nome) o clic su un ritratto del banner
+    const fromHash = () => {
+      const m = location.hash.match(/^#ds-(.+)$/);
+      const j = m ? picks.findIndex((b) => b.dataset.slug === m[1]) : -1;
+      if (j >= 0) show(j);
+    };
+    window.addEventListener('hashchange', fromHash); fromHash();
+  });
+</script>
