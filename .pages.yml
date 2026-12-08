@@ -2551,6 +2551,11 @@ content:
       type: image
       options:
         media: images
+    - name: coverEn
+      label: Copertina del libro (inglese)
+      type: image
+      options:
+        media: images
     - name: extra
       label: Secondo file (facoltativo)
       type: object

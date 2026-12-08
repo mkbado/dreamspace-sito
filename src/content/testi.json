@@ -1,6 +1,42 @@
 {
   "voci": [
     {
+      "chiave": "Trasmissione in arrivo",
+      "zona": "BriefingMission",
+      "it": "Trasmissione in arrivo",
+      "en": "Incoming transmission"
+    },
+    {
+      "chiave": "Indietro",
+      "zona": "BriefingMission",
+      "it": "Indietro",
+      "en": "Back"
+    },
+    {
+      "chiave": "Mostra la rotta ▼",
+      "zona": "BriefingMission",
+      "it": "Mostra la rotta ▼",
+      "en": "Show the route ▼"
+    },
+    {
+      "chiave": "Avanti ▶",
+      "zona": "BriefingMission",
+      "it": "Avanti ▶",
+      "en": "Next ▶"
+    },
+    {
+      "chiave": "▶ Percorri la rotta",
+      "zona": "BriefingMission",
+      "it": "▶ Percorri la rotta",
+      "en": "▶ Walk the route"
+    },
+    {
+      "chiave": "■ Ferma",
+      "zona": "BriefingMission",
+      "it": "■ Ferma",
+      "en": "■ Stop"
+    },
+    {
       "chiave": "Dal tavolo di gioco",
       "zona": "Citazioni",
       "it": "Dal tavolo di gioco",

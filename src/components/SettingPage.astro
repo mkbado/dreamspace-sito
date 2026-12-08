@@ -96,7 +96,7 @@ const places = s.atlas.places ?? [];
           const f = b.file?.[lang] || b.file?.it;
           return (
             <article class={`fb-book fb-book--${i % 4}`}>
-              {b.cover && <div class="fb-book__cover"><img src={b.cover} alt="" loading="lazy" width="640" height="640" /><span class="fb-book__seal">{roman[i] ?? b.n}</span></div>}
+              {b.cover && <div class="fb-book__cover"><img src={lang === 'en' && b.coverEn ? b.coverEn : b.cover} alt="" loading="lazy" width="640" height="640" /><span class="fb-book__seal">{roman[i] ?? b.n}</span></div>}
               <div class="fb-book__body">
                 <p class="fb-label">{L('Libro', 'Book')} {roman[i] ?? b.n}</p>
                 <h3>{b.title[lang]}</h3>

@@ -138,7 +138,8 @@
       "file": {
         "it": "/files/meriggio/Meriggio_Libro_1_Guida_al_mondo.pdf",
         "en": "/files/meriggio/Meriggio_Book_1_World_Guide.pdf"
-      }
+      },
+      "coverEn": "/img/meriggio/libri/guida-en.webp"
     },
     {
       "n": "2",
@@ -168,7 +169,8 @@
           "it": "/files/meriggio/Meriggio_Personaggi_pronti.pdf",
           "en": "/files/meriggio/Meriggio_Ready_Characters.pdf"
         }
-      }
+      },
+      "coverEn": "/img/meriggio/libri/avventura-en.webp"
     },
     {
       "n": "3",
@@ -188,7 +190,8 @@
       "file": {
         "it": "/files/meriggio/Meriggio_Libro_3_Bestiario.pdf",
         "en": "/files/meriggio/Meriggio_Book_3_The_Bestiary.pdf"
-      }
+      },
+      "coverEn": "/img/meriggio/libri/bestiario-en.webp"
     },
     {
       "n": "❦",
