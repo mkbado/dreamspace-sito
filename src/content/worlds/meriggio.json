@@ -22,7 +22,7 @@
   "image": "/img/meriggio/card.webp",
   "imageAlt": {
     "it": "La copertina di Meriggio a mosaico: i cinque Guardiani di Primalba, di spalle su uno sperone di roccia, guardano un fiume che serpeggia tra casette tonde col tetto di paglia, sotto il sole e le montagne",
-    "en": "The Meriggio cover as a mosaic: the five Guardians of Primalba, seen from behind on a rocky outcrop, look at a river winding between round thatched cottages, under the sun and the mountains"
+    "en": "The Meriggio cover as a mosaic: the five Guardians of Firstdawn, seen from behind on a rocky outcrop, look at a river winding between round thatched cottages, under the sun and the mountains"
   },
   "banner": "/img/meriggio/mo/copertina.webp",
   "bannerAlt": {
@@ -50,7 +50,7 @@
     "en": "Explore the sunlit valleys"
   },
   "novelTitle": "I Guardiani di Primalba",
-  "novelTitleEn": "The Guardians of Primalba",
+  "novelTitleEn": "The Guardians of Firstdawn",
   "intro": {
     "it": [
       "A Meriggio il sole scende piano fino a sfiorare le colline, resta lì qualche ora a tingere tutto d’oro, e poi torna a salire. Nessuno ha mai visto una stella. Nessuno ha mai avuto bisogno di una candela per trovare la strada di casa.",
@@ -149,7 +149,7 @@
       },
       "text": {
         "it": "I Guardiani di Primalba, Atto I: otto capitoli, quattro dungeon con mappa e missioni secondarie, dal livello 1 al 5. Con i cinque protagonisti del romanzo pronti da giocare.",
-        "en": "The Guardians of Primalba, Act I: eight chapters, four mapped dungeons and side quests, from level 1 to 5. With the five heroes of the novel ready to play."
+        "en": "The Guardians of Firstdawn, Act I: eight chapters, four mapped dungeons and side quests, from level 1 to 5. With the five heroes of the novel ready to play."
       },
       "action": {
         "it": "Scarica il PDF",
@@ -201,7 +201,7 @@
       },
       "text": {
         "it": "I Guardiani di Primalba raccontati come romanzo a puntate, un capitolo alla volta. Il prologo lo narra Olmo Cavo, l’albero più vecchio del Bosco Torto.",
-        "en": "The Guardians of Primalba as a serial novel, one chapter at a time. The prologue is narrated by Olmo Cavo, the oldest tree in the Crooked Wood."
+        "en": "The Guardians of Firstdawn as a serial novel, one chapter at a time. The prologue is narrated by Hollow Elm, the oldest tree in the Crooked Wood."
       },
       "action": {
         "it": "Vai ai capitoli",
@@ -217,7 +217,7 @@
   "heroes": {
     "title": {
       "it": "I Guardiani di Primalba",
-      "en": "The Guardians of Primalba"
+      "en": "The Guardians of Firstdawn"
     },
     "note": {
       "it": "I protagonisti del romanzo, pronti da giocare.",
@@ -228,7 +228,7 @@
         "name": "GZ",
         "role": {
           "it": "Guerriero terragno",
-          "en": "Terragno fighter"
+          "en": "Landfolk fighter"
         },
         "image": "/img/meriggio/mo/gz.webp",
         "alt": {
@@ -237,14 +237,14 @@
         },
         "bio": {
           "it": "Guardia di Primalba, 1,05 m di energia. A ogni raccolto la madre gli manda una cesta di mele e un biglietto: «Torna quando ti sei calmato». Non è ancora tornato.",
-          "en": "Primalba’s guard, 1.05 m of energy. Every harvest his mother sends a basket of apples and a note: “Come home when you’ve calmed down.” He hasn’t gone home yet."
+          "en": "Firstdawn’s guard, 1.05 m of energy. Every harvest his mother sends a basket of apples and a note: “Come home when you’ve calmed down.” He hasn’t gone home yet."
         }
       },
       {
         "name": "Panko Shine",
         "role": {
           "it": "Bardo sembiante",
-          "en": "Sembiante bard"
+          "en": "Semblant bard"
         },
         "image": "/img/meriggio/mo/panko.webp",
         "alt": {
@@ -253,14 +253,14 @@
         },
         "bio": {
           "it": "Il suo liuto arrivò a Primalba un giorno prima di lui, con quel nome cucito sulla custodia. Se gli chiedi se il nome sia suo, pizzica tre note che vogliono dire: «Adesso è mio».",
-          "en": "His lute reached Primalba a day before he did, the name sewn on its case. Ask him if the name is his and he plucks three notes that mean: “It is now.”"
+          "en": "His lute reached Firstdawn a day before he did, the name sewn on its case. Ask him if the name is his and he plucks three notes that mean: “It is now.”"
         }
       },
       {
         "name": "Ignazio",
         "role": {
           "it": "Chierico braciaro",
-          "en": "Braciaro cleric"
+          "en": "Emberfolk cleric"
         },
         "image": "/img/meriggio/mo/ignazio.webp",
         "alt": {
@@ -269,7 +269,7 @@
         },
         "bio": {
           "it": "Sacerdote della Brace, nato in carovana, ha fatto la cosa più scandalosa per un braciaro: si è fermato. La madre gli ha scritto «Un fuoco fermo si spegne»; lui le risponde con ricette di torta al miele.",
-          "en": "A priest of the Ember, born on the road, he did the most scandalous thing a braciaro can do: he stopped. His mother wrote “A still fire goes out”; he replies with honey-cake recipes."
+          "en": "A priest of the Ember, born on the road, he did the most scandalous thing an Emberfolk can do: he stopped. His mother wrote “A still fire goes out”; he replies with honey-cake recipes."
         }
       },
       {
@@ -285,14 +285,14 @@
         },
         "bio": {
           "it": "Monaco di Brace Caduta, 2,20 m: più del doppio di un terragno qualunque. In famiglia dicono che ci sia un gigante; sua madre sostiene che abbia solo mangiato troppa minestra.",
-          "en": "A monk of Brace Caduta, 2.20 m tall: twice any terragno. The family says there’s a giant in the bloodline; his mother says he just ate too much soup."
+          "en": "A monk of Brace Caduta, 2.20 m tall: twice any Landfolk. The family says there’s a giant in the bloodline; his mother says he just ate too much soup."
         }
       },
       {
         "name": "Zrak",
         "role": {
           "it": "Chierico grufolo",
-          "en": "Grufolo cleric"
+          "en": "Snufflefolk cleric"
         },
         "image": "/img/meriggio/mo/zrak.webp",
         "alt": {
@@ -313,7 +313,7 @@
     },
     "text": {
       "it": "I Guardiani di Primalba raccontati come romanzo a puntate, pubblicato un capitolo alla volta. Il prologo lo narra Olmo Cavo, l’albero più vecchio del Bosco Torto.",
-      "en": "The Guardians of Primalba told as a serial novel, published one chapter at a time. The prologue is narrated by Olmo Cavo, the oldest tree in the Crooked Wood."
+      "en": "The Guardians of Firstdawn told as a serial novel, published one chapter at a time. The prologue is narrated by Hollow Elm, the oldest tree in the Crooked Wood."
     }
   },
   "landscapes": {
@@ -326,35 +326,35 @@
         "image": "/img/meriggio/mo/sassaiolo.webp",
         "caption": {
           "it": "Il Sassaiolo, il fiume dei mercanti",
-          "en": "The Sassaiolo, the merchants’ river"
+          "en": "The Stonecaster, the merchants’ river"
         }
       },
       {
         "image": "/img/meriggio/mo/forra-delle-lucciole.webp",
         "caption": {
           "it": "La Forra delle Lucciole, dove vivono gli spiritelli",
-          "en": "Firefly Gorge, home of the spiritelli"
+          "en": "Firefly Gorge, home of the Sprites"
         }
       },
       {
         "image": "/img/meriggio/mo/monte-fumalto.webp",
         "caption": {
           "it": "Il Monte Fumalto, dove arde la Prima Brace",
-          "en": "Mount Fumalto, where the First Ember burns"
+          "en": "Mount Highsmoke, where the First Ember burns"
         }
       },
       {
         "image": "/img/meriggio/mo/bosco-delle-voci.webp",
         "caption": {
           "it": "Il Bosco delle Voci, dove si radunano gli arborei",
-          "en": "The Wood of Voices, where the arborei gather"
+          "en": "The Wood of Voices, where the Treekin gather"
         }
       },
       {
         "image": "/img/meriggio/mo/locanda-del-boccale.webp",
         "caption": {
           "it": "La Locanda del Boccale, a Primalba",
-          "en": "The Tankard Inn, in Primalba"
+          "en": "The Tankard Inn, in Firstdawn"
         }
       },
       {
@@ -375,7 +375,7 @@
       {
         "name": {
           "it": "Terragni",
-          "en": "Terragni"
+          "en": "Landfolk"
         },
         "text": {
           "it": "Contadini e allevatori, bassi e larghi di spalle. Contano le capre tre volte.",
@@ -391,7 +391,7 @@
       {
         "name": {
           "it": "Braciari",
-          "en": "Braciari"
+          "en": "Emberfolk"
         },
         "text": {
           "it": "Gente del fuoco, sempre in viaggio sui loro carri.",
@@ -407,7 +407,7 @@
       {
         "name": {
           "it": "Salmastri",
-          "en": "Salmastri"
+          "en": "Brackfolk"
         },
         "text": {
           "it": "Gente d’acqua e di commerci, tra fiumi e lagune.",
@@ -423,7 +423,7 @@
       {
         "name": {
           "it": "Radicati",
-          "en": "Radicati"
+          "en": "Rootfolk"
         },
         "text": {
           "it": "Gente dei boschi, alti e orgogliosi. Guardano tutti dall’alto in basso.",
@@ -439,7 +439,7 @@
       {
         "name": {
           "it": "Grufoli",
-          "en": "Grufoli"
+          "en": "Snufflefolk"
         },
         "text": {
           "it": "Ladruncoli caotici e rumorosi, che fanno «viaggiare» le cose altrui.",
@@ -455,7 +455,7 @@
       {
         "name": {
           "it": "Sembianti",
-          "en": "Sembianti"
+          "en": "Semblants"
         },
         "text": {
           "it": "Mutaforma che prendono il volto di chi hanno accanto. Parlano a scatti, a fatica.",
@@ -487,7 +487,7 @@
       {
         "name": {
           "it": "Arborei",
-          "en": "Arborei"
+          "en": "Treekin"
         },
         "text": {
           "it": "Alberi che si sono svegliati. Lenti, saggi, e ricordano a pezzi.",
@@ -503,7 +503,7 @@
       {
         "name": {
           "it": "Spiritelli",
-          "en": "Spiritelli"
+          "en": "Sprites"
         },
         "text": {
           "it": "Alati, grandi quanto una mano. Capricciosi, e non hanno paura del buio.",
@@ -519,7 +519,7 @@
       {
         "name": {
           "it": "Sorgivi",
-          "en": "Sorgivi"
+          "en": "Springborn"
         },
         "text": {
           "it": "Elementali che hanno deciso di restare. Si danno un nome e due gambe.",
@@ -550,7 +550,7 @@
     "map": "/img/meriggio/mo/mappa.webp",
     "mapAlt": {
       "it": "La mappa di Meriggio a mosaico, con i nomi: al centro la Piana di Spigadoro e il Catino dove si incontrano i fiumi, a ovest le Colline Rosse e il Monte Fumalto, a sud-ovest Primalba e la Valle dei Rovi, a est Selvamaggiore e le Spalle, tutt’intorno i Monti Senzafine",
-      "en": "The mosaic map of Meriggio, with names: in the centre the Spigadoro Plain and the Basin where the rivers meet, to the west the Red Hills and Mount Fumalto, to the south-west Primalba and the Bramble Vale, to the east Selvamaggiore and the Shoulders, all around the Endless Mountains"
+      "en": "The mosaic map of Meriggio, with names: in the centre the Goldenspike Plain and the Basin where the rivers meet, to the west the Red Hills and Mount Highsmoke, to the south-west Firstdawn and the Bramble Vale, to the east Greatwood and the Shoulders, all around the Endless Mountains"
     },
     "list": [
       {
@@ -561,7 +561,7 @@
         },
         "text": {
           "it": "Terra di terragni, di siepi e di capre. Qui comincia l’avventura.",
-          "en": "Land of terragni, hedges and goats. The adventure starts here."
+          "en": "Land of Landfolk, hedges and goats. The adventure starts here."
         },
         "image": "/img/meriggio/mo/valle-dei-rovi.webp",
         "x": 27,
@@ -576,7 +576,7 @@
         },
         "text": {
           "it": "Terra di braciari e di fuochi da custodire.",
-          "en": "Land of braciari and fires to tend."
+          "en": "Land of Emberfolk and fires to tend."
         },
         "image": "/img/meriggio/mo/colline-rosse.webp",
         "x": 23,
@@ -591,7 +591,7 @@
         },
         "text": {
           "it": "Un tempo la terra più ricca dei terragni. Oggi quasi vuota.",
-          "en": "Once the terragni’s richest land. Now almost empty."
+          "en": "Once the Landfolk’s richest land. Now almost empty."
         },
         "image": "/img/meriggio/mo/valle-della-scodella.webp",
         "x": 34,
@@ -636,7 +636,7 @@
         },
         "text": {
           "it": "Paludi, il bosco dei secolari e i casali di confine.",
-          "en": "Marshes, the wood of the secolari, the border farmsteads."
+          "en": "Marshes, the wood of the Ancients, the border farmsteads."
         },
         "image": "/img/meriggio/mo/selva-dei-secolari.webp",
         "x": 62,
@@ -651,7 +651,7 @@
         },
         "text": {
           "it": "Le montagne dei giganti e la valle degli spiritelli.",
-          "en": "The mountains of the giants and the valley of the spiritelli."
+          "en": "The mountains of the giants and the valley of the Sprites."
         },
         "image": "/img/meriggio/mo/le-spalle.webp",
         "x": 78,
@@ -720,7 +720,7 @@
         "y": 60.3,
         "text": {
           "it": "Una gola stretta che puzza di muffa, zolfo e spezie. Sotto si aprono le tane dei grufoli di Uvak Occhio Sguercio.",
-          "en": "A narrow gorge that stinks of mould, sulphur and spices. Beneath it lie the burrows of Uvak Squint-Eye’s grufoli."
+          "en": "A narrow gorge that stinks of mould, sulphur and spices. Beneath it lie the burrows of Uvak Squint-Eye’s Snufflefolk."
         }
       },
       {
@@ -731,7 +731,7 @@
         "y": 69.6,
         "text": {
           "it": "Il mercato galleggiante dei salmastri sul Sassaiolo: chiatte legate insieme, lanterne di carta, pontili. Si vende di tutto.",
-          "en": "The salmastri’s floating market on the Sassaiolo: barges lashed together, paper lanterns, jetties. You can buy anything."
+          "en": "The Brackfolk’s floating market on the Stonecaster: barges lashed together, paper lanterns, jetties. You can buy anything."
         }
       },
       {
@@ -753,7 +753,7 @@
         "y": 80.1,
         "text": {
           "it": "Oltre la Lisca, più luminoso e più gentile del Bosco Torto. I terragni ci vanno a far legna, senza trattenersi troppo.",
-          "en": "Beyond the Lisca, lighter and gentler than the Crooked Wood. The terragni go there to gather firewood, quickly."
+          "en": "Beyond the Fishbone, lighter and gentler than the Crooked Wood. The Landfolk go there to gather firewood, quickly."
         }
       },
       {
@@ -797,7 +797,7 @@
         "y": 28.7,
         "text": {
           "it": "La tana dei grufoli cuochi. Alle loro feste si mangia il cibo più buono di Meriggio, e nessuno vuole sapere che cosa ci sia dentro.",
-          "en": "The burrow of the cook grufoli. Their feasts have the best food in Meriggio, and nobody wants to know what is in it."
+          "en": "The burrow of the cook Snufflefolk. Their feasts have the best food in Meriggio, and nobody wants to know what is in it."
         }
       },
       {
@@ -808,7 +808,7 @@
         "y": 38.9,
         "text": {
           "it": "La città dei radicati sul Ramingo, di linfa indurita, vetro e pietra bianca. Per le sue strade si cammina parlando a voce bassa.",
-          "en": "The radicati city on the Ramingo, built of hardened sap, glass and white stone. In its streets people speak softly."
+          "en": "The Rootfolk city on the Wanderer, built of hardened sap, glass and white stone. In its streets people speak softly."
         }
       },
       {
@@ -830,7 +830,7 @@
         "y": 33.3,
         "text": {
           "it": "Un casale terragno tra i canneti, che vive di vimini e di pesca e commercia più con i salmastri che con gli altri casali.",
-          "en": "A terragno farmstead among the reed beds, living on wicker and fishing, and trading more with the salmastri than with other farmsteads."
+          "en": "A Landfolk farmstead among the reed beds, living on wicker and fishing, and trading more with the Brackfolk than with other farmsteads."
         }
       },
       {
@@ -863,7 +863,7 @@
         "y": 63.3,
         "text": {
           "it": "Dove i fiumi si incontrano, al centro del mondo: un lago tondo con in mezzo l’Isola Madreperla, dove si riuniscono i capicorrente dei salmastri.",
-          "en": "Where the rivers meet, at the centre of the world: a round lake with Mother-of-Pearl Island, where the salmastri’s current-chiefs gather."
+          "en": "Where the rivers meet, at the centre of the world: a round lake with Mother-of-Pearl Island, where the Brackfolk’s current-chiefs gather."
         }
       },
       {
@@ -874,7 +874,7 @@
         "y": 49.7,
         "text": {
           "it": "Il lembo nord-occidentale della foresta, dove un branco di cacciatori radicati che cavalcano lupi ha una tenuta fortificata.",
-          "en": "The north-western fringe of the forest, where a pack of wolf-riding radicati hunters keeps a fortified lodge."
+          "en": "The north-western fringe of the forest, where a pack of wolf-riding Rootfolk hunters keeps a fortified lodge."
         }
       },
       {
@@ -885,7 +885,7 @@
         "y": 69.6,
         "text": {
           "it": "Il cuore meridionale della foresta. Gli alberi parlano tra loro, sottovoce, ed è qui che si radunano gli arborei.",
-          "en": "The southern heart of the forest. The trees talk to each other softly, and this is where the arborei gather."
+          "en": "The southern heart of the forest. The trees talk to each other softly, and this is where the Treekin gather."
         }
       },
       {
@@ -907,7 +907,7 @@
         "y": 26.2,
         "text": {
           "it": "La capitale dei radicati, nella Selva dei Secolari: palazzi cresciuti più che costruiti. I forestieri entrano solo su invito.",
-          "en": "The radicati capital, in the Wood of the Secolari: palaces grown rather than built. Strangers enter only by invitation."
+          "en": "The Rootfolk capital, in the Wood of the Ancients: palaces grown rather than built. Strangers enter only by invitation."
         }
       },
       {
@@ -951,7 +951,7 @@
         "y": 46.7,
         "text": {
           "it": "La tana dei grufoli più lunatici: ridono e piangono nella stessa frase.",
-          "en": "The burrow of the moodiest grufoli: they laugh and cry in the same sentence."
+          "en": "The burrow of the moodiest Snufflefolk: they laugh and cry in the same sentence."
         }
       },
       {
@@ -973,7 +973,7 @@
         "y": 61.3,
         "text": {
           "it": "Una valletta chiusa tra i monti, con un laghetto: la casa degli spiritelli.",
-          "en": "A small valley shut in among the mountains, with a little lake: the home of the spiritelli."
+          "en": "A small valley shut in among the mountains, with a little lake: the home of the Sprites."
         }
       },
       {
@@ -984,7 +984,7 @@
         "y": 83.3,
         "text": {
           "it": "Una conca selvaggia tra il Lucente e le montagne. Nelle ore basse si sentono ululare bestie che nessuno ha mai visto bene.",
-          "en": "A wild hollow between the Lucente and the mountains. In the low hours you hear beasts howling that nobody has ever seen clearly."
+          "en": "A wild hollow between the Shimmer and the mountains. In the low hours you hear beasts howling that nobody has ever seen clearly."
         }
       },
       {
@@ -995,7 +995,7 @@
         "y": 85.4,
         "text": {
           "it": "Una caverna al limite del mondo, con uno stagno che non si increspa mai. I sembianti vi si riuniscono una volta per raccolto.",
-          "en": "A cave at the edge of the world, with a pool that never ripples. The sembianti gather there once every harvest."
+          "en": "A cave at the edge of the world, with a pool that never ripples. The Semblants gather there once every harvest."
         }
       }
     ]
@@ -1007,7 +1007,7 @@
     },
     "who": {
       "it": "Olmo Cavo, arboreo del Bosco Torto · dal prologo del romanzo",
-      "en": "Olmo Cavo, arboreo of Bosco Torto · from the novel’s prologue"
+      "en": "Hollow Elm, Treekin of Bosco Torto · from the novel’s prologue"
     }
   },
   "bestiary": {
@@ -1058,7 +1058,7 @@
       {
         "name": {
           "it": "Braciaro cinereo",
-          "en": "Ash braciaro"
+          "en": "Ash Emberfolk"
         },
         "image": "/img/meriggio/bestiario/braciaro-cinereo.webp"
       },
@@ -1072,7 +1072,7 @@
       {
         "name": {
           "it": "Salmastro torbido",
-          "en": "Murky salmastro"
+          "en": "Murky Brackfolk"
         },
         "image": "/img/meriggio/bestiario/salmastro-torbido.webp"
       },
@@ -1107,7 +1107,7 @@
       {
         "name": {
           "it": "Grufolo spinoso",
-          "en": "Spiny grufolo"
+          "en": "Spiny Snufflefolk"
         },
         "image": "/img/meriggio/bestiario/grufolo-spinoso.webp"
       },
