@@ -8,7 +8,8 @@ import { statKeys, statLabel, typeLabel, withIcons, statIcon, typeIcon, slugOf, 
 interface Props { lang: Lang; list: Character[] }
 const { lang, list } = Astro.props;
 const L = makeL(lang);
-const MAX = 10;
+// tacche per statistica = valore massimo raggiungibile; la barra resta lunga uguale per tutte
+const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, mana: 10 };
 ---
 <div class="dsel" data-dsel>
   <div class="dsel__roster" role="tablist" aria-label={L('Scegli il tuo Dreamspacer', 'Choose your Dreamspacer')}>
@@ -49,10 +50,10 @@ const MAX = 10;
               {statKeys.map((k) => {
                 const a = l1.stats[k], b = l2 ? l2.stats[k] : a;
                 return (
-                  <li style={`--a: ${a}; --b: ${b};`}>
+                  <li style={`--a: ${a}; --b: ${b}; --max: ${MAX[k] ?? 10};`}>
                     <img src={statIcon(k)} alt="" width="22" height="22" />
                     <span class="lbl">{statLabel[k][lang]}</span>
-                    <span class="bar" aria-hidden="true">{Array.from({ length: MAX }, (_, j) => <i class={j < a ? 'f1' : j < b ? 'f2' : undefined} style={`--j: ${j}`}></i>)}</span>
+                    <span class="bar" aria-hidden="true">{Array.from({ length: Math.max(MAX[k] ?? 10, a, b) }, (_, j) => <i class={j < a ? 'f1' : j < b ? 'f2' : undefined} style={`--j: ${j}`}></i>)}</span>
                     <b><span class="v1">{a}</span>{l2 && <span class={`v2${b > a ? ' up' : ''}`}>{b}</span>}</b>
                   </li>
                 );
@@ -121,7 +122,7 @@ const MAX = 10;
   .dsel__stats { list-style: none; margin: 0; padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; background: var(--black); }
   .dsel__stats li { display: grid; grid-template-columns: 22px 78px 1fr 38px; align-items: center; gap: 10px; }
   .dsel__stats .lbl { font-family: var(--font-label); font-size: 10px; text-transform: uppercase; color: var(--mute); }
-  .dsel__stats .bar { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; height: 14px; }
+  .dsel__stats .bar { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; height: 14px; }
   .dsel__stats .bar i { background: #1d2450; }
   .dsel__stats .bar i.f1 { background: var(--c); }
   [data-lv='2'] .dsel__stats .bar i.f2 { background: #9be15d; }
