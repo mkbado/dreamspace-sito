@@ -188,8 +188,8 @@
           "it": "Qui arrivate con il Dream-Portal. Caldo allucinante, ma il posto giusto per trovare oggetti e potenziamenti. Se cadete qui, i droni vi riportano alla partenza.",
           "en": "You arrive here through the Dream-Portal. Blistering heat, but the right place to find items and upgrades. Fall here and the drones bring you back to the start."
         },
-        "dark": false,
-        "icon": "/img/marsylvania/enemies/enemy-animal.png"
+        "icon": "/img/marsylvania/enemies/enemy-animal.png",
+        "dark": false
       },
       {
         "label": {
@@ -220,8 +220,8 @@
           "it": "Il sole non sorge mai e da qui non si torna indietro. Appena qualcuno entra parte il conto alla rovescia: se ve la prendete comoda, sarà il Lord Vampiro a trovare voi.",
           "en": "The sun never rises and there is no way back. As soon as someone enters, the countdown starts: take your time, and the Vampire Lord will find you first."
         },
-        "dark": true,
-        "icon": "/img/marsylvania/enemies/enemy-werewolf.png"
+        "icon": "/img/marsylvania/enemies/enemy-werewolf.png",
+        "dark": true
       },
       {
         "label": {
@@ -255,12 +255,12 @@
     "list": [
       {
         "title": {
-          "it": "Un mondo pixel fra vampiri e laser",
+          "it": "Un mondo pixel fra gotico e sci-fi",
           "en": "A pixel world of vampires and lasers"
         },
         "text": {
-          "it": "Vampiri contro pistole laser e armature medievali, tutto in pixel art. Carte e caselle vengono dall’archivio del computer aziendale: la Dreamspace non ha investito molto in innovazione.",
-          "en": "Vampires versus laser guns and medieval armour, all in pixel art. The cards and tiles come straight from the company computer’s archive: Dreamspace Ltd didn’t invest much in innovation."
+          "it": "Combatti i vampiri equipaggiato con pistole laser e indossando armature medievali, tutto in pixel art. Carte e caselle vengono dal datato archivio del computer aziendale. ",
+          "en": "Fight vampires equipped with laser guns and wearing medieval armor, all in pixel art. Cards and tiles come from the outdated company computer archive. "
         },
         "icon": "/img/marsylvania/icons/weapon.png"
       },
@@ -362,6 +362,11 @@
           "en": "Spells & field control"
         },
         "scene": "/img/marsylvania/scena-prof-giraf.webp",
+        "motto": {
+          "it": "Prendete appunti!",
+          "en": "Take notes!"
+        },
+        "spriteWide": false,
         "briefcase": [
           "weapon",
           "spell",
@@ -456,11 +461,7 @@
               }
             ]
           }
-        ],
-        "motto": {
-          "it": "Prendete appunti!",
-          "en": "Take notes!"
-        }
+        ]
       },
       {
         "name": "Lord Caramel",
@@ -493,6 +494,11 @@
           "en": "Attack & life gain"
         },
         "scene": "/img/marsylvania/scena-lord-caramel.webp",
+        "motto": {
+          "it": "Dolce vittoria!",
+          "en": "Sweet victory!"
+        },
+        "spriteWide": false,
         "briefcase": [
           "weapon",
           "weapon",
@@ -588,11 +594,7 @@
               }
             ]
           }
-        ],
-        "motto": {
-          "it": "Dolce vittoria!",
-          "en": "Sweet victory!"
-        }
+        ]
       },
       {
         "name": "Chat Blob",
@@ -625,6 +627,11 @@
           "en": "Combo & protection"
         },
         "scene": "/img/marsylvania/scena-chat-blob.webp",
+        "motto": {
+          "it": "Ho fame di dati!",
+          "en": "Hungry for data!"
+        },
+        "spriteWide": false,
         "briefcase": [
           "other",
           "weapon",
@@ -720,11 +727,7 @@
               }
             ]
           }
-        ],
-        "motto": {
-          "it": "Ho fame di dati!",
-          "en": "Hungry for data!"
-        }
+        ]
       },
       {
         "name": "Queen Illuminati",
@@ -757,6 +760,11 @@
           "en": "Debuff & mana sink"
         },
         "scene": "/img/marsylvania/scena-queen-illuminati.webp",
+        "motto": {
+          "it": "In ginocchio!",
+          "en": "Kneel!"
+        },
+        "spriteWide": false,
         "briefcase": [
           "weapon",
           "spell",
@@ -852,11 +860,7 @@
               }
             ]
           }
-        ],
-        "motto": {
-          "it": "In ginocchio!",
-          "en": "Kneel!"
-        }
+        ]
       },
       {
         "name": "Venusian Ronin",
@@ -889,6 +893,11 @@
           "en": "Defensive tank"
         },
         "scene": "/img/marsylvania/scena-venusian-ronin.webp",
+        "motto": {
+          "it": "Sei pronto a batterti?",
+          "en": "Ready to fight?"
+        },
+        "spriteWide": false,
         "briefcase": [
           "armor",
           "weapon",
@@ -984,11 +993,7 @@
               }
             ]
           }
-        ],
-        "motto": {
-          "it": "Sei pronto a batterti?",
-          "en": "Ready to fight?"
-        }
+        ]
       },
       {
         "name": "Alligactor",
@@ -1021,6 +1026,11 @@
           "en": "Skills & luck"
         },
         "scene": "/img/marsylvania/scena-alligactor.webp",
+        "motto": {
+          "it": "Chi vuole giocare?",
+          "en": "Fancy a game?"
+        },
+        "spriteWide": true,
         "briefcase": [
           "other",
           "weapon",
@@ -1116,12 +1126,7 @@
               }
             ]
           }
-        ],
-        "motto": {
-          "it": "Chi vuole giocare?",
-          "en": "Fancy a game?"
-        },
-        "spriteWide": true
+        ]
       }
     ]
   },
