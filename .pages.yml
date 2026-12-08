@@ -2809,6 +2809,11 @@ content:
       type: image
       options:
         media: images
+    - name: mapEn
+      label: Mappa (versione inglese)
+      type: image
+      options:
+        media: images
     - name: mapAlt
       label: Descrizione mappa
       type: object
@@ -2825,6 +2830,9 @@ content:
       fields:
       - name: name
         label: Nome
+        type: string
+      - name: nameEn
+        label: Nome (inglese)
         type: string
       - name: dir
         label: Direzione
@@ -2870,6 +2878,9 @@ content:
       fields:
       - name: name
         label: Nome
+        type: string
+      - name: nameEn
+        label: Nome (inglese)
         type: string
       - name: region
         label: Regione (0 = la prima dell’elenco)

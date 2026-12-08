@@ -23,6 +23,8 @@ const firstOut = chapters.find((c) => chapterOut(c, lang));
 const nextIdx = chapters.findIndex((c) => !chapterOut(c, lang));
 const win = chapterWindow(chapters, lang);
 const places = s.atlas.places ?? [];
+const nm = (o: { name: string; nameEn?: string }) => (lang === 'en' && o.nameEn ? o.nameEn : o.name);
+const atlasMap = lang === 'en' && s.atlas.mapEn ? s.atlas.mapEn : s.atlas.map;
 ---
 <Base lang={lang} title={s.title} description={s.short[lang]} altPath={altPath} bodyClass="skin-fiaba" extraFonts>
   <MosaicFX />
@@ -245,9 +247,9 @@ const places = s.atlas.places ?? [];
         <div class="mo-atlas__frame">
           <div class="mo-atlas__view">
             <div class="mo-atlas__map" data-map>
-              {s.atlas.map && <img src={s.atlas.map} alt={s.atlas.mapAlt?.[lang] ?? ''} loading="lazy" width="1800" height="1403" />}
+              {atlasMap && <img src={atlasMap} alt={s.atlas.mapAlt?.[lang] ?? ''} loading="lazy" width="1800" height="1403" />}
               {places.map((pl, i) => (
-                <button type="button" class="mo-spot" style={`left:${pl.x}%;top:${pl.y}%`} data-place={i} data-region={pl.region} aria-label={pl.name}><span aria-hidden="true"></span></button>
+                <button type="button" class="mo-spot" style={`left:${pl.x}%;top:${pl.y}%`} data-place={i} data-region={pl.region} aria-label={nm(pl)}><span aria-hidden="true"></span></button>
               ))}
             </div>
           </div>
@@ -269,11 +271,11 @@ const places = s.atlas.places ?? [];
             {r.image && <img class="mo-region__img" src={r.image} alt="" loading="lazy" width="640" height="640" />}
             <div class="mo-region__body">
               <span class="fb-label">{r.dir[lang]}</span>
-              <h3>{r.name}</h3>
+              <h3>{nm(r)}</h3>
               <p>{r.text[lang]}</p>
               {places.some((pl) => pl.region === ri) && (
                 <ul class="mo-chips">
-                  {places.map((pl, i) => pl.region === ri && <li><button type="button" data-place={i}>{pl.name}</button></li>)}
+                  {places.map((pl, i) => pl.region === ri && <li><button type="button" data-place={i}>{nm(pl)}</button></li>)}
                 </ul>
               )}
             </div>
@@ -281,7 +283,7 @@ const places = s.atlas.places ?? [];
         ))}
       </ol>
     </div>
-    <script type="application/json" data-places set:html={JSON.stringify(places.map((pl) => ({ n: pl.name, r: s.atlas.list[pl.region]?.name ?? '', i: pl.image ?? '', t: pl.text[lang], x: pl.x, y: pl.y })))}></script>
+    <script type="application/json" data-places set:html={JSON.stringify(places.map((pl) => ({ n: nm(pl), r: s.atlas.list[pl.region] ? nm(s.atlas.list[pl.region]) : '', i: pl.image ?? '', t: pl.text[lang], x: pl.x, y: pl.y })))}></script>
   </section>
   <script>
     document.querySelectorAll<HTMLElement>('[data-atlas]').forEach((root) => {
