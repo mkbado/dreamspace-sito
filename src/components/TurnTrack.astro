@@ -1,0 +1,136 @@
+---
+// «Come si gioca?»: le cinque fasi di un turno come un percorso. Una pedina scorre sulle fasi,
+// il riquadro sotto racconta quella attiva. Si può cliccare, usare le frecce o far partire il turno.
+import { makeL } from '../data/testi';
+import type { Lang } from '../i18n/ui';
+interface Phase { title: Record<string, string>; text: Record<string, string>; icon: string }
+interface Props { lang: Lang; kicker?: string; title: string; phases: Phase[]; note?: string; walker?: string }
+const { lang, kicker, title, phases, note, walker = '/img/marsylvania/sprite-prof-giraf.webp' } = Astro.props;
+const L = makeL(lang);
+const n = phases.length;
+const x = (i: number) => 10 + (80 * i) / (n - 1);
+---
+<section class="tt" data-tt>
+  <div class="container stack pad" style="gap: 28px;">
+    <div class="stack" style="gap: 8px;">
+      {kicker && <p class="label tt__kicker">{kicker}</p>}
+      <h2 class="pixel" style="font-size: 40px; color: var(--cream);">{title}</h2>
+    </div>
+
+    <div class="tt__board">
+      <span class="tt__line" aria-hidden="true"></span>
+      <span class="tt__done" aria-hidden="true"></span>
+      <img class="tt__pawn" src={walker} alt="" width="56" height="64" aria-hidden="true" />
+      <ol class="tt__tiles" role="tablist" aria-label={title}>
+        {phases.map((p, i) => (
+          <li style={`--x: ${x(i)}%;`}>
+            <button type="button" role="tab" class={`tt__tile${i === 0 ? ' is-on' : ''}`} data-i={i} aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`tt-card-${i}`}>
+              <img src={p.icon} alt="" width="48" height="48" loading="lazy" />
+              <b>{i + 1}</b>
+            </button>
+            <span class="tt__name">{p.title[lang]}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="tt__cards">
+      {phases.map((p, i) => (
+        <article class={`tt__card${i === 0 ? ' is-on' : ''}`} id={`tt-card-${i}`} role="tabpanel" data-i={i} hidden={i !== 0}>
+          <img class="tt__big" src={p.icon} alt="" width="96" height="96" loading="lazy" />
+          <div class="stack" style="gap: 6px;">
+            <p class="tt__step">{L('Fase', 'Phase')} {i + 1} {L('di', 'of')} {n}</p>
+            <h3 class="pixel">{p.title[lang]}</h3>
+            <p class="tt__text">{p.text[lang]}</p>
+          </div>
+        </article>
+      ))}
+      <div class="tt__bar" aria-hidden="true"><i></i></div>
+      <div class="tt__nav">
+        <button type="button" class="tt__btn tt__btn--ghost" data-step="-1" aria-label={L('Fase precedente', 'Previous phase')}>◀</button>
+        <button type="button" class="tt__btn" data-play data-play-txt={L('▶ Gioca il turno', '▶ Play the turn')} data-stop-txt={L('■ Ferma', '■ Stop')}>{L('▶ Gioca il turno', '▶ Play the turn')}</button>
+        <button type="button" class="tt__btn tt__btn--ghost" data-step="1" aria-label={L('Fase successiva', 'Next phase')}>▶</button>
+      </div>
+    </div>
+    {note && <p class="tt__note">{note}</p>}
+  </div>
+</section>
+
+<style>
+  .tt { background: #0f1233; border-block: 4px solid var(--black); }
+  .tt__kicker { color: var(--teal); }
+  .tt__board { position: relative; height: 190px; border: 3px solid var(--black); box-shadow: 6px 6px 0 var(--black); background: linear-gradient(#1b1f55, #121543); overflow: hidden; }
+  .tt__line { position: absolute; left: 10%; right: 10%; top: 116px; border-top: 5px dashed rgba(255, 255, 255, .35); }
+  .tt__done { position: absolute; left: 10%; top: 114px; height: 9px; width: 0; background: var(--teal); box-shadow: 0 0 12px var(--teal); transition: width .7s steps(10); }
+  .tt__pawn { position: absolute; left: 10%; top: 20px; width: 56px; height: 64px; margin-left: -28px; object-fit: contain; object-position: bottom; image-rendering: pixelated; filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, .5)); transition: left .7s steps(10); animation: ttBob .5s steps(2) infinite; z-index: 2; }
+  .tt__pawn.is-left { transform: scaleX(-1); }
+  .tt__tiles { position: absolute; inset: 0; list-style: none; margin: 0; padding: 0; }
+  .tt__tiles li { position: absolute; left: var(--x); top: 88px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; width: 140px; }
+  .tt__tile { position: relative; display: grid; place-items: center; width: 64px; height: 64px; padding: 0; background: #e9ecf7; border: 3px solid var(--black); box-shadow: 3px 3px 0 var(--black); cursor: pointer; transition: transform .2s, background .2s; }
+  .tt__tile img { width: 44px; height: 44px; image-rendering: pixelated; }
+  .tt__tile b { position: absolute; left: -9px; top: -11px; min-width: 22px; padding: 2px 4px; font: 700 11px var(--font-label); text-align: center; color: var(--black); background: var(--accent); border: 2px solid var(--black); }
+  .tt__tile:hover { transform: translateY(-3px); }
+  .tt__tile.is-on { background: var(--teal); transform: translateY(-5px) scale(1.08); }
+  .tt__tile.is-done { background: #9fe6dc; }
+  .tt__tile:focus-visible { outline: 3px dashed var(--accent); outline-offset: 3px; }
+  .tt__name { font-family: var(--font-label); font-size: 10px; text-transform: uppercase; text-align: center; line-height: 1.2; color: var(--mute); }
+  .tt__tile.is-on + .tt__name { color: var(--cream); }
+
+  .tt__cards { border: 3px solid var(--black); box-shadow: 6px 6px 0 var(--black); background: #0b1233; }
+  .tt__card[hidden] { display: none; }
+  .tt__card { display: flex; gap: 22px; align-items: center; padding: 22px 26px; min-height: 170px; border-left: 6px solid var(--teal); animation: ttIn .35s ease-out; }
+  .tt__big { flex: none; width: 96px; height: 96px; padding: 10px; background: #e9ecf7; border: 3px solid var(--black); box-shadow: 4px 4px 0 var(--black); image-rendering: pixelated; }
+  .tt__step { margin: 0; font-family: var(--font-label); font-size: 11px; text-transform: uppercase; color: var(--teal); }
+  .tt__card h3 { margin: 0; font-size: 28px; color: #fff4dd; }
+  .tt__text { margin: 0; font-size: 17px; line-height: 1.6; color: var(--cream); max-width: 760px; }
+  .tt__bar { height: 5px; background: rgba(255, 255, 255, .08); }
+  .tt__bar i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .tt__bar.is-run i { animation: ttBar var(--dur, 5s) linear forwards; }
+  .tt__nav { display: flex; gap: 8px; justify-content: flex-end; padding: 14px 20px 18px; border-top: 3px solid var(--black); }
+  .tt__btn { padding: 9px 14px; font-family: var(--font-label); font-size: 12px; text-transform: uppercase; color: var(--black); background: var(--accent); border: 3px solid var(--black); box-shadow: 3px 3px 0 var(--black); cursor: pointer; }
+  .tt__btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--black); }
+  .tt__btn--ghost { background: var(--night); color: var(--cream); }
+  .tt__note { margin: 0; color: var(--soft); max-width: 760px; }
+  @keyframes ttBob { 50% { transform: translateY(-3px); } }
+  @keyframes ttIn { from { opacity: 0; transform: translateX(14px); } }
+  @keyframes ttBar { to { width: 100%; } }
+  @media (max-width: 640px) {
+    .tt__board { height: 168px; }
+    .tt__line { top: 104px; } .tt__done { top: 102px; }
+    .tt__tiles li { top: 78px; width: 70px; }
+    .tt__tile { width: 52px; height: 52px; } .tt__tile img { width: 34px; height: 34px; }
+    .tt__name { display: none; }
+    .tt__tile.is-on + .tt__name { display: block; position: absolute; top: 62px; width: 150px; font-size: 9px; }
+    .tt__board { padding-bottom: 0; }
+    .tt__card { flex-direction: column; align-items: flex-start; padding: 18px; }
+    .tt__nav { justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tt__pawn { animation: none; } .tt__card { animation: none; } }
+</style>
+
+<script is:inline>
+  document.querySelectorAll('[data-tt]').forEach((root) => {
+    const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tiles = [...root.querySelectorAll('.tt__tile')], cards = [...root.querySelectorAll('.tt__card')];
+    const pawn = root.querySelector('.tt__pawn'), done = root.querySelector('.tt__done'), bar = root.querySelector('.tt__bar');
+    const play = root.querySelector('[data-play]');
+    const xs = tiles.map((t) => t.closest('li').style.getPropertyValue('--x'));
+    let s = 0, timer = null;
+    const go = (i) => {
+      const prev = s; s = (i + tiles.length) % tiles.length;
+      tiles.forEach((t, j) => { t.classList.toggle('is-on', j === s); t.classList.toggle('is-done', j < s); t.setAttribute('aria-selected', String(j === s)); });
+      cards.forEach((c, j) => { c.hidden = j !== s; });
+      pawn.classList.toggle('is-left', s < prev); pawn.style.left = xs[s]; done.style.width = `calc(${xs[s]} - 10%)`;
+    };
+    const stop = () => { clearTimeout(timer); timer = null; play.textContent = play.dataset.playTxt; bar.classList.remove('is-run'); };
+    const dur = quick ? 1500 : 5200;
+    const tick = () => {
+      bar.classList.remove('is-run'); void bar.offsetWidth; bar.style.setProperty('--dur', dur + 'ms'); bar.classList.add('is-run');
+      timer = setTimeout(() => { if (s >= tiles.length - 1) return stop(); go(s + 1); tick(); }, dur);
+    };
+    const start = () => { if (timer) return stop(); go(0); play.textContent = play.dataset.stopTxt; tick(); };
+    tiles.forEach((t, j) => t.addEventListener('click', () => { stop(); go(j); }));
+    root.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => { stop(); go(s + +b.dataset.step); }));
+    play.addEventListener('click', start);
+  });
+</script>

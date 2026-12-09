@@ -77,7 +77,7 @@ export interface Game {
     dark?: boolean; kicker: L<string>; title: L<string>; intro: L<string>;
     blocks: { kicker: L<string>; title: L<string>; text: L<string>; images: { image: string; kind: string; alt: L<string>; caption?: L<string> }[] }[];
   }[];
-  howToPlay?: { title: L<string>; steps: L<string[]>; note: L<string>; image?: string; imageAlt?: L<string>; imageBare?: boolean };
+  howToPlay?: { kicker?: L<string>; phases?: { title: L<string>; text: L<string>; icon: string }[]; title: L<string>; steps: L<string[]>; note: L<string>; image?: string; imageAlt?: L<string>; imageBare?: boolean };
   /** sezione ITEM: categorie con icona ed esempi con illustrazione ({life} {atk} {def} {mana} {speed} diventano icone) */
   itemsShow?: { kicker: L<string>; title: L<string>; intro: L<string>; note?: L<string>;
     browse?: L<string>;

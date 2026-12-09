@@ -80,7 +80,7 @@ game = common_top + [
         O('blocks', 'Blocchi', [L('kicker', 'Occhiello'), L('title', 'Titolo'), L('text', 'Testo', 'text'),
             O('images', 'Immagini', [IMG('image', 'Immagine'), {'name': 'kind', 'label': 'Tipo', 'type': 'select', 'options': {'values': ['card', 'token', 'board']}},
                 L('alt', 'Descrizione immagine'), L('caption', 'Didascalia (solo token)')], lst=True)], lst=True)], lst=True),
-    O('howToPlay', 'Come si gioca', [L('title', 'Titolo'), L('steps', 'Passi', 'text', lst=True), L('note', 'Nota', 'text'),
+    O('howToPlay', 'Come si gioca', [L('kicker', 'Sopratitolo'), L('title', 'Titolo'), O('phases', 'Fasi del turno (se ci sono, sostituiscono i Passi)', [L('title', 'Nome della fase'), L('text', 'Descrizione', 'text'), IMG('icon', 'Icona')], lst=True, summary='{fields.title.it}'), L('steps', 'Passi', 'text', lst=True), L('note', 'Nota', 'text'),
         IMG('image', 'Immagine'), L('imageAlt', 'Descrizione immagine'), B('imageBare', 'Immagine senza cornice')]),
     O('components', 'Componenti', [S('n', 'Quantità'), L('label', 'Componente')], lst=True, summary='{fields.n} {fields.label.it}'),
     L('componentsExtra', 'Nota sui componenti', 'text'),

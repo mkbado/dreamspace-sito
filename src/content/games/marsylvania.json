@@ -6,7 +6,6 @@
     "stato": "aperto",
     "apre": "2026-12-04",
     "nascondi": [
-      "howToPlay",
       "itemsShow.relics",
       "components",
       "componentsExtra"
@@ -389,8 +388,8 @@
           "icon": "/img/marsylvania/icons/item-dardo-savana.png",
           "cost": "1 {mana}",
           "text": {
-            "it": "Tira 2 {atk}, più 1 {atk} extra se attacchi un {animal}.",
-            "en": "Roll 2 {atk}, plus 1 extra {atk} if you attack an {animal}."
+            "it": "Tira 2 {atk}, più 1 {atk} extra se attacchi un {animal} o un {werewolf}.",
+            "en": "Roll 2 {atk}, plus 1 extra {atk} if you attack an {animal} or a {werewolf}."
           }
         },
         "levels": [
@@ -608,6 +607,7 @@
           "en": "Cyber absorption"
         },
         "image": "/img/marsylvania/sprite-chat-blob.webp",
+        "facePos": "80% 85%",
         "color": "#9BE15D",
         "ink": "#0A0D24",
         "alt": {
@@ -1711,8 +1711,8 @@
   },
   "howToPlay": {
     "title": {
-      "it": "Un turno, cinque fasi",
-      "en": "One turn, five phases"
+      "it": "Un turno a Marsylvania",
+      "en": "A turn on Marsylvania"
     },
     "steps": {
       "it": [
@@ -1734,7 +1734,68 @@
       "it": "Sul pianeta vi aspettano l’Alleanza, la polizia del multiverso; il popolo di Nuwa; il culto dei Blood Seek; i Werewolves of the Dusk e i vampiri della Terra Oscura.",
       "en": "On the planet await the Alliance, the multiverse police; the people of Nuwa; the Blood Seek cult; the Werewolves of the Dusk and the vampires of the Dark Land."
     },
-    "imageBare": false
+    "imageBare": false,
+    "kicker": {
+      "it": "Come si gioca?",
+      "en": "How to play"
+    },
+    "phases": [
+      {
+        "title": {
+          "it": "Posizionamento",
+          "en": "Placement"
+        },
+        "text": {
+          "it": "Lanci 1 dado e sommi il risultato alla tua velocità per ottenere i punti movimento del turno. Colloca fino a quel numero di caselle coperte (basta che ogni casella sia adiacente a un’altra).",
+          "en": "Roll 1 die and add the result to your speed to get the turn’s movement points. Place up to that many face-down tiles (each tile just has to be adjacent to another)."
+        },
+        "icon": "/img/marsylvania/icons/die.png"
+      },
+      {
+        "title": {
+          "it": "Esplorazione",
+          "en": "Exploration"
+        },
+        "text": {
+          "it": "Puoi percorrere un qualsiasi numero di caselle fino al massimo dei tuoi punti movimento; l’unica cosa che non puoi fare è restare fermo. Gira la casella e scopri cosa si cela dietro. Potresti trovare ricompense, nemici o trappole: buona fortuna!",
+          "en": "You can walk any number of tiles up to your movement points; the one thing you can’t do is stand still. Flip the tile and see what hides behind it. You might find rewards, enemies or traps: good luck!"
+        },
+        "icon": "/img/marsylvania/icons/speed.png"
+      },
+      {
+        "title": {
+          "it": "Combattimento",
+          "en": "Combat"
+        },
+        "text": {
+          "it": "Se hai trovato dei nemici da sconfiggere, parte il combattimento. Prepara i tuoi incantesimi e le tue abilità, sfodera la tua arma migliore e lanciati all’attacco sperando che i dadi siano dalla tua parte!",
+          "en": "If you found enemies to defeat, combat begins. Ready your spells and abilities, draw your best weapon and charge, hoping the dice are on your side!"
+        },
+        "icon": "/img/marsylvania/icons/attack.png"
+      },
+      {
+        "title": {
+          "it": "Mascalzone",
+          "en": "Rascal"
+        },
+        "text": {
+          "it": "Se sei arrivato su una casella dove c’è già un tuo collega puoi provare a rubargli un oggetto, sfidarlo a duello o distrarlo per rallentare il suo prossimo turno. Alla fine vince sempre e solo uno.",
+          "en": "If you land on a tile where a colleague already stands, you can try to steal an item, challenge them to a duel or distract them to slow down their next turn. In the end, only one ever wins."
+        },
+        "icon": "/img/marsylvania/icons/poker.png"
+      },
+      {
+        "title": {
+          "it": "Recupero",
+          "en": "Recovery"
+        },
+        "text": {
+          "it": "Se hai sconfitto un nemico, incassa la sua preziosa taglia e usa abilità e incantesimi per recuperare vita e mana. Se sei proprio stremato puoi fare anche un riposo lungo e recuperare tutto quello che ti serve restando fermo un turno.",
+          "en": "If you defeated an enemy, collect its precious bounty and use abilities and spells to recover life and mana. If you’re truly worn out you can take a long rest and recover everything you need by sitting out a turn."
+        },
+        "icon": "/img/marsylvania/icons/life.png"
+      }
+    ]
   },
   "components": [
     {

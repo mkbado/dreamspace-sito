@@ -8,6 +8,7 @@ import Quotes from '../../../components/Quotes.astro';
 import Playtest from '../../../components/Playtest.astro';
 import BannerSpots from '../../../components/BannerSpots.astro';
 import DreamspacerSheets from '../../../components/DreamspacerSheets.astro';
+import TurnTrack from '../../../components/TurnTrack.astro';
 import DreamspacerSelect from '../../../components/DreamspacerSelect.astro';
 import DeckShowcase from '../../../components/DeckShowcase.astro';
 import FeaturePack from '../../../components/FeaturePack.astro';
@@ -166,7 +167,9 @@ const os = item.kind === 'oneshot' ? item : null;
     </section>
   )}
 
-  {g.howToPlay && (
+  {g.howToPlay?.phases?.length && <TurnTrack lang={lang} kicker={g.howToPlay.kicker?.[lang]} title={g.howToPlay.title[lang]} phases={g.howToPlay.phases} />}
+
+  {g.howToPlay && !g.howToPlay.phases?.length && (
     <section class="container row" style="padding-bottom: 80px; gap: 48px; align-items: center;">
       <div class="stack" style="flex: 1 1 440px; min-width: 0; gap: 20px;">
         <h2 class="pixel" style="font-size: 40px;">{g.howToPlay.title[lang]}</h2>

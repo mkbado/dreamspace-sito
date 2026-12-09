@@ -14,7 +14,7 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
 <div class="dsel" data-dsel>
   <div class="dsel__roster" role="tablist" aria-label={L('Scegli il tuo Dreamspacer', 'Choose your Dreamspacer')}>
     {list.map((c, i) => (
-      <button type="button" role="tab" class="dsel__pick" data-i={i} data-slug={slugOf(c.name)} aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`dsel-${slugOf(c.name)}`} style={`--c: ${c.color}; --ink: ${c.ink};${c.facePos ? ` --fpos: ${c.facePos};` : ''}`}>
+      <button type="button" role="tab" class="dsel__pick" data-i={i} data-slug={slugOf(c.name)} aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`dsel-${slugOf(c.name)}`} style={`--c: ${c.color}; --ink: ${c.ink};${c.facePos ? ` --fx: ${c.facePos.split(' ')[0]}; --fy: ${parseFloat(c.facePos.split(' ')[1]) / 100};` : ''}`}>
         <span class="dsel__face"><img src={c.image} alt="" width="80" height="80" loading="lazy" /></span>
         <span class="dsel__pname">{c.name}</span>
         <span class="dsel__p1" aria-hidden="true">P1</span>
@@ -94,7 +94,7 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
   .dsel__pick { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 6px 10px; background: var(--night-2); border: 3px solid var(--black); box-shadow: 4px 4px 0 var(--black); cursor: pointer; color: var(--cream); transition: transform .15s, background .15s; }
   .dsel__pick:hover { transform: translateY(-3px); }
   .dsel__face { width: 72px; height: 72px; display: block; overflow: hidden; background: color-mix(in srgb, var(--c) 30%, #0a0d24); border: 3px solid var(--black); }
-  .dsel__face img { width: 100%; height: 160%; object-fit: cover; object-position: 50% 0; image-rendering: pixelated; filter: grayscale(.6) brightness(.8); transition: filter .2s, transform .2s; }
+  .dsel__face img { width: 100%; height: 160%; object-fit: cover; object-position: var(--fx, 50%) 0; margin-top: calc(var(--fy, 0) * -60%); image-rendering: pixelated; filter: grayscale(.6) brightness(.8); transition: filter .2s, transform .2s; }
   .dsel__pname { font-family: var(--font-label); font-size: 10px; text-transform: uppercase; text-align: center; line-height: 1.2; }
   .dsel__p1 { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-family: var(--font-label); font-size: 11px; color: var(--black); background: var(--c); padding: 1px 6px; border: 2px solid var(--black); opacity: 0; }
   .dsel__pick[aria-selected='true'] { background: var(--c); color: var(--ink); transform: translateY(-6px); }

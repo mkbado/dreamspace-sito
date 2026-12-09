@@ -1693,6 +1693,16 @@ content:
     label: Come si gioca
     type: object
     fields:
+    - name: kicker
+      label: Sopratitolo
+      type: object
+      fields:
+      - name: it
+        label: Italiano
+        type: string
+      - name: en
+        label: English
+        type: string
     - name: title
       label: Titolo
       type: object
@@ -1703,6 +1713,36 @@ content:
       - name: en
         label: English
         type: string
+    - name: phases
+      label: Fasi del turno (se ci sono, sostituiscono i Passi)
+      type: object
+      fields:
+      - name: title
+        label: Nome della fase
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: string
+        - name: en
+          label: English
+          type: string
+      - name: text
+        label: Descrizione
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: text
+        - name: en
+          label: English
+          type: text
+      - name: icon
+        label: Icona
+        type: image
+        options:
+          media: images
+      list: true
     - name: steps
       label: Passi
       type: object

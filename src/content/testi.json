@@ -1565,6 +1565,30 @@
       "zona": "Testi generali",
       "it": "Sostienici su Ko-fi",
       "en": "Sostienici su Ko-fi"
+    },
+    {
+      "chiave": "Fase",
+      "zona": "TurnTrack",
+      "it": "Fase",
+      "en": "Phase"
+    },
+    {
+      "chiave": "Fase precedente",
+      "zona": "TurnTrack",
+      "it": "Fase precedente",
+      "en": "Previous phase"
+    },
+    {
+      "chiave": "▶ Gioca il turno",
+      "zona": "TurnTrack",
+      "it": "▶ Gioca il turno",
+      "en": "▶ Play the turn"
+    },
+    {
+      "chiave": "Fase successiva",
+      "zona": "TurnTrack",
+      "it": "Fase successiva",
+      "en": "Next phase"
     }
   ],
   "immagini": {
