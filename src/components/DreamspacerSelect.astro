@@ -14,7 +14,7 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
 <div class="dsel" data-dsel>
   <div class="dsel__roster" role="tablist" aria-label={L('Scegli il tuo Dreamspacer', 'Choose your Dreamspacer')}>
     {list.map((c, i) => (
-      <button type="button" role="tab" class="dsel__pick" data-i={i} data-slug={slugOf(c.name)} aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`dsel-${slugOf(c.name)}`} style={`--c: ${c.color}; --ink: ${c.ink};`}>
+      <button type="button" role="tab" class="dsel__pick" data-i={i} data-slug={slugOf(c.name)} aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`dsel-${slugOf(c.name)}`} style={`--c: ${c.color}; --ink: ${c.ink};${c.facePos ? ` --fpos: ${c.facePos};` : ''}`}>
         <span class="dsel__face"><img src={c.image} alt="" width="80" height="80" loading="lazy" /></span>
         <span class="dsel__pname">{c.name}</span>
         <span class="dsel__p1" aria-hidden="true">P1</span>
@@ -213,5 +213,6 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
       if (j >= 0) show(j);
     };
     window.addEventListener('hashchange', fromHash); fromHash();
+    window.addEventListener('ds:open', (e) => { const j = picks.findIndex((b) => b.dataset.slug === e.detail); if (j >= 0) show(j); });
   });
 </script>

@@ -21,6 +21,7 @@ export const typeLabel: Record<string, { it: string; en: string }> = {
 
 const ICON = '/img/marsylvania/icons/';
 const tokens: Record<string, StatKey> = { life: 'life', atk: 'attack', attack: 'attack', def: 'defense', defense: 'defense', mana: 'mana', speed: 'speed' };
+const foes: Record<string, { it: string; en: string }> = { human: { it: 'Umano', en: 'Human' }, animal: { it: 'Animale', en: 'Animal' }, robot: { it: 'Androide', en: 'Android' }, werewolf: { it: 'Mannaro', en: 'Werewolf' }, vampire: { it: 'Vampiro', en: 'Vampire' } };
 const dieLabel = { it: 'dado', en: 'die' };
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -28,6 +29,9 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 /** Testo con {life} {atk} {def} {mana} {speed} {die} trasformati in icone pixel */
 export function withIcons(text: string, lang: 'it' | 'en'): string {
   return esc(text || '').replace(/\{(\w+)\}/g, (m, k) => {
+    const kl = k.toLowerCase();
+    if (kl === 'skull') return `<img class="ds-ico" src="${ICON}skull.png" alt="${lang === 'it' ? 'teschio' : 'skull'}" title="${lang === 'it' ? 'teschio' : 'skull'}" width="20" height="20">`;
+    if (foes[kl]) return `<img class="ds-ico" src="/img/marsylvania/enemies/enemy-${kl}.png" alt="${foes[kl][lang]}" title="${foes[kl][lang]}" width="20" height="20">`;
     if (k.toLowerCase() === 'die') return `<img class="ds-ico" src="${ICON}die.png" alt="${dieLabel[lang]}" title="${dieLabel[lang]}" width="20" height="20">`;
     const key = tokens[k.toLowerCase()];
     if (!key) return m;

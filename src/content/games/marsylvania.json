@@ -172,7 +172,7 @@
           "it": "Il portale della Dreamspace vi lascia ai margini del deserto. È anche il punto in cui i droni riportano chi cade nell’Area 1.",
           "en": "The Dreamspace portal drops you at the edge of the desert. It is also where the drones bring back anyone who falls in Area 1."
         },
-        "icon": "/img/home/portale.webp",
+        "icon": "/img/marsylvania/rotta/portale.webp",
         "dark": false
       },
       {
@@ -188,7 +188,7 @@
           "it": "Qui arrivate con il Dream-Portal. Caldo allucinante, ma il posto giusto per trovare oggetti e potenziamenti. Se cadete qui, i droni vi riportano alla partenza.",
           "en": "You arrive here through the Dream-Portal. Blistering heat, but the right place to find items and upgrades. Fall here and the drones bring you back to the start."
         },
-        "icon": "/img/marsylvania/enemies/enemy-animal.png",
+        "icon": "/img/marsylvania/rotta/deserto.webp",
         "dark": false
       },
       {
@@ -204,7 +204,7 @@
           "it": "Fra il giorno e la notte c’è lui. Trovatelo e battetelo: solo così si passa nella Terra Oscura.",
           "en": "Between day and night stands the Boss. Find and beat him: it is the only way into the Dark Land."
         },
-        "icon": "/img/marsylvania/enemies/enemy-human.png",
+        "icon": "/img/marsylvania/rotta/boss.webp",
         "dark": false
       },
       {
@@ -220,7 +220,7 @@
           "it": "Il sole non sorge mai e da qui non si torna indietro. Appena qualcuno entra parte il conto alla rovescia: se ve la prendete comoda, sarà il Lord Vampiro a trovare voi.",
           "en": "The sun never rises and there is no way back. As soon as someone enters, the countdown starts: take your time, and the Vampire Lord will find you first."
         },
-        "icon": "/img/marsylvania/enemies/enemy-werewolf.png",
+        "icon": "/img/marsylvania/rotta/foresta.webp",
         "dark": true
       },
       {
@@ -236,7 +236,7 @@
           "it": "Sconfiggete il Lord Vampiro. Taglia: 13 milioni di Kron. Per voi: il titolo di Impiegato del Mese.",
           "en": "Defeat the Vampire Lord. Bounty: 13 million kron. Your reward: Employee of the Month."
         },
-        "icon": "/img/marsylvania/enemies/enemy-vampire.png",
+        "icon": "/img/marsylvania/rotta/fortezza.webp",
         "dark": true
       }
     ]
@@ -389,8 +389,8 @@
           "icon": "/img/marsylvania/icons/item-dardo-savana.png",
           "cost": "1 {mana}",
           "text": {
-            "it": "Attacco 2, oppure Attacco 3 se attacchi un «Animale» o un «Mannaro».",
-            "en": "Attack 2, or Attack 3 if you attack an «Animal» or a «Werewolf»."
+            "it": "Tira 2 {atk}, più 1 {atk} extra se attacchi un {animal}.",
+            "en": "Roll 2 {atk}, plus 1 extra {atk} if you attack an {animal}."
           }
         },
         "levels": [
@@ -608,6 +608,7 @@
           "en": "Cyber absorption"
         },
         "image": "/img/marsylvania/sprite-chat-blob.webp",
+        "facePos": "62% 86%",
         "color": "#9BE15D",
         "ink": "#0A0D24",
         "alt": {
@@ -787,8 +788,8 @@
           "icon": "/img/marsylvania/icons/item-mental-burst.png",
           "cost": "1 {mana}",
           "text": {
-            "it": "Attacco 2, oppure Attacco 3 se attacchi un «Umano».",
-            "en": "Attack 2, or Attack 3 against a «Human»."
+            "it": "Tira 2 {atk}, più 2 {atk} extra se attacchi un {human}.",
+            "en": "Roll 2 {atk}, plus 2 extra {atk} if you attack a {human}."
           }
         },
         "levels": [
@@ -1074,8 +1075,8 @@
                 "cost": "0 {mana}",
                 "passive": false,
                 "text": {
-                  "it": "Prima di un combattimento tira 1 {die}: se esce {atk} ottieni +1 {atk}, se esce {def} +1 {def}, se esce «teschio» perdi 1 {life}.",
-                  "en": "Before a combat roll 1 {die}: on {atk} get +1 {atk}, on {def} +1 {def}, on «skull» lose 1 {life}."
+                  "it": "Prima di un combattimento tira 1 {die}: se esce {atk} ottieni +1 {atk}, se esce {def} +1 {def}, se esce {skull} perdi 1 {life}.",
+                  "en": "Before a combat roll 1 {die}: on {atk} get +1 {atk}, on {def} +1 {def}, on {skull} lose 1 {life}."
                 }
               },
               {

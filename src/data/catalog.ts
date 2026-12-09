@@ -22,6 +22,7 @@ export interface Character {
   scene?: string;
   motto?: L<string>;
   spriteWide?: boolean;
+  facePos?: string;
   spot?: { x: number; y: number; w: number; h: number };
   equip?: { name: L<string>; type?: string; icon?: string; cost?: string; text: L<string> };
   /** slot della Briefcase; il primo dello stesso tipo dell’equip iniziale è bloccato */

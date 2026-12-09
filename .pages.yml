@@ -953,6 +953,9 @@ content:
       - name: spriteWide
         label: Sprite in posa larga (lo ingrandisce come gli altri)
         type: boolean
+      - name: facePos
+        label: Posizione del volto nel quadratino (es. 62% 86%)
+        type: string
       - name: briefcase
         label: "Briefcase: slot oggetti (weapon, armor, spell, ally, other)"
         type: select

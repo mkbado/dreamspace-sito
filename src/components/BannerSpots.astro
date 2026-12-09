@@ -141,7 +141,17 @@ const extras = g.bannerExtras ?? [];
     p.addEventListener('mouseleave', later);
     p.addEventListener('click', (e) => e.stopPropagation());
     p.querySelector('.ds-pop__x').addEventListener('click', hide);
-    p.querySelector('.ds-pop__more').addEventListener('click', hide);
+    p.querySelector('.ds-pop__more').addEventListener('click', (e) => {
+      e.preventDefault();
+      const slug = (e.currentTarget.getAttribute('href') || '').replace(/^#ds-/, '');
+      hide();
+      const sel = document.querySelector('.dsv__sel');
+      let target;
+      if (sel && !sel.hidden) { window.dispatchEvent(new CustomEvent('ds:open', { detail: slug })); target = sel; }
+      else target = document.getElementById('ds-' + slug) || document.querySelector('.dsv');
+      try { history.replaceState(null, '', '#ds-' + slug); } catch (_) {}
+      if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+    });
   });
   document.addEventListener('click', hide);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && cur) { const b = cur; hide(); b.focus(); } });
