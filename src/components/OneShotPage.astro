@@ -14,7 +14,7 @@ const { lang, o, altPath } = Astro.props;
 const L = makeL(lang);
 const title = tl(lang, o.title, o.titleEn);
 ---
-<Base lang={lang} title={title} description={o.short[lang]} altPath={altPath} bodyClass="skin-neve">
+<Base lang={lang} title={title} description={o.short[lang]} altPath={altPath} ld={{ '@type': 'Game', name: title, description: o.short[lang] }} bodyClass="skin-neve">
   <XmasFX />
   <canvas id="ds-snow" aria-hidden="true"></canvas>
 

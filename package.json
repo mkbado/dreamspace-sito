@@ -4,9 +4,9 @@
   "description": "",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node tools/sitemap.mjs",
     "preview": "astro preview",
-    "build:pubblica": "EDIZIONE=pubblica astro build && node tools/pubblica-pulisci.mjs"
+    "build:pubblica": "EDIZIONE=pubblica astro build && node tools/pubblica-pulisci.mjs && node tools/sitemap.mjs"
   },
   "author": "",
   "license": "ISC",

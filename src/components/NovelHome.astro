@@ -12,7 +12,7 @@ const { lang, n, altPath } = Astro.props;
 const L = makeL(lang);
 const skin = n.skin === 'stars' ? 'stars' : `skin-${n.skin}`;
 ---
-<Base lang={lang} title={n.title[lang]} description={n.text[lang]} altPath={altPath} bodyClass={skin} extraFonts>
+<Base lang={lang} title={n.title[lang]} description={n.text[lang]} altPath={altPath} ld={{ '@type': 'Book', name: n.title[lang], description: n.text[lang] }} bodyClass={skin} extraFonts>
   {n.skin === 'fiaba' && <MosaicFX />}
   {n.image && <div class={`nvh__hero nvh__hero--${n.skin}`} aria-hidden="true"><img src={n.image} alt="" /></div>}
   <nav class="container crumbs nv-crumbs" aria-label={L('Percorso', 'Breadcrumb')}><a href={`/${lang}/`}>{t(lang, 'crumb.home')}</a> › <a href={novelsPath(lang)}>{t(lang, 'nav.novels')}</a> › {n.title[lang]}</nav>

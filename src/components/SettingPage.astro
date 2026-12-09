@@ -26,7 +26,7 @@ const places = s.atlas.places ?? [];
 const nm = (o: { name: string; nameEn?: string }) => (lang === 'en' && o.nameEn ? o.nameEn : o.name);
 const atlasMap = lang === 'en' && s.atlas.mapEn ? s.atlas.mapEn : s.atlas.map;
 ---
-<Base lang={lang} title={s.title} description={s.short[lang]} altPath={altPath} bodyClass="skin-fiaba" extraFonts>
+<Base lang={lang} title={s.title} description={s.short[lang]} altPath={altPath} ld={{ '@type': 'CreativeWork', name: s.title, description: s.short[lang] }} bodyClass="skin-fiaba" extraFonts>
   <MosaicFX />
   <!-- Copertina -->
   <section class="fb-cover">

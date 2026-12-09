@@ -20,6 +20,13 @@
   // Su Cloudflare è il Worker «dreamspace-sito-pubblico» (comando di deploy: npx wrangler deploy --env pubblico).
   "env": {
     "pubblico": {
+      // Dominio: Cloudflare crea da solo i record DNS e il certificato al deploy (la zona deve essere attiva in questo account).
+      // DOMINIO serve al Worker per mandare con un 301 workers.dev e www sul dominio principale.
+      "routes": [
+        { "pattern": "dreamspaceltd.com", "custom_domain": true },
+        { "pattern": "www.dreamspaceltd.com", "custom_domain": true }
+      ],
+      "vars": { "DOMINIO": "dreamspaceltd.com" },
       "d1_databases": [{ "binding": "DB", "database_name": "dreamspace-sito-db", "database_id": "62df89e4-ab88-4a24-96f9-2b4e8c82ef08" }]
     }
   }

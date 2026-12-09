@@ -28,9 +28,11 @@ interface Props {
   spaceIntro?: boolean;
   /** immagine di anteprima social (1200×630); se manca si ricava dallo slug */
   ogImage?: string;
+  /** dati strutturati schema.org della pagina (es. Game, Book): Base aggiunge url, immagine ed editore */
+  ld?: Record<string, unknown>;
 }
 
-const { lang, title, description = t(lang, 'meta.description'), altPath, bodyClass = 'stars', extraFonts = false, spaceIntro = false, ogImage } = Astro.props;
+const { lang, title, description = t(lang, 'meta.description'), altPath, bodyClass = 'stars', extraFonts = false, spaceIntro = false, ogImage, ld } = Astro.props;
 // anteprima social: una per opera, con variante -en dove la copertina ha il titolo tradotto
 const OG: Record<string, [string, boolean]> = {
   'dungeons-and-dugongs': ['dugongs', true],
@@ -48,7 +50,18 @@ const ogPath = ogImage ?? (ogEntry ? `/img/og/${ogEntry[0]}${ogEntry[1] && lang 
 const ogUrl = new URL(ogPath, Astro.site);
 const other = otherLang(lang);
 const here = Astro.url.pathname;
-const fullTitle = title === 'Dreamspace Ltd' ? title : `${title} · Dreamspace Ltd`;
+// per i motori di ricerca: titolo entro 60 caratteri, description entro 155 (si accorcia a fine parola)
+const cut = (x: string, n: number) => (x.length <= n ? x : x.slice(0, n - 1).replace(/[\s,;:·—-]+\S*$/, '') + '…');
+const withBrand = title.startsWith('Dreamspace Ltd') ? title : `${title} · Dreamspace Ltd`;
+const fullTitle = cut(withBrand.length <= 60 ? withBrand : title, 60);
+const desc = cut(description, 155);
+const canonical = new URL(here, Astro.site);
+const isHome = here === `/${lang}/`;
+const org = { '@type': 'Organization', '@id': new URL('/#org', Astro.site).href, name: 'Dreamspace Ltd', url: new URL('/', Astro.site).href, logo: new URL('/img/logo-dreamspace.svg', Astro.site).href, email: site.email };
+const graph: Record<string, unknown>[] = [];
+if (isHome) graph.push(org, { '@type': 'WebSite', name: 'Dreamspace Ltd', url: canonical.href, inLanguage: lang, publisher: { '@id': org['@id'] } });
+if (ld) graph.push({ ...ld, url: canonical.href, image: ogUrl.href, inLanguage: lang, publisher: { '@id': org['@id'] } }, ...(isHome ? [] : [org]));
+const jsonLd = graph.length ? JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c') : '';
 const year = new Date().getFullYear();
 ---
 <!doctype html>
@@ -57,12 +70,17 @@ const year = new Date().getFullYear();
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title>
-  <meta name="description" content={description} />
+  <meta name="description" content={desc} />
   <link rel="alternate" hreflang={lang} href={new URL(here, Astro.site)} />
   <link rel="alternate" hreflang={other} href={new URL(altPath, Astro.site)} />
   <link rel="alternate" hreflang="x-default" href={new URL(lang === 'it' ? here : altPath, Astro.site)} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Dreamspace Ltd" />
+  <meta property="og:locale" content={lang === 'it' ? 'it_IT' : 'en_GB'} />
   <meta property="og:title" content={fullTitle} />
-  <meta property="og:description" content={description} />
+  <meta property="og:description" content={desc} />
   <meta property="og:image" content={ogUrl} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -70,6 +88,7 @@ const year = new Date().getFullYear();
   <meta name="twitter:image" content={ogUrl} />
   <meta name="theme-color" content="#12163a" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
 </head>
 <body class={bodyClass}>
   <PageTransition />

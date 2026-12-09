@@ -16,6 +16,12 @@ export default {
       });
     }
 
+    // Sito pubblico sul dominio: l'indirizzo workers.dev e il «www» rimandano in modo permanente (301) al dominio.
+    // Solo per le richieste di lettura: i moduli (POST) non si rimandano.
+    if (!privato && env.DOMINIO && url.hostname !== env.DOMINIO && (request.method === 'GET' || request.method === 'HEAD')) {
+      return Response.redirect(`https://${env.DOMINIO}${url.pathname}${url.search}`, 301);
+    }
+
     // Iscrizioni alla lista d'attesa
     if (url.pathname === '/api/iscrizione') return iscrizione(request, env);
     if (url.pathname === '/api/conteggio') return conteggio(env);

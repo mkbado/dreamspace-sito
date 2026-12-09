@@ -50,7 +50,7 @@ const os = item.kind === 'oneshot' ? item : null;
 {os && <OneShotPage lang={lang} o={os} altPath={alt} />}
 
 {g && (
-<Base lang={lang} title={itemTitle(lang, g)} description={g.short[lang]} altPath={alt} bodyClass={g.skin ? `skin-${g.skin}` : undefined}>
+<Base lang={lang} title={itemTitle(lang, g)} description={g.short[lang]} altPath={alt} ld={{ '@type': 'Game', name: itemTitle(lang, g), description: g.short[lang] }} bodyClass={g.skin ? `skin-${g.skin}` : undefined}>
   {g.skin === 'abissi' && <SeaFX />}
   {g.skin === 'tavola' && <TableFX />}
   {g.banner && g.characters?.list.some((c) => c.spot) && <BannerSpots lang={lang} g={g} />}
