@@ -608,7 +608,6 @@
           "en": "Cyber absorption"
         },
         "image": "/img/marsylvania/sprite-chat-blob.webp",
-        "facePos": "62% 86%",
         "color": "#9BE15D",
         "ink": "#0A0D24",
         "alt": {
@@ -633,6 +632,7 @@
           "en": "Hungry for data!"
         },
         "spriteWide": false,
+        "facePos": "75% 86%",
         "briefcase": [
           "other",
           "weapon",
