@@ -4,7 +4,7 @@
 // - SITO PUBBLICO: niente password. Resta fuori dai motori di ricerca finché la variabile INDICIZZA non vale "si".
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const privato = !!env.PASSWORD_STUDIO;
     const noindex = privato || env.INDICIZZA !== 'si';
@@ -23,7 +23,7 @@ export default {
     }
 
     // Iscrizioni alla lista d'attesa
-    if (url.pathname === '/api/iscrizione') return iscrizione(request, env);
+    if (url.pathname === '/api/iscrizione') return iscrizione(request, env, ctx);
     if (url.pathname === '/api/conteggio') return conteggio(env);
     if (url.pathname === '/admin/iscritti.csv') return esporta(url, env);
     if (url.pathname === '/robots.txt' && noindex) {
@@ -74,7 +74,7 @@ async function leggiModulo(request) {
   return { email: f.get('email'), giochi: f.getAll('giochi'), lingua: f.get('lingua'), privacy: f.get('privacy'), sito: f.get('sito') };
 }
 
-async function iscrizione(request, env) {
+async function iscrizione(request, env, ctx) {
   if (request.method !== 'POST') return json({ ok: false, errore: 'metodo' }, 405);
   if (!env.DB) return json({ ok: false, errore: 'database' }, 503);
   const vuoleJson = (request.headers.get('Accept') || '').includes('application/json');
@@ -92,6 +92,8 @@ async function iscrizione(request, env) {
   await env.DB.prepare(SCHEMA).run();
   const ins = env.DB.prepare('INSERT OR IGNORE INTO iscritti (email, interesse, lingua) VALUES (?, ?, ?)');
   await env.DB.batch(giochi.map((g) => ins.bind(email, g, lingua)));
+  // Brevo: conferma via email (double opt-in), poi la mail di benvenuto parte dall'automazione. Se Brevo non risponde l'iscrizione resta nel database.
+  if (env.BREVO_API_KEY) ctx.waitUntil(brevo(env, { email, giochi, lingua }).catch((e) => console.error('brevo', e && e.message)));
   return vuoleJson ? json({ ok: true }) : indietro(request, true);
 }
 
@@ -128,4 +130,33 @@ async function esporta(url, env) {
   return new Response('\ufeff' + csv, {
     headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="iscritti-dreamspace.csv"', 'Cache-Control': 'no-store' },
   });
+}
+
+// ---------- Brevo (newsletter e mail automatiche) ----------
+// Segreto: BREVO_API_KEY. Variabili: BREVO_LISTA_IT, BREVO_LISTA_EN (id delle liste), BREVO_DOI_IT, BREVO_DOI_EN (id dei modelli di conferma).
+// Se manca il segreto, il Worker salva solo nel database come prima.
+async function brevo(env, { email, giochi, lingua }) {
+  const api = (path, init = {}) => fetch('https://api.brevo.com/v3' + path, { ...init, headers: { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json', ...(init.headers || {}) } });
+  const L = lingua === 'en' ? 'EN' : 'IT';
+  const lista = Number(env['BREVO_LISTA_' + L]), modello = Number(env['BREVO_DOI_' + L]);
+  if (!lista || !modello) return;
+  const dominio = env.DOMINIO || 'dreamspaceltd.com';
+  const interessi = giochi.join(', ');
+  const res = await api('/contacts/doubleOptinConfirmation', {
+    method: 'POST',
+    body: JSON.stringify({
+      email, includeListIds: [lista], templateId: modello,
+      redirectionUrl: `https://${dominio}/${lingua}/?iscrizione=confermata`,
+      attributes: { LINGUA: L, INTERESSI: interessi },
+    }),
+  });
+  if (res.ok) return;
+  // contatto già presente: non si riscrive nella lista (potrebbe essersi disiscritto), ma si aggiungono i nuovi interessi
+  const err = await res.json().catch(() => ({}));
+  if (err.code !== 'invalid_parameter' && err.code !== 'duplicate_parameter') throw new Error(`doppio opt-in ${res.status} ${err.code || ''}`);
+  const cur = await api('/contacts/' + encodeURIComponent(email));
+  if (!cur.ok) return;
+  const c = await cur.json();
+  const union = [...new Set(String(c.attributes?.INTERESSI || '').split(',').map((x) => x.trim()).filter(Boolean).concat(giochi))].join(', ');
+  await api('/contacts/' + encodeURIComponent(email), { method: 'PUT', body: JSON.stringify({ attributes: { INTERESSI: union } }) });
 }
