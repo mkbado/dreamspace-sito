@@ -19,7 +19,7 @@
   },
   "team": [
     {
-      "name": "Michele Badolato",
+      "name": "Michele",
       "nick": "The Mastermind",
       "role": {
         "it": "Creatore, game designer e Dungeon Master",
@@ -29,7 +29,7 @@
       "color": "#f26b1d"
     },
     {
-      "name": "Raffaele Guandalini",
+      "name": "Raffaele",
       "nick": "The Ideas Generator",
       "role": {
         "it": "Game designer",
@@ -39,7 +39,7 @@
       "color": "#f2c230"
     },
     {
-      "name": "Francesco Moretti",
+      "name": "Francesco",
       "nick": "The Wizard",
       "role": {
         "it": "Graphic designer",
@@ -49,7 +49,7 @@
       "color": "#3f6fd1"
     },
     {
-      "name": "Sara Moretti",
+      "name": "Sara",
       "nick": "The Sorceress",
       "role": {
         "it": "Graphic designer",
@@ -59,8 +59,7 @@
       "color": "#a3478f"
     },
     {
-      "name": "Giacomo Polastri",
-      "nick": "",
+      "name": "Giacomo",
       "role": {
         "it": "Leader dei Dream-tester",
         "en": "Head of the Dream-testers"
