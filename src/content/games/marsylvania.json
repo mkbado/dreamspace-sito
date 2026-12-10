@@ -79,8 +79,8 @@
     "en": "Join the bounty hunters’ company, explore Marsylvania and beat the Vampire Lord before your colleagues. The prize: Employee of the Month."
   },
   "pitch": {
-    "it": "Un gioco da tavolo competitivo in cui fantascienza e gotico hanno avuto un figlio inaspettato. Siete cacciatori di taglie della Dreamspace Ltd: esplorate Marsylvania, potenziatevi e battete il Lord Vampiro prima dei colleghi. In palio: il titolo di Impiegato del Mese!",
-    "en": "A competitive board game where sci-fi and gothic had an unexpected baby. You are Dreamspace Ltd bounty hunters: explore Marsylvania, power up and beat the Vampire Lord before your colleagues. The prize: Employee of the Month!"
+    "it": "Siete pronti a vestire i panni dei nostri bizzarri cacciatori di taglie in questo gioco da tavolo competitivo di fantascienza gotica? Esplorate il pianeta, combattete mostruosità, riscuotete taglie e potenziate il vostro arsenale. Battete il Lord Vampiro prima dei colleghi e conquistate il titolo più ambito della Dreamspace Ltd: Impiegato del Mese!",
+    "en": "Are you ready to take on the role of our bizarre bounty hunters in this competitive gothic sci-fi board game? Explore the planet, fight monstrosities, collect bounties, and upgrade your arsenal. Beat the Vampire Lord before your colleagues and win Dreamspace Ltd's most coveted title: Employee of the Month!"
   },
   "waiting": "[N]",
   "waitingWho": {
@@ -607,7 +607,6 @@
           "en": "Cyber absorption"
         },
         "image": "/img/marsylvania/sprite-chat-blob.webp",
-        "facePos": "80% 85%",
         "color": "#9BE15D",
         "ink": "#0A0D24",
         "alt": {
@@ -1710,34 +1709,13 @@
     ]
   },
   "howToPlay": {
-    "title": {
-      "it": "Un turno a Marsylvania",
-      "en": "A turn on Marsylvania"
-    },
-    "steps": {
-      "it": [
-        "Movimento: tira un dado e aggiungi la tua velocità",
-        "Esplorazione: gira la casella, ricompensa o pericolo",
-        "Combattimento: dadi spada, scudo e pozione contro il nemico",
-        "Fase del Mascalzone: affari (e furti) tra colleghi",
-        "Recupero: incassa la taglia e curati"
-      ],
-      "en": [
-        "Move: roll a die and add your speed",
-        "Explore: flip the tile, reward or danger",
-        "Fight: sword, shield and potion dice against the enemy",
-        "Rascal phase: deals (and thefts) between colleagues",
-        "Recover: collect the bounty and heal"
-      ]
-    },
-    "note": {
-      "it": "Sul pianeta vi aspettano l’Alleanza, la polizia del multiverso; il popolo di Nuwa; il culto dei Blood Seek; i Werewolves of the Dusk e i vampiri della Terra Oscura.",
-      "en": "On the planet await the Alliance, the multiverse police; the people of Nuwa; the Blood Seek cult; the Werewolves of the Dusk and the vampires of the Dark Land."
-    },
-    "imageBare": false,
     "kicker": {
       "it": "Come si gioca?",
       "en": "How to play"
+    },
+    "title": {
+      "it": "Un turno a Marsylvania",
+      "en": "A turn on Marsylvania"
     },
     "phases": [
       {
@@ -1795,7 +1773,28 @@
         },
         "icon": "/img/marsylvania/icons/life.png"
       }
-    ]
+    ],
+    "steps": {
+      "it": [
+        "Movimento: tira un dado e aggiungi la tua velocità",
+        "Esplorazione: gira la casella, ricompensa o pericolo",
+        "Combattimento: dadi spada, scudo e pozione contro il nemico",
+        "Fase del Mascalzone: affari (e furti) tra colleghi",
+        "Recupero: incassa la taglia e curati"
+      ],
+      "en": [
+        "Move: roll a die and add your speed",
+        "Explore: flip the tile, reward or danger",
+        "Fight: sword, shield and potion dice against the enemy",
+        "Rascal phase: deals (and thefts) between colleagues",
+        "Recover: collect the bounty and heal"
+      ]
+    },
+    "note": {
+      "it": "Sul pianeta vi aspettano l’Alleanza, la polizia del multiverso; il popolo di Nuwa; il culto dei Blood Seek; i Werewolves of the Dusk e i vampiri della Terra Oscura.",
+      "en": "On the planet await the Alliance, the multiverse police; the people of Nuwa; the Blood Seek cult; the Werewolves of the Dusk and the vampires of the Dark Land."
+    },
+    "imageBare": false
   },
   "components": [
     {
