@@ -280,7 +280,7 @@ content:
       options:
         media: images
     - name: insegna
-      label: Insegna dell’intro
+      label: Logo dell’intro
       type: image
       options:
         media: images

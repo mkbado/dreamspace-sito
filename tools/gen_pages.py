@@ -167,7 +167,7 @@ site = [
 testi = [
     O('voci', 'Testi (pulsanti, titoletti, avvisi scritti nelle pagine)', [S('zona', 'Dove si trova'), T('it', 'Italiano'), T('en', 'English'),
         S('chiave', 'Codice di riconoscimento — non modificarlo')], lst=True, summary='{fields.zona} · {fields.it}'),
-    O('immagini', 'Immagini fisse', [IMG('logo', 'Logo nel menu e nel piè di pagina'), IMG('portale', 'Portale (intro e home)'), IMG('insegna', 'Insegna dell’intro'),
+    O('immagini', 'Immagini fisse', [IMG('logo', 'Logo nel menu e nel piè di pagina'), IMG('portale', 'Portale (intro e home)'), IMG('insegna', 'Logo dell’intro'),
         IMG('carrozza', 'Circolo del Venerdì: la carrozza'), IMG('monete', 'Meriggio: le monete (donazioni)')]),
 ]
 news = [
