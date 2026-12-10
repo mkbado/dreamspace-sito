@@ -490,19 +490,19 @@
       "chiave": "ui:home.kicker",
       "zona": "Home",
       "it": "Comunicato della direzione · Pianeta Terra",
-      "en": "Comunicato della direzione · Pianeta Terra"
+      "en": "Memo from management · Planet Earth"
     },
     {
       "chiave": "ui:home.title",
       "zona": "Home",
       "it": "Avventure, romanzi e giochi da tutto il multiverso.",
-      "en": "Avventure, romanzi e giochi da tutto il multiverso."
+      "en": "Adventures, novels and games from across the multiverse."
     },
     {
       "chiave": "ui:home.bubble",
       "zona": "Home",
       "it": "Benvenuti, Dreamspacer! Qui la Dreamspace Ltd distribuisce <strong>gratis</strong> avventure e romanzi, e vi avvisa per primi quando un nuovo gioco sta per atterrare.",
-      "en": "Benvenuti, Dreamspacer! Qui la Dreamspace Ltd distribuisce <strong>gratis</strong> avventure e romanzi, e vi avvisa per primi quando un nuovo gioco sta per atterrare."
+      "en": "Welcome, Dreamspacers! Here Dreamspace Ltd gives away adventures and novels <strong>for free</strong>, and tells you first when a new game is about to land."
     },
     {
       "chiave": "ui:home.signature",
@@ -514,19 +514,19 @@
       "chiave": "ui:home.cta.catalog",
       "zona": "Home",
       "it": "Esplora il catalogo",
-      "en": "Esplora il catalogo"
+      "en": "Browse the catalogue"
     },
     {
       "chiave": "ui:home.cta.notify",
       "zona": "Home",
       "it": "Avvisami per Marsylvania",
-      "en": "Avvisami per Marsylvania"
+      "en": "Notify me about Marsylvania"
     },
     {
       "chiave": "ui:home.chip.free",
       "zona": "Home",
       "it": "Tutto gratis",
-      "en": "Tutto gratis"
+      "en": "All free"
     },
     {
       "chiave": "ui:home.chip.langs",
@@ -538,55 +538,55 @@
       "chiave": "ui:home.chip.mobile",
       "zona": "Home",
       "it": "Si legge anche dal telefono",
-      "en": "Si legge anche dal telefono"
+      "en": "Reads well on your phone"
     },
     {
       "chiave": "ui:home.catalog.title",
       "zona": "Home",
       "it": "In arrivo e da scaricare",
-      "en": "In arrivo e da scaricare"
+      "en": "Coming soon and free to download"
     },
     {
       "chiave": "ui:home.how.title",
       "zona": "Home",
       "it": "Come funziona",
-      "en": "Come funziona"
+      "en": "How it works"
     },
     {
       "chiave": "ui:home.how.1.t",
       "zona": "Home",
       "it": "Scarica gratis",
-      "en": "Scarica gratis"
+      "en": "Download for free"
     },
     {
       "chiave": "ui:home.how.1.d",
       "zona": "Home",
       "it": "PDF in italiano e in inglese, oppure leggi online capitolo per capitolo. Per i PDF basta lasciare l’email.",
-      "en": "PDF in italiano e in inglese, oppure leggi online capitolo per capitolo. Per i PDF basta lasciare l’email."
+      "en": "PDFs in Italian and English, or read online chapter by chapter. For the PDFs you just leave your email."
     },
     {
       "chiave": "ui:home.how.2.t",
       "zona": "Home",
       "it": "Gioca",
-      "en": "Gioca"
+      "en": "Play"
     },
     {
       "chiave": "ui:home.how.2.d",
       "zona": "Home",
       "it": "Stampa, porta al tavolo, usalo in streaming. Basta non rivenderlo.",
-      "en": "Stampa, porta al tavolo, usalo in streaming. Basta non rivenderlo."
+      "en": "Print it, bring it to the table, use it on stream. Just don’t resell it."
     },
     {
       "chiave": "ui:home.how.3.t",
       "zona": "Home",
       "it": "Se ti è piaciuto, offrici un caffè",
-      "en": "Se ti è piaciuto, offrici un caffè"
+      "en": "Liked it? Buy us a coffee"
     },
     {
       "chiave": "ui:home.how.3.d",
       "zona": "Home",
       "it": "Le donazioni pagano illustrazioni e prototipi dei prossimi giochi.",
-      "en": "Le donazioni pagano illustrazioni e prototipi dei prossimi giochi."
+      "en": "Donations pay for the art and prototypes of our next games."
     },
     {
       "chiave": "Giochi da tavolo, giochi di ruolo e romanzi dal multiverso.",
@@ -784,139 +784,139 @@
       "chiave": "ui:list.title",
       "zona": "Iscrizione alla lista",
       "it": "Sali a bordo prima del decollo",
-      "en": "Sali a bordo prima del decollo"
+      "en": "Get on board before lift-off"
     },
     {
       "chiave": "ui:list.email",
       "zona": "Iscrizione alla lista",
       "it": "La tua email",
-      "en": "La tua email"
+      "en": "Your email"
     },
     {
       "chiave": "ui:list.interest",
       "zona": "Iscrizione alla lista",
       "it": "Mi interessa",
-      "en": "Mi interessa"
+      "en": "I’m interested in"
     },
     {
       "chiave": "ui:list.all",
       "zona": "Iscrizione alla lista",
       "it": "Tutte le novità del multiverso",
-      "en": "Tutte le novità del multiverso"
+      "en": "All the news from the multiverse"
     },
     {
       "chiave": "ui:list.news",
       "zona": "Iscrizione alla lista",
       "it": "Prossime novità dal multiverso",
-      "en": "Prossime novità dal multiverso"
+      "en": "Upcoming news from the multiverse"
     },
     {
       "chiave": "ui:list.submit",
       "zona": "Iscrizione alla lista",
       "it": "Iscrivimi",
-      "en": "Iscrivimi"
+      "en": "Sign me up"
     },
     {
       "chiave": "ui:list.note",
       "zona": "Iscrizione alla lista",
       "it": "Ti puoi cancellare quando vuoi.",
-      "en": "Ti puoi cancellare quando vuoi."
+      "en": "Unsubscribe any time."
     },
     {
       "chiave": "ui:list.soon",
       "zona": "Iscrizione alla lista",
       "it": "Grazie! Il modulo sarà attivo dal lancio del sito.",
-      "en": "Grazie! Il modulo sarà attivo dal lancio del sito."
+      "en": "Thanks! The form goes live when the site launches."
     },
     {
       "chiave": "ui:list.consent",
       "zona": "Iscrizione alla lista",
       "it": "Acconsento a ricevere email sui giochi Dreamspace e ho letto l’",
-      "en": "Acconsento a ricevere email sui giochi Dreamspace e ho letto l’"
+      "en": "I agree to receive emails about Dreamspace games and I have read the "
     },
     {
       "chiave": "ui:list.consentLink",
       "zona": "Iscrizione alla lista",
       "it": "informativa privacy",
-      "en": "informativa privacy"
+      "en": "privacy notice"
     },
     {
       "chiave": "ui:list.ok",
       "zona": "Iscrizione alla lista",
       "it": "Fatto! Sei in lista: ti scriviamo solo quando c’è qualcosa da dire.",
-      "en": "Fatto! Sei in lista: ti scriviamo solo quando c’è qualcosa da dire."
+      "en": "Done! You’re on the list: we only write when there’s something to say."
     },
     {
       "chiave": "ui:list.errEmail",
       "zona": "Iscrizione alla lista",
       "it": "Questo indirizzo email non sembra valido.",
-      "en": "Questo indirizzo email non sembra valido."
+      "en": "That email address doesn’t look right."
     },
     {
       "chiave": "ui:list.errPrivacy",
       "zona": "Iscrizione alla lista",
       "it": "Per iscriverti serve il consenso qui sotto.",
-      "en": "Per iscriverti serve il consenso qui sotto."
+      "en": "Please tick the consent box to sign up."
     },
     {
       "chiave": "ui:list.errOther",
       "zona": "Iscrizione alla lista",
       "it": "Qualcosa non ha funzionato. Riprova tra poco o scrivici.",
-      "en": "Qualcosa non ha funzionato. Riprova tra poco o scrivici."
+      "en": "Something went wrong. Try again shortly or write to us."
     },
     {
       "chiave": "ui:list.sending",
       "zona": "Iscrizione alla lista",
       "it": "Invio…",
-      "en": "Invio…"
+      "en": "Sending…"
     },
     {
       "chiave": "ui:list.first",
       "zona": "Iscrizione alla lista",
       "it": "Lista d’attesa aperta: iscriviti per primo.",
-      "en": "Lista d’attesa aperta: iscriviti per primo."
+      "en": "Waiting list open: be the first to sign up."
     },
     {
       "chiave": "ui:nav.games",
       "zona": "Menu",
       "it": "Giochi da tavolo",
-      "en": "Giochi da tavolo"
+      "en": "Board games"
     },
     {
       "chiave": "ui:nav.rpg",
       "zona": "Menu",
       "it": "Giochi di ruolo",
-      "en": "Giochi di ruolo"
+      "en": "Roleplaying games"
     },
     {
       "chiave": "ui:nav.novels",
       "zona": "Menu",
       "it": "Romanzi",
-      "en": "Romanzi"
+      "en": "Novels"
     },
     {
       "chiave": "ui:nav.about",
       "zona": "Menu",
       "it": "Chi siamo",
-      "en": "Chi siamo"
+      "en": "About us"
     },
     {
       "chiave": "ui:nav.support",
       "zona": "Menu",
       "it": "Sostienici",
-      "en": "Sostienici"
+      "en": "Support us"
     },
     {
       "chiave": "ui:nav.join",
       "zona": "Menu",
       "it": "Iscriviti",
-      "en": "Iscriviti"
+      "en": "Sign up"
     },
     {
       "chiave": "ui:nav.menu",
       "zona": "Menu",
       "it": "Menu principale",
-      "en": "Menu principale"
+      "en": "Main menu"
     },
     {
       "chiave": "ui:crumb.home",
@@ -1114,7 +1114,7 @@
       "chiave": "ui:meta.description",
       "zona": "Motori di ricerca",
       "it": "Avventure di giochi di ruolo e romanzi gratuiti, giochi da tavolo in arrivo. In italiano e in inglese.",
-      "en": "Avventure di giochi di ruolo e romanzi gratuiti, giochi da tavolo in arrivo. In italiano e in inglese."
+      "en": "Free roleplaying adventures and novels, upcoming board games. In Italian and English."
     },
     {
       "chiave": "Conosci gli elfi",
@@ -1192,133 +1192,133 @@
       "chiave": "ui:game.players",
       "zona": "Pagina di un gioco da tavolo",
       "it": "giocatori",
-      "en": "giocatori"
+      "en": "players"
     },
     {
       "chiave": "ui:game.minutes",
       "zona": "Pagina di un gioco da tavolo",
       "it": "minuti",
-      "en": "minuti"
+      "en": "minutes"
     },
     {
       "chiave": "ui:game.age",
       "zona": "Pagina di un gioco da tavolo",
       "it": "anni",
-      "en": "anni"
+      "en": "age"
     },
     {
       "chiave": "ui:game.status",
       "zona": "Pagina di un gioco da tavolo",
       "it": "Stato",
-      "en": "Stato"
+      "en": "Status"
     },
     {
       "chiave": "ui:game.waitingLine",
       "zona": "Pagina di un gioco da tavolo",
       "it": "sono già in lista. Ti scriviamo solo per prototipo, date e lancio della campagna.",
-      "en": "sono già in lista. Ti scriviamo solo per prototipo, date e lancio della campagna."
+      "en": "are already on the list. We only write about prototypes, dates and the campaign launch."
     },
     {
       "chiave": "ui:game.componentsNote",
       "zona": "Pagina di un gioco da tavolo",
       "it": "Contenuto del prototipo, può cambiare",
-      "en": "Contenuto del prototipo, può cambiare"
+      "en": "Prototype contents, may change"
     },
     {
       "chiave": "ui:game.cta",
       "zona": "Pagina di un gioco da tavolo",
       "it": "Vuoi sapere quando parte la missione?",
-      "en": "Vuoi sapere quando parte la missione?"
+      "en": "Want to know when the mission starts?"
     },
     {
       "chiave": "ui:rpg.sheet",
       "zona": "Pagina di un gioco di ruolo",
       "it": "Scheda tecnica",
-      "en": "Scheda tecnica"
+      "en": "At a glance"
     },
     {
       "chiave": "ui:rpg.players",
       "zona": "Pagina di un gioco di ruolo",
       "it": "Giocatori",
-      "en": "Giocatori"
+      "en": "Players"
     },
     {
       "chiave": "ui:rpg.length",
       "zona": "Pagina di un gioco di ruolo",
       "it": "Durata",
-      "en": "Durata"
+      "en": "Length"
     },
     {
       "chiave": "ui:rpg.genre",
       "zona": "Pagina di un gioco di ruolo",
       "it": "Genere",
-      "en": "Genere"
+      "en": "Genre"
     },
     {
       "chiave": "ui:rpg.rules",
       "zona": "Pagina di un gioco di ruolo",
       "it": "Regole",
-      "en": "Regole"
+      "en": "Rules"
     },
     {
       "chiave": "ui:rpg.langs",
       "zona": "Pagina di un gioco di ruolo",
       "it": "Lingue",
-      "en": "Lingue"
+      "en": "Languages"
     },
     {
       "chiave": "ui:rpg.warning",
       "zona": "Pagina di un gioco di ruolo",
       "it": "Prima di giocare",
-      "en": "Prima di giocare"
+      "en": "Before you play"
     },
     {
       "chiave": "ui:rpg.files",
       "zona": "Pagina di un gioco di ruolo",
       "it": "Il fascicolo del Custode",
-      "en": "Il fascicolo del Custode"
+      "en": "The Keeper’s file"
     },
     {
       "chiave": "ui:rpg.zip",
       "zona": "Pagina di un gioco di ruolo",
       "it": "Scarica tutto (ZIP)",
-      "en": "Scarica tutto (ZIP)"
+      "en": "Download all (ZIP)"
     },
     {
       "chiave": "ui:rpg.soon",
       "zona": "Pagina di un gioco di ruolo",
       "it": "presto",
-      "en": "presto"
+      "en": "soon"
     },
     {
       "chiave": "ui:rpg.novel.kicker",
       "zona": "Pagina di un gioco di ruolo",
       "it": "Romanzo a puntate · gratis",
-      "en": "Romanzo a puntate · gratis"
+      "en": "Serial novel · free"
     },
     {
       "chiave": "ui:rpg.novel.title",
       "zona": "Pagina di un gioco di ruolo",
       "it": "La stessa notte, da leggere",
-      "en": "La stessa notte, da leggere"
+      "en": "The same night, as a novel"
     },
     {
       "chiave": "ui:rpg.novel.first",
       "zona": "Pagina di un gioco di ruolo",
       "it": "Leggi il capitolo 1",
-      "en": "Leggi il capitolo 1"
+      "en": "Read chapter 1"
     },
     {
       "chiave": "ui:rpg.novel.notify",
       "zona": "Pagina di un gioco di ruolo",
       "it": "Avvisami dei nuovi capitoli",
-      "en": "Avvisami dei nuovi capitoli"
+      "en": "Notify me of new chapters"
     },
     {
       "chiave": "ui:rpg.novel.next",
       "zona": "Pagina di un gioco di ruolo",
       "it": "In arrivo",
-      "en": "In arrivo"
+      "en": "Coming soon"
     },
     {
       "chiave": "Romanzi a puntate, gratis, nati dai nostri giochi di ruolo. Ogni capitolo si legge qui online oppure si scarica in PDF; quando ne esce uno nuovo, lo trovi qui sotto nella sua serie.",
@@ -1378,31 +1378,31 @@
       "chiave": "ui:footer.about",
       "zona": "Piè di pagina",
       "it": "La più grande compagnia di cacciatori di taglie del multiverso. Nel tempo libero pubblica giochi.",
-      "en": "La più grande compagnia di cacciatori di taglie del multiverso. Nel tempo libero pubblica giochi."
+      "en": "The largest bounty-hunting company in the multiverse. Publishes games in its spare time."
     },
     {
       "chiave": "ui:footer.catalog",
       "zona": "Piè di pagina",
       "it": "Catalogo",
-      "en": "Catalogo"
+      "en": "Catalogue"
     },
     {
       "chiave": "ui:footer.legal",
       "zona": "Piè di pagina",
       "it": "Legale",
-      "en": "Legale"
+      "en": "Legal"
     },
     {
       "chiave": "ui:footer.news",
       "zona": "Piè di pagina",
       "it": "Notizie",
-      "en": "Notizie"
+      "en": "News"
     },
     {
       "chiave": "ui:footer.contact",
       "zona": "Piè di pagina",
       "it": "Contatti",
-      "en": "Contatti"
+      "en": "Contact"
     },
     {
       "chiave": "ui:footer.privacy",
@@ -1414,13 +1414,13 @@
       "chiave": "ui:footer.cookies",
       "zona": "Piè di pagina",
       "it": "Cookie",
-      "en": "Cookie"
+      "en": "Cookies"
     },
     {
       "chiave": "ui:footer.notes",
       "zona": "Piè di pagina",
       "it": "Note legali",
-      "en": "Note legali"
+      "en": "Legal notice"
     },
     {
       "chiave": "Il gioco da tavolo",
@@ -1522,49 +1522,49 @@
       "chiave": "ui:card.notify",
       "zona": "Schede",
       "it": "Avvisami",
-      "en": "Avvisami"
+      "en": "Notify me"
     },
     {
       "chiave": "ui:card.download",
       "zona": "Schede",
       "it": "Scarica gratis",
-      "en": "Scarica gratis"
+      "en": "Free download"
     },
     {
       "chiave": "ui:card.read",
       "zona": "Schede",
       "it": "Leggi il romanzo",
-      "en": "Leggi il romanzo"
+      "en": "Read the novel"
     },
     {
       "chiave": "ui:card.discover",
       "zona": "Schede",
       "it": "Scopri",
-      "en": "Scopri"
+      "en": "Discover"
     },
     {
       "chiave": "ui:card.waiting",
       "zona": "Schede",
       "it": "in attesa",
-      "en": "in attesa"
+      "en": "waiting"
     },
     {
       "chiave": "ui:kofi.title",
       "zona": "Testi generali",
       "it": "Qui è tutto gratis.",
-      "en": "Qui è tutto gratis."
+      "en": "Everything here is free."
     },
     {
       "chiave": "ui:kofi.text",
       "zona": "Testi generali",
       "it": "Se una serata ti è piaciuta, offri un caffè alla Dreamspace: anche gli stagisti del multiverso hanno bisogno di carburante.",
-      "en": "Se una serata ti è piaciuta, offri un caffè alla Dreamspace: anche gli stagisti del multiverso hanno bisogno di carburante."
+      "en": "If you had a good night at the table, buy Dreamspace a coffee: even multiverse interns need fuel."
     },
     {
       "chiave": "ui:kofi.button",
       "zona": "Testi generali",
       "it": "Sostienici su Ko-fi",
-      "en": "Sostienici su Ko-fi"
+      "en": "Support us on Ko-fi"
     },
     {
       "chiave": "Fase",
