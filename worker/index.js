@@ -146,7 +146,7 @@ async function brevo(env, { email, giochi, lingua }) {
     method: 'POST',
     body: JSON.stringify({
       email, includeListIds: [lista], templateId: modello,
-      redirectionUrl: `https://${dominio}/${lingua}/?iscrizione=confermata`,
+      redirectionUrl: `https://${dominio}/${L === 'EN' ? 'en/welcome' : 'it/benvenuto'}/`, // pagina di benvenuto NHR al posto della mail di benvenuto
       attributes: { LINGUA: L, INTERESSI: interessi },
     }),
   });

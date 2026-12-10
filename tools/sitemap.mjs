@@ -11,6 +11,7 @@ const attr = (tag, name) => (tag.match(new RegExp(`${name}="([^"]*)"`)) || [])[1
 const urls = [];
 for (const f of walk(DIST).filter((f) => f.endsWith('index.html'))) {
   const html = readFileSync(f, 'utf8');
+  if (/<meta name="robots" content="noindex/.test(html)) continue; // pagine di servizio
   const canon = html.match(/<link rel="canonical"[^>]*>/);
   if (!canon) continue; // la pagina di reindirizzamento della radice non ha canonical
   const alts = [...html.matchAll(/<link rel="alternate" hreflang="[^"]*"[^>]*>/g)].map((m) => ({ lang: attr(m[0], 'hreflang'), href: attr(m[0], 'href') }));

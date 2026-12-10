@@ -1,0 +1,79 @@
+---
+// Pagina d'arrivo dopo il clic su «Firma qui» nell'email di conferma (doppio opt-in Brevo).
+// Sostituisce l'email di benvenuto: chi conferma arriva direttamente nel sito.
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const it = lang === 'it';
+const T = it
+  ? {
+      title: 'Benvenuto in azienda!', kicker: 'Ufficio NHR · Pratica approvata',
+      p1: 'Gentile Dreamspacer, l’ufficio NHR (Risorse Non Umane) è lieto di comunicarti che la tua iscrizione è confermata: da oggi fai ufficialmente parte della lista di Dreamspace Ltd, l’azienda che manda i suoi stagisti a cacciare taglie in giro per il multiverso.',
+      p2: 'Come da contratto, ti scriveremo solo quando c’è davvero qualcosa da dire: novità sui giochi e date di uscita, nuove avventure e racconti (spesso gratuiti), aggiornamenti sulle campagne di crowdfunding.',
+      sign: 'Cordiali saluti dal multiverso,', office: 'Ufficio NHR, Risorse Non Umane',
+      badgeRole: 'Dreamspacer', badgeLevel: 'Grado: stagista in prova', badgeId: 'Pratica n. DS-',
+      start: 'Per il tuo primo giorno, ecco da dove cominciare', go: 'Scopri ›',
+      cards: [
+        { img: '/img/email/card-giochi.jpg', t: 'Giochi da tavolo', d: 'Giochi di carte e da tavolo, con regole e personaggi in anteprima.', h: '/it/giochi-da-tavolo/' },
+        { img: '/img/email/card-gdr.jpg', t: 'Giochi di ruolo', d: 'Avventure e mondi da scaricare gratis, pronti per il tuo tavolo.', h: '/it/giochi-di-ruolo/' },
+        { img: '/img/email/card-romanzi.jpg', t: 'Romanzi', d: 'Le storie dietro le avventure, un capitolo alla volta.', h: '/it/romanzi/' },
+      ],
+      alt: '/en/welcome/',
+    }
+  : {
+      title: 'Welcome aboard!', kicker: 'NHR Office · Application approved',
+      p1: 'Dear Dreamspacer, the NHR office (Non-Human Resources) is pleased to inform you that your subscription is confirmed: you are now officially on the Dreamspace Ltd list, the company that sends its interns bounty hunting across the multiverse.',
+      p2: 'As per contract, we will only write when there is something worth saying: game news and release dates, new adventures and stories (often free), updates on our crowdfunding campaigns.',
+      sign: 'Kind regards from the multiverse,', office: 'NHR Office, Non-Human Resources',
+      badgeRole: 'Dreamspacer', badgeLevel: 'Rank: intern on probation', badgeId: 'File no. DS-',
+      start: 'For your first day, here is where to start', go: 'Explore ›',
+      cards: [
+        { img: '/img/email/card-giochi.jpg', t: 'Board games', d: 'Card and board games, with rules and characters ahead of launch.', h: '/en/board-games/' },
+        { img: '/img/email/card-gdr-en.jpg', t: 'Roleplaying games', d: 'Adventures and worlds to download for free, ready for your table.', h: '/en/roleplaying-games/' },
+        { img: '/img/email/card-romanzi-en.jpg', t: 'Novels', d: 'The stories behind the adventures, one chapter at a time.', h: '/en/novels/' },
+      ],
+      alt: '/it/benvenuto/',
+    };
+---
+<Base lang={lang} title={T.title} description={T.title} altPath={T.alt} noindex>
+  <section class="container welcome">
+    <div class="welcome__letter stack">
+      <p class="label" style="margin:0;color:var(--teal);">{T.kicker}</p>
+      <h1 class="pixel h1" style="margin:0;">{T.title}</h1>
+      <p>{T.p1}</p>
+      <p>{T.p2}</p>
+      <div class="welcome__sign">
+        <p>{T.sign}<br /><b>{T.office}</b><br />Dreamspace Ltd</p>
+        <img src="/img/email/sigillo-nhr.png" width="84" height="84" alt={it ? 'Sigillo in ceralacca NHR' : 'NHR wax seal'} />
+      </div>
+    </div>
+    <div class="welcome__badge" aria-label={it ? 'Il tuo badge Dreamspace' : 'Your Dreamspace badge'}>
+      <div class="welcome__clip"></div>
+      <img class="welcome__logo" src="/img/logo/dreamspace-bianco.svg" width="987" height="168" alt="Dreamspace Limited" />
+      <div class="welcome__photo"><span>?</span></div>
+      <p class="pixel welcome__role">{T.badgeRole}</p>
+      <p class="label welcome__level">{T.badgeLevel}</p>
+      <p class="label welcome__id">{T.badgeId}<span data-pratica>0000</span></p>
+      <img class="welcome__seal" src="/img/email/sigillo-nhr.png" width="64" height="64" alt="" />
+    </div>
+  </section>
+  <section class="container welcome-start">
+    <h2 class="pixel h3">{T.start}</h2>
+    <div class="welcome__cards">
+      {T.cards.map((c) => (
+        <a class="welcome__card" href={c.h}>
+          <img src={c.img} width="336" height="252" alt="" loading="lazy" />
+          <b>{c.t}</b>
+          <span>{c.d}</span>
+          <em>{T.go}</em>
+        </a>
+      ))}
+    </div>
+  </section>
+  <script is:inline>
+    // numero di pratica «di fantasia», stabile per questo browser
+    (function () { var n; try { n = localStorage.getItem('ds_pratica'); if (!n) { n = String(1000 + Math.floor(Math.random() * 9000)); localStorage.setItem('ds_pratica', n); } } catch (e) { n = String(1000 + Math.floor(Math.random() * 9000)); }
+      var el = document.querySelector('[data-pratica]'); if (el) el.textContent = n; try { localStorage.setItem('ds_portale', '1'); } catch (e) {} })();
+  </script>
+</Base>
