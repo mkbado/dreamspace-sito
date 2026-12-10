@@ -17,6 +17,8 @@ const L = makeL(lang);
 {intro && (
   <div id="ds-intro" aria-hidden="true">
     <img class="ds-intro__img" src={testiImg.portale} alt="" width="1722" height="900" fetchpriority="high" />
+    <canvas class="ds-intro__gl"></canvas>
+    <canvas class="ds-intro__fx"></canvas>
     <div class="ds-intro__text">
       <p class="ds-intro__logo"><img src={testiImg.insegna} alt="Dreamspace Ltd" width="987" height="168" /></p>
       <p class="ds-intro__line">{L('Giochi da tavolo, giochi di ruolo e romanzi dal multiverso.', 'Board games, roleplaying games and novels from across the multiverse.')}</p>
@@ -32,6 +34,7 @@ const L = makeL(lang);
       var el = document.getElementById('ds-intro');
       var seen = false;
       try { seen = localStorage.getItem('ds_portale') === '1'; } catch (e) {}
+      if (/[?&]portale\b/.test(location.search)) seen = false; // per rivedere l'intro: ?portale
       if (seen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) el.remove();
       else document.documentElement.classList.add('ds-intro-on');
     })();
@@ -287,6 +290,119 @@ const L = makeL(lang);
     if (useCursor && !ship.show) { ship.x = ship.tx = innerWidth / 2 / C; ship.y = ship.ty = innerHeight * 0.5 / C; ship.a = ship.ta = 0; ship.show = true; }
     setTimeout(function () { intro.remove(); }, 700);
   }
+  // ---------- il portale vivo: vortice in WebGL + particelle risucchiate ----------
+  var gl = null, glc = intro.querySelector('.ds-intro__gl'), fx = intro.querySelector('.ds-intro__fx');
+  var fxc = fx.getContext('2d'), FXS = 3, parts = [], tEnter = null, DUR = 2100, prog;
+  var U = {}, tex = null;
+  function imgRect() {
+    var r = intro.getBoundingClientRect(), cs = getComputedStyle(img);
+    if (cs.objectFit !== 'cover') { var b = img.getBoundingClientRect(); return { x: b.left - r.left, y: b.top - r.top, w: b.width, h: b.height }; }
+    var nw = 1722, nh = 900, k = Math.max(r.width / nw, r.height / nh), dw = nw * k, dh = nh * k;
+    var pos = cs.objectPosition.split(' '), fx_ = parseFloat(pos[0]) / 100, fy = parseFloat(pos[1] || '50%') / 100;
+    if (isNaN(fx_)) fx_ = 0.5; if (isNaN(fy)) fy = 0.5;
+    return { x: (r.width - dw) * fx_, y: (r.height - dh) * fy, w: dw, h: dh };
+  }
+  var VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+  var FS = [
+    'precision mediump float;',
+    'uniform sampler2D u_img;uniform vec2 u_res;uniform vec4 u_rect;uniform vec2 u_c;uniform float u_R,u_t,u_time,u_px,u_dpr;',
+    'void main(){',
+    ' vec2 s=vec2(gl_FragCoord.x,u_res.y*u_dpr-gl_FragCoord.y)/u_dpr;',
+    ' s=(floor(s/u_px)+0.5)*u_px;',
+    ' vec2 d=s-u_c;float r=length(d);float rn=r/u_R;float t=u_t;',
+    // a riposo: l'interno del portale ondeggia come un liquido
+    ' float inside=1.0-smoothstep(0.7,1.0,rn);',
+    ' float ang=inside*0.07*sin(u_time*1.1+rn*4.0);',
+    ' float rr=r+inside*u_px*1.2*sin(rn*11.0-u_time*2.6);',
+    // entrata: il vortice gira sempre più forte e ti tira dentro
+    ' ang+=(t*5.0+t*t*8.0)*exp(-rn/(0.8+5.0*t))+t*t*1.5;',
+    ' rr=rr/(1.0+0.6*t+26.0*t*t*t*t)*(1.0-0.25*t*exp(-rn*0.5));',
+    ' vec2 dir=r>0.001?d/r:vec2(0.0);float ca=cos(ang),sa=sin(ang);',
+    ' vec2 p=u_c+vec2(dir.x*ca-dir.y*sa,dir.x*sa+dir.y*ca)*rr;',
+    ' vec2 uv=(p-u_rect.xy)/u_rect.zw;',
+    ' vec3 col=vec3(0.078,0.075,0.227);',
+    ' if(uv.x>=0.0&&uv.x<=1.0&&uv.y>=0.0&&uv.y<=1.0) col=texture2D(u_img,uv).rgb;',
+    ' float rim=exp(-pow((rn-1.0)*5.0,2.0));',
+    ' col+=vec3(0.25,0.76,0.71)*rim*(0.10+0.06*sin(u_time*2.2))*(1.0-t);',
+    ' col=mix(col,vec3(0.25,0.76,0.71),t*0.45*exp(-rn*0.7));',
+    ' col*=1.0+t*0.7*exp(-rn*0.9);',
+    ' gl_FragColor=vec4(col,1.0);',
+    '}'].join('\n');
+  function initGL() {
+    try { gl = glc.getContext('webgl', { antialias: false, premultipliedAlpha: false }); } catch (e) { gl = null; }
+    if (!gl) return false;
+    function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; }
+    var v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, FS);
+    if (!v || !f) { gl = null; return false; }
+    var pr = gl.createProgram(); gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { gl = null; return false; }
+    gl.useProgram(pr);
+    var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    var a = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    ['u_img', 'u_res', 'u_rect', 'u_c', 'u_R', 'u_t', 'u_time', 'u_px', 'u_dpr'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+    tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img); } catch (e) { gl = null; return false; }
+    intro.classList.add('has-gl');
+    return true;
+  }
+  var dpr = 1, cw = 0, ch = 0;
+  function sizeFX() {
+    var r = intro.getBoundingClientRect(); cw = r.width; ch = r.height;
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    glc.width = Math.round(cw * dpr); glc.height = Math.round(ch * dpr);
+    fx.width = Math.ceil(cw / FXS); fx.height = Math.ceil(ch / FXS);
+    if (gl) gl.viewport(0, 0, glc.width, glc.height);
+  }
+  var PCOL = ['#3fc1b5', '#3fc1b5', '#fff4dc', '#ffd23f', '#a98bff'];
+  function spawn(c, R, far) {
+    var a = Math.random() * 6.283, d = far ? Math.max(cw, ch) * (0.6 + Math.random() * 0.6) : R * (1.15 + Math.random() * 1.4);
+    parts.push({ a: a, d: d, w: (far ? 0.9 : 0.35) * (0.6 + Math.random() * 0.8), c: PCOL[(Math.random() * PCOL.length) | 0], s: Math.random() < 0.2 ? 2 : 1 });
+  }
+  function loop(now) {
+    if (done) return;
+    var rc = imgRect(), sc = rc.w / 1722;
+    var c = { x: rc.x + rc.w * PX, y: rc.y + rc.h * PY }, R = 215 * sc;
+    prog = tEnter === null ? 0 : Math.min(1, (now - tEnter) / DUR);
+    var t = prog * prog * (3 - 2 * prog) * 0.35 + prog * 0.65;
+    if (prog > 0) { c.x += (Math.random() - 0.5) * 6 * t; c.y += (Math.random() - 0.5) * 6 * t; }
+    if (gl) {
+      gl.uniform1i(U.u_img, 0); gl.uniform2f(U.u_res, cw, ch); gl.uniform4f(U.u_rect, rc.x, rc.y, rc.w, rc.h);
+      gl.uniform2f(U.u_c, c.x, c.y); gl.uniform1f(U.u_R, R); gl.uniform1f(U.u_t, t); gl.uniform1f(U.u_time, now / 1000);
+      gl.uniform1f(U.u_px, Math.max(2, 3 * sc)); gl.uniform1f(U.u_dpr, dpr);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    // particelle: a riposo poche e lente, in entrata tante e velocissime
+    var n = prog > 0 ? 14 : (Math.random() < 0.35 ? 1 : 0);
+    for (var i = 0; i < n; i++) spawn(c, R, prog > 0);
+    fxc.clearRect(0, 0, fx.width, fx.height);
+    var speed = 1 + t * 14;
+    for (var j = parts.length - 1; j >= 0; j--) {
+      var p = parts[j];
+      p.d -= (0.4 + 2.2 * (R / Math.max(p.d, 8))) * speed * p.w;
+      p.a += (0.012 + 0.9 / Math.max(p.d / 10, 1)) * speed * 0.35;
+      if (p.d < 6) { parts.splice(j, 1); continue; }
+      var x = c.x + Math.cos(p.a) * p.d, y = c.y + Math.sin(p.a) * p.d * 0.96;
+      fxc.globalAlpha = Math.min(1, p.d / (R * 0.5));
+      fxc.fillStyle = p.c;
+      var len = prog > 0 ? Math.min(6, 1 + t * 5) : 1;
+      for (var k = 0; k < len; k++) {
+        var xx = c.x + Math.cos(p.a - k * 0.03) * (p.d + k * 4), yy = c.y + Math.sin(p.a - k * 0.03) * (p.d + k * 4) * 0.96;
+        fxc.fillRect(Math.round(xx / FXS), Math.round(yy / FXS), p.s, p.s);
+      }
+    }
+    fxc.globalAlpha = 1;
+    requestAnimationFrame(loop);
+  }
+  function startFX() {
+    initGL(); sizeFX();
+    addEventListener('resize', sizeFX);
+    requestAnimationFrame(loop);
+  }
+  if (img.complete && img.naturalWidth) startFX(); else img.addEventListener('load', startFX);
+
   function enter() {
     if (going || done) return;
     going = true;
@@ -294,7 +410,8 @@ const L = makeL(lang);
     intro.style.setProperty('--px', pt.x + 'px');
     intro.style.setProperty('--py', pt.y + 'px');
     intro.classList.add('is-entering');
-    setTimeout(finish, 1500);
+    tEnter = performance.now();
+    setTimeout(finish, gl ? DUR + 150 : 1500);
   }
   intro.querySelector('.ds-intro__skip').addEventListener('click', function (e) { e.stopPropagation(); finish(); });
   intro.addEventListener('click', enter);

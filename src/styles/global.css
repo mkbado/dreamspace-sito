@@ -2301,3 +2301,12 @@ body:not(.skin-fiaba) .nv--fiaba .nv__title { font-family: 'Cinzel', Georgia, se
 .dsv__switch button + button { border-left: 3px solid var(--black); }
 .dsv__switch button[aria-pressed='true'] { background: var(--accent); color: var(--black); }
 .dsv__all[hidden], .dsv__sel[hidden] { display: none; }
+
+/* intro: portale vivo (WebGL) e particelle risucchiate; scritte bianche come il logo */
+.ds-intro__gl, .ds-intro__fx { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.ds-intro__gl { image-rendering: pixelated; opacity: 0; }
+.ds-intro__fx { z-index: 1; image-rendering: pixelated; }
+#ds-intro.has-gl .ds-intro__gl { opacity: 1; }
+#ds-intro.has-gl .ds-intro__img { visibility: hidden; transition: none; }
+#ds-intro.has-gl .ds-intro__flash { transition: opacity .5s ease-in 1.6s; }
+.ds-intro__line, .ds-intro__cta { color: #fff; }

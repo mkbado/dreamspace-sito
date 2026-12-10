@@ -37,7 +37,7 @@ fb=FontBuilder(1000,isTTF=True)
 fb.setupGlyphOrder(order); fb.setupCharacterMap(cmap); fb.setupGlyf(glyphs)
 fb.setupHorizontalMetrics(metrics)
 fb.setupHorizontalHeader(ascent=800,descent=-200)
-fb.setupNameTable({'familyName':'Dreamspace Display','styleName':'Regular','copyright':'Dreamspace Ltd'})
+fb.setupNameTable({'familyName':'Dreamspace Display','styleName':'Regular','fullName':'Dreamspace Display Regular','psName':'DreamspaceDisplay-Regular','uniqueFontIdentifier':'DreamspaceDisplay-Regular-1.0','version':'Version 1.000','copyright':'(c) 2026 Dreamspace Ltd'})
 fb.setupOS2(sTypoAscender=800,sTypoDescender=-200,sTypoLineGap=0,usWinAscent=800,usWinDescent=200,sCapHeight=560,sxHeight=560)
 fb.setupPost(); fb.setupDummyDSIG() if False else None
 out=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','src','fonts','DreamspaceDisplay.woff2'); fb.save('/tmp/ds.ttf')
