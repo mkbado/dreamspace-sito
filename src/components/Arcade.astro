@@ -72,6 +72,7 @@ const crew = ['chat-blob', 'prof-giraf', 'lord-caramel', 'queen-illuminati', 've
     })(performance.now());
     window.DS_arcade && setTimeout(function () { bits.length < 40 && window.DS_arcade(innerWidth / 2, innerHeight * 0.4); banner.textContent = '★ ' + (document.documentElement.lang === 'it' ? 'CODICE SEGRETO TROVATO' : 'SECRET CODE FOUND') + ' ★'; }, 300);
   }
+  window.DS_cameo = cameo;
   addEventListener('keydown', function (e) {
     var tag = (e.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;

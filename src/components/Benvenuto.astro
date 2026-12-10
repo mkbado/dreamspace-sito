@@ -14,6 +14,10 @@ const T = it
       sign: 'Cordiali saluti dal multiverso,', office: 'Ufficio NHR, Risorse Non Umane',
       badgeRole: 'Dreamspacer', badgeLevel: 'Grado: stagista in prova', badgeId: 'Pratica n. DS-',
       start: 'Per il tuo primo giorno, ecco da dove cominciare', go: 'Scopri ›',
+      secK: 'Allegato riservato · Solo per il personale', secT: 'Il codice segreto',
+      secP: 'Da oggi puoi sapere quello che sanno solo i dipendenti: su qualsiasi pagina del sito, digita questa sequenza sulla tastiera e un Dreamspacer a caso attraverserà lo schermo saltellando.',
+      secM: 'Dal telefono: tocca cinque volte veloce il logo Dreamspace in alto.',
+      secTry: '▶ Provalo ora', secNote: 'Non dirlo a nessuno. L’ufficio NHR lo verrebbe a sapere.',
       cards: [
         { img: '/img/email/card-giochi.jpg', t: 'Giochi da tavolo', d: 'Giochi di carte e da tavolo, con regole e personaggi in anteprima.', h: '/it/giochi-da-tavolo/' },
         { img: '/img/email/card-gdr.jpg', t: 'Giochi di ruolo', d: 'Avventure e mondi da scaricare gratis, pronti per il tuo tavolo.', h: '/it/giochi-di-ruolo/' },
@@ -28,6 +32,10 @@ const T = it
       sign: 'Kind regards from the multiverse,', office: 'NHR Office, Non-Human Resources',
       badgeRole: 'Dreamspacer', badgeLevel: 'Rank: intern on probation', badgeId: 'File no. DS-',
       start: 'For your first day, here is where to start', go: 'Explore ›',
+      secK: 'Classified attachment · Staff only', secT: 'The secret code',
+      secP: 'From today you know what only employees know: on any page of the site, type this sequence on your keyboard and a random Dreamspacer will hop across the screen.',
+      secM: 'On your phone: tap the Dreamspace logo at the top five times, quickly.',
+      secTry: '▶ Try it now', secNote: 'Don’t tell anyone. The NHR office would find out.',
       cards: [
         { img: '/img/email/card-giochi.jpg', t: 'Board games', d: 'Card and board games, with rules and characters ahead of launch.', h: '/en/board-games/' },
         { img: '/img/email/card-gdr-en.jpg', t: 'Roleplaying games', d: 'Adventures and worlds to download for free, ready for your table.', h: '/en/roleplaying-games/' },
@@ -58,6 +66,21 @@ const T = it
       <img class="welcome__seal" src="/img/email/sigillo-nhr.png" width="64" height="64" alt="" />
     </div>
   </section>
+  <section class="container welcome-secret">
+    <div class="welcome__secret">
+      <p class="label welcome__secret-k">{T.secK}</p>
+      <h2 class="pixel h3" style="margin:0;">{T.secT}</h2>
+      <p>{T.secP}</p>
+      <div class="welcome__keys" aria-label="↑ ↑ ↓ ↓ ← → ← → B A">
+        {['↑', '↑', '↓', '↓', '←', '→', '←', '→', 'B', 'A'].map((k) => <kbd>{k}</kbd>)}
+      </div>
+      <p class="welcome__mobile">{T.secM}</p>
+      <div class="welcome__secret-row">
+        <button type="button" class="btn btn--orange" data-cameo hidden>{T.secTry}</button>
+        <span class="welcome__note">{T.secNote}</span>
+      </div>
+    </div>
+  </section>
   <section class="container welcome-start">
     <h2 class="pixel h3">{T.start}</h2>
     <div class="welcome__cards">
@@ -72,6 +95,7 @@ const T = it
     </div>
   </section>
   <script is:inline>
+    addEventListener('DOMContentLoaded', function () { var b = document.querySelector('[data-cameo]'); if (b && window.DS_cameo) { b.hidden = false; b.addEventListener('click', function () { window.DS_cameo(); }); } });
     // numero di pratica «di fantasia», stabile per questo browser
     (function () { var n; try { n = localStorage.getItem('ds_pratica'); if (!n) { n = String(1000 + Math.floor(Math.random() * 9000)); localStorage.setItem('ds_pratica', n); } } catch (e) { n = String(1000 + Math.floor(Math.random() * 9000)); }
       var el = document.querySelector('[data-pratica]'); if (el) el.textContent = n; try { localStorage.setItem('ds_portale', '1'); } catch (e) {} })();

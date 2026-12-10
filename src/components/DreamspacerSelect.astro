@@ -69,6 +69,23 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
                 </div>
               </div>
             )}
+            {c.briefcase?.length && (() => {
+              const lock = c.briefcase!.indexOf(c.equip?.type === 'equip' ? 'other' : c.equip?.type ?? '');
+              return (
+                <div class="ds-brief dsel__brief">
+                  <p class="dsel__k">{L('Briefcase · slot oggetti', 'Briefcase · item slots')}</p>
+                  <ul>
+                    {c.briefcase!.map((t, i) => (
+                      <li class={i === lock ? 'is-lock' : ''} title={i === lock ? `${c.equip!.name[lang]} · ${L('bloccato', 'locked')}` : typeLabel[t]?.[lang]}>
+                        <img src={i === lock && c.equip?.icon ? c.equip.icon : typeIcon(t)} alt="" width="34" height="34" loading="lazy" />
+                        <span>{i === lock ? L('Iniziale', 'Starter') : t === 'spell' ? L('Magia', 'Spell') : typeLabel[t]?.[lang]}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  {c.briefcase!.includes('other') && <p class="ds-brief__note">{L('Gli oggetti «Altro» possono andare in qualsiasi slot.', '«Other» items can go in any slot.')}</p>}
+                </div>
+              );
+            })()}
             <div class="dsel__abil">
               <p class="dsel__k">{L('Abilità', 'Abilities')}</p>
               <ul>
@@ -89,6 +106,7 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
 </div>
 
 <style>
+  .dsel__brief ul { max-width: 420px; }
   .dsel { display: flex; flex-direction: column; gap: 22px; }
   .dsel__roster { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
   .dsel__pick { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 6px 10px; background: var(--night-2); border: 3px solid var(--black); box-shadow: 4px 4px 0 var(--black); cursor: pointer; color: var(--cream); transition: transform .15s, background .15s; }
