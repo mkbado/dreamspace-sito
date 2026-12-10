@@ -30,7 +30,15 @@ export default {
       return new Response('User-agent: *\nDisallow: /\n', { headers: { 'Content-Type': 'text/plain' } });
     }
 
-    const asset = await env.ASSETS.fetch(request);
+    let asset = await env.ASSETS.fetch(request);
+    // Pagina non trovata nella lingua giusta: /en/… (o browser in inglese fuori da /it/) → versione inglese
+    if (asset.status === 404 && (request.method === 'GET' || request.method === 'HEAD')) {
+      const en = url.pathname.startsWith('/en') || (!url.pathname.startsWith('/it') && /^en\b/i.test(request.headers.get('Accept-Language') || ''));
+      if (en) {
+        const p = await env.ASSETS.fetch(new Request(new URL('/en/404/', url), request));
+        if (p.ok) asset = new Response(p.body, { status: 404, headers: p.headers });
+      }
+    }
     if (!noindex) return asset;
     const res = new Response(asset.body, asset);
     res.headers.set('X-Robots-Tag', 'noindex, nofollow');

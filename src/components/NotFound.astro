@@ -1,0 +1,32 @@
+---
+// Pagina «non trovata» in una lingua. Il Worker sceglie quella giusta in base all'indirizzo (/en/… → inglese).
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = lang === 'it'
+  ? { title: 'Pagina non trovata', kicker: 'Errore 404 · coordinate sconosciute', h: 'Questo pianeta non è nel database.',
+      p: 'Il Dream-Portal ti ha spedito nel posto sbagliato. Succede: l’ultimo aggiornamento delle mappe stellari è del 1987. Controlla l’indirizzo o torna alla base.',
+      home: 'Torna alla base', games: 'Giochi da tavolo', rpg: 'Giochi di ruolo', novels: 'Romanzi',
+      hg: '/it/giochi-da-tavolo/', hr: '/it/giochi-di-ruolo/', hn: '/it/romanzi/', alt: '/en/' }
+  : { title: 'Page not found', kicker: 'Error 404 · unknown coordinates', h: 'This planet is not in the database.',
+      p: 'The Dream-Portal sent you to the wrong place. It happens: the star charts were last updated in 1987. Check the address or head back to base.',
+      home: 'Back to base', games: 'Board games', rpg: 'Roleplaying games', novels: 'Novels',
+      hg: '/en/board-games/', hr: '/en/roleplaying-games/', hn: '/en/novels/', alt: '/it/' };
+---
+<Base lang={lang} title={T.title} altPath={T.alt} noindex>
+  <section class="container stack" style="padding-block: 120px; gap: 24px; align-items: flex-start;">
+    <p class="label" style="margin: 0; color: var(--teal);">{T.kicker}</p>
+    <h1 class="pixel h1">{T.h}</h1>
+    <div class="bubble">
+      <p>{T.p}</p>
+      <p class="sig">— ELIT-043, NHR</p>
+    </div>
+    <div class="row" style="gap: 16px; flex-wrap: wrap;">
+      <a class="btn btn--orange btn--big" href={`/${lang}/`}>{T.home}</a>
+      <a class="btn btn--outline btn--big" href={T.hg}>{T.games}</a>
+      <a class="btn btn--outline btn--big" href={T.hr}>{T.rpg}</a>
+      <a class="btn btn--outline btn--big" href={T.hn}>{T.novels}</a>
+    </div>
+  </section>
+</Base>
