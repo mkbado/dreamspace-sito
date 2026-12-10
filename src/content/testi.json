@@ -1,1594 +1,1612 @@
 {
   "voci": [
     {
+      "chiave": "Trasmissione in arrivo",
       "zona": "BriefingMission",
       "it": "Trasmissione in arrivo",
-      "en": "Incoming transmission",
-      "chiave": "Trasmissione in arrivo"
+      "en": "Incoming transmission"
     },
     {
+      "chiave": "Indietro",
       "zona": "BriefingMission",
       "it": "Indietro",
-      "en": "Back",
-      "chiave": "Indietro"
+      "en": "Back"
     },
     {
+      "chiave": "Mostra la rotta ▼",
       "zona": "BriefingMission",
       "it": "Mostra la rotta ▼",
-      "en": "Show the route ▼",
-      "chiave": "Mostra la rotta ▼"
+      "en": "Show the route ▼"
     },
     {
+      "chiave": "Avanti ▶",
       "zona": "BriefingMission",
       "it": "Avanti ▶",
-      "en": "Next ▶",
-      "chiave": "Avanti ▶"
+      "en": "Next ▶"
     },
     {
+      "chiave": "▶ Percorri la rotta",
       "zona": "BriefingMission",
       "it": "▶ Percorri la rotta",
-      "en": "▶ Walk the route",
-      "chiave": "▶ Percorri la rotta"
+      "en": "▶ Walk the route"
     },
     {
+      "chiave": "■ Ferma",
       "zona": "BriefingMission",
       "it": "■ Ferma",
-      "en": "■ Stop",
-      "chiave": "■ Ferma"
+      "en": "■ Stop"
     },
     {
+      "chiave": "Dal tavolo di gioco",
       "zona": "Citazioni",
       "it": "Dal tavolo di gioco",
-      "en": "From the gaming table",
-      "chiave": "Dal tavolo di gioco"
+      "en": "From the gaming table"
     },
     {
+      "chiave": "In lavorazione",
       "zona": "Copertine «In lavorazione»",
       "it": "In lavorazione",
-      "en": "In progress",
-      "chiave": "In lavorazione"
+      "en": "In progress"
     },
     {
+      "chiave": "Esce il",
       "zona": "Copertine «In lavorazione»",
       "it": "Esce il",
-      "en": "Out on",
-      "chiave": "Esce il"
+      "en": "Out on"
     },
     {
+      "chiave": "Scegli almeno una sezione da seguire.",
       "zona": "Download con iscrizione",
-      "it": "Scegli almeno un gioco da seguire.",
-      "en": "Pick at least one game to follow.",
-      "chiave": "Scegli almeno un gioco da seguire."
+      "it": "Scegli almeno una sezione da seguire.",
+      "en": "Pick at least one section to follow."
     },
     {
+      "chiave": "Non troviamo questa email tra gli iscritti: iscriviti qui sopra, ci vuole un attimo.",
+      "zona": "Download con iscrizione",
+      "it": "Non troviamo questa email tra gli iscritti: iscriviti qui sopra, ci vuole un attimo.",
+      "en": "We can’t find this email on the list: sign up above, it only takes a moment."
+    },
+    {
+      "chiave": "Bentornato! Download sbloccati.",
+      "zona": "Download con iscrizione",
+      "it": "Bentornato! Download sbloccati.",
+      "en": "Welcome back! Downloads unlocked."
+    },
+    {
+      "chiave": "Download gratuito",
       "zona": "Download con iscrizione",
       "it": "Download gratuito",
-      "en": "Free download",
-      "chiave": "Download gratuito"
+      "en": "Free download"
     },
     {
+      "chiave": "Entra nel Dreamspace",
       "zona": "Download con iscrizione",
       "it": "Entra nel Dreamspace",
-      "en": "Join the Dreamspace",
-      "chiave": "Entra nel Dreamspace"
+      "en": "Join the Dreamspace"
     },
     {
+      "chiave": "Il file è gratis. Ti chiediamo solo l’email e cosa vuoi seguire: ti scriviamo quando escono un capitolo, un’avventura o un prototipo nuovo. Niente spam, ti cancelli quando vuoi.",
       "zona": "Download con iscrizione",
-      "it": "Il file è gratis. Ti chiediamo solo l’email e quali giochi vuoi seguire: ti scriviamo quando escono un capitolo, un’avventura o un prototipo nuovo. Niente spam, ti cancelli quando vuoi.",
-      "en": "The file is free. We just ask for your email and which games you want to follow: we write when a new chapter, adventure or prototype is out. No spam, unsubscribe anytime.",
-      "chiave": "Il file è gratis. Ti chiediamo solo l’email e quali giochi vuoi seguire: ti scriviamo quando escono un capitolo, un’avventura o un prototipo nuovo. Niente spam, ti cancelli quando vuoi."
+      "it": "Il file è gratis. Ti chiediamo solo l’email e cosa vuoi seguire: ti scriviamo quando escono un capitolo, un’avventura o un prototipo nuovo. Niente spam, ti cancelli quando vuoi.",
+      "en": "The file is free. We just ask for your email and what you want to follow: we write when a new chapter, adventure or prototype is out. No spam, unsubscribe anytime."
     },
     {
+      "chiave": "Voglio restare aggiornato su",
       "zona": "Download con iscrizione",
       "it": "Voglio restare aggiornato su",
-      "en": "Keep me posted about",
-      "chiave": "Voglio restare aggiornato su"
+      "en": "Keep me posted about"
     },
     {
+      "chiave": "Iscriviti e scarica",
       "zona": "Download con iscrizione",
       "it": "Iscriviti e scarica",
-      "en": "Sign up and download",
-      "chiave": "Iscriviti e scarica"
+      "en": "Sign up and download"
     },
     {
+      "chiave": "Sei già iscritto? Sblocca i download con la tua email",
       "zona": "Download con iscrizione",
-      "it": "Già iscritto da un altro dispositivo? Rimetti la stessa email: non ti iscriviamo due volte.",
-      "en": "Already signed up on another device? Enter the same email: we won’t sign you up twice.",
-      "chiave": "Già iscritto da un altro dispositivo? Rimetti la stessa email: non ti iscriviamo due volte."
+      "it": "Sei già iscritto? Sblocca i download con la tua email",
+      "en": "Already signed up? Unlock downloads with your email"
     },
     {
+      "chiave": "Sblocca",
+      "zona": "Download con iscrizione",
+      "it": "Sblocca",
+      "en": "Unlock"
+    },
+    {
+      "chiave": "Grazie per il download!",
       "zona": "Download: grazie",
       "it": "Grazie per il download!",
-      "en": "Thanks for downloading!",
-      "chiave": "Grazie per il download!"
+      "en": "Thanks for downloading!"
     },
     {
+      "chiave": "Se ti è piaciuto il nostro lavoro, puoi offrire un caffè ai nostri Dreamspacer. Ci aiuta a scrivere il prossimo capitolo.",
       "zona": "Download: grazie",
       "it": "Se ti è piaciuto il nostro lavoro, puoi offrire un caffè ai nostri Dreamspacer. Ci aiuta a scrivere il prossimo capitolo.",
-      "en": "If you enjoyed our work, you can buy our Dreamspacers a coffee. It helps us write the next chapter.",
-      "chiave": "Se ti è piaciuto il nostro lavoro, puoi offrire un caffè ai nostri Dreamspacer. Ci aiuta a scrivere il prossimo capitolo."
+      "en": "If you enjoyed our work, you can buy our Dreamspacers a coffee. It helps us write the next chapter."
     },
     {
+      "chiave": "Offri un caffè su Ko-fi",
       "zona": "Download: grazie",
       "it": "Offri un caffè su Ko-fi",
-      "en": "Buy us a coffee on Ko-fi",
-      "chiave": "Offri un caffè su Ko-fi"
+      "en": "Buy us a coffee on Ko-fi"
     },
     {
+      "chiave": "Magari più tardi",
       "zona": "Download: grazie",
       "it": "Magari più tardi",
-      "en": "Maybe later",
-      "chiave": "Magari più tardi"
+      "en": "Maybe later"
     },
     {
+      "chiave": "Grazie!",
       "zona": "Dream-tester",
       "it": "Grazie!",
-      "en": "Thank you!",
-      "chiave": "Grazie!"
+      "en": "Thank you!"
     },
     {
+      "chiave": "I Dream-tester",
       "zona": "Dream-tester",
       "it": "I Dream-tester",
-      "en": "The Dream-testers",
-      "chiave": "I Dream-tester"
+      "en": "The Dream-testers"
     },
     {
+      "chiave": "Amici e giocatori che si sono seduti al tavolo quando i giochi erano ancora prototipi. Ogni partita ci ha insegnato qualcosa.",
       "zona": "Dream-tester",
       "it": "Amici e giocatori che si sono seduti al tavolo quando i giochi erano ancora prototipi. Ogni partita ci ha insegnato qualcosa.",
-      "en": "Friends and players who sat down at the table while the games were still prototypes. Every session taught us something.",
-      "chiave": "Amici e giocatori che si sono seduti al tavolo quando i giochi erano ancora prototipi. Ogni partita ci ha insegnato qualcosa."
+      "en": "Friends and players who sat down at the table while the games were still prototypes. Every session taught us something."
     },
     {
+      "chiave": "1 gioco provato",
       "zona": "Dream-tester",
       "it": "1 gioco provato",
-      "en": "1 game tested",
-      "chiave": "1 gioco provato"
+      "en": "1 game tested"
     },
     {
+      "chiave": "…e molti altri che hanno provato Dreamspace al tavolo.",
       "zona": "Dream-tester",
       "it": "…e molti altri che hanno provato Dreamspace al tavolo.",
-      "en": "…and many more who have played Dreamspace at the table.",
-      "chiave": "…e molti altri che hanno provato Dreamspace al tavolo."
+      "en": "…and many more who have played Dreamspace at the table."
     },
     {
+      "chiave": "Dream-tester · al tavolo di prova",
       "zona": "Dream-tester",
       "it": "Dream-tester · al tavolo di prova",
-      "en": "Dream-testers · at the test table",
-      "chiave": "Dream-tester · al tavolo di prova"
+      "en": "Dream-testers · at the test table"
     },
     {
+      "chiave": "Com’è andata",
       "zona": "Dream-tester",
       "it": "Com’è andata",
-      "en": "How it went",
-      "chiave": "Com’è andata"
+      "en": "How it went"
     },
     {
+      "chiave": "Scegli il tuo Dreamspacer",
       "zona": "DreamspacerSelect",
       "it": "Scegli il tuo Dreamspacer",
-      "en": "Choose your Dreamspacer",
-      "chiave": "Scegli il tuo Dreamspacer"
+      "en": "Choose your Dreamspacer"
     },
     {
+      "chiave": "Dreamspacer precedente",
       "zona": "DreamspacerSelect",
       "it": "Dreamspacer precedente",
-      "en": "Previous Dreamspacer",
-      "chiave": "Dreamspacer precedente"
+      "en": "Previous Dreamspacer"
     },
     {
+      "chiave": "Pianeta",
       "zona": "DreamspacerSelect",
       "it": "Pianeta",
-      "en": "Planet",
-      "chiave": "Pianeta"
+      "en": "Planet"
     },
     {
+      "chiave": "Pronto!",
       "zona": "DreamspacerSelect",
       "it": "Pronto!",
-      "en": "Ready!",
-      "chiave": "Pronto!"
+      "en": "Ready!"
     },
     {
+      "chiave": "Livello",
       "zona": "DreamspacerSelect",
       "it": "Livello",
-      "en": "Level",
-      "chiave": "Livello"
+      "en": "Level"
     },
     {
+      "chiave": "Equipaggiamento iniziale",
       "zona": "DreamspacerSelect",
       "it": "Equipaggiamento iniziale",
-      "en": "Starting equip",
-      "chiave": "Equipaggiamento iniziale"
+      "en": "Starting equip"
     },
     {
+      "chiave": "Briefcase · slot oggetti",
+      "zona": "DreamspacerSelect",
+      "it": "Briefcase · slot oggetti",
+      "en": "Briefcase · item slots"
+    },
+    {
+      "chiave": "bloccato",
+      "zona": "DreamspacerSelect",
+      "it": "bloccato",
+      "en": "locked"
+    },
+    {
+      "chiave": "Iniziale",
+      "zona": "DreamspacerSelect",
+      "it": "Iniziale",
+      "en": "Starter"
+    },
+    {
+      "chiave": "Magia",
+      "zona": "DreamspacerSelect",
+      "it": "Magia",
+      "en": "Spell"
+    },
+    {
+      "chiave": "Gli oggetti «Altro» possono andare in qualsiasi slot.",
+      "zona": "DreamspacerSelect",
+      "it": "Gli oggetti «Altro» possono andare in qualsiasi slot.",
+      "en": "«Other» items can go in any slot."
+    },
+    {
+      "chiave": "Abilità",
       "zona": "DreamspacerSelect",
       "it": "Abilità",
-      "en": "Abilities",
-      "chiave": "Abilità"
+      "en": "Abilities"
     },
     {
+      "chiave": "Passiva",
       "zona": "DreamspacerSelect",
       "it": "Passiva",
-      "en": "Passive",
-      "chiave": "Passiva"
+      "en": "Passive"
     },
     {
+      "chiave": "Dreamspacer successivo",
       "zona": "DreamspacerSelect",
       "it": "Dreamspacer successivo",
-      "en": "Next Dreamspacer",
-      "chiave": "Dreamspacer successivo"
+      "en": "Next Dreamspacer"
     },
     {
+      "chiave": "scansione",
       "zona": "EnemyLab",
       "it": "scansione",
-      "en": "scanning",
-      "chiave": "scansione"
+      "en": "scanning"
     },
     {
+      "chiave": "Tipo rilevato",
       "zona": "EnemyLab",
       "it": "Tipo rilevato",
-      "en": "Type detected",
-      "chiave": "Tipo rilevato"
+      "en": "Type detected"
     },
     {
+      "chiave": "Incontro casuale",
       "zona": "EnemyLab",
       "it": "Incontro casuale",
-      "en": "Random encounter",
-      "chiave": "Incontro casuale"
+      "en": "Random encounter"
     },
     {
+      "chiave": "Cosa vi aspetta dietro la prossima casella coperta? Tirate i dadi e scopritelo.",
       "zona": "EnemyLab",
       "it": "Cosa vi aspetta dietro la prossima casella coperta? Tirate i dadi e scopritelo.",
-      "en": "What is waiting behind the next face-down tile? Roll the dice and find out.",
-      "chiave": "Cosa vi aspetta dietro la prossima casella coperta? Tirate i dadi e scopritelo."
+      "en": "What is waiting behind the next face-down tile? Roll the dice and find out."
     },
     {
+      "chiave": "🎲 Un altro incontro",
       "zona": "EnemyLab",
       "it": "🎲 Un altro incontro",
-      "en": "🎲 Another encounter",
-      "chiave": "🎲 Un altro incontro"
+      "en": "🎲 Another encounter"
     },
     {
+      "chiave": "Genera un incontro",
       "zona": "EnemyLab",
       "it": "Genera un incontro",
-      "en": "Generate an encounter",
-      "chiave": "Genera un incontro"
+      "en": "Generate an encounter"
     },
     {
+      "chiave": "girale per leggerle",
       "zona": "EnemyLab",
       "it": "girale per leggerle",
-      "en": "flip them to read",
-      "chiave": "girale per leggerle"
+      "en": "flip them to read"
     },
     {
+      "chiave": "Apri la bustina",
       "zona": "FeaturePack",
       "it": "Apri la bustina",
-      "en": "Open the pack",
-      "chiave": "Apri la bustina"
+      "en": "Open the pack"
     },
     {
+      "chiave": "Strappa qui",
       "zona": "FeaturePack",
       "it": "Strappa qui",
-      "en": "Tear here",
-      "chiave": "Strappa qui"
+      "en": "Tear here"
     },
     {
+      "chiave": "carte",
       "zona": "FeaturePack",
       "it": "carte",
-      "en": "cards",
-      "chiave": "carte"
+      "en": "cards"
     },
     {
+      "chiave": "Carta precedente",
       "zona": "FeaturePack",
       "it": "Carta precedente",
-      "en": "Previous card",
-      "chiave": "Carta precedente"
+      "en": "Previous card"
     },
     {
+      "chiave": "Carta successiva",
       "zona": "FeaturePack",
       "it": "Carta successiva",
-      "en": "Next card",
-      "chiave": "Carta successiva"
+      "en": "Next card"
     },
     {
+      "chiave": "Rimetti le carte nella bustina",
       "zona": "FeaturePack",
       "it": "Rimetti le carte nella bustina",
-      "en": "Put the cards back in the pack",
-      "chiave": "Rimetti le carte nella bustina"
+      "en": "Put the cards back in the pack"
     },
     {
+      "chiave": "Chiudi",
       "zona": "Gioco da tavolo: banner con i personaggi",
       "it": "Chiudi",
-      "en": "Close",
-      "chiave": "Chiudi"
+      "en": "Close"
     },
     {
+      "chiave": "Equip. iniziale",
       "zona": "Gioco da tavolo: banner con i personaggi",
       "it": "Equip. iniziale",
-      "en": "Starting equip",
-      "chiave": "Equip. iniziale"
+      "en": "Starting equip"
     },
     {
+      "chiave": "Scheda completa e livello 2 ↓",
       "zona": "Gioco da tavolo: banner con i personaggi",
       "it": "Scheda completa e livello 2 ↓",
-      "en": "Full file and level 2 ↓",
-      "chiave": "Scheda completa e livello 2 ↓"
+      "en": "Full file and level 2 ↓"
     },
     {
+      "chiave": "Scopri di più ↓",
       "zona": "Gioco da tavolo: banner con i personaggi",
       "it": "Scopri di più ↓",
-      "en": "Learn more ↓",
-      "chiave": "Scopri di più ↓"
+      "en": "Learn more ↓"
     },
     {
+      "chiave": "Nascondi le schede",
       "zona": "Gioco da tavolo: schede dei Dreamspacer",
       "it": "Nascondi le schede",
-      "en": "Hide the sheets",
-      "chiave": "Nascondi le schede"
+      "en": "Hide the sheets"
     },
     {
+      "chiave": "Apri le schede: statistiche, equipaggiamento e abilità",
       "zona": "Gioco da tavolo: schede dei Dreamspacer",
       "it": "Apri le schede: statistiche, equipaggiamento e abilità",
-      "en": "Open the sheets: stats, equipment and abilities",
-      "chiave": "Apri le schede: statistiche, equipaggiamento e abilità"
+      "en": "Open the sheets: stats, equipment and abilities"
     },
     {
-      "zona": "Gioco da tavolo: schede dei Dreamspacer",
-      "it": "Briefcase · slot oggetti",
-      "en": "Briefcase · item slots",
-      "chiave": "Briefcase · slot oggetti"
-    },
-    {
-      "zona": "Gioco da tavolo: schede dei Dreamspacer",
-      "it": "bloccato",
-      "en": "locked",
-      "chiave": "bloccato"
-    },
-    {
-      "zona": "Gioco da tavolo: schede dei Dreamspacer",
-      "it": "Iniziale",
-      "en": "Starter",
-      "chiave": "Iniziale"
-    },
-    {
-      "zona": "Gioco da tavolo: schede dei Dreamspacer",
-      "it": "Magia",
-      "en": "Spell",
-      "chiave": "Magia"
-    },
-    {
-      "zona": "Gioco da tavolo: schede dei Dreamspacer",
-      "it": "Gli oggetti «Altro» possono andare in qualsiasi slot.",
-      "en": "«Other» items can go in any slot.",
-      "chiave": "Gli oggetti «Altro» possono andare in qualsiasi slot."
-    },
-    {
+      "chiave": "Party game e giochi di carte: regole, carte e personaggi, in attesa del lancio.",
       "zona": "Home",
       "it": "Giochi di vario tipo con regole, carte e personaggi da scoprire, in attesa del lancio finale!|",
-      "en": "Games of various types with rules, cards and characters to discover, waiting for the final launch!|",
-      "chiave": "Party game e giochi di carte: regole, carte e personaggi, in attesa del lancio."
+      "en": "Games of various types with rules, cards and characters to discover, waiting for the final launch!|"
     },
     {
+      "chiave": "Scopri i giochi",
       "zona": "Home",
       "it": "Scopri i giochi",
-      "en": "Discover the games",
-      "chiave": "Scopri i giochi"
+      "en": "Discover the games"
     },
     {
+      "chiave": "Campagne, mondi e avventure da scaricare gratis, pronte per il vostro tavolo.",
       "zona": "Home",
       "it": "Campagne, mondi e avventure da scaricare gratis, pronte per il vostro tavolo.",
-      "en": "Campaigns, worlds and adventures to download for free, ready for your table.",
-      "chiave": "Campagne, mondi e avventure da scaricare gratis, pronte per il vostro tavolo."
+      "en": "Campaigns, worlds and adventures to download for free, ready for your table."
     },
     {
+      "chiave": "Scarica e gioca",
       "zona": "Home",
       "it": "Scarica e gioca",
-      "en": "Download & play",
-      "chiave": "Scarica e gioca"
+      "en": "Download & play"
     },
     {
+      "chiave": "Le storie dietro le avventure, un capitolo alla settimana, da leggere online.",
       "zona": "Home",
       "it": "Le storie dietro le avventure, un capitolo alla settimana, da leggere online.",
-      "en": "The stories behind the adventures, a chapter a week, to read online.",
-      "chiave": "Le storie dietro le avventure, un capitolo alla settimana, da leggere online."
+      "en": "The stories behind the adventures, a chapter a week, to read online."
     },
     {
+      "chiave": "Cosa trovi in Dreamspace",
       "zona": "Home",
       "it": "Cosa trovi in Dreamspace",
-      "en": "What you will find in Dreamspace",
-      "chiave": "Cosa trovi in Dreamspace"
+      "en": "What you will find in Dreamspace"
     },
     {
+      "chiave": "Missione di punta · Kickstarter in arrivo",
       "zona": "Home",
       "it": "Missione di punta · Kickstarter in arrivo",
-      "en": "Flagship mission · Kickstarter coming",
-      "chiave": "Missione di punta · Kickstarter in arrivo"
+      "en": "Flagship mission · Kickstarter coming"
     },
     {
+      "chiave": "giocatori",
       "zona": "Home",
       "it": "giocatori",
-      "en": "players",
-      "chiave": "giocatori"
+      "en": "players"
     },
     {
+      "chiave": "a partita",
       "zona": "Home",
       "it": "a partita",
-      "en": "per game",
-      "chiave": "a partita"
+      "en": "per game"
     },
     {
+      "chiave": "età",
       "zona": "Home",
       "it": "età",
-      "en": "age",
-      "chiave": "età"
+      "en": "age"
     },
     {
+      "chiave": "Avvisami al lancio",
       "zona": "Home",
       "it": "Avvisami al lancio",
-      "en": "Notify me at launch",
-      "chiave": "Avvisami al lancio"
+      "en": "Notify me at launch"
     },
     {
+      "chiave": "Scopri il gioco",
       "zona": "Home",
       "it": "Scopri il gioco",
-      "en": "Discover the game",
-      "chiave": "Scopri il gioco"
+      "en": "Discover the game"
     },
     {
+      "chiave": "Stasera si legge",
       "zona": "Home",
       "it": "Stasera si legge",
-      "en": "Tonight’s reading",
-      "chiave": "Stasera si legge"
+      "en": "Tonight’s reading"
     },
     {
+      "chiave": "narra",
       "zona": "Home",
       "it": "narra",
-      "en": "told by",
-      "chiave": "narra"
+      "en": "told by"
     },
     {
+      "chiave": "1 capitolo già online, gratis",
       "zona": "Home",
       "it": "1 capitolo già online, gratis",
-      "en": "1 chapter already online, free",
-      "chiave": "1 capitolo già online, gratis"
+      "en": "1 chapter already online, free"
     },
     {
+      "chiave": "Ti è piaciuto?",
       "zona": "Home",
       "it": "Ti è piaciuto?",
-      "en": "Enjoyed it?",
-      "chiave": "Ti è piaciuto?"
+      "en": "Enjoyed it?"
     },
     {
+      "chiave": "Offri un caffè alla Dreamspace",
       "zona": "Home",
       "it": "Offri un caffè alla Dreamspace",
-      "en": "Buy Dreamspace a coffee",
-      "chiave": "Offri un caffè alla Dreamspace"
+      "en": "Buy Dreamspace a coffee"
     },
     {
+      "chiave": "Dagli archivi",
       "zona": "Home",
       "it": "Dagli archivi",
-      "en": "From the archives",
-      "chiave": "Dagli archivi"
+      "en": "From the archives"
     },
     {
+      "chiave": "Novità",
       "zona": "Home",
       "it": "Novità",
-      "en": "News",
-      "chiave": "Novità"
+      "en": "News"
     },
     {
+      "chiave": "Dal tavolo di prova",
       "zona": "Home",
       "it": "Dal tavolo di prova",
-      "en": "From the test table",
-      "chiave": "Dal tavolo di prova"
+      "en": "From the test table"
     },
     {
+      "chiave": "Al tavolo",
       "zona": "Home",
       "it": "Al tavolo",
-      "en": "At the table",
-      "chiave": "Al tavolo"
+      "en": "At the table"
     },
     {
+      "chiave": "ui:home.kicker",
       "zona": "Home",
       "it": "Comunicato della direzione · Pianeta Terra",
-      "en": "Memo from management · Planet Earth",
-      "chiave": "ui:home.kicker"
+      "en": "Memo from management · Planet Earth"
     },
     {
+      "chiave": "ui:home.title",
       "zona": "Home",
       "it": "Avventure, romanzi e giochi da tutto il multiverso.",
-      "en": "Adventures, novels and games from across the multiverse.",
-      "chiave": "ui:home.title"
+      "en": "Adventures, novels and games from across the multiverse."
     },
     {
+      "chiave": "ui:home.bubble",
       "zona": "Home",
       "it": "Benvenuti, Dreamspacer! Qui la Dreamspace Ltd distribuisce <strong>gratis</strong> avventure e romanzi, e vi avvisa per primi quando un nuovo gioco sta per atterrare.",
-      "en": "Welcome, Dreamspacers! Here Dreamspace Ltd gives away adventures and novels <strong>for free</strong>, and tells you first when a new game is about to land.",
-      "chiave": "ui:home.bubble"
+      "en": "Welcome, Dreamspacers! Here Dreamspace Ltd gives away adventures and novels <strong>for free</strong>, and tells you first when a new game is about to land."
     },
     {
+      "chiave": "ui:home.signature",
       "zona": "Home",
       "it": "— Mister D, CEO",
-      "en": "— Mister D, CEO",
-      "chiave": "ui:home.signature"
+      "en": "— Mister D, CEO"
     },
     {
+      "chiave": "ui:home.cta.catalog",
       "zona": "Home",
       "it": "Esplora il catalogo",
-      "en": "Browse the catalogue",
-      "chiave": "ui:home.cta.catalog"
+      "en": "Browse the catalogue"
     },
     {
+      "chiave": "ui:home.cta.notify",
       "zona": "Home",
       "it": "Avvisami per Marsylvania",
-      "en": "Notify me about Marsylvania",
-      "chiave": "ui:home.cta.notify"
+      "en": "Notify me about Marsylvania"
     },
     {
+      "chiave": "ui:home.chip.free",
       "zona": "Home",
       "it": "Tutto gratis",
-      "en": "All free",
-      "chiave": "ui:home.chip.free"
+      "en": "All free"
     },
     {
+      "chiave": "ui:home.chip.langs",
       "zona": "Home",
       "it": "Italiano · English",
-      "en": "Italiano · English",
-      "chiave": "ui:home.chip.langs"
+      "en": "Italiano · English"
     },
     {
+      "chiave": "ui:home.chip.mobile",
       "zona": "Home",
       "it": "Si legge anche dal telefono",
-      "en": "Reads well on your phone",
-      "chiave": "ui:home.chip.mobile"
+      "en": "Reads well on your phone"
     },
     {
+      "chiave": "ui:home.catalog.title",
       "zona": "Home",
       "it": "In arrivo e da scaricare",
-      "en": "Coming soon and free to download",
-      "chiave": "ui:home.catalog.title"
+      "en": "Coming soon and free to download"
     },
     {
+      "chiave": "ui:home.how.title",
       "zona": "Home",
       "it": "Come funziona",
-      "en": "How it works",
-      "chiave": "ui:home.how.title"
+      "en": "How it works"
     },
     {
+      "chiave": "ui:home.how.1.t",
       "zona": "Home",
       "it": "Scarica gratis",
-      "en": "Download for free",
-      "chiave": "ui:home.how.1.t"
+      "en": "Download for free"
     },
     {
+      "chiave": "ui:home.how.1.d",
       "zona": "Home",
       "it": "PDF in italiano e in inglese, oppure leggi online capitolo per capitolo. Per i PDF basta lasciare l’email.",
-      "en": "PDFs in Italian and English, or read online chapter by chapter. For the PDFs you just leave your email.",
-      "chiave": "ui:home.how.1.d"
+      "en": "PDFs in Italian and English, or read online chapter by chapter. For the PDFs you just leave your email."
     },
     {
+      "chiave": "ui:home.how.2.t",
       "zona": "Home",
       "it": "Gioca",
-      "en": "Play",
-      "chiave": "ui:home.how.2.t"
+      "en": "Play"
     },
     {
+      "chiave": "ui:home.how.2.d",
       "zona": "Home",
       "it": "Stampa, porta al tavolo, usalo in streaming. Basta non rivenderlo.",
-      "en": "Print it, bring it to the table, use it on stream. Just don’t resell it.",
-      "chiave": "ui:home.how.2.d"
+      "en": "Print it, bring it to the table, use it on stream. Just don’t resell it."
     },
     {
+      "chiave": "ui:home.how.3.t",
       "zona": "Home",
       "it": "Se ti è piaciuto, offrici un caffè",
-      "en": "Liked it? Buy us a coffee",
-      "chiave": "ui:home.how.3.t"
+      "en": "Liked it? Buy us a coffee"
     },
     {
+      "chiave": "ui:home.how.3.d",
       "zona": "Home",
       "it": "Le donazioni pagano illustrazioni e prototipi dei prossimi giochi.",
-      "en": "Donations pay for the art and prototypes of our next games.",
-      "chiave": "ui:home.how.3.d"
+      "en": "Donations pay for the art and prototypes of our next games."
     },
     {
+      "chiave": "Giochi da tavolo, giochi di ruolo e romanzi dal multiverso.",
       "zona": "Home: portale d’ingresso",
       "it": "Giochi da tavolo, giochi di ruolo e romanzi dal multiverso.",
-      "en": "Board games, roleplaying games and novels from across the multiverse.",
-      "chiave": "Giochi da tavolo, giochi di ruolo e romanzi dal multiverso."
+      "en": "Board games, roleplaying games and novels from across the multiverse."
     },
     {
+      "chiave": "Tocca il portale per entrare",
       "zona": "Home: portale d’ingresso",
       "it": "Tocca il portale per entrare",
-      "en": "Touch the portal to enter",
-      "chiave": "Tocca il portale per entrare"
+      "en": "Touch the portal to enter"
     },
     {
+      "chiave": "Salta",
       "zona": "Home: portale d’ingresso",
       "it": "Salta",
-      "en": "Skip",
-      "chiave": "Salta"
+      "en": "Skip"
     },
     {
+      "chiave": "Percorso",
       "zona": "Il Circolo del Venerdì",
       "it": "Percorso",
-      "en": "Breadcrumb",
-      "chiave": "Percorso"
+      "en": "Breadcrumb"
     },
     {
+      "chiave": "gratis",
       "zona": "Il Circolo del Venerdì",
       "it": "gratis",
-      "en": "free",
-      "chiave": "gratis"
+      "en": "free"
     },
     {
+      "chiave": "Inizia dal Capitolo 0",
       "zona": "Il Circolo del Venerdì",
       "it": "Inizia dal Capitolo 0",
-      "en": "Start with Chapter 0",
-      "chiave": "Inizia dal Capitolo 0"
+      "en": "Start with Chapter 0"
     },
     {
+      "chiave": "Cosa serve per giocare",
       "zona": "Il Circolo del Venerdì",
       "it": "Cosa serve per giocare",
-      "en": "What you need to play",
-      "chiave": "Cosa serve per giocare"
+      "en": "What you need to play"
     },
     {
+      "chiave": "I capitoli",
       "zona": "Il Circolo del Venerdì",
       "it": "I capitoli",
-      "en": "The chapters",
-      "chiave": "I capitoli"
+      "en": "The chapters"
     },
     {
+      "chiave": "Gli handout iniziali",
       "zona": "Il Circolo del Venerdì",
       "it": "Gli handout iniziali",
-      "en": "The starting handouts",
-      "chiave": "Gli handout iniziali"
+      "en": "The starting handouts"
     },
     {
+      "chiave": "Le carte in mano",
       "zona": "Il Circolo del Venerdì",
       "it": "Le carte in mano",
-      "en": "What you hold",
-      "chiave": "Le carte in mano"
+      "en": "What you hold"
     },
     {
+      "chiave": "Ogni investigatore parte da Torino con qualcosa in tasca. Tutto il resto lo troverete a Valtorva.",
       "zona": "Il Circolo del Venerdì",
       "it": "Ogni investigatore parte da Torino con qualcosa in tasca. Tutto il resto lo troverete a Valtorva.",
-      "en": "Every investigator leaves Turin with something in their pocket. Everything else you will find in Valtorva.",
-      "chiave": "Ogni investigatore parte da Torino con qualcosa in tasca. Tutto il resto lo troverete a Valtorva."
+      "en": "Every investigator leaves Turin with something in their pocket. Everything else you will find in Valtorva."
     },
     {
+      "chiave": "Ingrandisci",
       "zona": "Il Circolo del Venerdì",
       "it": "Ingrandisci",
-      "en": "Enlarge",
-      "chiave": "Ingrandisci"
+      "en": "Enlarge"
     },
     {
+      "chiave": "Reperto",
       "zona": "Il Circolo del Venerdì",
       "it": "Reperto",
-      "en": "Exhibit",
-      "chiave": "Reperto"
+      "en": "Exhibit"
     },
     {
+      "chiave": "I luoghi",
       "zona": "Il Circolo del Venerdì",
       "it": "I luoghi",
-      "en": "The places",
-      "chiave": "I luoghi"
+      "en": "The places"
     },
     {
+      "chiave": "Il borgo",
       "zona": "Il Circolo del Venerdì",
       "it": "Il borgo",
-      "en": "The village",
-      "chiave": "Il borgo"
+      "en": "The village"
     },
     {
+      "chiave": "L’abbazia",
       "zona": "Il Circolo del Venerdì",
       "it": "L’abbazia",
-      "en": "The abbey",
-      "chiave": "L’abbazia"
+      "en": "The abbey"
     },
     {
+      "chiave": "Handout · all’arrivo, in piazza",
       "zona": "Il Circolo del Venerdì",
       "it": "Handout · all’arrivo, in piazza",
-      "en": "Handout · on arrival, in the square",
-      "chiave": "Handout · all’arrivo, in piazza"
+      "en": "Handout · on arrival, in the square"
     },
     {
+      "chiave": "Apri l’handout completo, con la legenda",
       "zona": "Il Circolo del Venerdì",
       "it": "Apri l’handout completo, con la legenda",
-      "en": "Open the full handout, with the key",
-      "chiave": "Apri l’handout completo, con la legenda"
+      "en": "Open the full handout, with the key"
     },
     {
+      "chiave": "Materiale amatoriale gratuito. Stampa in bianco e nero: rende benissimo.",
       "zona": "Il Circolo del Venerdì",
       "it": "Materiale amatoriale gratuito. Stampa in bianco e nero: rende benissimo.",
-      "en": "Free fan material. Print in black and white: it looks great.",
-      "chiave": "Materiale amatoriale gratuito. Stampa in bianco e nero: rende benissimo."
+      "en": "Free fan material. Print in black and white: it looks great."
     },
     {
+      "chiave": "Se ti è piaciuto, puoi",
       "zona": "Il Circolo del Venerdì",
       "it": "Se ti è piaciuto, puoi",
-      "en": "If you enjoyed it, you can",
-      "chiave": "Se ti è piaciuto, puoi"
+      "en": "If you enjoyed it, you can"
     },
     {
+      "chiave": "offrirci un caffè su Ko-fi",
       "zona": "Il Circolo del Venerdì",
       "it": "offrirci un caffè su Ko-fi",
-      "en": "buy us a coffee on Ko-fi",
-      "chiave": "offrirci un caffè su Ko-fi"
+      "en": "buy us a coffee on Ko-fi"
     },
     {
+      "chiave": "Gli investigatori",
       "zona": "Il Circolo del Venerdì",
       "it": "Gli investigatori",
-      "en": "The investigators",
-      "chiave": "Gli investigatori"
+      "en": "The investigators"
     },
     {
+      "chiave": "Il Circolo",
       "zona": "Il Circolo del Venerdì",
       "it": "Il Circolo",
-      "en": "The Circle",
-      "chiave": "Il Circolo"
+      "en": "The Circle"
     },
     {
+      "chiave": "Scheda",
       "zona": "Il Circolo del Venerdì",
       "it": "Scheda",
-      "en": "Sheet",
-      "chiave": "Scheda"
+      "en": "Sheet"
     },
     {
+      "chiave": "Scheda di",
       "zona": "Il Circolo del Venerdì",
       "it": "Scheda di",
-      "en": "Sheet for",
-      "chiave": "Scheda di"
+      "en": "Sheet for"
     },
     {
+      "chiave": "italiano",
       "zona": "Il Circolo del Venerdì",
       "it": "italiano",
-      "en": "Italian",
-      "chiave": "italiano"
+      "en": "Italian"
     },
     {
+      "chiave": "inglese",
       "zona": "Il Circolo del Venerdì",
       "it": "inglese",
-      "en": "English",
-      "chiave": "inglese"
+      "en": "English"
     },
     {
+      "chiave": "Tutti i romanzi",
       "zona": "Il Circolo del Venerdì",
       "it": "Tutti i romanzi",
-      "en": "All novels",
-      "chiave": "Tutti i romanzi"
+      "en": "All novels"
     },
     {
+      "chiave": "leggi online",
       "zona": "Il Circolo del Venerdì",
       "it": "leggi online",
-      "en": "read online",
-      "chiave": "leggi online"
+      "en": "read online"
     },
     {
+      "chiave": "in arrivo",
       "zona": "Il Circolo del Venerdì",
       "it": "in arrivo",
-      "en": "coming soon",
-      "chiave": "in arrivo"
+      "en": "coming soon"
     },
     {
+      "chiave": "Sostieni il Circolo",
       "zona": "Il Circolo del Venerdì",
       "it": "Sostieni il Circolo",
-      "en": "Support the Circle",
-      "chiave": "Sostieni il Circolo"
+      "en": "Support the Circle"
     },
     {
+      "chiave": "Ko-fi in arrivo",
       "zona": "Il Circolo del Venerdì",
       "it": "Ko-fi in arrivo",
-      "en": "Ko-fi coming soon",
-      "chiave": "Ko-fi in arrivo"
+      "en": "Ko-fi coming soon"
     },
     {
+      "chiave": "ui:list.title",
       "zona": "Iscrizione alla lista",
       "it": "Sali a bordo prima del decollo",
-      "en": "Get on board before lift-off",
-      "chiave": "ui:list.title"
+      "en": "Get on board before lift-off"
     },
     {
+      "chiave": "ui:list.email",
       "zona": "Iscrizione alla lista",
       "it": "La tua email",
-      "en": "Your email",
-      "chiave": "ui:list.email"
+      "en": "Your email"
     },
     {
+      "chiave": "ui:list.interest",
       "zona": "Iscrizione alla lista",
       "it": "Mi interessa",
-      "en": "I’m interested in",
-      "chiave": "ui:list.interest"
+      "en": "I’m interested in"
     },
     {
+      "chiave": "ui:list.all",
       "zona": "Iscrizione alla lista",
       "it": "Tutte le novità del multiverso",
-      "en": "All the news from the multiverse",
-      "chiave": "ui:list.all"
+      "en": "All the news from the multiverse"
     },
     {
+      "chiave": "ui:list.news",
       "zona": "Iscrizione alla lista",
       "it": "Prossime novità dal multiverso",
-      "en": "Upcoming news from the multiverse",
-      "chiave": "ui:list.news"
+      "en": "Upcoming news from the multiverse"
     },
     {
+      "chiave": "ui:list.submit",
       "zona": "Iscrizione alla lista",
       "it": "Iscrivimi",
-      "en": "Sign me up",
-      "chiave": "ui:list.submit"
+      "en": "Sign me up"
     },
     {
+      "chiave": "ui:list.note",
       "zona": "Iscrizione alla lista",
       "it": "Ti puoi cancellare quando vuoi.",
-      "en": "Unsubscribe any time.",
-      "chiave": "ui:list.note"
+      "en": "Unsubscribe any time."
     },
     {
+      "chiave": "ui:list.soon",
       "zona": "Iscrizione alla lista",
       "it": "Grazie! Il modulo sarà attivo dal lancio del sito.",
-      "en": "Thanks! The form goes live when the site launches.",
-      "chiave": "ui:list.soon"
+      "en": "Thanks! The form goes live when the site launches."
     },
     {
+      "chiave": "ui:list.consent",
       "zona": "Iscrizione alla lista",
       "it": "Acconsento a ricevere email sui giochi Dreamspace e ho letto l’",
-      "en": "I agree to receive emails about Dreamspace games and I have read the ",
-      "chiave": "ui:list.consent"
+      "en": "I agree to receive emails about Dreamspace games and I have read the "
     },
     {
+      "chiave": "ui:list.consentLink",
       "zona": "Iscrizione alla lista",
       "it": "informativa privacy",
-      "en": "privacy notice",
-      "chiave": "ui:list.consentLink"
+      "en": "privacy notice"
     },
     {
+      "chiave": "ui:list.ok",
       "zona": "Iscrizione alla lista",
-      "it": "Fatto! Sei in lista: ti scriviamo solo quando c’è qualcosa da dire.",
-      "en": "Done! You’re on the list: we only write when there’s something to say.",
-      "chiave": "ui:list.ok"
+      "it": "Quasi fatto! Ti abbiamo mandato un’email: clicca «Firma qui» per confermare l’iscrizione.",
+      "en": "Almost done! We’ve sent you an email: click «Sign here» to confirm your subscription."
     },
     {
+      "chiave": "ui:list.errEmail",
       "zona": "Iscrizione alla lista",
       "it": "Questo indirizzo email non sembra valido.",
-      "en": "That email address doesn’t look right.",
-      "chiave": "ui:list.errEmail"
+      "en": "That email address doesn’t look right."
     },
     {
+      "chiave": "ui:list.errPrivacy",
       "zona": "Iscrizione alla lista",
       "it": "Per iscriverti serve il consenso qui sotto.",
-      "en": "Please tick the consent box to sign up.",
-      "chiave": "ui:list.errPrivacy"
+      "en": "Please tick the consent box to sign up."
     },
     {
+      "chiave": "ui:list.errOther",
       "zona": "Iscrizione alla lista",
       "it": "Qualcosa non ha funzionato. Riprova tra poco o scrivici.",
-      "en": "Something went wrong. Try again shortly or write to us.",
-      "chiave": "ui:list.errOther"
+      "en": "Something went wrong. Try again shortly or write to us."
     },
     {
+      "chiave": "ui:list.sending",
       "zona": "Iscrizione alla lista",
       "it": "Invio…",
-      "en": "Sending…",
-      "chiave": "ui:list.sending"
+      "en": "Sending…"
     },
     {
+      "chiave": "ui:list.first",
       "zona": "Iscrizione alla lista",
       "it": "Lista d’attesa aperta: iscriviti per primo.",
-      "en": "Waiting list open: be the first to sign up.",
-      "chiave": "ui:list.first"
+      "en": "Waiting list open: be the first to sign up."
     },
     {
+      "chiave": "ui:nav.games",
       "zona": "Menu",
       "it": "Giochi da tavolo",
-      "en": "Board games",
-      "chiave": "ui:nav.games"
+      "en": "Board games"
     },
     {
+      "chiave": "ui:nav.rpg",
       "zona": "Menu",
       "it": "Giochi di ruolo",
-      "en": "Roleplaying games",
-      "chiave": "ui:nav.rpg"
+      "en": "Roleplaying games"
     },
     {
+      "chiave": "ui:nav.novels",
       "zona": "Menu",
       "it": "Romanzi",
-      "en": "Novels",
-      "chiave": "ui:nav.novels"
+      "en": "Novels"
     },
     {
+      "chiave": "ui:nav.about",
       "zona": "Menu",
       "it": "Chi siamo",
-      "en": "About us",
-      "chiave": "ui:nav.about"
+      "en": "About us"
     },
     {
+      "chiave": "ui:nav.support",
       "zona": "Menu",
       "it": "Sostienici",
-      "en": "Support us",
-      "chiave": "ui:nav.support"
+      "en": "Support us"
     },
     {
+      "chiave": "ui:nav.join",
       "zona": "Menu",
       "it": "Iscriviti",
-      "en": "Sign up",
-      "chiave": "ui:nav.join"
+      "en": "Sign up"
     },
     {
+      "chiave": "ui:nav.menu",
       "zona": "Menu",
       "it": "Menu principale",
-      "en": "Main menu",
-      "chiave": "ui:nav.menu"
+      "en": "Main menu"
     },
     {
+      "chiave": "ui:crumb.home",
       "zona": "Menu",
       "it": "Home",
-      "en": "Home",
-      "chiave": "ui:crumb.home"
+      "en": "Home"
     },
     {
+      "chiave": "C’era una volta, in una valle sempre al sole…",
       "zona": "Meriggio",
       "it": "C’era una volta, in una valle sempre al sole…",
-      "en": "Once upon a time, in a valley always in the sun…",
-      "chiave": "C’era una volta, in una valle sempre al sole…"
+      "en": "Once upon a time, in a valley always in the sun…"
     },
     {
+      "chiave": "Cosa trovi in Meriggio",
       "zona": "Meriggio",
       "it": "Cosa trovi in Meriggio",
-      "en": "What you’ll find in Meriggio",
-      "chiave": "Cosa trovi in Meriggio"
+      "en": "What you’ll find in Meriggio"
     },
     {
+      "chiave": "I libri del gioco",
       "zona": "Meriggio",
       "it": "I libri del gioco",
-      "en": "The game books",
-      "chiave": "I libri del gioco"
+      "en": "The game books"
     },
     {
+      "chiave": "Guida al mondo, avventura e bestiario per chi narra",
       "zona": "Meriggio",
       "it": "Guida al mondo, avventura e bestiario per chi narra",
-      "en": "World guide, adventure and bestiary for the storyteller",
-      "chiave": "Guida al mondo, avventura e bestiario per chi narra"
+      "en": "World guide, adventure and bestiary for the storyteller"
     },
     {
+      "chiave": "Il romanzo a puntate",
       "zona": "Meriggio",
       "it": "Il romanzo a puntate",
-      "en": "The serial novel",
-      "chiave": "Il romanzo a puntate"
+      "en": "The serial novel"
     },
     {
+      "chiave": "un capitolo alla volta",
       "zona": "Meriggio",
       "it": "un capitolo alla volta",
-      "en": "one chapter at a time",
-      "chiave": "un capitolo alla volta"
+      "en": "one chapter at a time"
     },
     {
+      "chiave": "La valle e i suoi eroi",
       "zona": "Meriggio",
       "it": "La valle e i suoi eroi",
-      "en": "The valley and its heroes",
-      "chiave": "La valle e i suoi eroi"
+      "en": "The valley and its heroes"
     },
     {
+      "chiave": "Personaggi, luoghi, genti e creature",
       "zona": "Meriggio",
       "it": "Personaggi, luoghi, genti e creature",
-      "en": "Characters, places, peoples and creatures",
-      "chiave": "Personaggi, luoghi, genti e creature"
+      "en": "Characters, places, peoples and creatures"
     },
     {
+      "chiave": "La regola d’oro per raccontare Meriggio",
       "zona": "Meriggio",
       "it": "La regola d’oro per raccontare Meriggio",
-      "en": "The golden rule for telling Meriggio",
-      "chiave": "La regola d’oro per raccontare Meriggio"
+      "en": "The golden rule for telling Meriggio"
     },
     {
+      "chiave": "Per chi narra · la biblioteca della valle",
       "zona": "Meriggio",
       "it": "Per chi narra · la biblioteca della valle",
-      "en": "For the storyteller · the valley library",
-      "chiave": "Per chi narra · la biblioteca della valle"
+      "en": "For the storyteller · the valley library"
     },
     {
+      "chiave": "Tutto il necessario per giocare Meriggio con la 5ª edizione: il mondo, la prima avventura e le creature che la abitano.",
       "zona": "Meriggio",
       "it": "Tutto il necessario per giocare Meriggio con la 5ª edizione: il mondo, la prima avventura e le creature che la abitano.",
-      "en": "Everything you need to play Meriggio with 5th edition: the world, the first adventure and the creatures that live in it.",
-      "chiave": "Tutto il necessario per giocare Meriggio con la 5ª edizione: il mondo, la prima avventura e le creature che la abitano."
+      "en": "Everything you need to play Meriggio with 5th edition: the world, the first adventure and the creatures that live in it."
     },
     {
+      "chiave": "Libro",
       "zona": "Meriggio",
       "it": "Libro",
-      "en": "Book",
-      "chiave": "Libro"
+      "en": "Book"
     },
     {
+      "chiave": "Puntate uscite",
       "zona": "Meriggio",
       "it": "Puntate uscite",
-      "en": "Episodes out",
-      "chiave": "Puntate uscite"
+      "en": "Episodes out"
     },
     {
+      "chiave": "la storia continua",
       "zona": "Meriggio",
       "it": "la storia continua",
-      "en": "the story continues",
-      "chiave": "la storia continua"
+      "en": "the story continues"
     },
     {
+      "chiave": "Inizia a leggere",
       "zona": "Meriggio",
       "it": "Inizia a leggere",
-      "en": "Start reading",
-      "chiave": "Inizia a leggere"
+      "en": "Start reading"
     },
     {
+      "chiave": "Avvisami alla prima puntata",
       "zona": "Meriggio",
       "it": "Avvisami alla prima puntata",
-      "en": "Tell me when it starts",
-      "chiave": "Avvisami alla prima puntata"
+      "en": "Tell me when it starts"
     },
     {
+      "chiave": "Avvisami delle nuove puntate",
       "zona": "Meriggio",
       "it": "Avvisami delle nuove puntate",
-      "en": "Notify me of new episodes",
-      "chiave": "Avvisami delle nuove puntate"
+      "en": "Notify me of new episodes"
     },
     {
+      "chiave": "Leggi →",
       "zona": "Meriggio",
       "it": "Leggi →",
-      "en": "Read →",
-      "chiave": "Leggi →"
+      "en": "Read →"
     },
     {
+      "chiave": "Altri capitoli",
       "zona": "Meriggio",
       "it": "Altri capitoli",
-      "en": "More chapters",
-      "chiave": "Altri capitoli"
+      "en": "More chapters"
     },
     {
+      "chiave": "La compagnia",
       "zona": "Meriggio",
       "it": "La compagnia",
-      "en": "The fellowship",
-      "chiave": "La compagnia"
+      "en": "The fellowship"
     },
     {
+      "chiave": "Tessera dopo tessera",
       "zona": "Meriggio",
       "it": "Tessera dopo tessera",
-      "en": "Tile by tile",
-      "chiave": "Tessera dopo tessera"
+      "en": "Tile by tile"
     },
     {
+      "chiave": "Chi abita la valle",
       "zona": "Meriggio",
       "it": "Chi abita la valle",
-      "en": "Who lives in the valley",
-      "chiave": "Chi abita la valle"
+      "en": "Who lives in the valley"
     },
     {
+      "chiave": "Stirpe rara",
       "zona": "Meriggio",
       "it": "Stirpe rara",
-      "en": "Rare lineage",
-      "chiave": "Stirpe rara"
+      "en": "Rare lineage"
     },
     {
+      "chiave": "Per sentieri e colline",
       "zona": "Meriggio",
       "it": "Per sentieri e colline",
-      "en": "Along paths and hills",
-      "chiave": "Per sentieri e colline"
+      "en": "Along paths and hills"
     },
     {
+      "chiave": "Chiudi la scheda",
       "zona": "Meriggio",
       "it": "Chiudi la scheda",
-      "en": "Close the card",
-      "chiave": "Chiudi la scheda"
+      "en": "Close the card"
     },
     {
+      "chiave": "Tutta la mappa",
       "zona": "Meriggio",
       "it": "Tutta la mappa",
-      "en": "Whole map",
-      "chiave": "Tutta la mappa"
+      "en": "Whole map"
     },
     {
+      "chiave": "Nel bosco, dopo il tramonto che non arriva",
       "zona": "Meriggio",
       "it": "Nel bosco, dopo il tramonto che non arriva",
-      "en": "In the woods, after the sunset that never comes",
-      "chiave": "Nel bosco, dopo il tramonto che non arriva"
+      "en": "In the woods, after the sunset that never comes"
     },
     {
+      "chiave": "Una moneta per il cantastorie",
       "zona": "Meriggio",
       "it": "Una moneta per il cantastorie",
-      "en": "A coin for the storyteller",
-      "chiave": "Una moneta per il cantastorie"
+      "en": "A coin for the storyteller"
     },
     {
+      "chiave": "Ti è piaciuta la fiaba?",
       "zona": "Meriggio",
       "it": "Ti è piaciuta la fiaba?",
-      "en": "Enjoyed the fairy tale?",
-      "chiave": "Ti è piaciuta la fiaba?"
+      "en": "Enjoyed the fairy tale?"
     },
     {
+      "chiave": "Offri un caffè agli autori: aiuta a scrivere l’Atto II.",
       "zona": "Meriggio",
       "it": "Offri un caffè agli autori: aiuta a scrivere l’Atto II.",
-      "en": "Buy the authors a coffee: it helps write Act II.",
-      "chiave": "Offri un caffè agli autori: aiuta a scrivere l’Atto II."
+      "en": "Buy the authors a coffee: it helps write Act II."
     },
     {
+      "chiave": "Iscrivimi",
       "zona": "Moduli «Avvisami» nelle schede",
       "it": "Iscrivimi",
-      "en": "Sign me up",
-      "chiave": "Iscrivimi"
+      "en": "Sign me up"
     },
     {
+      "chiave": "ui:meta.description",
       "zona": "Motori di ricerca",
       "it": "Avventure di giochi di ruolo e romanzi gratuiti, giochi da tavolo in arrivo. In italiano e in inglese.",
-      "en": "Free roleplaying adventures and novels, upcoming board games. In Italian and English.",
-      "chiave": "ui:meta.description"
+      "en": "Free roleplaying adventures and novels, upcoming board games. In Italian and English."
     },
     {
+      "chiave": "Conosci gli elfi",
       "zona": "One-shot (Babbo Natale)",
       "it": "Conosci gli elfi",
-      "en": "Meet the elves",
-      "chiave": "Conosci gli elfi"
+      "en": "Meet the elves"
     },
     {
+      "chiave": "Da scaricare",
       "zona": "One-shot (Babbo Natale)",
       "it": "Da scaricare",
-      "en": "Downloads",
-      "chiave": "Da scaricare"
+      "en": "Downloads"
     },
     {
+      "chiave": "livello 1",
       "zona": "One-shot (Babbo Natale)",
       "it": "livello 1",
-      "en": "level 1",
-      "chiave": "livello 1"
+      "en": "level 1"
     },
     {
+      "chiave": "Un regalo da Dreamspace",
       "zona": "One-shot (Babbo Natale)",
       "it": "Un regalo da Dreamspace",
-      "en": "A gift from Dreamspace",
-      "chiave": "Un regalo da Dreamspace"
+      "en": "A gift from Dreamspace"
     },
     {
+      "chiave": "Ti è piaciuta? Offri una cioccolata agli elfi",
       "zona": "One-shot (Babbo Natale)",
       "it": "Ti è piaciuta? Offri una cioccolata agli elfi",
-      "en": "Enjoyed it? Buy the elves a hot chocolate",
-      "chiave": "Ti è piaciuta? Offri una cioccolata agli elfi"
+      "en": "Enjoyed it? Buy the elves a hot chocolate"
     },
     {
+      "chiave": "L’avventura è gratis. Se avete salvato il Natale, una donazione ci aiuta a scrivere la prossima.",
       "zona": "One-shot (Babbo Natale)",
       "it": "L’avventura è gratis. Se avete salvato il Natale, una donazione ci aiuta a scrivere la prossima.",
-      "en": "The adventure is free. If you saved Christmas, a donation helps us write the next one.",
-      "chiave": "L’avventura è gratis. Se avete salvato il Natale, una donazione ci aiuta a scrivere la prossima."
+      "en": "The adventure is free. If you saved Christmas, a donation helps us write the next one."
     },
     {
+      "chiave": "Boss di Nuwa",
       "zona": "Pagina di un gioco da tavolo",
       "it": "Boss di Nuwa",
-      "en": "Nuwa Boss",
-      "chiave": "Boss di Nuwa"
+      "en": "Nuwa Boss"
     },
     {
+      "chiave": "Vista",
       "zona": "Pagina di un gioco da tavolo",
       "it": "Vista",
-      "en": "View",
-      "chiave": "Vista"
+      "en": "View"
     },
     {
+      "chiave": "Uno alla volta",
       "zona": "Pagina di un gioco da tavolo",
       "it": "Uno alla volta",
-      "en": "One at a time",
-      "chiave": "Uno alla volta"
+      "en": "One at a time"
     },
     {
+      "chiave": "Tutti affiancati",
       "zona": "Pagina di un gioco da tavolo",
       "it": "Tutti affiancati",
-      "en": "All side by side",
-      "chiave": "Tutti affiancati"
+      "en": "All side by side"
     },
     {
+      "chiave": "[Una riga su chi è e da dove viene]",
       "zona": "Pagina di un gioco da tavolo",
       "it": "[Una riga su chi è e da dove viene]",
-      "en": "[One line on who they are and where they come from]",
-      "chiave": "[Una riga su chi è e da dove viene]"
+      "en": "[One line on who they are and where they come from]"
     },
     {
+      "chiave": "Contenuto previsto, può cambiare",
       "zona": "Pagina di un gioco da tavolo",
       "it": "Contenuto previsto, può cambiare",
-      "en": "Planned contents, may change",
-      "chiave": "Contenuto previsto, può cambiare"
+      "en": "Planned contents, may change"
     },
     {
+      "chiave": "ui:game.players",
       "zona": "Pagina di un gioco da tavolo",
       "it": "giocatori",
-      "en": "players",
-      "chiave": "ui:game.players"
+      "en": "players"
     },
     {
+      "chiave": "ui:game.minutes",
       "zona": "Pagina di un gioco da tavolo",
       "it": "minuti",
-      "en": "minutes",
-      "chiave": "ui:game.minutes"
+      "en": "minutes"
     },
     {
+      "chiave": "ui:game.age",
       "zona": "Pagina di un gioco da tavolo",
       "it": "anni",
-      "en": "age",
-      "chiave": "ui:game.age"
+      "en": "age"
     },
     {
+      "chiave": "ui:game.status",
       "zona": "Pagina di un gioco da tavolo",
       "it": "Stato",
-      "en": "Status",
-      "chiave": "ui:game.status"
+      "en": "Status"
     },
     {
+      "chiave": "ui:game.waitingLine",
       "zona": "Pagina di un gioco da tavolo",
       "it": "sono già in lista. Ti scriviamo solo per prototipo, date e lancio della campagna.",
-      "en": "are already on the list. We only write about prototypes, dates and the campaign launch.",
-      "chiave": "ui:game.waitingLine"
+      "en": "are already on the list. We only write about prototypes, dates and the campaign launch."
     },
     {
+      "chiave": "ui:game.componentsNote",
       "zona": "Pagina di un gioco da tavolo",
       "it": "Contenuto del prototipo, può cambiare",
-      "en": "Prototype contents, may change",
-      "chiave": "ui:game.componentsNote"
+      "en": "Prototype contents, may change"
     },
     {
+      "chiave": "ui:game.cta",
       "zona": "Pagina di un gioco da tavolo",
       "it": "Vuoi sapere quando parte la missione?",
-      "en": "Want to know when the mission starts?",
-      "chiave": "ui:game.cta"
+      "en": "Want to know when the mission starts?"
     },
     {
+      "chiave": "ui:rpg.sheet",
       "zona": "Pagina di un gioco di ruolo",
       "it": "Scheda tecnica",
-      "en": "At a glance",
-      "chiave": "ui:rpg.sheet"
+      "en": "At a glance"
     },
     {
+      "chiave": "ui:rpg.players",
       "zona": "Pagina di un gioco di ruolo",
       "it": "Giocatori",
-      "en": "Players",
-      "chiave": "ui:rpg.players"
+      "en": "Players"
     },
     {
+      "chiave": "ui:rpg.length",
       "zona": "Pagina di un gioco di ruolo",
       "it": "Durata",
-      "en": "Length",
-      "chiave": "ui:rpg.length"
+      "en": "Length"
     },
     {
+      "chiave": "ui:rpg.genre",
       "zona": "Pagina di un gioco di ruolo",
       "it": "Genere",
-      "en": "Genre",
-      "chiave": "ui:rpg.genre"
+      "en": "Genre"
     },
     {
+      "chiave": "ui:rpg.rules",
       "zona": "Pagina di un gioco di ruolo",
       "it": "Regole",
-      "en": "Rules",
-      "chiave": "ui:rpg.rules"
+      "en": "Rules"
     },
     {
+      "chiave": "ui:rpg.langs",
       "zona": "Pagina di un gioco di ruolo",
       "it": "Lingue",
-      "en": "Languages",
-      "chiave": "ui:rpg.langs"
+      "en": "Languages"
     },
     {
+      "chiave": "ui:rpg.warning",
       "zona": "Pagina di un gioco di ruolo",
       "it": "Prima di giocare",
-      "en": "Before you play",
-      "chiave": "ui:rpg.warning"
+      "en": "Before you play"
     },
     {
+      "chiave": "ui:rpg.files",
       "zona": "Pagina di un gioco di ruolo",
       "it": "Il fascicolo del Custode",
-      "en": "The Keeper’s file",
-      "chiave": "ui:rpg.files"
+      "en": "The Keeper’s file"
     },
     {
+      "chiave": "ui:rpg.zip",
       "zona": "Pagina di un gioco di ruolo",
       "it": "Scarica tutto (ZIP)",
-      "en": "Download all (ZIP)",
-      "chiave": "ui:rpg.zip"
+      "en": "Download all (ZIP)"
     },
     {
+      "chiave": "ui:rpg.soon",
       "zona": "Pagina di un gioco di ruolo",
       "it": "presto",
-      "en": "soon",
-      "chiave": "ui:rpg.soon"
+      "en": "soon"
     },
     {
+      "chiave": "ui:rpg.novel.kicker",
       "zona": "Pagina di un gioco di ruolo",
       "it": "Romanzo a puntate · gratis",
-      "en": "Serial novel · free",
-      "chiave": "ui:rpg.novel.kicker"
+      "en": "Serial novel · free"
     },
     {
+      "chiave": "ui:rpg.novel.title",
       "zona": "Pagina di un gioco di ruolo",
       "it": "La stessa notte, da leggere",
-      "en": "The same night, as a novel",
-      "chiave": "ui:rpg.novel.title"
+      "en": "The same night, as a novel"
     },
     {
+      "chiave": "ui:rpg.novel.first",
       "zona": "Pagina di un gioco di ruolo",
       "it": "Leggi il capitolo 1",
-      "en": "Read chapter 1",
-      "chiave": "ui:rpg.novel.first"
+      "en": "Read chapter 1"
     },
     {
+      "chiave": "ui:rpg.novel.notify",
       "zona": "Pagina di un gioco di ruolo",
       "it": "Avvisami dei nuovi capitoli",
-      "en": "Notify me of new chapters",
-      "chiave": "ui:rpg.novel.notify"
+      "en": "Notify me of new chapters"
     },
     {
+      "chiave": "ui:rpg.novel.next",
       "zona": "Pagina di un gioco di ruolo",
       "it": "In arrivo",
-      "en": "Coming soon",
-      "chiave": "ui:rpg.novel.next"
+      "en": "Coming soon"
     },
     {
+      "chiave": "Romanzi a puntate, gratis, nati dai nostri giochi di ruolo. Ogni capitolo si legge qui online oppure si scarica in PDF; quando ne esce uno nuovo, lo trovi qui sotto nella sua serie.",
       "zona": "Pagine elenco (Giochi da tavolo, Giochi di ruolo, Romanzi)",
       "it": "Romanzi a puntate, gratis, nati dai nostri giochi di ruolo. Ogni capitolo si legge qui online oppure si scarica in PDF; quando ne esce uno nuovo, lo trovi qui sotto nella sua serie.",
-      "en": "Free serial novels born from our roleplaying games. Read every chapter here online or download it as a PDF; new chapters appear right here, in their series.",
-      "chiave": "Romanzi a puntate, gratis, nati dai nostri giochi di ruolo. Ogni capitolo si legge qui online oppure si scarica in PDF; quando ne esce uno nuovo, lo trovi qui sotto nella sua serie."
+      "en": "Free serial novels born from our roleplaying games. Read every chapter here online or download it as a PDF; new chapters appear right here, in their series."
     },
     {
+      "chiave": "Catalogo · in arrivo",
       "zona": "Pagine elenco (Giochi da tavolo, Giochi di ruolo, Romanzi)",
       "it": "Catalogo · in arrivo",
-      "en": "Catalogue · coming soon",
-      "chiave": "Catalogo · in arrivo"
+      "en": "Catalogue · coming soon"
     },
     {
+      "chiave": "Da leggere · gratis",
       "zona": "Pagine elenco (Giochi da tavolo, Giochi di ruolo, Romanzi)",
       "it": "Da leggere · gratis",
-      "en": "To read · free",
-      "chiave": "Da leggere · gratis"
+      "en": "To read · free"
     },
     {
+      "chiave": "Catalogo · gratis",
       "zona": "Pagine elenco (Giochi da tavolo, Giochi di ruolo, Romanzi)",
       "it": "Catalogo · gratis",
-      "en": "Catalogue · free",
-      "chiave": "Catalogo · gratis"
+      "en": "Catalogue · free"
     },
     {
+      "chiave": "Romanzi disponibili",
       "zona": "Pagine elenco (Giochi da tavolo, Giochi di ruolo, Romanzi)",
       "it": "Romanzi disponibili",
-      "en": "Available novels",
-      "chiave": "Romanzi disponibili"
+      "en": "Available novels"
     },
     {
+      "chiave": "Avvisami al primo capitolo",
       "zona": "Pagine elenco (Giochi da tavolo, Giochi di ruolo, Romanzi)",
       "it": "Avvisami al primo capitolo",
-      "en": "Notify me at chapter one",
-      "chiave": "Avvisami al primo capitolo"
+      "en": "Notify me at chapter one"
     },
     {
+      "chiave": "Da leggere",
       "zona": "Pagine elenco (Giochi da tavolo, Giochi di ruolo, Romanzi)",
       "it": "Da leggere",
-      "en": "To read",
-      "chiave": "Da leggere"
+      "en": "To read"
     },
     {
+      "chiave": "Ogni gioco di ruolo ha il suo romanzo: si legge gratis, anche senza giocare.",
       "zona": "Pagine elenco (Giochi da tavolo, Giochi di ruolo, Romanzi)",
       "it": "Ogni gioco di ruolo ha il suo romanzo: si legge gratis, anche senza giocare.",
-      "en": "Every roleplaying game has its own novel: free to read, even if you never play.",
-      "chiave": "Ogni gioco di ruolo ha il suo romanzo: si legge gratis, anche senza giocare."
+      "en": "Every roleplaying game has its own novel: free to read, even if you never play."
     },
     {
+      "chiave": "Tutti i romanzi e i capitoli",
       "zona": "Pagine elenco (Giochi da tavolo, Giochi di ruolo, Romanzi)",
       "it": "Tutti i romanzi e i capitoli",
-      "en": "All novels and chapters",
-      "chiave": "Tutti i romanzi e i capitoli"
+      "en": "All novels and chapters"
     },
     {
+      "chiave": "ui:footer.about",
       "zona": "Piè di pagina",
       "it": "La più grande compagnia di cacciatori di taglie del multiverso. Nel tempo libero pubblica giochi.",
-      "en": "The largest bounty-hunting company in the multiverse. Publishes games in its spare time.",
-      "chiave": "ui:footer.about"
+      "en": "The largest bounty-hunting company in the multiverse. Publishes games in its spare time."
     },
     {
+      "chiave": "ui:footer.catalog",
       "zona": "Piè di pagina",
       "it": "Catalogo",
-      "en": "Catalogue",
-      "chiave": "ui:footer.catalog"
+      "en": "Catalogue"
     },
     {
+      "chiave": "ui:footer.legal",
       "zona": "Piè di pagina",
       "it": "Legale",
-      "en": "Legal",
-      "chiave": "ui:footer.legal"
+      "en": "Legal"
     },
     {
+      "chiave": "ui:footer.news",
       "zona": "Piè di pagina",
       "it": "Notizie",
-      "en": "News",
-      "chiave": "ui:footer.news"
+      "en": "News"
     },
     {
+      "chiave": "ui:footer.contact",
       "zona": "Piè di pagina",
       "it": "Contatti",
-      "en": "Contact",
-      "chiave": "ui:footer.contact"
+      "en": "Contact"
     },
     {
+      "chiave": "ui:footer.privacy",
       "zona": "Piè di pagina",
       "it": "Privacy",
-      "en": "Privacy",
-      "chiave": "ui:footer.privacy"
+      "en": "Privacy"
     },
     {
+      "chiave": "ui:footer.cookies",
       "zona": "Piè di pagina",
       "it": "Cookie",
-      "en": "Cookies",
-      "chiave": "ui:footer.cookies"
+      "en": "Cookies"
     },
     {
+      "chiave": "ui:footer.notes",
       "zona": "Piè di pagina",
       "it": "Note legali",
-      "en": "Legal notice",
-      "chiave": "ui:footer.notes"
+      "en": "Legal notice"
     },
     {
+      "chiave": "Il gioco da tavolo",
       "zona": "Romanzi: elenco capitoli",
       "it": "Il gioco da tavolo",
-      "en": "The board game",
-      "chiave": "Il gioco da tavolo"
+      "en": "The board game"
     },
     {
+      "chiave": "Il gioco di ruolo",
       "zona": "Romanzi: elenco capitoli",
       "it": "Il gioco di ruolo",
-      "en": "The roleplaying game",
-      "chiave": "Il gioco di ruolo"
+      "en": "The roleplaying game"
     },
     {
+      "chiave": "Riprendi dal capitolo",
       "zona": "Romanzi: elenco capitoli",
       "it": "Riprendi dal capitolo",
-      "en": "Continue from chapter",
-      "chiave": "Riprendi dal capitolo"
+      "en": "Continue from chapter"
     },
     {
+      "chiave": "Leggi online",
       "zona": "Romanzi: elenco capitoli",
       "it": "Leggi online",
-      "en": "Read online",
-      "chiave": "Leggi online"
+      "en": "Read online"
     },
     {
+      "chiave": "Prossima puntata",
       "zona": "Romanzi: elenco capitoli",
       "it": "Prossima puntata",
-      "en": "Next episode",
-      "chiave": "Prossima puntata"
+      "en": "Next episode"
     },
     {
+      "chiave": "In arrivo",
       "zona": "Romanzi: elenco capitoli",
       "it": "In arrivo",
-      "en": "Coming soon",
-      "chiave": "In arrivo"
+      "en": "Coming soon"
     },
     {
+      "chiave": "letto",
       "zona": "Romanzi: elenco capitoli",
       "it": "letto",
-      "en": "read",
-      "chiave": "letto"
+      "en": "read"
     },
     {
+      "chiave": "E poi",
       "zona": "Romanzi: elenco capitoli",
       "it": "E poi",
-      "en": "And then",
-      "chiave": "E poi"
+      "en": "And then"
     },
     {
+      "chiave": "Altri capitoli in arrivo",
       "zona": "Romanzi: elenco capitoli",
       "it": "Altri capitoli in arrivo",
-      "en": "More chapters to come",
-      "chiave": "Altri capitoli in arrivo"
+      "en": "More chapters to come"
     },
     {
+      "chiave": "Avvisami",
       "zona": "Romanzi: elenco capitoli",
       "it": "Avvisami",
-      "en": "Notify me",
-      "chiave": "Avvisami"
+      "en": "Notify me"
     },
     {
+      "chiave": "Scarica il PDF",
       "zona": "Romanzi: pagina di lettura",
       "it": "Scarica il PDF",
-      "en": "Download the PDF",
-      "chiave": "Scarica il PDF"
+      "en": "Download the PDF"
     },
     {
+      "chiave": "Fine",
       "zona": "Romanzi: pagina di lettura",
       "it": "Fine",
-      "en": "The end",
-      "chiave": "Fine"
+      "en": "The end"
     },
     {
+      "chiave": "prossima puntata",
       "zona": "Romanzi: pagina di lettura",
       "it": "prossima puntata",
-      "en": "next episode",
-      "chiave": "prossima puntata"
+      "en": "next episode"
     },
     {
+      "chiave": "Avvisami quando esce",
       "zona": "Romanzi: pagina di lettura",
       "it": "Avvisami quando esce",
-      "en": "Tell me when it’s out",
-      "chiave": "Avvisami quando esce"
+      "en": "Tell me when it’s out"
     },
     {
+      "chiave": "Tutti i capitoli",
       "zona": "Romanzi: pagina di lettura",
       "it": "Tutti i capitoli",
-      "en": "All chapters",
-      "chiave": "Tutti i capitoli"
+      "en": "All chapters"
     },
     {
+      "chiave": "Questo capitolo in PDF",
       "zona": "Romanzi: pagina di lettura",
       "it": "Questo capitolo in PDF",
-      "en": "This chapter as PDF",
-      "chiave": "Questo capitolo in PDF"
+      "en": "This chapter as PDF"
     },
     {
+      "chiave": "ui:card.notify",
       "zona": "Schede",
       "it": "Avvisami",
-      "en": "Notify me",
-      "chiave": "ui:card.notify"
+      "en": "Notify me"
     },
     {
+      "chiave": "ui:card.download",
       "zona": "Schede",
       "it": "Scarica gratis",
-      "en": "Free download",
-      "chiave": "ui:card.download"
+      "en": "Free download"
     },
     {
+      "chiave": "ui:card.read",
       "zona": "Schede",
       "it": "Leggi il romanzo",
-      "en": "Read the novel",
-      "chiave": "ui:card.read"
+      "en": "Read the novel"
     },
     {
+      "chiave": "ui:card.discover",
       "zona": "Schede",
       "it": "Scopri",
-      "en": "Discover",
-      "chiave": "ui:card.discover"
+      "en": "Discover"
     },
     {
+      "chiave": "ui:card.waiting",
       "zona": "Schede",
       "it": "in attesa",
-      "en": "waiting",
-      "chiave": "ui:card.waiting"
+      "en": "waiting"
     },
     {
+      "chiave": "ui:kofi.title",
       "zona": "Testi generali",
       "it": "Qui è tutto gratis.",
-      "en": "Everything here is free.",
-      "chiave": "ui:kofi.title"
+      "en": "Everything here is free."
     },
     {
+      "chiave": "ui:kofi.text",
       "zona": "Testi generali",
       "it": "Se una serata ti è piaciuta, offri un caffè alla Dreamspace: anche gli stagisti del multiverso hanno bisogno di carburante.",
-      "en": "If you had a good night at the table, buy Dreamspace a coffee: even multiverse interns need fuel.",
-      "chiave": "ui:kofi.text"
+      "en": "If you had a good night at the table, buy Dreamspace a coffee: even multiverse interns need fuel."
     },
     {
+      "chiave": "ui:kofi.button",
       "zona": "Testi generali",
       "it": "Sostienici su Ko-fi",
-      "en": "Support us on Ko-fi",
-      "chiave": "ui:kofi.button"
+      "en": "Support us on Ko-fi"
     },
     {
+      "chiave": "Fase",
       "zona": "TurnTrack",
       "it": "Fase",
-      "en": "Phase",
-      "chiave": "Fase"
+      "en": "Phase"
     },
     {
+      "chiave": "Fase precedente",
       "zona": "TurnTrack",
       "it": "Fase precedente",
-      "en": "Previous phase",
-      "chiave": "Fase precedente"
+      "en": "Previous phase"
     },
     {
+      "chiave": "▶ Gioca il turno",
       "zona": "TurnTrack",
       "it": "▶ Gioca il turno",
-      "en": "▶ Play the turn",
-      "chiave": "▶ Gioca il turno"
+      "en": "▶ Play the turn"
     },
     {
+      "chiave": "Fase successiva",
       "zona": "TurnTrack",
       "it": "Fase successiva",
-      "en": "Next phase",
-      "chiave": "Fase successiva"
+      "en": "Next phase"
     }
   ],
   "immagini": {

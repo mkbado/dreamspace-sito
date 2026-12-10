@@ -5,6 +5,7 @@ const { lang } = Astro.props;
 const msg = {
   ok: t(lang, 'list.ok'), email: t(lang, 'list.errEmail'), privacy: t(lang, 'list.errPrivacy'),
   other: t(lang, 'list.errOther'), sending: t(lang, 'list.sending'),
+  sezione: lang === 'it' ? 'Scegli almeno una sezione da seguire.' : 'Pick at least one section to follow.',
 };
 ---
 <script is:inline define:vars={{ msg }}>
@@ -16,7 +17,7 @@ const msg = {
       f.addEventListener('submit', function (e) {
         e.preventDefault();
         var fd = new FormData(f);
-        var body = { email: fd.get('email'), giochi: fd.getAll('giochi'), lingua: fd.get('lingua'), privacy: fd.get('privacy'), sito: fd.get('sito') };
+        var body = { email: fd.get('email'), giochi: fd.getAll('giochi'), lingua: fd.get('lingua'), privacy: fd.get('privacy'), sito: fd.get('sito'), fonte: fd.get('fonte') || '' };
         var label = btn ? btn.textContent : '';
         if (btn) { btn.disabled = true; btn.textContent = msg.sending; }
         fetch(f.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
@@ -36,7 +37,8 @@ const msg = {
     // Numero reale di iscritti per gioco
     var slots = document.querySelectorAll('[data-count]');
     if (!slots.length) return;
-    fetch('/api/conteggio').then(function (r) { return r.json(); }).then(function (c) {
+    var ids = [].map.call(slots, function (el) { return el.dataset.count; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
+    fetch('/api/conteggio?giochi=' + encodeURIComponent(ids.join(','))).then(function (r) { return r.json(); }).then(function (c) {
       slots.forEach(function (el) {
         var n = c[el.dataset.count];
         if (!n) return;

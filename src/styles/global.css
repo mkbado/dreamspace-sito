@@ -2373,3 +2373,11 @@ body:not(.skin-fiaba) .nv--fiaba .nv__title { font-family: 'Cinzel', Georgia, se
 .welcome__secret-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
 .welcome__note { font-size: 13px; font-style: italic; color: var(--mute); }
 @media (max-width: 520px) { .welcome__secret { padding: 20px 16px; } .welcome__keys kbd { min-width: 36px; height: 38px; font-size: 18px; } }
+
+/* download: accesso per chi è già iscritto */
+.gate__login { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 2px dashed rgba(10, 13, 36, .2); }
+.gate__link { align-self: flex-start; padding: 0; border: 0; background: none; font: inherit; font-size: 14px; color: var(--accent-ink); text-decoration: underline; cursor: pointer; }
+.gate__login-row { display: flex; gap: 8px; }
+.gate__login-row[hidden] { display: none; }
+.gate__login-row input { flex: 1; min-width: 0; }
+.gate__login-msg:empty { display: none; }

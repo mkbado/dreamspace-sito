@@ -99,6 +99,6 @@ const intro = kind === 'games' ? site.boardgames.intro[lang] : kind === 'rpg' ? 
     </section>
   )}
 
-  {kind === 'games' && <InterestForm lang={lang} />}
+  {kind === 'games' && <InterestForm lang={lang} preselect="giochi-da-tavolo" />}
   <KofiBand lang={lang} />
 </Base>

@@ -3,6 +3,7 @@ import { makeL, img as testiImg } from '../data/testi';
 import { t, type Lang } from '../i18n/ui';
 import type { Game } from '../data/catalog';
 import Consent from './Consent.astro';
+import { catOf } from '../data/interessi';
 interface Props { lang: Lang; game: Game }
 const { lang, game: g } = Astro.props;
 const L = makeL(lang);
@@ -12,7 +13,8 @@ const L = makeL(lang);
           <form class="js-interest notify__form" action="/api/iscrizione" method="post">
             <label class="sr-only" for="email-g">{t(lang, 'list.email')}</label>
             <input id="email-g" name="email" type="email" required autocomplete="email" placeholder={t(lang, 'list.email')} />
-            <input type="hidden" name="giochi" value={g.slug} />
+            <input type="hidden" name="giochi" value={catOf(g.slug) || 'tutto'} />
+            <input type="hidden" name="fonte" value={g.slug} />
             <button class="btn btn--orange" type="submit">{t(lang, 'card.notify')}</button>
             <Consent lang={lang} id="privacy-g" dark />
             <p class="form-msg" role="status" aria-live="polite" style="color: var(--teal);"></p>

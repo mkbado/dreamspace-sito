@@ -24,7 +24,8 @@ export default {
 
     // Iscrizioni alla lista d'attesa
     if (url.pathname === '/api/iscrizione') return iscrizione(request, env, ctx);
-    if (url.pathname === '/api/conteggio') return conteggio(env);
+    if (url.pathname === '/api/conteggio') return conteggio(url, env);
+    if (url.pathname === '/api/accesso') return accesso(request, env);
     if (url.pathname === '/admin/iscritti.csv') return esporta(url, env);
     if (url.pathname === '/robots.txt' && noindex) {
       return new Response('User-agent: *\nDisallow: /\n', { headers: { 'Content-Type': 'text/plain' } });
@@ -60,6 +61,9 @@ function autorizzato(request, password) {
 
 // ---------- Lista d'attesa (database D1 "DB") ----------
 
+// Le tre sezioni che si possono seguire; «tutto» le comprende tutte
+const SEZIONI = ['giochi-da-tavolo', 'giochi-di-ruolo', 'romanzi'];
+
 const SCHEMA = `CREATE TABLE IF NOT EXISTS iscritti (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   email TEXT NOT NULL,
@@ -76,10 +80,10 @@ async function leggiModulo(request) {
   const type = request.headers.get('Content-Type') || '';
   if (type.includes('application/json')) {
     const b = await request.json();
-    return { email: b.email, giochi: [].concat(b.giochi || []), lingua: b.lingua, privacy: b.privacy, sito: b.sito };
+    return { email: b.email, giochi: [].concat(b.giochi || []), lingua: b.lingua, privacy: b.privacy, sito: b.sito, fonte: b.fonte };
   }
   const f = await request.formData();
-  return { email: f.get('email'), giochi: f.getAll('giochi'), lingua: f.get('lingua'), privacy: f.get('privacy'), sito: f.get('sito') };
+  return { email: f.get('email'), giochi: f.getAll('giochi'), lingua: f.get('lingua'), privacy: f.get('privacy'), sito: f.get('sito'), fonte: f.get('fonte') };
 }
 
 async function iscrizione(request, env, ctx) {
@@ -90,18 +94,22 @@ async function iscrizione(request, env, ctx) {
   try { d = await leggiModulo(request); } catch { return json({ ok: false, errore: 'modulo' }, 400); }
 
   const email = String(d.email || '').trim().toLowerCase();
-  const giochi = [...new Set(d.giochi.map(String).filter((x) => /^[a-z0-9-]{1,40}$/.test(x)))].slice(0, 24);
+  // sezioni seguite (newsletter) e, a parte, il gioco da cui arriva l'iscrizione (contatori)
+  let sezioni = [...new Set(d.giochi.map(String).filter((x) => SEZIONI.includes(x) || x === 'tutto'))];
+  if (sezioni.includes('tutto') || SEZIONI.every((x) => sezioni.includes(x))) sezioni = ['tutto', ...SEZIONI];
+  const fonte = /^[a-z0-9-]{1,40}$/.test(String(d.fonte || '')) && !SEZIONI.includes(d.fonte) && d.fonte !== 'tutto' ? String(d.fonte) : '';
   const lingua = d.lingua === 'en' ? 'en' : 'it';
   if (d.sito) return vuoleJson ? json({ ok: true }) : indietro(request, true); // trappola per i bot
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 254) return json({ ok: false, errore: 'email' }, 400);
   if (!d.privacy) return json({ ok: false, errore: 'privacy' }, 400);
-  if (!giochi.length) giochi.push('generale');
+  if (!sezioni.length) return json({ ok: false, errore: 'sezione' }, 400);
+  const righe = fonte ? [...sezioni, fonte] : sezioni;
 
   await env.DB.prepare(SCHEMA).run();
   const ins = env.DB.prepare('INSERT OR IGNORE INTO iscritti (email, interesse, lingua) VALUES (?, ?, ?)');
-  await env.DB.batch(giochi.map((g) => ins.bind(email, g, lingua)));
-  // Brevo: conferma via email (double opt-in), poi la mail di benvenuto parte dall'automazione. Se Brevo non risponde l'iscrizione resta nel database.
-  if (env.BREVO_API_KEY) ctx.waitUntil(brevo(env, { email, giochi, lingua }).catch((e) => console.error('brevo', e && e.message)));
+  await env.DB.batch(righe.map((g) => ins.bind(email, g, lingua)));
+  // Brevo: conferma via email (double opt-in); chi clicca «Firma qui» arriva alla pagina di benvenuto. Se Brevo non risponde l'iscrizione resta nel database.
+  if (env.BREVO_API_KEY) ctx.waitUntil(brevo(env, { email, giochi: sezioni, lingua }).catch((e) => console.error('brevo', e && e.message)));
   return vuoleJson ? json({ ok: true }) : indietro(request, true);
 }
 
@@ -113,17 +121,41 @@ function indietro(request, ok) {
   return Response.redirect(dest.toString(), 303);
 }
 
-async function conteggio(env) {
+async function conteggio(url, env) {
+  // ?giochi=a,b,c (i giochi da tavolo mostrati) → per ognuno: chi l'ha scelto + chi segue i giochi da tavolo in generale
   if (!env.DB) return json({}, 200);
+  const giochi = [...new Set((url.searchParams.get('giochi') || '').split(',').filter((x) => /^[a-z0-9-]{1,40}$/.test(x)))].slice(0, 12);
   try {
     await env.DB.prepare(SCHEMA).run();
-    const { results } = await env.DB.prepare('SELECT interesse, COUNT(*) AS n FROM iscritti GROUP BY interesse').all();
     const out = {};
-    for (const r of results) out[r.interesse] = r.n;
+    if (giochi.length) {
+      // chi ha scelto un gioco preciso conta solo per quello; chi segue i giochi da tavolo in generale conta per tutti
+      const segni = giochi.map(() => '?').join(',');
+      const q = env.DB.prepare(`SELECT COUNT(DISTINCT email) AS n FROM iscritti WHERE interesse = ?
+        OR (interesse IN ('giochi-da-tavolo', 'tutto') AND email NOT IN (SELECT email FROM iscritti WHERE interesse IN (${segni})))`);
+      const res = await env.DB.batch(giochi.map((g) => q.bind(g, ...giochi)));
+      giochi.forEach((g, i) => { out[g] = res[i].results[0]?.n || 0; });
+    } else {
+      const { results } = await env.DB.prepare('SELECT interesse, COUNT(*) AS n FROM iscritti GROUP BY interesse').all();
+      for (const r of results) out[r.interesse] = r.n;
+    }
     return json(out, 200, { 'Cache-Control': 'public, max-age=60' });
   } catch {
     return json({}, 200);
   }
+}
+
+async function accesso(request, env) {
+  // «Sei già iscritto?»: sblocca i download se l'email è già in lista, senza nuova iscrizione né email
+  if (request.method !== 'POST') return json({ ok: false, errore: 'metodo' }, 405);
+  if (!env.DB) return json({ ok: false, errore: 'database' }, 503);
+  let b;
+  try { b = await request.json(); } catch { return json({ ok: false, errore: 'modulo' }, 400); }
+  const email = String(b.email || '').trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 254) return json({ ok: false, errore: 'email' }, 400);
+  await env.DB.prepare(SCHEMA).run();
+  const r = await env.DB.prepare('SELECT 1 FROM iscritti WHERE email = ? LIMIT 1').bind(email).first();
+  return r ? json({ ok: true }) : json({ ok: false, errore: 'nontrovata' }, 404);
 }
 
 async function esporta(url, env) {

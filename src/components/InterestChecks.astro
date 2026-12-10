@@ -1,16 +1,13 @@
 ---
-// Le caselle «mi interessa»: tutto il multiverso, poi un titolo per gioco (giochi da tavolo e di ruolo, romanzi inclusi), poi le prossime novità
-import { t, type Lang } from '../i18n/ui';
-import { games, rpgs, settings, oneshots, itemTitle } from '../data/catalog';
+// Le caselle «mi interessa»: «Tutto Dreamspace» e le tre sezioni. Nessuna è spuntata in partenza,
+// tranne la sezione della pagina in cui ci si trova (preselect). Il gioco preciso va nel campo «fonte».
+import type { Lang } from '../i18n/ui';
+import { CATEGORIE, catLabel } from '../data/interessi';
 interface Props { lang: Lang; preselect?: string }
 const { lang, preselect = '' } = Astro.props;
-// le one-shot hanno una lista sola: «One-shot GDR» (ne usciranno altre, non solo quella di Natale)
-const items = [...games, ...rpgs, ...settings];
 ---
-<label class="check check--all"><input type="checkbox" name="giochi" value="tutto" data-all /> <b>{t(lang, 'list.all')}</b></label>
-{items.map((g) => <label class="check"><input type="checkbox" name="giochi" value={g.slug} checked={g.slug === preselect} data-one /> {itemTitle(lang, g)}</label>)}
-{oneshots.length > 0 && <label class="check"><input type="checkbox" name="giochi" value="one-shot" checked={preselect === 'one-shot'} data-one /> {lang === 'it' ? 'One-shot GDR (avventure da una serata)' : 'RPG one-shots (one-evening adventures)'}</label>}
-<label class="check"><input type="checkbox" name="giochi" value="novita" data-one /> {t(lang, 'list.news')}</label>
+<label class="check check--all"><input type="checkbox" name="giochi" value="tutto" data-all /> <b>{lang === 'it' ? 'Tutto Dreamspace' : 'All of Dreamspace'}</b></label>
+{CATEGORIE.map((c) => <label class="check"><input type="checkbox" name="giochi" value={c} checked={c === preselect} data-one /> {catLabel[c][lang]}</label>)}
 <script>
   document.querySelectorAll<HTMLInputElement>('input[data-all]').forEach((all) => {
     const box = all.closest('fieldset');

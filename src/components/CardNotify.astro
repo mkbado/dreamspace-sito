@@ -3,6 +3,7 @@ import { makeL, img as testiImg } from '../data/testi';
 // Modulo d'iscrizione dentro una card: si apre con il pulsante che ha data-notify={id}
 import { t, type Lang } from '../i18n/ui';
 import Consent from './Consent.astro';
+import { catOf } from '../data/interessi';
 interface Props { lang: Lang; slug: string; title: string; open?: boolean; wip?: boolean }
 const { lang, slug, title, open = false, wip = false } = Astro.props;
 const L = makeL(lang);
@@ -17,7 +18,8 @@ const fid = `nf-${slug}`;
     <input id={`${fid}-email`} name="email" type="email" required autocomplete="email" placeholder={t(lang, 'list.email')} />
     <button class="btn btn--orange" type="submit">{L('Iscrivimi', 'Sign me up')}</button>
   </div>
-  <input type="hidden" name="giochi" value={slug} />
+  <input type="hidden" name="giochi" value={catOf(slug) || 'tutto'} />
+  <input type="hidden" name="fonte" value={slug} />
   <Consent lang={lang} id={`${fid}-privacy`} dark />
   <p class="form-msg" role="status" aria-live="polite"></p>
 </form>
