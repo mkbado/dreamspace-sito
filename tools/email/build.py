@@ -54,8 +54,8 @@ def cards(lang):
              ('card-gdr.jpg','Giochi di ruolo','Avventure e mondi da scaricare gratis, pronti per il tuo tavolo.','https://dreamspaceltd.com/it/giochi-di-ruolo/','Scopri'),
              ('card-romanzi.jpg','Romanzi','Le storie dietro le avventure, un capitolo alla volta.','https://dreamspaceltd.com/it/romanzi/','Scopri')],
        'en':[('card-giochi.jpg','Board games','Card and board games, with rules and characters ahead of launch.','https://dreamspaceltd.com/en/board-games/','Explore'),
-             ('card-gdr.jpg','Roleplaying games','Adventures and worlds to download for free, ready for your table.','https://dreamspaceltd.com/en/roleplaying-games/','Explore'),
-             ('card-romanzi.jpg','Novels','The stories behind the adventures, one chapter at a time.','https://dreamspaceltd.com/en/novels/','Explore')]}[lang]
+             ('card-gdr-en.jpg','Roleplaying games','Adventures and worlds to download for free, ready for your table.','https://dreamspaceltd.com/en/roleplaying-games/','Explore'),
+             ('card-romanzi-en.jpg','Novels','The stories behind the adventures, one chapter at a time.','https://dreamspaceltd.com/en/novels/','Explore')]}[lang]
     tds=''
     for n,t,d,h,lab in L:
         tds+=(f'<td width="33.33%" class="col-33" valign="top" style="padding:0px 8px 18px 8px;">'
