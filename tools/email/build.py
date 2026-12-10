@@ -76,8 +76,8 @@ T['doi-it']=dict(subject='Conferma la tua iscrizione a Dreamspace',html=doc('it'
  body('titolo-conferma-it.png','Conferma la tua iscrizione',
   p('Gentile candidato Dreamspacer,')+
   p('l’ufficio NHR (Risorse Non Umane) di Dreamspace Ltd ha ricevuto la tua domanda di iscrizione alla newsletter: novità sui nostri giochi da tavolo, giochi di ruolo e romanzi dal multiverso.')+
-  p('Prima di aprire la tua pratica ci serve solo una firma: conferma che questo indirizzo è davvero tuo.')+
-  imgbutton('btn-firma-qui.png','Firma qui','{{ doubleoptin }}',('Il pulsante non si vede?','Conferma da qui'))+
+  p('Prima di aprire la tua pratica basta un clic: conferma che questo indirizzo è davvero tuo e ti inseriamo nella newsletter.')+
+  imgbutton('btn-confermo.png','Confermo','{{ doubleoptin }}',('Il pulsante non si vede?','Conferma da qui'))+
   p('Non hai fatto domanda? Ignora pure questa email: la pratica verrà archiviata e non ti scriveremo.',mb=0,size=13,col=SOFT,align='center')),
  divider(),
  firma('it'),
@@ -87,8 +87,8 @@ T['doi-en']=dict(subject='Confirm your Dreamspace subscription',html=doc('en','C
  body('titolo-conferma-en.png','Confirm your subscription',
   p('Dear Dreamspacer candidate,')+
   p('the NHR office (Non-Human Resources) of Dreamspace Ltd has received your application to join the newsletter: news about our board games, roleplaying games and novels from across the multiverse.')+
-  p('Before we open your file we just need a signature: confirm that this address is really yours.')+
-  imgbutton('btn-sign-here.png','Sign here','{{ doubleoptin }}',('Can’t see the button?','Confirm here'))+
+  p('Before we open your file, one click is all it takes: confirm that this address is really yours and we’ll add you to the newsletter.')+
+  imgbutton('btn-confirm.png','Confirm','{{ doubleoptin }}',('Can’t see the button?','Confirm here'))+
   p('Didn’t apply? Just ignore this email: your file will be archived and we won’t write to you.',mb=0,size=13,col=SOFT,align='center')),
  divider(),
  firma('en'),
@@ -122,8 +122,8 @@ T['play24-it']=dict(subject='Ti ricordi di Dreamspace? Ci siamo visti a Modena P
   p('Ciao!')+
   p('Sono passati due anni da <b style="color:#fff4dc;">Modena Play 2024</b>. Al nostro tavolo hai provato Dreamspace e ci hai lasciato la tua email perché il gioco ti era piaciuto.')+
   p('Da allora non ci siamo fermati: la nuova versione, <b style="color:#f5c542;">Dreamspace: Mission to Marsylvania</b>, è quasi pronta, e dal 17 dicembre apre la lista d’attesa per il Kickstarter.')+
-  p('Prima di scriverti ancora vogliamo essere sicuri che ti faccia piacere. Se vuoi restare aggiornato, ci serve solo una firma:')+
-  imgbutton('btn-firma-qui.png','Firma qui','{{ doubleoptin }}',('Il pulsante non si vede?','Conferma da qui'))+
+  p('Prima di scriverti ancora vogliamo essere sicuri che ti faccia piacere. Se vuoi restare aggiornato, basta un clic per confermare il tuo interesse al gioco: ti inseriamo nella newsletter del sito.')+
+  imgbutton('btn-confermo.png','Confermo','{{ doubleoptin }}',('Il pulsante non si vede?','Conferma da qui'))+
   p('Se non clicchi, nessun problema: da noi non riceverai nient’altro.',mb=0,size=13,col=SOFT,align='center')),
  divider(),
  f'<tr><td style="background-color:{NIGHT2};padding:22px 44px 34px 44px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr>'

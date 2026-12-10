@@ -861,8 +861,8 @@
     {
       "chiave": "ui:list.ok",
       "zona": "Iscrizione alla lista",
-      "it": "Quasi fatto! Ti abbiamo mandato un’email: clicca «Firma qui» per confermare l’iscrizione.",
-      "en": "Almost done! We’ve sent you an email: click «Sign here» to confirm your subscription."
+      "it": "Quasi fatto! Ti abbiamo mandato un’email: clicca «Confermo» per completare l’iscrizione.",
+      "en": "Almost done! We’ve sent you an email: click «Confirm» to complete your subscription."
     },
     {
       "chiave": "ui:list.errEmail",

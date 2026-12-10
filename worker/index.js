@@ -109,7 +109,7 @@ async function iscrizione(request, env, ctx) {
   await env.DB.prepare(SCHEMA).run();
   const ins = env.DB.prepare('INSERT OR IGNORE INTO iscritti (email, interesse, lingua) VALUES (?, ?, ?)');
   await env.DB.batch(righe.map((g) => ins.bind(email, g, lingua)));
-  // Brevo: conferma via email (double opt-in); chi clicca «Firma qui» arriva alla pagina di benvenuto. Se Brevo non risponde l'iscrizione resta nel database.
+  // Brevo: conferma via email (double opt-in); chi clicca «Confermo» arriva alla pagina di benvenuto. Se Brevo non risponde l'iscrizione resta nel database.
   if (env.BREVO_API_KEY) ctx.waitUntil(brevo(env, { email, giochi: sezioni, lingua, invito: /^[a-z0-9]{1,20}$/.test(String(d.invito || '')) ? String(d.invito) : '' }).catch((e) => console.error('brevo', e && e.message)));
   return vuoleJson ? json({ ok: true }) : indietro(request, true);
 }
