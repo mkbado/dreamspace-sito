@@ -1,4 +1,12 @@
 /* Dreamspace Ltd — stile pixel art */
+/* Titoli: carattere ricavato dalla scritta DREAMSPACE del logo (solo maiuscole) */
+@font-face {
+  font-family: 'Dreamspace Display';
+  src: url('../fonts/DreamspaceDisplay.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   --night: #12163a;
   --night-2: #1a2050;
@@ -15,9 +23,9 @@
   --mute: #9aa3d6;
   --soft: #c9cef0;
   --text-dim: #4a4f7a;
-  --font-pixel: 'Pixelify Sans Variable', 'Pixelify Sans', monospace;
-  --font-label: 'Silkscreen', monospace;
-  --font-body: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --font-pixel: 'Dreamspace Display', 'Chakra Petch', sans-serif;
+  --font-label: 'Chakra Petch', system-ui, sans-serif;
+  --font-body: 'Chakra Petch', system-ui, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -46,7 +54,7 @@ a:hover { color: #7fe3d9; }
 .stack { display: flex; flex-direction: column; }
 .row { display: flex; flex-wrap: wrap; }
 .label { font-family: var(--font-label); font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; }
-.pixel { font-family: var(--font-pixel); font-weight: 700; line-height: 1.05; margin: 0; }
+.pixel { font-family: var(--font-pixel); font-weight: 400; font-synthesis: none; line-height: 1.05; margin: 0; }
 .h1 { font-size: clamp(38px, 6vw, 68px); }
 .h2 { font-size: clamp(32px, 4vw, 44px); }
 .h3 { font-size: 26px; }
@@ -1482,7 +1490,7 @@ a.rd__nav-i:hover { background: rgba(0, 0, 0, .06); }
 /* ===================== MERIGGIO IN PIXEL ART ===================== */
 .skin-fiaba { --fb-cream: #f8e6b8; --fb-parch: #f3dcaa; --fb-ink: #3b2a1a; --fb-ink-2: #5c4630; --fb-gold: #c98a1e; --fb-sun: #f5c14b;
   --fb-leaf: #5f7a35; --fb-forest: #3f6f73; --fb-rose: #c46a5a; --fb-line: #8a5a2b;
-  --fb-title: var(--font-pixel); --fb-caps: var(--font-label); --fb-text: var(--font-body, 'Space Grotesk', system-ui, sans-serif);
+  --fb-title: var(--font-pixel); --fb-caps: var(--font-label); --fb-text: var(--font-body, 'Chakra Petch', system-ui, sans-serif);
   background: #8fc4b0 linear-gradient(180deg, #86c2ad 0%, #a9d3bd 40%, #f3dcaa 100%) fixed; font-variant-ligatures: none; }
 #ds-meadow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; image-rendering: pixelated; }
 .skin-fiaba [class^="fb-"], .skin-fiaba [class*=" fb-"], .skin-fiaba [class^="mg-"], .skin-fiaba [class*=" mg-"] { border-radius: 0 !important; }

@@ -1,7 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="987" height="245" viewBox="22 12 987 245" role="img" aria-labelledby="titolo">
-  <title id="titolo">Dreamspace Limited - Bianco - stella turchese centrata</title>
-  <g id="stella" fill="#08BCBB" transform="translate(486.5 16) scale(6.444444444444)"><path d="M4,0 5,0 5,2 6,2 6,3 7,3 7,4 9,4 9,5 7,5 7,6 6,6 6,7 5,7 5,9 4,9 4,7 3,7 3,6 2,6 2,5 0,5 0,4 2,4 2,3 3,3 3,2 4,2Z"/></g>
-  <g id="scritta" transform="translate(0 77)">
+<svg xmlns="http://www.w3.org/2000/svg" width="987" height="168" viewBox="22 12 987 168" role="img" aria-labelledby="titolo">
+  <title id="titolo">Dreamspace Limited - Bianco</title>
   <g id="dreamspace" fill="#FFFFFF">
     <g id="dreamspace-1-d"><path d="M26.0000,16.0000 98.5235,16.0000 98.5235,29.9344 109.3604,29.7330 109.3604,100.6868 99.3571,101.8321 99.3571,115.7508 26.0000,126.5010 26.0000,58.4015 43.5057,57.3564 43.5057,98.7129 91.8547,93.3354 91.8547,38.2632 26.0000,40.4130Z" fill-rule="evenodd"/></g>
     <g id="dreamspace-2-r"><path d="M124.8693,16.0000 195.8767,16.0000 195.8767,29.1882 206.2911,29.0299 206.2911,59.0987 196.8234,59.5742 196.8234,69.7077 186.4090,70.3727 186.4090,79.6058 196.8234,78.8279 196.8234,88.9614 206.2911,88.1653 206.2911,103.1998 185.4623,105.3543 185.4623,96.1107 175.9946,97.0304 175.9946,87.6807 165.5802,88.6021 165.5802,75.9757 156.1125,76.6876 156.1125,53.2643 187.3558,51.8660 187.3558,36.4949 144.7514,37.6025 144.7514,109.9708 124.8693,112.4203Z" fill-rule="evenodd"/></g>
@@ -22,6 +20,5 @@
     <g id="limited-5" transform="translate(651.000000 153)"><path d="M0,0 23,0 23,4 14,4 14,23 9,23 9,4 0,4Z" fill-rule="evenodd"/></g>
     <g id="limited-6" transform="translate(816.000000 153)"><path d="M0,0 21,0 21,4 4,4 4,9 18,9 18,13 4,13 4,19 21,19 21,23 0,23Z" fill-rule="evenodd"/></g>
     <g id="limited-7" transform="translate(979.000000 153)"><path d="M0,0 12,0 18,1 23,5 26,11 25,16 22,20 17,23 0,23Z M4,4 4,19 12,19 17,18 20,15 21,11 20,8 17,5 12,4Z" fill-rule="evenodd"/></g>
-  </g>
   </g>
 </svg>
