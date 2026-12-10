@@ -115,6 +115,21 @@ T['wel-en']=dict(subject='Welcome to Dreamspace, your badge is ready',html=doc('
  cards('en'),
  f'<tr><td style="background-color:{NIGHT2};padding:8px 44px 20px 44px;">'+button('Enter the portal','https://dreamspaceltd.com/en/')+'</td></tr>',firma('en',top=4),
  footer('en',True)]))
+# Riconferma per i contatti raccolti su carta a Modena Play 2024 (doppio opt-in, lista Newsletter IT)
+T['play24-it']=dict(subject='Ti ricordi di Dreamspace? Ci siamo visti a Modena Play 2024',html=doc('it','Ti ricordi di Dreamspace?','Sono passati due anni da Modena Play 2024: vuoi restare aggiornato sul nuovo Dreamspace?',[
+ header(),hero('hero-dreamspacer.jpg','I Dreamspacer di Mission to Marsylvania sotto il cielo di Marte'),
+ body('titolo-play24-it.png','Ti ricordi di noi?',
+  p('Ciao!')+
+  p('Sono passati due anni da <b style="color:#fff4dc;">Modena Play 2024</b>. Al nostro tavolo hai provato Dreamspace e ci hai lasciato la tua email perché il gioco ti era piaciuto.')+
+  p('Da allora non ci siamo fermati: la nuova versione, <b style="color:#f5c542;">Dreamspace: Mission to Marsylvania</b>, è quasi pronta, e dal 17 dicembre apre la lista d’attesa per il Kickstarter.')+
+  p('Prima di scriverti ancora vogliamo essere sicuri che ti faccia piacere. Se vuoi restare aggiornato, ci serve solo una firma:')+
+  imgbutton('btn-firma-qui.png','Firma qui','{{ doubleoptin }}',('Il pulsante non si vede?','Conferma da qui'))+
+  p('Se non clicchi, nessun problema: da noi non riceverai nient’altro.',mb=0,size=13,col=SOFT,align='center')),
+ divider(),
+ f'<tr><td style="background-color:{NIGHT2};padding:22px 44px 34px 44px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"><tr>'
+ f'<td valign="middle" style="padding:0px 12px 0px 0px;">'+p('A presto,<br><b style="color:#fff4dc;">Michele e l’Ufficio NHR, Risorse Non Umane</b><br>Dreamspace Ltd',mb=0,size=15,col=SOFT)+'</td>'
+ f'<td width="96" valign="middle" align="right" style="padding:0px;">'+img('sigillo-nhr.png','Sigillo in ceralacca NHR')+'</td></tr></table></td></tr>',
+ footer('it',False)]))
 out=sys.argv[2] if len(sys.argv)>2 else '/tmp/em/'
 for k,v in T.items():
     open(out+k+'.html','w').write(v['html'])

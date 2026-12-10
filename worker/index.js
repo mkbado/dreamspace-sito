@@ -81,7 +81,7 @@ async function leggiModulo(request) {
   const type = request.headers.get('Content-Type') || '';
   if (type.includes('application/json')) {
     const b = await request.json();
-    return { email: b.email, giochi: [].concat(b.giochi || []), lingua: b.lingua, privacy: b.privacy, sito: b.sito, fonte: b.fonte };
+    return { email: b.email, giochi: [].concat(b.giochi || []), lingua: b.lingua, privacy: b.privacy, sito: b.sito, fonte: b.fonte, invito: b.invito };
   }
   const f = await request.formData();
   return { email: f.get('email'), giochi: f.getAll('giochi'), lingua: f.get('lingua'), privacy: f.get('privacy'), sito: f.get('sito'), fonte: f.get('fonte') };
@@ -110,7 +110,7 @@ async function iscrizione(request, env, ctx) {
   const ins = env.DB.prepare('INSERT OR IGNORE INTO iscritti (email, interesse, lingua) VALUES (?, ?, ?)');
   await env.DB.batch(righe.map((g) => ins.bind(email, g, lingua)));
   // Brevo: conferma via email (double opt-in); chi clicca «Firma qui» arriva alla pagina di benvenuto. Se Brevo non risponde l'iscrizione resta nel database.
-  if (env.BREVO_API_KEY) ctx.waitUntil(brevo(env, { email, giochi: sezioni, lingua }).catch((e) => console.error('brevo', e && e.message)));
+  if (env.BREVO_API_KEY) ctx.waitUntil(brevo(env, { email, giochi: sezioni, lingua, invito: /^[a-z0-9]{1,20}$/.test(String(d.invito || '')) ? String(d.invito) : '' }).catch((e) => console.error('brevo', e && e.message)));
   return vuoleJson ? json({ ok: true }) : indietro(request, true);
 }
 
@@ -198,10 +198,11 @@ async function esporta(url, env) {
 // ---------- Brevo (newsletter e mail automatiche) ----------
 // Segreto: BREVO_API_KEY. Variabili: BREVO_LISTA_IT, BREVO_LISTA_EN (id delle liste), BREVO_DOI_IT, BREVO_DOI_EN (id dei modelli di conferma).
 // Se manca il segreto, il Worker salva solo nel database come prima.
-async function brevo(env, { email, giochi, lingua }) {
+async function brevo(env, { email, giochi, lingua, invito = '' }) {
   const api = (path, init = {}) => fetch('https://api.brevo.com/v3' + path, { ...init, headers: { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json', ...(init.headers || {}) } });
   const L = lingua === 'en' ? 'EN' : 'IT';
-  const lista = Number(env['BREVO_LISTA_' + L]), modello = Number(env['BREVO_DOI_' + L]);
+  // invito: un modello di conferma dedicato (es. «play24» → BREVO_DOI_PLAY24 per i contatti di Modena Play 2024); se non esiste si usa quello normale
+  const lista = Number(env['BREVO_LISTA_' + L]), modello = Number((invito && env['BREVO_DOI_' + invito.toUpperCase()]) || env['BREVO_DOI_' + L]);
   if (!lista || !modello) return;
   const dominio = env.DOMINIO || 'dreamspaceltd.com';
   const interessi = giochi.join(', ');
