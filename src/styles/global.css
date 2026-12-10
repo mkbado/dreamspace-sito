@@ -2338,3 +2338,24 @@ body:not(.skin-fiaba) .nv--fiaba .nv__title { font-family: 'Cinzel', Georgia, se
 .welcome__card span { font-size: 15px; line-height: 1.6; color: #c9cef0; }
 .welcome__card em { font-style: normal; font-weight: 700; color: var(--teal); }
 @media (max-width: 820px) { .welcome { grid-template-columns: 1fr; } .welcome__cards { grid-template-columns: 1fr; } }
+
+/* home, Marsylvania: più aria sopra l'immagine e sfumatura lunga verso il basso */
+@media (min-width: 761px) {
+  .flag__in { padding-block: clamp(130px, 15vw, 210px) clamp(80px, 9vw, 130px); }
+  .flag__art { background: linear-gradient(180deg, #14133a 0%, #1b1a4d 60%, #14133a 100%); }
+  .flag__art img {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%), linear-gradient(180deg, transparent 0, transparent 33%, rgba(0, 0, 0, .5) 40%, #000 50%, #000 66%, rgba(0, 0, 0, .55) 84%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent 0, #000 14%), linear-gradient(180deg, transparent 0, transparent 33%, rgba(0, 0, 0, .5) 40%, #000 50%, #000 66%, rgba(0, 0, 0, .55) 84%, transparent 100%);
+    mask-composite: intersect;
+  }
+  .portal-hero ~ .flag .flag__art::after {
+    background: linear-gradient(90deg, rgba(20, 19, 58, .96) 0%, rgba(20, 19, 58, .88) 38%, rgba(20, 19, 58, .2) 70%, rgba(20, 19, 58, 0) 100%),
+      linear-gradient(0deg, #14133a 0%, rgba(20, 19, 58, 0) 30%);
+  }
+}
+@media (max-width: 760px) {
+  .flag__art { height: 300px; }
+  .flag__art img { -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent 40%, rgba(0, 0, 0, .5) 48%, #000 60%, #000 74%, rgba(0, 0, 0, .5) 88%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, transparent 40%, rgba(0, 0, 0, .5) 48%, #000 60%, #000 74%, rgba(0, 0, 0, .5) 88%, transparent 100%); }
+  .flag__in { padding-block: 0 56px; }
+}
