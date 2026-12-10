@@ -2323,7 +2323,8 @@ body:not(.skin-fiaba) .nv--fiaba .nv__title { font-family: 'Cinzel', Georgia, se
 .welcome__clip { position: absolute; top: -18px; left: 50%; width: 70px; height: 26px; margin-left: -35px; background: #8a90b8; border: 4px solid var(--black); }
 .welcome__logo { width: 82%; height: auto; margin: 0 auto 18px; display: block; }
 .welcome__photo { width: 120px; height: 120px; margin: 0 auto 16px; background: repeating-linear-gradient(45deg, #12163a 0 8px, #182058 8px 16px); border: 4px solid var(--cream); display: grid; place-items: center; }
-.welcome__photo span { font-family: var(--font-pixel); font-size: 64px; color: var(--gold); }
+.welcome__photo { overflow: hidden; align-items: end; }
+.welcome__photo img { width: 104px; height: 104px; image-rendering: pixelated; display: block; }
 .welcome__role { font-size: 30px; margin: 0 0 6px; color: #fff; }
 .welcome__level { margin: 0 0 4px; color: var(--gold) !important; }
 .welcome__id { margin: 0; color: var(--teal) !important; }
