@@ -851,7 +851,7 @@
                   "it": "Dominare Creature",
                   "en": "Dominate Creature"
                 },
-                "cost": "2 {mana}",
+                "cost": "3 {mana}",
                 "passive": false,
                 "text": {
                   "it": "Il nemico ottiene −3 {def} per il turno.",
@@ -1117,7 +1117,7 @@
                   "it": "Gran Finale",
                   "en": "Grand Finale"
                 },
-                "cost": "2 {mana}",
+                "cost": "3 {mana}",
                 "passive": false,
                 "text": {
                   "it": "Tira 3 {die}: se ottieni 3 risultati uguali infliggi 4 danni al nemico.",
