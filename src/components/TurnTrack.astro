@@ -5,7 +5,7 @@ import { makeL } from '../data/testi';
 import type { Lang } from '../i18n/ui';
 interface Phase { title: Record<string, string>; text: Record<string, string>; icon: string }
 interface Props { lang: Lang; kicker?: string; title: string; phases: Phase[]; note?: string; walker?: string }
-const { lang, kicker, title, phases, note, walker = '/img/marsylvania/sprite-prof-giraf.webp' } = Astro.props;
+const { lang, kicker, title, phases, note, walker = '/img/marsylvania/sprite-chat-blob.webp' } = Astro.props;
 const L = makeL(lang);
 const n = phases.length;
 const x = (i: number) => 10 + (80 * i) / (n - 1);
@@ -62,7 +62,7 @@ const x = (i: number) => 10 + (80 * i) / (n - 1);
   .tt__board { position: relative; height: 190px; border: 3px solid var(--black); box-shadow: 6px 6px 0 var(--black); background: linear-gradient(#1b1f55, #121543); overflow: hidden; }
   .tt__line { position: absolute; left: 10%; right: 10%; top: 116px; border-top: 5px dashed rgba(255, 255, 255, .35); }
   .tt__done { position: absolute; left: 10%; top: 114px; height: 9px; width: 0; background: var(--teal); box-shadow: 0 0 12px var(--teal); transition: width .7s steps(10); }
-  .tt__pawn { position: absolute; left: 10%; top: 20px; width: 56px; height: 64px; margin-left: -28px; object-fit: contain; object-position: bottom; image-rendering: pixelated; filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, .5)); transition: left .7s steps(10); animation: ttBob .5s steps(2) infinite; z-index: 2; }
+  .tt__pawn { position: absolute; z-index: 5; left: 10%; top: 6px; width: 56px; height: 64px; margin-left: -28px; object-fit: contain; object-position: bottom; image-rendering: pixelated; filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, .5)); transition: left .7s steps(10); animation: ttBob .5s steps(2) infinite; z-index: 2; }
   .tt__pawn.is-left { transform: scaleX(-1); }
   .tt__tiles { position: absolute; inset: 0; list-style: none; margin: 0; padding: 0; }
   .tt__tiles li { position: absolute; left: var(--x); top: 88px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; width: 140px; }

@@ -116,7 +116,7 @@ const split = firstNight > 0 ? (x(firstNight - 1) + x(firstNight)) / 2 : 100;
   .bm-map__moon { position: absolute; right: 12%; top: 18px; width: 30px; height: 30px; background: #e7e3ff; box-shadow: -8px 0 0 #b8aef0 inset; }
   .bm-map__line { position: absolute; left: 8%; right: 8%; top: 132px; height: 0; border-top: 4px dashed rgba(255, 255, 255, .5); }
   .bm-map__walked { position: absolute; left: 8%; top: 130px; height: 8px; width: 0; background: var(--teal); box-shadow: 0 0 10px var(--teal); transition: width .9s steps(12); }
-  .bm-map__walker { position: absolute; top: 58px; left: 8%; width: 64px; height: 72px; object-fit: contain; object-position: bottom; margin-left: -32px; image-rendering: pixelated; filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, .5)); transition: left .9s steps(12); animation: bmBob .5s steps(2) infinite; z-index: 2; }
+  .bm-map__walker { position: absolute; z-index: 5; top: 24px; left: 8%; width: 64px; height: 72px; object-fit: contain; object-position: bottom; margin-left: -32px; image-rendering: pixelated; filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, .5)); transition: left .9s steps(12); animation: bmBob .5s steps(2) infinite; z-index: 2; }
   .bm-map__walker.is-left { transform: scaleX(-1); }
   .bm-map__stops { position: relative; list-style: none; margin: -78px 0 0; padding: 0; height: 132px; z-index: 3; }
   .bm-map__stops li { position: absolute; left: var(--x); top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; width: 120px; }
@@ -149,7 +149,7 @@ const split = firstNight > 0 ? (x(firstNight - 1) + x(firstNight)) / 2 : 100;
     .bm-tx__bar > span:nth-child(2) { font-size: 9px; }
     .bm-map__world { height: 150px; }
     .bm-map__line { top: 108px; } .bm-map__walked { top: 106px; }
-    .bm-map__walker { top: 44px; width: 52px; height: 58px; margin-left: -26px; }
+    .bm-map__walker { top: 26px; width: 52px; height: 58px; margin-left: -26px; }
     .bm-map__stops { margin-top: -58px; height: 66px; }
     .bm-map__stops li { width: 64px; }
     .bm-map__stop { width: 40px; height: 40px; }
