@@ -2394,3 +2394,11 @@ body:not(.skin-fiaba) .nv--fiaba .nv__title { font-family: 'Cinzel', Georgia, se
 
 /* home: meno vuoto tra la Missione di punta e la sezione dopo */
 .flag + .tonight { padding-top: 24px; }
+
+/* finestre aperte (download, iscrizione, ringraziamento): stanno sopra a tutto, anche sopra la navicella,
+   quindi finché sono aperte la navicella si nasconde e torna il cursore normale */
+html.ds-cursor:has(dialog[open]) #ds-cursor { visibility: hidden; }
+html.ds-cursor:has(dialog[open]), html.ds-cursor:has(dialog[open]) * { cursor: auto !important; }
+html.ds-cursor:has(dialog[open]) a, html.ds-cursor:has(dialog[open]) button, html.ds-cursor:has(dialog[open]) label, html.ds-cursor:has(dialog[open]) summary, html.ds-cursor:has(dialog[open]) [role="button"] { cursor: pointer !important; }
+html.ds-cursor:has(dialog[open]) input, html.ds-cursor:has(dialog[open]) textarea, html.ds-cursor:has(dialog[open]) select { cursor: text !important; }
+html.ds-cursor:has(dialog[open]) input[type="checkbox"], html.ds-cursor:has(dialog[open]) input[type="radio"] { cursor: pointer !important; }
