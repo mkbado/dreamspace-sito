@@ -26,6 +26,7 @@ export default {
     if (url.pathname === '/api/iscrizione') return iscrizione(request, env, ctx);
     if (url.pathname === '/api/conteggio') return conteggio(url, env);
     if (url.pathname === '/api/accesso') return accesso(request, env);
+    if (url.pathname === '/api/disiscrizione') return disiscrizione(request, env, ctx);
     if (url.pathname === '/admin/iscritti.csv') return esporta(url, env);
     if (url.pathname === '/robots.txt' && noindex) {
       return new Response('User-agent: *\nDisallow: /\n', { headers: { 'Content-Type': 'text/plain' } });
@@ -143,6 +144,28 @@ async function conteggio(url, env) {
   } catch {
     return json({}, 200);
   }
+}
+
+async function disiscrizione(request, env, ctx) {
+  // Pagina «Disiscriviti»: toglie l'email dal database e la blocca su Brevo (niente più newsletter).
+  // Risponde sempre ok, così non si può usare per scoprire chi è iscritto.
+  if (request.method !== 'POST') return json({ ok: false, errore: 'metodo' }, 405);
+  let b;
+  try { b = await request.json(); } catch { return json({ ok: false, errore: 'modulo' }, 400); }
+  const email = String(b.email || '').trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 254) return json({ ok: false, errore: 'email' }, 400);
+  if (env.DB) {
+    await env.DB.prepare(SCHEMA).run();
+    await env.DB.prepare('DELETE FROM iscritti WHERE email = ?').bind(email).run();
+  }
+  if (env.BREVO_API_KEY) {
+    ctx.waitUntil(fetch('https://api.brevo.com/v3/contacts/' + encodeURIComponent(email), {
+      method: 'PUT',
+      headers: { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ emailBlacklisted: true }),
+    }).then((r) => { if (!r.ok && r.status !== 404) console.error('brevo disiscrizione', r.status); }).catch((e) => console.error('brevo disiscrizione', e && e.message)));
+  }
+  return json({ ok: true });
 }
 
 async function accesso(request, env) {

@@ -148,6 +148,7 @@ const year = new Date().getFullYear();
           <a href={pagePath(lang, 'privacy')}>{t(lang, 'footer.privacy')}</a>
           <a href={`${pagePath(lang, 'privacy')}#cookie`}>{t(lang, 'footer.cookies')}</a>
           <a href={pagePath(lang, 'note-legali')}>{t(lang, 'footer.notes')}</a>
+          <a href={lang === 'it' ? '/it/disiscriviti/' : '/en/unsubscribe/'}>{lang === 'it' ? 'Disiscriviti dalla lista' : 'Unsubscribe'}</a>
         </nav>
       </div>
       <slot name="licence" />

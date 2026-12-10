@@ -1,0 +1,85 @@
+---
+// Pagina per uscire dalla lista: email, conferma, poi il Worker cancella l'email dal database
+// e la mette tra i disiscritti su Brevo (non riceverà più newsletter).
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const it = lang === 'it';
+const T = it
+  ? {
+      title: 'Disiscriviti', kicker: 'Ufficio NHR · Dimissioni',
+      p: 'Ci dispiace vederti andare. Scrivi l’email con cui ti sei iscritto: la togliamo dalla lista d’attesa e dalla newsletter di Dreamspace Ltd, e non ti scriveremo più.',
+      email: 'La tua email', go: 'Disiscrivimi',
+      ask: 'Confermi? L’indirizzo {e} verrà tolto dalla lista e dalla newsletter. Potrai sempre iscriverti di nuovo.',
+      yes: 'Sì, disiscrivimi', no: 'No, resto',
+      done: 'Fatto. Le tue dimissioni sono state accettate: non riceverai più email da Dreamspace Ltd. Se cambi idea, la porta del portale resta aperta.',
+      bad: 'Questo indirizzo email non sembra valido.', err: 'Qualcosa è andato storto. Riprova tra poco o scrivici.',
+      sending: 'Invio in corso…', home: 'Torna alla home', alt: '/en/unsubscribe/',
+    }
+  : {
+      title: 'Unsubscribe', kicker: 'NHR Office · Resignation',
+      p: 'We’re sorry to see you go. Enter the email you signed up with: we’ll remove it from the Dreamspace Ltd waiting list and newsletter, and we won’t write to you again.',
+      email: 'Your email', go: 'Unsubscribe me',
+      ask: 'Are you sure? {e} will be removed from the list and the newsletter. You can always sign up again.',
+      yes: 'Yes, unsubscribe me', no: 'No, I’ll stay',
+      done: 'Done. Your resignation has been accepted: you won’t receive any more emails from Dreamspace Ltd. If you change your mind, the portal door stays open.',
+      bad: 'This email address doesn’t look valid.', err: 'Something went wrong. Please try again shortly or write to us.',
+      sending: 'Sending…', home: 'Back to home', alt: '/it/disiscriviti/',
+    };
+---
+<Base lang={lang} title={T.title} description={T.title} altPath={T.alt} noindex>
+  <section class="container unsub">
+    <div class="unsub__box stack" data-unsub>
+      <p class="label" style="margin:0;color:var(--teal);">{T.kicker}</p>
+      <h1 class="pixel h1" style="margin:0;">{T.title}</h1>
+      <p data-step="1">{T.p}</p>
+      <form class="unsub__form" data-step="1" novalidate>
+        <label class="label" for="unsub-email">{T.email}</label>
+        <div class="unsub__row">
+          <input id="unsub-email" name="email" type="email" required autocomplete="email" placeholder={it ? 'nome@esempio.it' : 'name@example.com'} />
+          <button class="btn btn--line" type="submit">{T.go}</button>
+        </div>
+      </form>
+      <div class="unsub__ask" data-step="2" hidden>
+        <p data-ask></p>
+        <div class="unsub__row">
+          <button class="btn btn--orange" type="button" data-yes>{T.yes}</button>
+          <button class="btn btn--line" type="button" data-no>{T.no}</button>
+        </div>
+      </div>
+      <div data-step="3" hidden>
+        <p>{T.done}</p>
+        <a class="btn btn--line" href={`/${lang}/`}>{T.home}</a>
+      </div>
+      <p class="form-msg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+  <script is:inline define:vars={{ T }}>
+    (function () {
+      var root = document.querySelector('[data-unsub]'); if (!root) return;
+      var out = root.querySelector('.form-msg'), input = root.querySelector('#unsub-email'), email = '';
+      var show = function (n) { root.querySelectorAll('[data-step]').forEach(function (el) { el.hidden = el.dataset.step !== String(n) && !(n === 2 && el.dataset.step === '1' && el.tagName === 'P'); }); };
+      root.querySelector('form').addEventListener('submit', function (e) {
+        e.preventDefault(); out.textContent = '';
+        email = (input.value || '').trim().toLowerCase();
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { out.textContent = T.bad; return; }
+        root.querySelector('[data-ask]').textContent = T.ask.replace('{e}', email);
+        show(2); root.querySelector('[data-yes]').focus();
+      });
+      root.querySelector('[data-no]').addEventListener('click', function () { show(1); out.textContent = ''; input.focus(); });
+      root.querySelector('[data-yes]').addEventListener('click', function () {
+        var b = this; b.disabled = true; out.textContent = T.sending;
+        fetch('/api/disiscrizione', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email: email }) })
+          .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+          .then(function (r) {
+            if (!r.ok) { out.textContent = r.errore === 'email' ? T.bad : T.err; return; }
+            out.textContent = ''; show(3);
+            try { localStorage.removeItem('ds_iscritto'); } catch (e) {}
+          })
+          .catch(function () { out.textContent = T.err; })
+          .finally(function () { b.disabled = false; });
+      });
+    })();
+  </script>
+</Base>
