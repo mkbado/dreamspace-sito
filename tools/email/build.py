@@ -21,6 +21,10 @@ def doc(lang,title,pre,rows):
      '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#0b0e2a;"><tr><td align="center" style="padding:0px 10px 0px 10px;">'
      f'<table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;width:100%;background-color:{NIGHT2};">'
      + ''.join(rows) + '</table></td></tr></table></body></html>')
+def imgbutton(n,alt,href,fallback):
+    return (f'<table role="presentation" cellspacing="0" cellpadding="0" border="0" align="center" style="margin:28px auto 10px;"><tr><td data-role="cta-primary" align="center" style="padding:0px;">'
+            f'<a href="{href}" target="_blank" style="display:block;text-decoration:none;">{img(n,alt,"margin:0 auto;")}</a></td></tr></table>'
+            f'<p style="margin:0 0 18px;font-family:{FONT};font-size:13px;line-height:1.6;color:{SOFT};text-align:center;">{fallback[0]} <a href="{href}" target="_blank" style="color:{TEAL};font-weight:bold;text-decoration:underline;">{fallback[1]}</a></p>')
 def header():
     return (f'<tr><td data-role="logo" align="center" style="background-color:{NIGHT};padding:36px 40px 30px 40px;">'
             f'<a href="https://dreamspaceltd.com/" target="_blank">{img("logo-bianco.png","Dreamspace Limited","margin:0 auto;")}</a></td></tr>')
@@ -73,7 +77,7 @@ T['doi-it']=dict(subject='Conferma la tua iscrizione a Dreamspace',html=doc('it'
   p('Gentile candidato Dreamspacer,')+
   p('l’ufficio NHR (Risorse Non Umane) di Dreamspace Ltd ha ricevuto la tua domanda di iscrizione alla newsletter: novità sui nostri giochi da tavolo, giochi di ruolo e romanzi dal multiverso.')+
   p('Prima di aprire la tua pratica ci serve solo una firma: conferma che questo indirizzo è davvero tuo.')+
-  button('Firma qui','{{ doubleoptin }}')+
+  imgbutton('btn-firma-qui.png','Firma qui','{{ doubleoptin }}',('Il pulsante non si vede?','Conferma da qui'))+
   p('Non hai fatto domanda? Ignora pure questa email: la pratica verrà archiviata e non ti scriveremo.',mb=0,size=13,col=SOFT,align='center')),
  divider(),
  firma('it'),
@@ -84,7 +88,7 @@ T['doi-en']=dict(subject='Confirm your Dreamspace subscription',html=doc('en','C
   p('Dear Dreamspacer candidate,')+
   p('the NHR office (Non-Human Resources) of Dreamspace Ltd has received your application to join the newsletter: news about our board games, roleplaying games and novels from across the multiverse.')+
   p('Before we open your file we just need a signature: confirm that this address is really yours.')+
-  button('Sign here','{{ doubleoptin }}')+
+  imgbutton('btn-sign-here.png','Sign here','{{ doubleoptin }}',('Can’t see the button?','Confirm here'))+
   p('Didn’t apply? Just ignore this email: your file will be archived and we won’t write to you.',mb=0,size=13,col=SOFT,align='center')),
  divider(),
  firma('en'),
