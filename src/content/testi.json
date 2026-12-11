@@ -1614,6 +1614,7 @@
     "portale": "/img/home/portale.webp",
     "insegna": "/img/home/insegna.svg",
     "carrozza": "/img/circolo/px/la-carrozza.png",
-    "monete": "/img/meriggio/mo/monete.webp"
+    "monete": "/img/meriggio/mo/monete.webp",
+    "portaleSolo": "/img/home/portale-solo.webp"
   }
 }

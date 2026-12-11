@@ -12,7 +12,7 @@ import DreamspacerSheets from '../../../components/DreamspacerSheets.astro';
 import TurnTrack from '../../../components/TurnTrack.astro';
 import DreamspacerSelect from '../../../components/DreamspacerSelect.astro';
 import DeckShowcase from '../../../components/DeckShowcase.astro';
-import FeatureCards from '../../../components/FeatureCards.astro';
+import FeaturePack from '../../../components/FeaturePack.astro';
 import MissionPlanet from '../../../components/MissionPlanet.astro';
 import { t, langs, otherLang, sections, type Lang } from '../../../i18n/ui';
 import { games, rpgs, settings, type Game, type Rpg, type Setting, oneshots, type OneShot, localImg, itemTitle, novels, type Novel } from '../../../data/catalog';
@@ -85,7 +85,7 @@ const os = item.kind === 'oneshot' ? item : null;
     </div>
   </section>
 
-  {g.features?.bustina && <FeatureCards lang={lang} title={g.features.title[lang]} list={g.features.list} />}
+  {g.features?.bustina && <FeaturePack lang={lang} title={g.features.title[lang]} list={g.features.list} aperta />}
   {g.features && !g.features.bustina && (
     <section class="container stack" style="padding-bottom: 72px; gap: 28px;">
       <h2 class="pixel" style="font-size: 40px;">{g.features.title[lang]}</h2>

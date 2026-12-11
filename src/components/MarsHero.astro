@@ -167,7 +167,69 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
       const r = cv!.getBoundingClientRect();
       W = Math.max(200, Math.round((r.width / r.height) * LH));
       cv!.width = W; cv!.height = LH; x.imageSmoothingEnabled = false;
+      buildGround();
+      if (quick) requestAnimationFrame(frame);
       sky = Array.from({ length: Math.round(W * 0.45) }, () => ({ x: Math.floor(rnd() * W), y: Math.floor(rnd() * 140), c: rnd() < 0.12 ? '#2fc4b2' : rnd() < 0.25 ? '#f2c230' : '#fff4dc', tw: rnd() * 9 }));
+    }
+
+    // ---- la superficie del pianeta: un grande arco, giorno a sinistra e notte a destra ----
+    const ground = document.createElement('canvas');
+    const BAY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
+    const bay = (px: number, py: number) => BAY[(py & 3) * 4 + (px & 3)];
+    const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const GD = ['#7a3a1e', '#9c4f24', '#c2652f', '#e8913f', '#f6b25f', '#ffd27a'].map(hex);
+    const GN = ['#141130', '#1c183d', '#2a2457', '#3b3478', '#5a45a6', '#8a5cd8'].map(hex);
+    const tall0 = () => W < LH * 1.2;
+    let curve = (_x: number) => 0;
+    function buildGround() {
+      ground.width = W; ground.height = LH;
+      const g = ground.getContext('2d')!, id = g.createImageData(W, LH), d = id.data;
+      const top = tall0() ? 118 : 146;
+      const Rb = tall0() ? 380 : Math.max(W * 2, 600), cx0 = W / 2, cy0 = top + Rb;
+      curve = (px: number) => cy0 - Math.sqrt(Math.max(0, Rb * Rb - (px - cx0) ** 2));
+      const rr = (() => { let q = 7; return () => ((q = (q * 1103515245 + 12345) >>> 0) / 4294967296); })();
+      // crateri: posizione lungo l'arco (u) e profondità (v), schiacciati dalla prospettiva
+      const craters = Array.from({ length: Math.round(W / 26) }, () => ({ u: (rr() - 0.5) * W * 1.1, v: 4 + rr() * (LH - top - 8), r: 2 + rr() * 5 }));
+      for (let py = top - 8; py < LH; py++) for (let px = 0; px < W; px++) {
+        const dx = px + 0.5 - cx0, dy = py + 0.5 - cy0, r = Math.hypot(dx, dy), depth = Rb - r;
+        const f = px / W, tt = Math.min(1, Math.max(0, (f - 0.46) / 0.16));
+        const night = bay(px, py) < tt;
+        const P = night ? GN : GD;
+        const o = (py * W + px) * 4;
+        if (depth < 0) {
+          // alone dell'atmosfera sopra l'orizzonte, retinato
+          const k = 1 + depth / 7;
+          if (k > 0 && bay(px, py) < k * 0.55) { const c = P[night ? 3 : 3]; d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 120; }
+          continue;
+        }
+        const u = Math.atan2(dx, -dy) * Rb, v = depth;
+        // dune: onde lunghe vicino all'orizzonte, più strette avvicinandosi
+        const w = Math.sin(u * 0.11 + Math.sin(v * 0.5 + u * 0.03) * 1.8 + v * 0.35);
+        let k = 2 + (w > 0.55 ? 1 : w < -0.75 ? -1 : 0);
+        for (const c of craters) {
+          const ex = (u - c.u) / c.r, ey = (v - c.v) / (c.r * 0.45);
+          const q = ex * ex + ey * ey;
+          if (q < 1) k = ey < 0 ? 0 : q > 0.5 ? 3 : 1;
+        }
+        if (depth < 1.3) k = 5; else if (depth < 3) k = Math.max(k, 4);
+        // in basso il terreno si scurisce, retinato
+        if (depth > 3 && bay(px + 1, py) < Math.min(0.7, (depth - 10) / 40)) k = Math.max(0, k - 1);
+        const c = P[k]; d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255;
+      }
+      g.putImageData(id, 0, 0);
+      placeCrew();
+    }
+    // i Dreamspacer appoggiano i piedi sulla curva del pianeta
+    function placeCrew() {
+      const box = cv!.getBoundingClientRect(), k = box.height / LH;
+      document.querySelectorAll<HTMLElement>('.mh__char').forEach((b) => {
+        b.style.translate = '';
+        const r = b.getBoundingClientRect();
+        const gxp = (r.left + r.width / 2 - box.left) / k, foot = (r.bottom - box.top) / k;
+        const want = curve(gxp) + 1.5;
+        const off = want - foot;
+        if (off > 0 && off < 40) b.style.translate = `0 ${Math.round(off * k)}px`;
+      });
     }
     const mix = (a: number[], b: number[], k: number) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
     function frame(now: number) {
@@ -182,7 +244,7 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
       const bands = 9;
       for (let i = 0; i < bands; i++) {
         const k = i / (bands - 1); const c = k < 0.5 ? mix(top, mid, k * 2) : mix(mid, low, (k - 0.5) * 2);
-        x.fillStyle = `rgb(${c})`; x.fillRect(0, Math.floor((i * 150) / bands), W, Math.ceil(150 / bands) + 1);
+        x.fillStyle = `rgb(${c})`; x.fillRect(0, Math.floor((i * LH) / bands), W, Math.ceil(LH / bands) + 1);
       }
       for (const s of sky) if ((Math.floor(t * 1.4 + s.tw) % 9) !== 0 || quick) { x.fillStyle = s.c; x.globalAlpha = 1 - dayK * 0.55; x.fillRect(s.x, s.y, 1, 1); }
       x.globalAlpha = 1;
@@ -203,20 +265,11 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
         const i = (py * S + px) * 4; d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = 255;
       }
       x.putImageData(img, cx - R - 2, cy - R - 2);
-      // terreno: deserto a sinistra, terra oscura a destra, confine retinato
-      const gy = tall ? 118 : 146, split = W * 0.56;
-      for (let yy = gy - 6; yy < LH; yy++) for (let xx = 0; xx < W; xx += 1) {
-        const ridge = gy - 3 + Math.round(Math.sin(xx * 0.09) * 2 + Math.sin(xx * 0.023 + 1) * 3);
-        if (yy < ridge) continue;
-        const nightSide = xx + ((xx * 5 + yy * 3) % 7) * 3 > split;
-        const deep = yy - ridge;
-        const c = nightSide ? (deep < 1 ? '#8a5cd8' : deep < 5 ? '#3b3478' : (xx * 3 + yy * 7) % 23 === 0 ? '#1c183d' : '#2a2457')
-                            : (deep < 1 ? '#ffd27a' : deep < 5 ? '#e8913f' : (xx * 3 + yy * 7) % 23 === 0 ? '#9c4f24' : '#c2652f');
-        x.fillStyle = c; x.fillRect(xx, yy, 1, 1);
-      }
+      // la superficie curva di Marsylvania, disegnata una volta sola per dimensione
+      x.drawImage(ground, 0, 0);
       if (!quick) setTimeout(() => requestAnimationFrame(frame), 90);
     }
-    resize(); addEventListener('resize', resize); requestAnimationFrame(frame);
+    resize(); addEventListener('resize', resize); addEventListener('load', placeCrew); requestAnimationFrame(frame);
   }
 </script>
 

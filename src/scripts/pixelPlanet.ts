@@ -2,7 +2,7 @@
 // con le tappe della missione sulla superficie. Si disegna a bassa risoluzione e si ingrandisce
 // con image-rendering: pixelated, così anche la rotazione resta «a pixel».
 
-export type Landmark = 'portal' | 'desert' | 'boss' | 'dark' | 'fortress';
+export type Landmark = 'portal' | 'desert' | 'boss' | 'rocks' | 'dark' | 'fortress';
 
 // piccole icone pixel: ogni carattere è un colore della tavolozza, «.» è trasparente
 const PAL: Record<string, string> = {
@@ -46,6 +46,17 @@ const ICONS: Record<Landmark, string[]> = {
     '.kyyykkkyyyk.',
     'kkkkkkkkkkkkk',
   ],
+  rocks: [
+    '...kk.......kk...',
+    '..kOOk.....kOOk..',
+    '..kOok....kOOok..',
+    '.kOOok....kOook..',
+    '.kOook...kOOoook.',
+    '.kOoook..kOoook..',
+    'kOOoook..kOooook.',
+    'kOoooook.kOoooook',
+    'kkkkkkkkkkkkkkkkk',
+  ],
   dark: [
     '..k.....k...k..',
     '.kpk...kpk.kpk.',
@@ -78,8 +89,8 @@ function rng(seed: number) { let s = seed >>> 0; return () => ((s = (s * 1664525
  * quindi l'angolo 0 è mezzogiorno e 180° è mezzanotte) e le tappe sulla circonferenza.
  * Restituisce una tela quadrata da ruotare attorno al centro.
  */
-export function makePlanet({ R, stops, seed = 7, scale = 2 }: PlanetOpts): HTMLCanvasElement {
-  const pad = 26, S = 2 * (R + pad);
+export function makePlanet({ R, stops, seed = 7, scale = 3 }: PlanetOpts): HTMLCanvasElement {
+  const pad = 34, S = 2 * (R + pad);
   const cv = document.createElement('canvas'); cv.width = cv.height = S;
   const x = cv.getContext('2d')!;
   const img = x.createImageData(S, S), d = img.data;
@@ -121,6 +132,15 @@ export function makePlanet({ R, stops, seed = 7, scale = 2 }: PlanetOpts): HTMLC
     rows.forEach((row, yy) => [...row].forEach((ch, xx) => { if (ch !== '.') { x.fillStyle = PAL[ch]; x.fillRect(xx * scale, yy * scale, scale, scale); } }));
     x.restore();
   }
+  return cv;
+}
+
+/** Navicella pixel (punta verso l'alto), su una tela piccola da ruotare */
+export function makeShip(scale = 1): HTMLCanvasElement {
+  const SHIP = ['.....k.....', '....kOk....', '...kOwOk...', '...kwtwk...', '..kwwtwwk..', '..kwwwwwk..', '.kwwwwwwwk.', 'kOkwwwwwkOk', 'kOkkwwwkkOk', 'kk.kOOOk.kk', '....yOy....', '.....y.....'];
+  const cv = document.createElement('canvas'); cv.width = 11 * scale; cv.height = SHIP.length * scale;
+  const x = cv.getContext('2d')!;
+  SHIP.forEach((row, yy) => [...row].forEach((ch, xx) => { if (ch !== '.') { x.fillStyle = PAL[ch]; x.fillRect(xx * scale, yy * scale, scale, scale); } }));
   return cv;
 }
 

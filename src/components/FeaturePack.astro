@@ -4,8 +4,8 @@
 import { makeL } from '../data/testi';
 import type { Lang } from '../i18n/ui';
 interface Item { title: Record<string, string>; text: Record<string, string>; icon?: string }
-interface Props { lang: Lang; title: string; hint?: string; list: Item[]; cover: string; game: string }
-const { lang, title, hint, list, cover, game } = Astro.props;
+interface Props { lang: Lang; title: string; hint?: string; list: Item[]; cover?: string; game?: string; aperta?: boolean }
+const { lang, title, hint, list, cover = '', game = '', aperta = false } = Astro.props;
 const L = makeL(lang);
 const colors = ['#e8743b', '#2fc4b2', '#f2c230', '#ee7fb0', '#9be15d', '#8a5cd8'];
 // bordo dentellato della bustina (crimpatura), disegnato una volta sola
@@ -14,11 +14,12 @@ const crimpTop = `M0 ${H} L0 6 ${Array.from({ length: W / step + 1 }, (_, i) => 
 const crimpBot = `M0 0 L${W} 0 L${W} 12 ${Array.from({ length: W / step + 1 }, (_, i) => `L${W - i * step} 12 L${W - i * step - step / 2} ${H}`).join(' ')} L0 12 Z`;
 const n = list.length;
 ---
-<section class="fpk" data-fpk>
+<section class={`fpk${aperta ? ' is-open is-done fpk--aperta' : ''}`} data-fpk>
   <div class="container stack" style="gap: 22px; align-items: center;">
     <h2 class="pixel fpk__h">{title}</h2>
 
     <div class="fpk__stage">
+      {!aperta && (
       <button type="button" class="fpk__pack" aria-label={L('Apri la bustina', 'Open the pack')} aria-controls="fpk-deck" aria-expanded="false">
         <span class="fpk__lid" aria-hidden="true">
           <svg class="fpk__crimp" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none"><defs><pattern id="fpk-rib" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="2" height="4" fill="#d9d3e6" /><rect x="2" width="2" height="4" fill="#9b92b6" /></pattern></defs><path d={crimpTop} fill="url(#fpk-rib)" /></svg>
@@ -36,7 +37,8 @@ const n = list.length;
         </span>
       </button>
 
-      <div class="fpk__deck" id="fpk-deck" hidden>
+      )}
+      <div class="fpk__deck" id="fpk-deck" hidden={!aperta}>
         <div class="fpk__fan" tabindex="0" aria-roledescription={L('carte', 'cards')} aria-label={title}>
           {list.map((f, i) => (
             <article class="fpk__card" data-i={i} data-pos={i} style={`--c: ${colors[i % colors.length]}; --d: ${i * 90}ms;`} aria-hidden={i === 0 ? 'false' : 'true'}>
@@ -54,9 +56,9 @@ const n = list.length;
           <span class="fpk__dots">{list.map((_, i) => <i data-i={i} class={i === 0 ? 'on' : undefined}></i>)}</span>
           <button type="button" class="fpk__arrow" data-go="1" aria-label={L('Carta successiva', 'Next card')}>▶</button>
         </div>
-        <button type="button" class="fpk__again">↺ {L('Rimetti le carte nella bustina', 'Put the cards back in the pack')}</button>
+        {!aperta && <button type="button" class="fpk__again">↺ {L('Rimetti le carte nella bustina', 'Put the cards back in the pack')}</button>}
       </div>
-      {hint && <p class="fpk__hint">{hint}</p>}
+      {hint && !aperta && <p class="fpk__hint">{hint}</p>}
     </div>
   </div>
 </section>
@@ -106,7 +108,8 @@ const n = list.length;
   .fpk__card[data-pos='-2'] { transform: translateX(-118%) translateY(64px) rotate(-13deg) scale(.74); z-index: 3; }
   .fpk__card:not([data-pos='0']):not([data-pos='1']):not([data-pos='-1']):not([data-pos='2']):not([data-pos='-2']) { transform: translateY(90px) scale(.6); opacity: 0; pointer-events: none; z-index: 1; }
   .fpk__card:not([data-pos='0']) .fpk__frame { filter: brightness(.7); }
-  .fpk.is-open .fpk__card { animation: fpkOut .6s var(--d) cubic-bezier(.2, .9, .3, 1.2) backwards; }
+  .fpk--aperta .fpk__stage { min-height: 490px; }
+  .fpk.is-open:not(.fpk--aperta) .fpk__card { animation: fpkOut .6s var(--d) cubic-bezier(.2, .9, .3, 1.2) backwards; }
   .fpk__frame { height: 100%; display: flex; flex-direction: column; gap: 10px; padding: 12px 14px 14px; border: 3px solid var(--c); background: linear-gradient(#1b2150, #141a44); transition: filter .35s; }
   .fpk__top { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-label); }
   .fpk__top b { font-size: 20px; font-weight: 400; color: var(--black); background: var(--c); padding: 2px 8px; }
@@ -146,7 +149,8 @@ const n = list.length;
   }
   @media (prefers-reduced-motion: reduce) {
     .fpk__pack, .fpk__gloss, .fpk__hint { animation: none; }
-    .fpk.is-open .fpk__card { animation: none; }
+    .fpk--aperta .fpk__stage { min-height: 490px; }
+  .fpk.is-open:not(.fpk--aperta) .fpk__card { animation: none; }
   }
 </style>
 
@@ -181,8 +185,8 @@ const n = list.length;
       pack.setAttribute('aria-expanded', 'false');
       pack.focus({ preventScroll: true });
     };
-    pack.addEventListener('click', open);
-    root.querySelector('.fpk__again').addEventListener('click', close);
+    if (pack) pack.addEventListener('click', open); else show(0);
+    root.querySelector('.fpk__again')?.addEventListener('click', close);
     root.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => show(cur + +b.dataset.go)));
     dots.forEach((d) => d.addEventListener('click', () => show(+d.dataset.i)));
     cards.forEach((c) => c.addEventListener('click', () => { if (c.dataset.pos !== '0') show(+c.dataset.i); }));

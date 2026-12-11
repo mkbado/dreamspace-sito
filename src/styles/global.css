@@ -2148,7 +2148,7 @@ body:not(.skin-fiaba) .nv--fiaba .nv__title { font-family: 'Cinzel', Georgia, se
 .ds-intro__line { font-family: var(--font-pixel); font-weight: 700; font-size: clamp(24px, 2.8vw, 38px); line-height: 1.2; }
 @media (max-aspect-ratio: 1/1) { .ds-intro__line { font-size: clamp(22px, 6.4vw, 32px); } }
 /* banner di Marsylvania in home: si taglia il titolo già scritto nell'immagine, restano i Dreamspacer */
-@media (min-width: 761px) { .flag__art { overflow: hidden; } .flag__art { background: #14133a; } .flag__art img { object-position: 60% 100%; transform: translateX(15%); -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%); mask-image: linear-gradient(90deg, transparent 0, #000 14%); } }
+@media (min-width: 761px) { .flag__art { overflow: hidden; } .flag__art { background: #14133a; } .flag__art img { object-position: 85% 100%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%); mask-image: linear-gradient(90deg, transparent 0, #000 14%); } }
 /* home: niente stacco tra il portale e il riquadro di Marsylvania */
 .portal-hero { border-bottom: 0; }
 .portal-hero + .flag, .portal-hero ~ .flag { border-top: 0; background: #14133a; }
@@ -2402,3 +2402,13 @@ html.ds-cursor:has(dialog[open]), html.ds-cursor:has(dialog[open]) * { cursor: a
 html.ds-cursor:has(dialog[open]) a, html.ds-cursor:has(dialog[open]) button, html.ds-cursor:has(dialog[open]) label, html.ds-cursor:has(dialog[open]) summary, html.ds-cursor:has(dialog[open]) [role="button"] { cursor: pointer !important; }
 html.ds-cursor:has(dialog[open]) input, html.ds-cursor:has(dialog[open]) textarea, html.ds-cursor:has(dialog[open]) select { cursor: text !important; }
 html.ds-cursor:has(dialog[open]) input[type="checkbox"], html.ds-cursor:has(dialog[open]) input[type="radio"] { cursor: pointer !important; }
+
+/* intro: solo il portale, più piccolo, a destra; dietro il cielo stellato della pagina */
+#ds-intro { background: transparent; }
+html.ds-intro-on body > :is(header, main, footer, .site-header, .site-footer) { visibility: hidden; }
+#ds-intro::before { display: none; }
+.ds-intro__img, #ds-intro .ds-intro__img { inset: auto; left: auto; right: clamp(24px, 9vw, 160px); top: 50%; bottom: auto; width: min(44vw, 620px); height: auto; max-width: none; object-fit: fill; translate: 0 -46%; transform-origin: 46.7% 65.5%; }
+#ds-intro.has-gl.is-entering .ds-intro__img { transform: none; }
+@media (max-aspect-ratio: 1/1) {
+  .ds-intro__img, #ds-intro .ds-intro__img { right: 50%; top: auto; bottom: 8vh; width: min(86vw, 460px); translate: 50% 0; }
+}

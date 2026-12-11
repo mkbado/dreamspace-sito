@@ -10,8 +10,9 @@ const L = makeL(lang);
 const paras: string[] = b.paragraphs[lang];
 const stops = b.stops as any[];
 // tappe sul pianeta: il sole è a 0°, il terminatore a ±90°
-const kinds = ['portal', 'desert', 'boss', 'dark', 'fortress'];
-const angles = [-62, -18, 84, 132, 176];
+// tappe a distanze uguali (72°): due al sole, una sul confine, due nella notte
+const kinds = ['portal', 'desert', 'rocks', 'dark', 'fortress'];
+const angles = [-72, 0, 72, 144, 216];
 const danger = [0, 1, 3, 4, 5];
 const steps = [
   { label: b.title[lang], title: 'Marsylvania', text: paras[0], danger: -1, dark: false },
@@ -68,7 +69,7 @@ const data = JSON.stringify({ stops: stops.map((_, i) => ({ kind: kinds[i] ?? 'd
   .mp__cv { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
   /* il Dreamspacer sta in cima al pianeta: bordo superiore del disco a y = 55 su 230 */
   .mp__walker { position: absolute; left: 50%; bottom: calc(100% - 55 / 230 * 100% - 1px); height: 17%; width: auto; transform: translateX(-62%); image-rendering: pixelated; filter: drop-shadow(2px 2px 0 rgba(10, 13, 36, .6)); opacity: 0; transition: opacity .4s, filter .8s; animation: mpIdle 1.4s steps(2) infinite; pointer-events: none; }
-  .mp.is-on .mp__walker { opacity: 1; }
+  .mp.is-on .mp__walker { opacity: 1; transition: opacity .4s .7s, filter .8s; }
   .mp.is-walking .mp__walker { animation: mpWalk .28s steps(2) infinite; }
   .mp.is-dark .mp__walker { filter: drop-shadow(2px 2px 0 rgba(10, 13, 36, .6)) brightness(.62) saturate(.75) hue-rotate(-10deg); }
   .mp__side { display: flex; flex-direction: column; gap: 16px; padding: 22px 22px 20px; background: var(--night-2); }
@@ -84,8 +85,9 @@ const data = JSON.stringify({ stops: stops.map((_, i) => ({ kind: kinds[i] ?? 'd
   .mp__skulls { display: flex; gap: 4px; }
   .mp__skulls i { width: 18px; height: 18px; background: url(/img/marsylvania/icons/skull.png) center / contain no-repeat; image-rendering: pixelated; opacity: .2; filter: grayscale(1); }
   .mp__skulls i.on { opacity: 1; filter: none; }
-  .mp__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
-  .mp__steps button { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px; font-family: var(--font-label); color: var(--soft); background: var(--night); border: 2px solid var(--black); cursor: pointer; }
+  .mp__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 6px; }
+  .mp__steps li { display: flex; }
+  .mp__steps button { width: 100%; height: 100%; min-height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; padding: 6px 2px; font-family: var(--font-label); color: var(--soft); background: var(--night); border: 2px solid var(--black); cursor: pointer; }
   .mp__steps b { font-size: 14px; color: #f2c230; }
   .mp__steps button.is-night b { color: #b79cf2; }
   .mp__steps span { font-size: 9px; line-height: 1.2; text-transform: uppercase; text-align: center; }
@@ -111,7 +113,7 @@ const data = JSON.stringify({ stops: stops.map((_, i) => ({ kind: kinds[i] ?? 'd
 </style>
 
 <script>
-  import { makePlanet, stars, drawSun } from '../scripts/pixelPlanet';
+  import { makePlanet, makeShip, stars, drawSun } from '../scripts/pixelPlanet';
   document.querySelectorAll<HTMLElement>('[data-mp]').forEach((root) => {
     const D = JSON.parse(root.querySelector('[data-mp-json]')!.textContent || '{}');
     const cv = root.querySelector<HTMLCanvasElement>('.mp__cv')!, x = cv.getContext('2d')!;
@@ -123,7 +125,30 @@ const data = JSON.stringify({ stops: stops.map((_, i) => ({ kind: kinds[i] ?? 'd
     const go = root.querySelector<HTMLButtonElement>('[data-go]')!;
     const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
     // rotazione per ogni passo: 0 = panoramica col sole a sinistra; poi la tappa poco a destra della cima
-    const rotFor = (i: number) => (i === 0 ? -90 : 16 - D.stops[i - 1].angle);
+    // la panoramica è appena «prima» della prima tappa, così il pianeta gira sempre nello stesso verso
+    const rotFor = (i: number) => (i === 0 ? 16 - D.stops[0].angle + 40 : 16 - D.stops[i - 1].angle);
+    // la navicella della Dreamspace che si avvicina al pianeta (solo nella panoramica)
+    const ship = makeShip(1);
+    let shipK = 0, shipFrom = 0, shipTo = 0;
+    function drawShipAt(t: number) {
+      if (shipK >= 1) return;
+      const bob = Math.sin(t * 2.2) * 2;
+      const x0 = 46, y0 = 40 + bob, x1 = CX, y1 = CY - R - 6;
+      const e = ease(shipK);
+      const sx = x0 + (x1 - x0) * e, sy = y0 + (y1 - y0) * e;
+      const ang = Math.atan2(y1 - y0, x1 - x0) + Math.PI / 2;
+      // scia
+      for (let i = 1; i < 9; i++) {
+        x.globalAlpha = (1 - i / 9) * 0.8 * (1 - shipK);
+        x.fillStyle = i < 3 ? '#fff1a8' : '#f2c230';
+        x.fillRect(Math.round(sx - Math.sin(ang) * (i * 2.2 + 6)), Math.round(sy + Math.cos(ang) * (i * 2.2 + 6)), 1, 1);
+      }
+      x.globalAlpha = 1 - shipK * shipK;
+      const sc = 2 - shipK * 1.2;
+      x.save(); x.translate(Math.round(sx), Math.round(sy)); x.rotate(ang); x.scale(sc, sc);
+      x.drawImage(ship, -ship.width / 2, -ship.height / 2);
+      x.restore(); x.globalAlpha = 1;
+    }
     let cur = 0, rot = rotFor(0), from = rot, to = rot, t0 = 0, dur = 1;
     const ease = (k: number) => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);
 
@@ -133,15 +158,17 @@ const data = JSON.stringify({ stops: stops.map((_, i) => ({ kind: kinds[i] ?? 'd
       for (const s of sky) { if ((Math.floor(t * 1.5 + s.tw) % 7) !== 0) { x.fillStyle = s.c; x.fillRect(s.x, s.y, 1, 1); } }
       // il sole sta a 0° nel sistema del pianeta: sullo schermo è all'angolo «rot»
       const a = (rot * Math.PI) / 180, sr = R + 26;
-      if (Math.cos(a) > -0.45) drawSun(x, CX + Math.sin(a) * sr, CY - Math.cos(a) * sr, 6, t);
+      drawSun(x, CX + Math.sin(a) * sr, CY - Math.cos(a) * sr, 6, t);
       // alone
       x.save(); x.translate(CX, CY); x.rotate(a);
       x.drawImage(planet, -planet.width / 2, -planet.height / 2);
       x.restore();
+      drawShipAt(t);
     }
     function frame(now: number) {
       const k = Math.min(1, (now - t0) / dur);
       rot = from + (to - from) * ease(k);
+      shipK = shipFrom + (shipTo - shipFrom) * k;
       draw(now);
       if (k < 1) requestAnimationFrame(frame);
       else { root.classList.remove('is-walking'); idle(); }
@@ -154,12 +181,15 @@ const data = JSON.stringify({ stops: stops.map((_, i) => ({ kind: kinds[i] ?? 'd
       cards.forEach((c, j) => (c.hidden = j !== cur));
       chips.forEach((c, j) => c.setAttribute('aria-pressed', String(j === cur)));
       root.classList.toggle('is-on', cur > 0);
-      const target = rotFor(cur);
+      let target = rotFor(cur);
+      target += 360 * Math.round((rot - target) / 360);
       // lato buio sotto i piedi: il sole è oltre l'orizzonte
       root.classList.toggle('is-dark', cur > 0 && Math.cos((target * Math.PI) / 180) < 0);
       go.textContent = cur === 0 ? go.dataset.start! : cur === cards.length - 1 ? go.dataset.again! : go.dataset.next!;
       idling = false;
       from = rot; to = target; t0 = performance.now(); dur = quick ? 1 : 900 + Math.abs(to - from) * 6;
+      shipFrom = shipK; shipTo = cur === 0 ? 0 : 1;
+      if (cur === 0) shipFrom = 0;
       if (!quick) root.classList.add('is-walking');
       requestAnimationFrame(frame);
     }
