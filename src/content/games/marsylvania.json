@@ -1532,7 +1532,8 @@
         "it": "Vedi la sua carta ↓",
         "en": "See his card ↓"
       },
-      "link": "#tab-ally"
+      "link": "#tab-ally",
+      "sprite": "/img/marsylvania/sprite-pixel.webp"
     }
   ],
   "enemiesShow": {
@@ -1853,5 +1854,6 @@
       "it": "Tre amici, da sempre appassionati di giochi da tavolo, giochi di ruolo e videogiochi. L’idea è nata dopo una partita a Talisman: renderlo più veloce e dare al fantasy classico una svolta tutta nuova. Marsylvania è solo il primo pianeta: il gioco è pensato per le espansioni.",
       "en": "Three friends and long-time lovers of board games, RPGs and video games. The idea came after a game of Talisman: make it faster and give classic fantasy a fresh twist. Marsylvania is only the first planet: the game is built for expansions."
     }
-  }
+  },
+  "heroPlanet": true
 }

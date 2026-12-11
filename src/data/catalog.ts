@@ -84,7 +84,9 @@ export interface Game {
     categories: { key: string; icon: string; name: L<string>; text: L<string>; cards: DeckCard[] }[];
     relics?: { kicker: L<string>; title: L<string>; text: L<string>; cards: DeckCard[] } };
   /** schede piccole aggiuntive sul banner (es. Pixel il gatto) */
-  bannerExtras?: { name: string; spot: { x: number; y: number; w: number; h: number }; color: string; ink: string; image: string; role: L<string>; text: L<string>; game?: L<string>; more?: L<string>; link?: string }[];
+  /** copertina in pixel art col pianeta giorno/notte (al posto del banner) */
+  heroPlanet?: boolean;
+  bannerExtras?: { name: string; spot: { x: number; y: number; w: number; h: number }; color: string; ink: string; image: string; sprite?: string; role: L<string>; text: L<string>; game?: L<string>; more?: L<string>; link?: string }[];
   /** sezione Nemici: tipi e abilità speciali con le loro icone */
   enemiesShow?: { kicker: L<string>; title: L<string>; intro: L<string>; note?: L<string>;
     typesTitle: L<string>; types: { icon: string; name: L<string>; text: L<string> }[];

@@ -1,0 +1,274 @@
+---
+// Copertina di Marsylvania in pixel art pura, disegnata da codice: cielo stellato, il pianeta che
+// passa dal giorno alla notte, il titolo del gioco e i Dreamspacer (più Pixel) in fila sul terreno.
+// Ogni personaggio si clicca: si apre la mini scheda, con il collegamento alla scheda completa.
+import { makeL } from '../data/testi';
+import type { Game } from '../data/catalog';
+import type { Lang } from '../i18n/ui';
+import { statKeys, statLabel, typeLabel, withIcons, statIcon, slugOf } from './dreamspacer';
+interface Props { lang: Lang; g: Game }
+const { lang, g } = Astro.props;
+const L = makeL(lang);
+const chars = g.characters?.list ?? [];
+const extras = (g.bannerExtras ?? []) as any[];
+const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').trim().toUpperCase() || 'MISSION TO MARSYLVANIA'];
+---
+<section class="mh ds-banner-wrap">
+  <div class="mh__stage ds-banner">
+    <canvas class="mh__cv" aria-hidden="true"></canvas>
+    <svg class="mh__title" viewBox="0 0 1000 250" role="img" aria-label={`${t1}: ${t2}`}>
+      <g font-family="'Dreamspace Display', 'Chakra Petch', sans-serif">
+        <text x="8" y="158" font-size="172" textLength="992" lengthAdjust="spacingAndGlyphs" fill="#0a0d24">{t1}</text>
+        <text x="0" y="150" font-size="172" textLength="992" lengthAdjust="spacingAndGlyphs" fill="#fff4dc">{t1}</text>
+        <text x="6" y="240" font-size="70" textLength="992" lengthAdjust="spacingAndGlyphs" fill="#0a0d24">{t2}</text>
+        <text x="0" y="234" font-size="70" textLength="992" lengthAdjust="spacingAndGlyphs" fill="#f2c230">{t2}</text>
+      </g>
+    </svg>
+
+    <div class="mh__crew">
+      {chars.map((c) => (
+        <button type="button" class={`mh__char ds-spot${c.spriteWide ? ' is-wide' : ''}`} data-pop={`pop-${slugOf(c.name)}`} aria-controls={`pop-${slugOf(c.name)}`} aria-expanded="false" style={`--c: ${c.color};`} aria-label={L(`Apri la scheda di ${c.name}`, `Open ${c.name}’s file`)}>
+          <img src={c.image} alt="" loading="eager" />
+          <span class="mh__tag">{c.name}</span>
+        </button>
+      ))}
+      {extras.map((x) => (
+        <button type="button" class="mh__char mh__char--pet ds-spot" data-pop={`pop-${slugOf(x.name)}`} aria-controls={`pop-${slugOf(x.name)}`} aria-expanded="false" style={`--c: ${x.color};`} aria-label={L(`Chi è ${x.name}?`, `Who is ${x.name}?`)}>
+          <img src={x.sprite || x.image} alt="" loading="eager" />
+          <span class="mh__tag">{x.name}</span>
+        </button>
+      ))}
+    </div>
+
+    {chars.map((c) => {
+      const id = slugOf(c.name);
+      const st = c.levels?.[0]?.stats;
+      return (
+        <div class="ds-pop mh-pop" id={`pop-${id}`} role="dialog" aria-label={c.name} hidden style={`--c: ${c.color}; --ink: ${c.ink};`}>
+          <header class="mh-pop__bar"><span>Dreamspace</span><button type="button" class="ds-pop__x" aria-label={L('Chiudi', 'Close')}>×</button></header>
+          <div class="mh-pop__body">
+            <div class="mh-pop__id">
+              <img src={c.image} alt="" width="72" height="72" />
+              <div>
+                <b>{c.name}</b>
+                <p><span>{L('Ruolo', 'Job title')}:</span> {c.role?.[lang]}</p>
+                {c.planet && <p><span>{L('Pianeta', 'Planet')}:</span> {c.planet[lang]}</p>}
+              </div>
+            </div>
+            {c.motto?.[lang] && <p class="mh-pop__quote">«{c.motto[lang]}»</p>}
+            {st && (
+              <ul class="mh-pop__stats">
+                {statKeys.map((k) => <li title={statLabel[k][lang]}><img src={statIcon(k)} alt={statLabel[k][lang]} width="22" height="22" /><b>{st[k]}</b></li>)}
+              </ul>
+            )}
+            {c.equip && (
+              <div class="mh-pop__equip">
+                {c.equip.icon && <img src={c.equip.icon} alt="" width="40" height="40" />}
+                <p><span>Starter{c.equip.type && !['equip', 'other'].includes(c.equip.type) && <> · {typeLabel[c.equip.type]?.[lang]}</>}</span><b>{c.equip.name[lang]}</b></p>
+              </div>
+            )}
+            <a class="ds-pop__more" href={`#ds-${id}`}>{L('Scheda completa e livello 2 ↓', 'Full file and level 2 ↓')}</a>
+          </div>
+        </div>
+      );
+    })}
+    {extras.map((x) => (
+      <div class="ds-pop mh-pop" id={`pop-${slugOf(x.name)}`} role="dialog" aria-label={x.name} hidden style={`--c: ${x.color}; --ink: ${x.ink};`}>
+        <header class="mh-pop__bar"><span>Dreamspace</span><button type="button" class="ds-pop__x" aria-label={L('Chiudi', 'Close')}>×</button></header>
+        <div class="mh-pop__body">
+          <div class="mh-pop__id">
+            <img src={x.sprite || x.image} alt="" width="72" height="72" />
+            <div><b>{x.name}</b><p>{x.role[lang]}</p></div>
+          </div>
+          <p class="mh-pop__bio">{x.text[lang]}</p>
+          {x.game && <p class="mh-pop__bio" set:html={withIcons(x.game[lang], lang)} />}
+          <a class="ds-pop__more" href={x.link ?? '#item'}>{x.more?.[lang] ?? L('Scopri di più ↓', 'Learn more ↓')}</a>
+        </div>
+      </div>
+    ))}
+  </div>
+  {g.bannerHint && <p class="ds-banner__hint"><span aria-hidden="true">▶</span> {g.bannerHint[lang]}</p>}
+</section>
+
+<style>
+  .mh { position: relative; background: #070a1f; border-bottom: 4px solid var(--black); }
+  .mh__stage { position: relative; height: clamp(420px, 44vw, 660px); overflow: hidden; }
+  .mh__cv { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+  .mh__title { position: absolute; left: 50%; top: 7%; width: min(76%, 900px); transform: translateX(-50%); overflow: visible; pointer-events: none; }
+  .mh__crew { position: absolute; left: 0; right: 0; bottom: 17%; z-index: 1; display: flex; justify-content: center; align-items: flex-end; gap: clamp(4px, 1.6vw, 26px); padding: 0 3%; }
+  .mh__char { position: relative; display: block; flex: none; height: clamp(96px, 13.5vw, 230px); padding: 0; background: none; border: 0; cursor: pointer; }
+  .mh__char img { display: block; height: 100%; width: auto; image-rendering: pixelated; filter: drop-shadow(4px 4px 0 rgba(10, 13, 36, .55)); transition: transform .15s; }
+  .mh__char.is-wide { height: clamp(74px, 9.8vw, 168px); }
+  .mh__char--pet { height: clamp(46px, 5.8vw, 100px); }
+  .mh__char:hover img, .mh__char.is-on img { transform: translateY(-6px); }
+  .mh__char:nth-child(odd) img { animation: mhIdle 1.6s steps(2) infinite; }
+  .mh__char:nth-child(even) img { animation: mhIdle 1.6s .8s steps(2) infinite; }
+  .mh__tag { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); padding: 2px 7px; white-space: nowrap; font-family: var(--font-pixel); font-size: 13px; color: var(--black); background: var(--c); border: 2px solid var(--black); opacity: 0; transition: opacity .15s; pointer-events: none; }
+  .mh__char:hover .mh__tag, .mh__char:focus-visible .mh__tag, .mh__char.is-on .mh__tag { opacity: 1; }
+  .mh .mh__char.ds-spot, .mh .mh__char.ds-spot:hover, .mh .mh__char.ds-spot.is-on { position: relative; border: 0; background: none; box-shadow: none; }
+  .mh .mh__char.ds-spot:focus-visible { outline: 3px dashed var(--teal); outline-offset: 4px; box-shadow: none; }
+  /* mini scheda nello stile della scheda stampata */
+  .mh-pop { width: 320px; background: #f3f6ec; color: #1d2130; border: 4px solid #1d2130; }
+  .mh-pop__bar { display: flex; align-items: center; justify-content: space-between; padding: 4px 6px 4px 10px; background: var(--c); border-bottom: 3px solid #1d2130; }
+  .mh-pop__bar span { font-family: var(--font-pixel); font-size: 15px; color: var(--ink); }
+  .mh-pop .ds-pop__x { display: grid; place-items: center; width: 24px; height: 24px; font-size: 16px; line-height: 1; color: #1d2130; background: #f3f6ec; border: 3px solid #1d2130; cursor: pointer; }
+  .mh-pop__body { display: flex; flex-direction: column; gap: 10px; padding: 12px; }
+  .mh-pop__id { display: flex; gap: 10px; align-items: center; }
+  .mh-pop__id img { flex: none; width: 72px; height: 72px; object-fit: contain; image-rendering: pixelated; background: #fff; border: 3px solid #1d2130; padding: 3px; }
+  .mh-pop__id b { display: block; font-family: var(--font-pixel); font-size: 22px; line-height: 1.05; color: var(--c); text-shadow: 2px 2px 0 #1d2130; }
+  .mh-pop__id p { margin: 3px 0 0; font-size: 13px; font-weight: 600; text-transform: uppercase; }
+  .mh-pop__id p span { font-family: var(--font-pixel); font-weight: 400; color: color-mix(in srgb, var(--c) 72%, #1d2130); }
+  .mh-pop__quote { margin: 0; font-family: var(--font-pixel); font-size: 15px; }
+  .mh-pop__bio { margin: 0; font-size: 13px; line-height: 1.5; color: #3b4057; }
+  .mh-pop__stats { list-style: none; margin: 0; padding: 6px 8px; display: flex; justify-content: space-between; border: 3px solid #1d2130; background: #fff; }
+  .mh-pop__stats li { display: flex; align-items: center; gap: 4px; }
+  .mh-pop__stats img { width: 22px; height: 22px; image-rendering: pixelated; }
+  .mh-pop__stats b { font-family: var(--font-pixel); font-weight: 400; font-size: 18px; color: color-mix(in srgb, var(--c) 72%, #1d2130); }
+  .mh-pop__equip { display: flex; gap: 10px; align-items: center; }
+  .mh-pop__equip img { width: 40px; height: 40px; image-rendering: pixelated; }
+  .mh-pop__equip p { margin: 0; display: flex; flex-direction: column; font-size: 14px; }
+  .mh-pop__equip span { font-family: var(--font-pixel); font-size: 12px; color: color-mix(in srgb, var(--c) 72%, #1d2130); }
+  .mh-pop .ds-pop__more { align-self: flex-start; color: #1d2130; font-weight: 700; }
+  @keyframes mhIdle { 50% { transform: translateY(-3px); } }
+  @media (max-width: 760px) {
+    .mh__stage { height: clamp(360px, 108vw, 460px); }
+    .mh__title { top: 9%; width: 88%; }
+    .mh__crew { bottom: 15%; flex-wrap: wrap; justify-content: center; gap: 2px 6px; padding: 0 2%; }
+    .mh__char { height: 84px; }
+    .mh__char.is-wide { height: 64px; }
+    .mh__char--pet { height: 44px; }
+    .mh__tag { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .mh__char img { animation: none !important; transition: none; } }
+</style>
+
+<script>
+  // ---- sfondo in pixel art: cielo, pianeta che passa dal giorno alla notte, terreno ----
+  const cv = document.querySelector<HTMLCanvasElement>('.mh__cv');
+  if (cv) {
+    const x = cv.getContext('2d')!;
+    const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const LH = 180; // altezza in «pixel di gioco»
+    let W = 400, sky: { x: number; y: number; c: string; tw: number }[] = [];
+    let tex: Uint8Array, TW = 128, TH = 64;
+    const rnd = (() => { let s = 11; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); })();
+    // mappa della superficie: 0 = base, 1 = chiaro, 2 = scuro (crateri)
+    tex = new Uint8Array(TW * TH);
+    const cr = Array.from({ length: 34 }, () => ({ u: rnd() * TW, v: 6 + rnd() * (TH - 12), r: 1.5 + rnd() * 5 }));
+    for (let v = 0; v < TH; v++) for (let u = 0; u < TW; u++) {
+      const b = Math.sin(u * 0.21 + Math.sin(v * 0.3 + u * 0.05) * 2.2) * Math.sin(v * 0.27 + 1.3);
+      let k = b > 0.5 ? 1 : b < -0.7 ? 2 : 0;
+      for (const c of cr) { let du = Math.abs(u - c.u); du = Math.min(du, TW - du); const q = Math.hypot(du, v - c.v); if (q < c.r) k = q > c.r - 1 && u < c.u ? 1 : 2; }
+      tex[v * TW + u] = k;
+    }
+    const DAY = [[232, 145, 63], [244, 180, 94], [194, 101, 47]], NIGHT = [[42, 36, 87], [59, 52, 120], [28, 24, 61]];
+    const RIM_D = [255, 210, 122], RIM_N = [138, 92, 216];
+    function resize() {
+      const r = cv!.getBoundingClientRect();
+      W = Math.max(200, Math.round((r.width / r.height) * LH));
+      cv!.width = W; cv!.height = LH; x.imageSmoothingEnabled = false;
+      sky = Array.from({ length: Math.round(W * 0.45) }, () => ({ x: Math.floor(rnd() * W), y: Math.floor(rnd() * 140), c: rnd() < 0.12 ? '#2fc4b2' : rnd() < 0.25 ? '#f2c230' : '#fff4dc', tw: rnd() * 9 }));
+    }
+    const mix = (a: number[], b: number[], k: number) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+    function frame(now: number) {
+      const t = now / 1000;
+      // fase: 0 = pieno giorno, 0.5 = notte; giro completo in 26 s
+      const ph = quick ? 0.18 : (t / 26) % 1;
+      const ang = ph * Math.PI * 2;
+      const L = [Math.sin(ang), -0.3, Math.cos(ang)]; const ln = Math.hypot(...L); L[0] /= ln; L[1] /= ln; L[2] /= ln;
+      const dayK = Math.max(0, Math.cos(ang)); // quanto «giorno» c'è nel cielo
+      // cielo a fasce
+      const top = mix([7, 10, 31], [18, 22, 58], dayK), mid = mix([18, 18, 52], [52, 36, 96], dayK), low = mix([36, 26, 78], [120, 62, 98], dayK);
+      const bands = 9;
+      for (let i = 0; i < bands; i++) {
+        const k = i / (bands - 1); const c = k < 0.5 ? mix(top, mid, k * 2) : mix(mid, low, (k - 0.5) * 2);
+        x.fillStyle = `rgb(${c})`; x.fillRect(0, Math.floor((i * 150) / bands), W, Math.ceil(150 / bands) + 1);
+      }
+      for (const s of sky) if ((Math.floor(t * 1.4 + s.tw) % 9) !== 0 || quick) { x.fillStyle = s.c; x.globalAlpha = 1 - dayK * 0.55; x.fillRect(s.x, s.y, 1, 1); }
+      x.globalAlpha = 1;
+      // pianeta
+      const tall = W < LH * 1.2;
+      const R = tall ? 40 : 50, cx = Math.round(W * (tall ? 0.74 : 0.78)), cy = tall ? 66 : 70, spin = quick ? 0 : t * 0.05;
+      const img = x.getImageData(cx - R - 2, cy - R - 2, 2 * R + 4, 2 * R + 4), d = img.data, S = 2 * R + 4;
+      for (let py = 0; py < S; py++) for (let px = 0; px < S; px++) {
+        const dx = px - R - 2 + 0.5, dy = py - R - 2 + 0.5, r2 = dx * dx + dy * dy;
+        if (r2 > R * R) continue;
+        const nx = dx / R, ny = dy / R, nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny));
+        const lit = nx * L[0] + ny * L[1] + nz * L[2] + ((px * 7 + py * 13) % 5 - 2) * 0.03;
+        const u = Math.floor((((Math.atan2(nx, nz) / (2 * Math.PI) + 0.5 + spin) % 1) * TW)) % TW;
+        const v = Math.min(TH - 1, Math.floor(((Math.asin(ny) / Math.PI) + 0.5) * TH));
+        const k = tex[v * TW + u];
+        let col = lit > 0 ? DAY[k] : NIGHT[k];
+        if (r2 > (R - 1.6) ** 2) col = lit > 0 ? RIM_D : RIM_N;
+        const i = (py * S + px) * 4; d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = 255;
+      }
+      x.putImageData(img, cx - R - 2, cy - R - 2);
+      // terreno: deserto a sinistra, terra oscura a destra, confine retinato
+      const gy = tall ? 118 : 146, split = W * 0.56;
+      for (let yy = gy - 6; yy < LH; yy++) for (let xx = 0; xx < W; xx += 1) {
+        const ridge = gy - 3 + Math.round(Math.sin(xx * 0.09) * 2 + Math.sin(xx * 0.023 + 1) * 3);
+        if (yy < ridge) continue;
+        const nightSide = xx + ((xx * 5 + yy * 3) % 7) * 3 > split;
+        const deep = yy - ridge;
+        const c = nightSide ? (deep < 1 ? '#8a5cd8' : deep < 5 ? '#3b3478' : (xx * 3 + yy * 7) % 23 === 0 ? '#1c183d' : '#2a2457')
+                            : (deep < 1 ? '#ffd27a' : deep < 5 ? '#e8913f' : (xx * 3 + yy * 7) % 23 === 0 ? '#9c4f24' : '#c2652f');
+        x.fillStyle = c; x.fillRect(xx, yy, 1, 1);
+      }
+      if (!quick) setTimeout(() => requestAnimationFrame(frame), 90);
+    }
+    resize(); addEventListener('resize', resize); requestAnimationFrame(frame);
+  }
+</script>
+
+<script is:inline>
+(() => {
+  const wrap = document.querySelector('.mh .ds-banner');
+  if (!wrap) return;
+  let cur = null, pinned = false, timer = 0;
+  const popOf = (b) => document.getElementById(b.dataset.pop);
+  const mobile = () => window.innerWidth < 760;
+  function place(btn, pop) {
+    pop.classList.toggle('is-sheet', mobile());
+    if (mobile()) { pop.style.left = pop.style.top = ''; return; }
+    const W = wrap.clientWidth, H = wrap.clientHeight, r0 = wrap.getBoundingClientRect(), r = btn.getBoundingClientRect();
+    const pw = pop.offsetWidth, ph = pop.offsetHeight;
+    const l = r.left - r0.left, t = r.top - r0.top, w = r.width, h = r.height;
+    let x = l + w + 12;
+    if (x + pw > W - 8) x = l - pw - 12;
+    if (x < 8) x = Math.min(Math.max(8, l + w / 2 - pw / 2), W - pw - 8);
+    let y = Math.max(8, Math.min(t + h / 2 - ph / 2, H - ph - 8));
+    pop.style.left = x + 'px'; pop.style.top = y + 'px';
+  }
+  function hide() { clearTimeout(timer); if (!cur) return; popOf(cur).hidden = true; cur.setAttribute('aria-expanded', 'false'); cur.classList.remove('is-on'); cur = null; pinned = false; }
+  function show(btn, pin) { clearTimeout(timer); if (cur && cur !== btn) hide(); const pop = popOf(btn); pop.hidden = false; place(btn, pop); btn.setAttribute('aria-expanded', 'true'); btn.classList.add('is-on'); cur = btn; pinned = pin || pinned; }
+  const later = () => { if (!pinned) { clearTimeout(timer); timer = setTimeout(hide, 220); } };
+  wrap.querySelectorAll('.ds-spot').forEach((b) => {
+    b.addEventListener('mouseenter', () => { if (!pinned || cur === b) show(b, false); });
+    b.addEventListener('mouseleave', later);
+    b.addEventListener('focus', () => { if (!pinned) show(b, false); });
+    b.addEventListener('click', (e) => { e.stopPropagation(); if (cur === b && pinned) hide(); else { pinned = false; show(b, true); } });
+  });
+  wrap.querySelectorAll('.ds-pop').forEach((p) => {
+    p.addEventListener('mouseenter', () => clearTimeout(timer));
+    p.addEventListener('mouseleave', later);
+    p.addEventListener('click', (e) => e.stopPropagation());
+    p.querySelector('.ds-pop__x').addEventListener('click', hide);
+    p.querySelector('.ds-pop__more').addEventListener('click', (e) => {
+      const href = e.currentTarget.getAttribute('href') || '';
+      if (!href.startsWith('#ds-')) { hide(); return; }
+      e.preventDefault();
+      const slug = href.replace(/^#ds-/, '');
+      hide();
+      const sel = document.querySelector('.dsv__sel');
+      let target;
+      if (sel && !sel.hidden) { window.dispatchEvent(new CustomEvent('ds:open', { detail: slug })); target = sel; }
+      else target = document.getElementById('ds-' + slug) || document.querySelector('.dsv');
+      try { history.replaceState(null, '', '#ds-' + slug); } catch (_) {}
+      if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+    });
+  });
+  document.addEventListener('click', hide);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && cur) { const b = cur; hide(); b.focus(); } });
+  window.addEventListener('resize', () => { if (cur) place(cur, popOf(cur)); });
+})();
+</script>

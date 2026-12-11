@@ -7,6 +7,7 @@ import NotifyBox from '../../../components/NotifyBox.astro';
 import Quotes from '../../../components/Quotes.astro';
 import Playtest from '../../../components/Playtest.astro';
 import BannerSpots from '../../../components/BannerSpots.astro';
+import MarsHero from '../../../components/MarsHero.astro';
 import DreamspacerSheets from '../../../components/DreamspacerSheets.astro';
 import TurnTrack from '../../../components/TurnTrack.astro';
 import DreamspacerSelect from '../../../components/DreamspacerSelect.astro';
@@ -53,8 +54,9 @@ const os = item.kind === 'oneshot' ? item : null;
 <Base lang={lang} title={itemTitle(lang, g)} description={g.short[lang]} altPath={alt} ld={{ '@type': 'Game', name: itemTitle(lang, g), description: g.short[lang] }} bodyClass={g.skin ? `skin-${g.skin}` : undefined}>
   {g.skin === 'abissi' && <SeaFX />}
   {g.skin === 'tavola' && <TableFX />}
-  {g.banner && g.characters?.list.some((c) => c.spot) && <BannerSpots lang={lang} g={g} />}
-  {g.banner && !g.characters?.list.some((c) => c.spot) && (
+  {g.heroPlanet && <MarsHero lang={lang} g={g} />}
+  {!g.heroPlanet && g.banner && g.characters?.list.some((c) => c.spot) && <BannerSpots lang={lang} g={g} />}
+  {!g.heroPlanet && g.banner && !g.characters?.list.some((c) => c.spot) && (
     <section style="border-bottom: 4px solid var(--black); background: var(--black);">
       <img src={g.banner} width="1881" height="836" alt={g.bannerAlt![lang]} style="width: 100%; max-height: 640px; object-fit: cover; object-position: center;" />
     </section>
