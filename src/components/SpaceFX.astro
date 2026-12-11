@@ -16,7 +16,7 @@ const L = makeL(lang);
 
 {intro && (
   <div id="ds-intro" aria-hidden="true">
-    <img class="ds-intro__img" src={testiImg.portaleSolo} alt="" width="845" height="632" fetchpriority="high" />
+    <img class="ds-intro__img" src={testiImg.portale} alt="" width="1722" height="900" fetchpriority="high" />
     <canvas class="ds-intro__gl"></canvas>
     <canvas class="ds-intro__fx"></canvas>
     <div class="ds-intro__text">
@@ -267,7 +267,7 @@ const L = makeL(lang);
   var img = intro.querySelector('.ds-intro__img');
   var done = false, going = false;
   // centro del portale nell'immagine (in proporzione) e sua posizione sullo schermo
-  var PX = 0.467, PY = 0.655;
+  var PX = 0.703, PY = 0.47;
   function portalPoint() {
     var r = intro.getBoundingClientRect(), W = r.width, H = r.height;
     var cs = getComputedStyle(img);
@@ -275,7 +275,7 @@ const L = makeL(lang);
       var b = img.getBoundingClientRect();
       return { x: b.left - r.left + b.width * PX, y: b.top - r.top + b.height * PY };
     }
-    var nw = 845, nh = 632, k = Math.max(W / nw, H / nh), dw = nw * k, dh = nh * k;
+    var nw = 1722, nh = 900, k = Math.max(W / nw, H / nh), dw = nw * k, dh = nh * k;
     var pos = cs.objectPosition.split(' ');
     var fx = parseFloat(pos[0]) / 100, fy = parseFloat(pos[1] || '50%') / 100;
     if (isNaN(fx)) fx = 0.5; if (isNaN(fy)) fy = 0.5;
@@ -297,7 +297,7 @@ const L = makeL(lang);
   function imgRect() {
     var r = intro.getBoundingClientRect(), cs = getComputedStyle(img);
     if (cs.objectFit !== 'cover') { var b = img.getBoundingClientRect(); return { x: b.left - r.left, y: b.top - r.top, w: b.width, h: b.height }; }
-    var nw = 845, nh = 632, k = Math.max(r.width / nw, r.height / nh), dw = nw * k, dh = nh * k;
+    var nw = 1722, nh = 900, k = Math.max(r.width / nw, r.height / nh), dw = nw * k, dh = nh * k;
     var pos = cs.objectPosition.split(' '), fx_ = parseFloat(pos[0]) / 100, fy = parseFloat(pos[1] || '50%') / 100;
     if (isNaN(fx_)) fx_ = 0.5; if (isNaN(fy)) fy = 0.5;
     return { x: (r.width - dw) * fx_, y: (r.height - dh) * fy, w: dw, h: dh };
@@ -320,19 +320,16 @@ const L = makeL(lang);
     ' vec2 dir=r>0.001?d/r:vec2(0.0);float ca=cos(ang),sa=sin(ang);',
     ' vec2 p=u_c+vec2(dir.x*ca-dir.y*sa,dir.x*sa+dir.y*ca)*rr;',
     ' vec2 uv=(p-u_rect.xy)/u_rect.zw;',
-    ' vec4 tx=vec4(0.0);',
-    ' if(uv.x>=0.0&&uv.x<=1.0&&uv.y>=0.0&&uv.y<=1.0) tx=texture2D(u_img,uv);',
-    ' vec3 col=tx.a>0.5?tx.rgb:vec3(0.078,0.075,0.227);',
-    ' float al=max(step(0.5,tx.a),smoothstep(0.05,0.55,t));',
+    ' vec3 col=vec3(0.078,0.075,0.227);',
+    ' if(uv.x>=0.0&&uv.x<=1.0&&uv.y>=0.0&&uv.y<=1.0) col=texture2D(u_img,uv).rgb;',
     ' float rim=exp(-pow((rn-1.0)*5.0,2.0));',
     ' col+=vec3(0.25,0.76,0.71)*rim*(0.10+0.06*sin(u_time*2.2))*(1.0-t);',
-    ' al=max(al,t*1.6*exp(-rn*0.6));',
     ' col=mix(col,vec3(0.25,0.76,0.71),t*0.45*exp(-rn*0.7));',
     ' col*=1.0+t*0.7*exp(-rn*0.9);',
-    ' gl_FragColor=vec4(col*min(al,1.0),min(al,1.0));',
+    ' gl_FragColor=vec4(col,1.0);',
     '}'].join('\n');
   function initGL() {
-    try { gl = glc.getContext('webgl', { antialias: false, premultipliedAlpha: true, alpha: true }); } catch (e) { gl = null; }
+    try { gl = glc.getContext('webgl', { antialias: false, premultipliedAlpha: false }); } catch (e) { gl = null; }
     if (!gl) return false;
     function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; }
     var v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, FS);
@@ -347,7 +344,7 @@ const L = makeL(lang);
     tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
-    try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); } catch (e) { gl = null; return false; }
+    try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img); } catch (e) { gl = null; return false; }
     intro.classList.add('has-gl');
     return true;
   }
@@ -366,7 +363,7 @@ const L = makeL(lang);
   }
   function loop(now) {
     if (done) return;
-    var rc = imgRect(), sc = rc.w / 845;
+    var rc = imgRect(), sc = rc.w / 1722;
     var c = { x: rc.x + rc.w * PX, y: rc.y + rc.h * PY }, R = 215 * sc;
     prog = tEnter === null ? 0 : Math.min(1, (now - tEnter) / DUR);
     var t = prog * prog * (3 - 2 * prog) * 0.35 + prog * 0.65;

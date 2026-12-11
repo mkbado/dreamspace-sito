@@ -74,7 +74,7 @@ const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)
 ---
 <Base lang={lang} title={lang === 'it' ? 'Dreamspace Ltd — Giochi da tavolo, GDR e romanzi' : 'Dreamspace Ltd — Board games, RPGs and novels'} altPath={`/${otherLang(lang)}/`} spaceIntro>
   <section class="portal-hero">
-   <img class="portal-hero__bg" src={testiImg.portale} alt="" width="1722" height="900" fetchpriority="high" />
+   <img class="portal-hero__bg portal-hero__bg--solo" src={testiImg.portaleSolo} alt="" width="845" height="632" fetchpriority="high" />
    <div class="container hero-wrap">
    <div class="hero">
     <p class="label hero__kicker">{h.kicker[lang]}</p>
