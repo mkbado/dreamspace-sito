@@ -107,8 +107,7 @@ const L = makeL(lang);
     });
   }
   function planet(t, scroll) {
-    // vive solo nel cielo della prima schermata: scorre via con la pagina invece di restare sopra i contenuti
-    var R = 15, cx = W - 58, cy = 70 - scroll * 0.6 / S;
+    var R = 15, cx = W - 34, cy = 64 - scroll * 0.05 / S;
     if (cy < -40) return;
     // anello dietro
     sctx.fillStyle = '#c98a2a';
