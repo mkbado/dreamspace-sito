@@ -5,7 +5,7 @@
 import { makeL } from '../data/testi';
 import type { Game } from '../data/catalog';
 import type { Lang } from '../i18n/ui';
-import { statKeys, statLabel, typeLabel, withIcons, statIcon, slugOf } from './dreamspacer';
+import { withIcons, slugOf } from './dreamspacer';
 interface Props { lang: Lang; g: Game }
 const { lang, g } = Astro.props;
 const L = makeL(lang);
@@ -42,7 +42,6 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
 
     {chars.map((c) => {
       const id = slugOf(c.name);
-      const st = c.levels?.[0]?.stats;
       return (
         <div class="ds-pop mh-pop" id={`pop-${id}`} role="dialog" aria-label={c.name} hidden style={`--c: ${c.color}; --ink: ${c.ink};`}>
           <header class="mh-pop__bar"><span>Dreamspace</span><button type="button" class="ds-pop__x" aria-label={L('Chiudi', 'Close')}>×</button></header>
@@ -56,18 +55,8 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
               </div>
             </div>
             {c.motto?.[lang] && <p class="mh-pop__quote">«{c.motto[lang]}»</p>}
-            {st && (
-              <ul class="mh-pop__stats">
-                {statKeys.map((k) => <li title={statLabel[k][lang]}><img src={statIcon(k)} alt={statLabel[k][lang]} width="22" height="22" /><b>{st[k]}</b></li>)}
-              </ul>
-            )}
-            {c.equip && (
-              <div class="mh-pop__equip">
-                {c.equip.icon && <img src={c.equip.icon} alt="" width="40" height="40" />}
-                <p><span>Starter{c.equip.type && !['equip', 'other'].includes(c.equip.type) && <> · {typeLabel[c.equip.type]?.[lang]}</>}</span><b>{c.equip.name[lang]}</b></p>
-              </div>
-            )}
-            <a class="ds-pop__more" href={`#ds-${id}`}>{L('Scheda completa e livello 2 ↓', 'Full file and level 2 ↓')}</a>
+            {c.bio?.[lang] && <p class="mh-pop__bio">{c.bio[lang]}</p>}
+            <a class="ds-pop__more" href={`#ds-${id}`}>{L('Statistiche e abilità ↓', 'Stats and abilities ↓')}</a>
           </div>
         </div>
       );

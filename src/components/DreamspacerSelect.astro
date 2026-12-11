@@ -52,7 +52,6 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
                   {c.planet && <div><dt>{L('Pianeta', 'Planet')}:</dt><dd>{c.planet[lang]}</dd></div>}
                 </dl>
                 {c.motto?.[lang] && <p class="dsh__quote">«{c.motto[lang]}»</p>}
-                {c.bio[lang] && <p class="dsh__bio">{c.bio[lang]}</p>}
                 {c.briefcase?.length && (() => {
                   const lock = c.briefcase!.indexOf(c.equip?.type === 'equip' ? 'other' : c.equip?.type ?? '');
                   return (
