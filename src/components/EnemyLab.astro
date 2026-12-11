@@ -1,6 +1,6 @@
 ---
 // Nemici di Marsylvania, in versione da giocare: uno scanner che passa in rassegna i tipi,
-// un generatore di «incontri casuali» a rulli e le abilità come tessere che si girano.
+// e le abilità come tessere che si girano.
 import { makeL } from '../data/testi';
 import type { Lang } from '../i18n/ui';
 import { withIcons } from './dreamspacer';
@@ -38,25 +38,6 @@ const data = JSON.stringify({ types, abils });
         ))}
       </div>
     </div>
-
-    <!-- generatore di incontri -->
-    <div class="foe-gen" data-gen>
-      <p class="foe__k">{L('Incontro casuale', 'Random encounter')}</p>
-      <div class="foe-gen__card">
-        <div class="foe-gen__reels">
-          <span class="foe-gen__slot foe-gen__slot--type" data-slot="type"><img src={types[0].icon} alt="" width="96" height="96" /><b>?</b></span>
-          <span class="foe-gen__abs">
-            <span class="foe-gen__slot" data-slot="0"><b>?</b></span>
-            <span class="foe-gen__slot" data-slot="1"><b>?</b></span>
-            <span class="foe-gen__slot" data-slot="2"><b>?</b></span>
-          </span>
-        </div>
-        <div class="foe-gen__out" aria-live="polite">
-          <p class="foe-gen__idle">{L('Cosa vi aspetta dietro la prossima casella coperta? Tirate i dadi e scopritelo.', 'What is waiting behind the next face-down tile? Roll the dice and find out.')}</p>
-        </div>
-        <button type="button" class="foe-gen__go" data-again={L('🎲 Un altro incontro', '🎲 Another encounter')}>🎲 {L('Genera un incontro', 'Generate an encounter')}</button>
-      </div>
-    </div>
   </div>
 
   <!-- abilità: tessere che si girano -->
@@ -81,7 +62,7 @@ const data = JSON.stringify({ types, abils });
   .foe__k { margin: 0; font-family: var(--font-label); font-size: 12px; text-transform: uppercase; color: var(--teal); }
   .foe__k span { color: var(--mute); }
   .foe__blink { font-style: normal; animation: foeBlink 1s steps(2) infinite; }
-  .foe__top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: stretch; }
+  .foe__top { display: block; }
 
   /* scanner */
   .foe-scan { display: flex; flex-direction: column; gap: 12px; }
@@ -101,33 +82,6 @@ const data = JSON.stringify({ types, abils });
   .foe-scan__tabs button img { width: 40px; height: 40px; image-rendering: pixelated; }
   .foe-scan__tabs button[aria-selected='true'] { opacity: 1; border-color: var(--teal); transform: translateY(-3px); }
 
-  /* generatore */
-  .foe-gen { display: flex; flex-direction: column; gap: 12px; }
-  .foe-gen__card { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 16px; background: var(--night); border: 3px solid var(--black); box-shadow: 5px 5px 0 var(--black); }
-  .foe-gen__reels { display: flex; gap: 12px; align-items: center; }
-  .foe-gen__slot { position: relative; display: grid; place-items: center; width: 64px; height: 64px; background: #e9ecf7; border: 3px solid var(--black); border-radius: 50%; overflow: hidden; }
-  .foe-gen__slot img { width: 44px; height: 44px; image-rendering: pixelated; }
-  .foe-gen__slot b { position: absolute; font-family: var(--font-pixel); font-size: 26px; color: var(--black); }
-  .foe-gen__slot:has(img) b { display: none; }
-  .foe-gen .foe-gen__slot--type b { display: block; }
-  .foe-gen.has-run .foe-gen__slot--type b { display: none; }
-  .foe-gen__slot--type { width: 104px; height: 104px; border-radius: 0; background: #0a1426; border-color: var(--black); box-shadow: inset 0 0 0 3px #2fc4b2; }
-  .foe-gen__slot--type img { width: 80px; height: 80px; opacity: .25; }
-  .foe-gen__slot--type b { color: var(--teal); font-size: 40px; }
-  .foe-gen.has-run .foe-gen__slot--type img { opacity: 1; }
-  .foe-gen__slot.is-spin { animation: foeShake .1s steps(2) infinite; }
-  .foe-gen__slot.is-off { opacity: .25; }
-  .foe-gen__slot.is-stop { animation: foeStop .3s ease-out; }
-  .foe-gen__abs { display: flex; gap: 10px; }
-  .foe-gen__out { min-height: 120px; }
-  .foe-gen__idle { margin: 0; font-size: 15px; color: var(--soft); }
-  :global(.foe-gen__res h4) { margin: 0 0 8px; font-family: var(--font-pixel); font-size: 24px; color: #fff4dd; }
-  :global(.foe-gen__res ul) { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-  :global(.foe-gen__res li) { padding: 6px 10px; background: var(--night-2); border-left: 4px solid var(--accent); font-size: 14px; animation: foePop .3s calc(var(--k) * 120ms) ease-out backwards; }
-  :global(.foe-gen__res li b) { display: block; font-family: var(--font-pixel); font-size: 15px; }
-  .foe-gen__go { align-self: flex-start; margin-top: auto; padding: 10px 16px; font-family: var(--font-label); font-size: 13px; text-transform: uppercase; color: var(--black); background: var(--accent); border: 3px solid var(--black); box-shadow: 4px 4px 0 var(--black); cursor: pointer; }
-  .foe-gen__go:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--black); }
-  .foe-gen__go:disabled { opacity: .6; cursor: wait; }
 
   /* tessere abilità */
   .foe-flip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
@@ -160,10 +114,6 @@ const data = JSON.stringify({ types, abils });
     .foe-scan__item img { width: 110px; height: 110px; }
     .foe-scan__radar { left: 50%; top: 32%; width: 200px; height: 200px; margin: -100px 0 0 -100px; }
     .foe-scan__item h4 { font-size: 24px; margin: 2px 0 6px; }
-    .foe-gen__slot--type { width: 84px; height: 84px; }
-    .foe-gen__slot { width: 54px; height: 54px; }
-    .foe-gen__slot img { width: 36px; height: 36px; }
-    .foe-gen__slot--type img { width: 64px; height: 64px; }
     .foe-flip { grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .foe-flip__tile { height: 150px; }
     .foe-flip__back { font-size: 13px; padding: 10px; }
@@ -195,41 +145,29 @@ const data = JSON.stringify({ types, abils });
       new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) tick(); else clearTimeout(timer); })).observe(scanBox);
     }
 
-    // --- generatore di incontri a rulli ---
-    const gen = root.querySelector('[data-gen]'), go = gen.querySelector('.foe-gen__go'), out = gen.querySelector('.foe-gen__out');
-    const slotT = gen.querySelector('[data-slot="type"]'), slots = [0, 1, 2].map((k) => gen.querySelector(`[data-slot="${k}"]`));
-    const setImg = (slot, src) => {
-      let im = slot.querySelector('img');
-      if (!im) { im = document.createElement('img'); im.alt = ''; im.width = 44; im.height = 44; slot.prepend(im); }
-      im.src = src;
-    };
-    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
-    // abilità che hanno senso per il tipo: la licantropia solo ai mannari, il morso solo ai vampiri
-    const allowed = (t) => D.abils.filter((a) => (a.k !== 'lycanthropy' || t.k === 'werewolf') && (a.k !== 'vampires_bite' || t.k === 'vampire'));
-    const spin = (slot, pool, ms) => new Promise((res) => {
-      slot.classList.remove('is-off', 'is-stop'); slot.classList.add('is-spin');
-      const iv = setInterval(() => setImg(slot, pick(pool).icon), 70);
-      setTimeout(() => { clearInterval(iv); slot.classList.remove('is-spin'); res(); }, quick ? 0 : ms);
-    });
-    go.addEventListener('click', async () => {
-      go.disabled = true; gen.classList.add('has-run');
-      out.innerHTML = '';
-      const t = pick(D.types);
-      const pool = allowed(t).sort(() => Math.random() - .5);
-      const n = 1 + Math.floor(Math.random() * 3);
-      const got = pool.slice(0, n);
-      await spin(slotT, D.types, 700); setImg(slotT, t.icon); slotT.classList.add('is-stop');
-      for (let k = 0; k < 3; k++) {
-        if (k < n) { await spin(slots[k], D.abils, 380); setImg(slots[k], got[k].icon); slots[k].classList.add('is-stop'); }
-        else { slots[k].querySelector('img')?.remove(); slots[k].classList.add('is-off'); }
-      }
-      const box = document.createElement('div'); box.className = 'foe-gen__res';
-      box.innerHTML = `<h4>${t.name}</h4><ul>${got.map((a, k) => `<li style="--k:${k}"><b>${a.name}</b><span>${a.html}</span></li>`).join('')}</ul>`;
-      out.append(box);
-      go.disabled = false; go.textContent = go.dataset.again;
-    });
-
     // --- tessere: al tocco si girano (su computer anche al passaggio del mouse) ---
     root.querySelectorAll('.foe-flip__tile').forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'))));
   });
 </script>
+
+<style>
+  /* scanner a tutta larghezza, allineato al bordo esterno delle abilità */
+  @media (min-width: 861px) {
+    .foe-scan__screen { min-height: 340px; }
+    .foe-scan__radar { left: 22%; width: 340px; height: 340px; margin: -170px 0 0 -170px; }
+    .foe-scan__item { grid-template-columns: 44% 1fr; padding-right: 48px; }
+    .foe-scan__item img { width: 190px; height: 190px; }
+    .foe-scan__item h4 { font-size: 40px; }
+    .foe-scan__txt { max-width: 560px; font-size: 18px; }
+    .foe-scan__tabs button { padding: 10px; }
+    .foe-scan__tabs button img { width: 52px; height: 52px; }
+  }
+  @media (max-width: 760px) {
+    .foe-scan__screen { min-height: 300px; }
+    .foe-scan__radar { left: 50%; top: 32%; width: 240px; height: 240px; margin: -120px 0 0 -120px; }
+    .foe-scan__item { grid-template-columns: 1fr; padding: 18px; }
+    .foe-scan__item img { width: 120px; height: 120px; }
+    .foe-scan__item h4 { font-size: 30px; }
+    .foe-scan__tabs button img { width: 40px; height: 40px; }
+  }
+</style>

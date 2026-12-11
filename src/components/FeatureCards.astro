@@ -1,0 +1,45 @@
+---
+// "Cosa troviamo": le 6 carte già scoperte, tutte visibili (niente bustina da aprire)
+import type { Lang } from '../i18n/ui';
+interface Item { title: Record<string, string>; text: Record<string, string>; icon?: string }
+interface Props { lang: Lang; title: string; list: Item[] }
+const { lang, title, list } = Astro.props;
+const colors = ['#e8743b', '#2fc4b2', '#f2c230', '#ee7fb0', '#9be15d', '#8a5cd8'];
+const n = list.length;
+---
+<section class="fcd">
+  <div class="container stack" style="gap: 30px;">
+    <h2 class="pixel fcd__h">{title}</h2>
+    <div class="fcd__grid">
+      {list.map((f, i) => (
+        <article class="fcd__card" style={`--c: ${colors[i % colors.length]}; --r: ${[-2, 1.5, -1, 2, -1.5, 1][i % 6]}deg;`}>
+          <div class="fcd__frame">
+            <header class="fcd__top"><b>{String(i + 1).padStart(2, '0')}</b><span>{i + 1} / {n}</span></header>
+            <div class="fcd__icon">{f.icon ? <img src={f.icon} alt="" width="72" height="72" loading="lazy" /> : <span>✦</span>}</div>
+            <h3>{f.title[lang]}</h3>
+            <p>{f.text[lang]}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .fcd { padding: 8px 0 80px; }
+  .fcd__h { font-size: 40px; text-align: center; margin: 0; }
+  .fcd__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 26px; }
+  .fcd__card { background: #10163a; border: 3px solid var(--black); box-shadow: 6px 6px 0 var(--black); padding: 8px; transform: rotate(var(--r)); transition: transform .2s; }
+  .fcd__card:hover { transform: rotate(0) translateY(-4px); }
+  .fcd__frame { height: 100%; display: flex; flex-direction: column; gap: 10px; padding: 12px 14px 16px; border: 3px solid var(--c); background: linear-gradient(#1b2150, #141a44); }
+  .fcd__top { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-label); }
+  .fcd__top b { font-size: 20px; font-weight: 400; color: var(--black); background: var(--c); padding: 2px 8px; }
+  .fcd__top span { font-size: 11px; color: var(--mute); }
+  .fcd__icon { display: grid; place-items: center; height: 96px; background: #0a0d24 radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--c) 35%, transparent), transparent 65%); border: 2px solid var(--black); }
+  .fcd__icon img { width: 72px; height: 72px; image-rendering: pixelated; }
+  .fcd__icon span { font-size: 40px; color: var(--c); }
+  .fcd__card h3 { margin: 2px 0 0; font-family: var(--font-pixel); font-size: 22px; line-height: 1.1; color: var(--c); }
+  .fcd__card p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--cream); }
+  @media (max-width: 960px) { .fcd__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .fcd__grid { grid-template-columns: 1fr; gap: 22px; } .fcd__card { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .fcd__card { transition: none; } }
+</style>
