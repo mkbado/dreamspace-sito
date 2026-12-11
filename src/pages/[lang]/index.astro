@@ -40,7 +40,7 @@ const reads = novels
 const read = reads[0];
 // solo il testo: niente titoletti (###), illustrazioni, separatori o asterischi del markdown
 const paras = read ? read.c!.text[lang].split(/\n\s*\n/).map((s) => s.trim())
-  .filter((s) => s && !/^(#{1,6}\s|!\[|---+$|\*\*\*$)/.test(s))
+  .filter((s) => s && !/^(#{1,6}\s|!\[|---+$|\*\*\*$|\* \* \*$)/.test(s) && !/^\*[^*].*[^*]\*$/.test(s)) // niente righe tutte in corsivo (date, didascalie)
   .map((s) => s.replace(/\*\*?([^*]+)\*\*?/g, '$1').replace(/_([^_]+)_/g, '$1')) : [];
 const excerpt: string[] = [];
 for (const para of paras) { excerpt.push(para); if (excerpt.join(' ').length > 650) break; }
@@ -91,7 +91,7 @@ const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)
           <span class="door__count">{d.count}</span>
           <b class="pixel">{d.title}</b>
           <span class="door__desc">{d.desc}</span>
-          <span class="door__cta">{d.cta} →</span>
+          <span class="door__cta">{d.cta}</span>
         </span>
       </a>
     ))}
@@ -108,14 +108,13 @@ const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)
       <div class="flag__art"><img src={flag.banner.replace('banner.webp', 'banner-home.webp')} alt={flag.bannerAlt?.[lang] ?? ''} width="1600" height="960" loading="eager" /></div>
       <div class="container flag__in">
         <div class="flag__text">
-          <p class="flag__kicker"><span class="flag__dot" aria-hidden="true"></span>{L('Missione di punta · Kickstarter in arrivo', 'Flagship mission · Kickstarter coming')}</p>
+          <p class="flag__kicker"><span class="flag__dot" aria-hidden="true"></span>{L('Missione di punta: Kickstarter in arrivo', 'Flagship mission: Kickstarter coming')}</p>
           <h2 id="flag-t" class="pixel flag__title">{itemTitle(lang, flag)}</h2>
           <p class="flag__pitch">{flag.pitch[lang]}</p>
           <ul class="flag__facts">
             <li><b>{flag.players}</b><span>{L('giocatori', 'players')}</span></li>
             <li><b>{flag.minutes}′</b><span>{L('a partita', 'per game')}</span></li>
             <li><b>{flag.age}</b><span>{L('età', 'age')}</span></li>
-            <li><b>6</b><span>Dreamspacer</span></li>
           </ul>
           <div class="row" style="gap: 14px;">
             <a class="btn btn--orange btn--big" href="#lista">{L('Avvisami al lancio', 'Notify me at launch')}</a>
@@ -135,12 +134,12 @@ const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)
         </a>
         <div class="tonight__text">
           <h2 id="tonight-t" class="pixel h2">{read.n.title[lang]}</h2>
-          <p class="tonight__meta">{read.c!.label[lang]} · {read.c!.title[lang]}{read.c!.narrator[lang] && <> · {L('narra', 'told by')} {read.c!.narrator[lang]}</>}</p>
+          <p class="tonight__meta">{read.c!.label[lang]}: {read.c!.title[lang]}{read.c!.narrator[lang] && <><br />{L('Narra', 'Told by')} {read.c!.narrator[lang]}</>}</p>
           <div class="tonight__page">
             {excerpt.map((p) => <p>{p}</p>)}
           </div>
           <div class="tonight__foot">
-            <a class="btn btn--teal btn--big" href={chapterPath(lang, read.n, read.c!)}>{L(`Continua a leggere · ${readingMinutes(read.c!.text[lang])} min`, `Keep reading · ${readingMinutes(read.c!.text[lang])} min`)}</a>
+            <a class="btn btn--teal btn--big" href={chapterPath(lang, read.n, read.c!)}>{L(`Continua a leggere (${readingMinutes(read.c!.text[lang])} min)`, `Keep reading (${readingMinutes(read.c!.text[lang])} min)`)}</a>
             <span>{read.online === 1 ? L('1 capitolo già online, gratis', '1 chapter already online, free') : L(`${read.online} capitoli già online, gratis`, `${read.online} chapters already online, free`)}</span>
           </div>
           <p class="tonight__soon">{L('Ti è piaciuto?', 'Enjoyed it?')} <a href={site.kofi || '#sostienici'} target={site.kofi ? '_blank' : undefined} rel={site.kofi ? 'noopener' : undefined}>{L('Offri un caffè alla Dreamspace', 'Buy Dreamspace a coffee')} ☕</a></p>
@@ -153,7 +152,6 @@ const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)
   )}
 
   <section id="novita" class="container news" aria-labelledby="news-t">
-    <p class="label home-kicker">{L('Dagli archivi', 'From the archives')}</p>
     <h2 id="news-t" class="pixel h2">{L('Novità', 'News')}</h2>
     <div class="news__grid">
       {newsShown.map((n) => (
@@ -173,16 +171,22 @@ const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)
 
   {site.crew && (
     <section class="container crew" aria-labelledby="crew-t">
-      <p class="label home-kicker">{site.crew.kicker[lang]}</p>
-      <h2 id="crew-t" class="pixel h2">{site.crew.title[lang]}</h2>
-      <div class="crew__grid">
-        {site.crew.items.map((c, i) => (
-          <article class={`crew__card crew__card--${i % 4}`}>
-            <div class="crew__badge"><b>{c.badge}</b><span>{c.unit[lang]}</span></div>
-            <h3>{c.title[lang]}</h3>
-            <p>{c.text[lang]}</p>
-          </article>
-        ))}
+      <div class="dossier">
+        <p class="dossier__tab">{site.crew.kicker[lang]}</p>
+        <div class="dossier__sheet">
+          <div class="dossier__head">
+            <h2 id="crew-t" class="pixel dossier__title">{site.crew.title[lang]}</h2>
+            <p class="dossier__stamp" aria-label={L('Approvato dall’Ufficio NHR', 'Approved by the NHR Office')}><b>{L('Approvato', 'Approved')}</b><span>{L('Ufficio NHR', 'NHR Office')}</span></p>
+          </div>
+          <dl class="dossier__rows">
+            {site.crew.items.map((c) => (
+              <div class="dossier__row">
+                <dt><span class="dossier__val">{c.badge} {c.unit[lang]}</span> {c.title[lang]}</dt>
+                <dd>{c.text[lang]}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
       {voices.length > 0 && (
         <>
@@ -192,11 +196,11 @@ const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)
               <a class="voice" href={`${itemPath(lang, v.game)}#dream-tester`}>
                 <p>{v.text}</p>
                 <span class="voice__who">{L('Al tavolo', 'At the table')}: {v.who.join(', ')}</span>
-                <span class="voice__game">{itemTitle(lang, v.game)} →</span>
+                <span class="voice__game">{itemTitle(lang, v.game)}</span>
               </a>
             ))}
           </div>
-          <p style="margin: 0;"><a class="label" style="color: var(--teal);" href={`/${lang}/${lang === 'it' ? 'chi-siamo' : 'about'}/#dream-tester`}>{L(`Conosci i ${testers.size} Dream-tester`, `Meet the ${testers.size} Dream-testers`)} →</a></p>
+          <p style="margin: 0;"><a class="home-link" href={`/${lang}/${lang === 'it' ? 'chi-siamo' : 'about'}/#dream-tester`}>{L(`Conosci i ${testers.size} Dream-tester`, `Meet the ${testers.size} Dream-testers`)}</a></p>
         </>
       )}
     </section>
