@@ -1,6 +1,6 @@
 ---
-// Selezione del personaggio, come nei giochi arcade: riga di ritratti, scena grande
-// con lo sprite che entra, statistiche a barre che si riempiono, LV 1 / LV 2.
+// Selezione del personaggio: riga di ritratti e, sotto, la scheda come quella stampata del gioco
+// (finestra DREAMSPACE, scena con lo sprite che entra, Briefcase, Statistiche, Starter, Abilità LV 1 / LV 2).
 import { makeL } from '../data/testi';
 import type { Character } from '../data/catalog';
 import type { Lang } from '../i18n/ui';
@@ -28,74 +28,86 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
       const lv = c.levels!;
       const l1 = lv[0], l2 = lv[1];
       return (
-        <article class={`dsel__panel${i === 0 ? ' is-on' : ''}`} id={`dsel-${slugOf(c.name)}`} role="tabpanel" data-lv="1" hidden={i !== 0} style={`--c: ${c.color}; --ink: ${c.ink};`}>
-          <div class="dsel__scene" style={c.scene ? `background-image: url(${c.scene});` : ''}>
-            <img class={`dsel__sprite${c.spriteWide ? ' is-wide' : ''}`} src={c.image} alt={c.alt[lang]} loading="lazy" />
-            {c.planet && <span class="dsel__planet">{L('Pianeta', 'Planet')} · {c.planet[lang]}</span>}
-            <span class="dsel__ready" aria-hidden="true">{c.motto?.[lang] || L('Pronto!', 'Ready!')}</span>
-          </div>
-          <div class="dsel__info">
-            <header>
-              <h3>{c.name}</h3>
-              <p>{c.role?.[lang]}{c.focus && <> · {c.focus[lang]}</>}</p>
-            </header>
-            {c.bio[lang] && <p class="dsel__bio">{c.bio[lang]}</p>}
-            {l2 && (
-              <div class="ds-lv dsel__lv" role="group" aria-label={L('Livello', 'Level')}>
-                <button type="button" data-set="1" aria-pressed="true">LV 1</button>
-                <button type="button" data-set="2" aria-pressed="false">LV 2</button>
+        <article class={`dsel__panel dsh${i === 0 ? ' is-on' : ''}`} id={`dsel-${slugOf(c.name)}`} role="tabpanel" data-lv="1" hidden={i !== 0} style={`--c: ${c.color}; --ink: ${c.ink};`}>
+          <div class="dsh__bar" aria-hidden="true"><span class="dsh__brand">Dreamspace</span><span class="dsh__btns"><i>_</i><i>□</i><i>×</i></span></div>
+          <div class="dsh__body">
+            <div class="dsh__top">
+              <div class="dsel__scene" style={c.scene ? `background-image: url(${c.scene});` : ''}>
+                <img class={`dsel__sprite${c.spriteWide ? ' is-wide' : ''}`} src={c.image} alt={c.alt[lang]} loading="lazy" />
+                <span class="dsel__ready" aria-hidden="true">{c.motto?.[lang] || L('Pronto!', 'Ready!')}</span>
+                <span class="dsh__dither" aria-hidden="true"></span>
               </div>
-            )}
-            <ul class="dsel__stats">
-              {statKeys.map((k) => {
-                const a = l1.stats[k], b = l2 ? l2.stats[k] : a;
-                return (
-                  <li style={`--a: ${a}; --b: ${b}; --max: ${MAX[k] ?? 10};`}>
-                    <img src={statIcon(k)} alt="" width="22" height="22" />
-                    <span class="lbl">{statLabel[k][lang]}</span>
-                    <span class="bar" aria-hidden="true">{Array.from({ length: Math.max(MAX[k] ?? 10, a, b) }, (_, j) => <i class={j < a ? 'f1' : j < b ? 'f2' : undefined} style={`--j: ${j}`}></i>)}</span>
-                    <b><span class="v1">{a}</span>{l2 && <span class={`v2${b > a ? ' up' : ''}`}>{b}</span>}</b>
-                  </li>
-                );
-              })}
-            </ul>
-            {c.equip && (
-              <div class="dsel__equip">
-                {c.equip.icon && <img src={c.equip.icon} alt="" width="56" height="56" loading="lazy" />}
-                <div>
-                  <p class="dsel__k"><img src={typeIcon(c.equip.type)} alt="" width="14" height="14" />{L('Equipaggiamento iniziale', 'Starting equip')}{c.equip.type && !['equip', 'other'].includes(c.equip.type) && <> · {typeLabel[c.equip.type]?.[lang]}</>}</p>
-                  <h4>{c.equip.name[lang]}{c.equip.cost && <span class="ds-cost" set:html={withIcons(c.equip.cost, lang)} />}</h4>
-                  {c.equip.text?.[lang] && <p set:html={withIcons(c.equip.text[lang], lang)} />}
-                </div>
+              <div class="dsh__id">
+                <h3>{c.name}</h3>
+                <dl>
+                  <div><dt>{L('Ruolo', 'Job title')}:</dt><dd>{c.role?.[lang]}{c.focus && <span class="dsh__focus"> · {c.focus[lang]}</span>}</dd></div>
+                  {c.planet && <div><dt>{L('Pianeta', 'Planet')}:</dt><dd>{c.planet[lang]}</dd></div>}
+                </dl>
+                {c.motto?.[lang] && <p class="dsh__quote">«{c.motto[lang]}»</p>}
+                {c.bio[lang] && <p class="dsh__bio">{c.bio[lang]}</p>}
+                {c.briefcase?.length && (() => {
+                  const lock = c.briefcase!.indexOf(c.equip?.type === 'equip' ? 'other' : c.equip?.type ?? '');
+                  return (
+                    <div class="dsh__brief">
+                      <p class="dsh__k">Briefcase:</p>
+                      <ul>
+                        {c.briefcase!.map((t, k) => (
+                          <li class={k === lock ? 'is-lock' : ''} title={k === lock ? `${c.equip!.name[lang]} · ${L('equipaggiamento iniziale', 'starting equipment')}` : typeLabel[t]?.[lang]}>
+                            <span class="dsh__slot"><img src={k === lock && c.equip?.icon ? c.equip.icon : typeIcon(t)} alt="" width="40" height="40" loading="lazy" /></span>
+                            <span class="dsh__slotname">{t === 'spell' ? L('Magia', 'Spell') : typeLabel[t]?.[lang]}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  );
+                })()}
               </div>
-            )}
-            {c.briefcase?.length && (() => {
-              const lock = c.briefcase!.indexOf(c.equip?.type === 'equip' ? 'other' : c.equip?.type ?? '');
-              return (
-                <div class="ds-brief dsel__brief">
-                  <p class="dsel__k">{L('Briefcase · slot oggetti', 'Briefcase · item slots')}</p>
-                  <ul>
-                    {c.briefcase!.map((t, i) => (
-                      <li class={i === lock ? 'is-lock' : ''} title={i === lock ? `${c.equip!.name[lang]} · ${L('bloccato', 'locked')}` : typeLabel[t]?.[lang]}>
-                        <img src={i === lock && c.equip?.icon ? c.equip.icon : typeIcon(t)} alt="" width="34" height="34" loading="lazy" />
-                        <span>{i === lock ? L('Iniziale', 'Starter') : t === 'spell' ? L('Magia', 'Spell') : typeLabel[t]?.[lang]}</span>
+            </div>
+            <div class="dsh__bottom">
+              <section class="dsh__box dsh__stats">
+                <h4>{L('Statistiche', 'Stats')}:</h4>
+                <ul>
+                  {statKeys.map((k) => {
+                    const a = l1.stats[k], b = l2 ? l2.stats[k] : a;
+                    return (
+                      <li>
+                        <img src={statIcon(k)} alt="" width="26" height="26" />
+                        <span class="lbl">{statLabel[k][lang]}</span>
+                        <b><span class="v1">{a}</span>{l2 && <span class={`v2${b > a ? ' up' : ''}`}>{b}</span>}</b>
                       </li>
-                    ))}
-                  </ul>
-                  {c.briefcase!.includes('other') && <p class="ds-brief__note">{L('Gli oggetti «Altro» possono andare in qualsiasi slot.', '«Other» items can go in any slot.')}</p>}
-                </div>
-              );
-            })()}
-            <div class="dsel__abil">
-              <p class="dsel__k">{L('Abilità', 'Abilities')}</p>
-              <ul>
-                {lv.map((level, li) => level.abilities.map((a) => (
-                  <li class={li > 0 ? 'lv2only' : ''}>
-                    <b>{nameOf(a.name, lang)}{li > 0 && <span class="ds-new">LV 2</span>}{a.cost ? <span class="ds-cost" set:html={withIcons(a.cost, lang)} /> : a.passive && <span class="ds-cost ds-cost--passive">{L('Passiva', 'Passive')}</span>}</b>
-                    {a.text?.[lang] && <span set:html={withIcons(a.text[lang], lang)} />}
-                  </li>
-                )))}
-              </ul>
+                    );
+                  })}
+                </ul>
+              </section>
+              {c.equip && (
+                <section class="dsh__box dsh__starter">
+                  <h4>Starter:</h4>
+                  <div class="dsh__starter-in">
+                    {c.equip.icon && <img src={c.equip.icon} alt="" width="96" height="96" loading="lazy" />}
+                    <p class="dsh__eqname">{c.equip.name[lang]}{c.equip.cost && <span class="ds-cost" set:html={withIcons(c.equip.cost, lang)} />}</p>
+                    {c.equip.text?.[lang] && <p class="dsh__eqtext" set:html={withIcons(c.equip.text[lang], lang)} />}
+                  </div>
+                </section>
+              )}
+              <section class="dsh__box dsh__abil">
+                <h4>
+                  <span>{L('Abilità', 'Abilities')} LV <span class="v1">1</span>{l2 && <span class="v2">2</span>}</span>
+                  {l2 && (
+                    <span class="dsh__lv dsel__lv" role="group" aria-label={L('Livello', 'Level')}>
+                      <button type="button" data-set="1" aria-pressed="true">LV 1</button>
+                      <button type="button" data-set="2" aria-pressed="false">LV 2</button>
+                    </span>
+                  )}
+                </h4>
+                <ul>
+                  {lv.map((level, li) => level.abilities.map((a) => (
+                    <li class={li > 0 ? 'lv2only' : ''}>
+                      <b><span class="dsh__aname">{nameOf(a.name, lang)}</span>{li > 0 && <span class="ds-new">LV 2</span>}{a.cost ? <span class="dsh__acost">({L('costo', 'cost')}: <span set:html={withIcons(a.cost, lang)} />)</span> : a.passive && <span class="dsh__acost">({L('passiva', 'passive')})</span>}</b>
+                      {a.text?.[lang] && <span set:html={withIcons(a.text[lang], lang)} />}
+                    </li>
+                  )))}
+                </ul>
+              </section>
             </div>
           </div>
         </article>
@@ -106,7 +118,6 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
 </div>
 
 <style>
-  .dsel__brief ul { max-width: 420px; }
   .dsel { display: flex; flex-direction: column; gap: 22px; }
   .dsel__roster { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
   .dsel__pick { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 6px 10px; background: var(--night-2); border: 3px solid var(--black); box-shadow: 4px 4px 0 var(--black); cursor: pointer; color: var(--cream); transition: transform .15s, background .15s; }
@@ -121,48 +132,91 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
   .dsel__pick:focus-visible { outline: 3px dashed var(--teal); outline-offset: 3px; }
 
   .dsel__stage { position: relative; }
-  .dsel__panel { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); border: 3px solid var(--black); background: var(--night-2); box-shadow: 6px 6px 0 var(--black); }
   .dsel__panel[hidden] { display: none; }
-  .dsel__scene { position: relative; min-height: 380px; background: var(--night) center / cover no-repeat; image-rendering: pixelated; overflow: hidden; border-right: 3px solid var(--black); }
   .dsel__sprite { position: absolute; left: 8%; bottom: 5%; height: 84%; width: auto; max-width: 70%; object-fit: contain; object-position: left bottom; image-rendering: pixelated; filter: drop-shadow(5px 5px 0 rgba(10, 13, 36, .55)); animation: dselIdle 1.6s steps(2) infinite; }
   .dsel__panel.is-on .dsel__sprite { animation: dselIn .5s cubic-bezier(.2, .9, .3, 1.3) backwards, dselIdle 1.6s .5s steps(2) infinite; }
   .dsel__panel.is-on .dsel__scene { animation: dselScene .45s ease-out backwards; }
-  .dsel__planet { position: absolute; right: 10px; top: 10px; padding: 3px 8px; background: var(--black); color: var(--cream); font-family: var(--font-label); font-size: 11px; text-transform: uppercase; }
   .dsel__sprite.is-wide { left: -1%; width: 112%; max-width: none; height: auto; max-height: 86%; object-position: left bottom; }
   .dsel__ready { position: absolute; left: 50%; top: 40%; width: 92%; text-align: center; transform: translate(-50%, -50%); font-family: var(--font-pixel); font-size: 40px; line-height: 1.05; color: #fff4dd; text-shadow: 4px 4px 0 var(--black); opacity: 0; pointer-events: none; }
   .dsel__panel.is-on .dsel__ready { animation: dselReady .9s .15s ease-out; }
 
-  .dsel__info { display: flex; flex-direction: column; gap: 14px; padding: 20px 22px 22px; }
-  .dsel__info header h3 { margin: 0; font-family: var(--font-pixel); font-size: 34px; line-height: 1.05; color: var(--c); }
-  .dsel__info header p { margin: 4px 0 0; font-family: var(--font-label); font-size: 11px; text-transform: uppercase; color: var(--mute); }
-  .dsel__bio { margin: 0; font-size: 15px; line-height: 1.55; color: var(--cream); }
-  .dsel__lv { align-self: flex-start; }
-  .dsel__stats { list-style: none; margin: 0; padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; background: var(--black); }
-  .dsel__stats li { display: grid; grid-template-columns: 22px 78px 1fr 38px; align-items: center; gap: 10px; }
-  .dsel__stats .lbl { font-family: var(--font-label); font-size: 10px; text-transform: uppercase; color: var(--mute); }
-  .dsel__stats .bar { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; height: 14px; }
-  .dsel__stats .bar i { background: #1d2450; }
-  .dsel__stats .bar i.f1 { background: var(--c); }
-  [data-lv='2'] .dsel__stats .bar i.f2 { background: #9be15d; }
-  .dsel__panel.is-on .dsel__stats .bar i.f1, .dsel__panel.is-lvup .dsel__stats .bar i.f2 { animation: dselFill .25s calc(var(--j) * 45ms + .2s) backwards steps(2); }
-  .dsel__stats b { font-family: var(--font-label); font-size: 18px; text-align: right; }
-  .dsel__stats .v2.up { color: #9be15d; }
-  [data-lv='1'] .v2, [data-lv='1'] .lv2only, [data-lv='2'] .v1 { display: none; }
-  .dsel__k { margin: 0; display: flex; align-items: center; gap: 6px; font-family: var(--font-label); font-size: 10px; text-transform: uppercase; color: var(--teal); }
-  .dsel__equip { display: flex; gap: 12px; align-items: center; padding: 10px; background: var(--night); border: 3px solid var(--black); }
-  .dsel__equip > img { flex: none; width: 56px; height: 56px; padding: 5px; background: var(--black); image-rendering: pixelated; }
-  .dsel__equip h4 { margin: 3px 0 0; font-size: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-  .dsel__equip p:not(.dsel__k) { margin: 3px 0 0; font-size: 13px; color: var(--soft); }
-  .dsel__abil { display: flex; flex-direction: column; gap: 8px; }
-  .dsel__abil ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-  .dsel__abil li { display: flex; flex-direction: column; gap: 2px; padding: 6px 10px; background: var(--night); border: 2px solid var(--black); border-left: 4px solid var(--c); }
-  .dsel__abil li b { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; }
-  .dsel__abil li > span { font-size: 13px; color: var(--soft); }
-  .dsel__panel.is-lvup .lv2only { animation: dselPop .4s ease-out backwards; }
 
   .dsel__arrow { position: absolute; top: 50%; z-index: 3; width: 44px; height: 44px; margin-top: -22px; border: 3px solid var(--black); background: var(--accent); color: var(--black); font-size: 16px; cursor: pointer; box-shadow: 3px 3px 0 var(--black); }
   .dsel__arrow--l { left: -22px; } .dsel__arrow--r { right: -22px; }
   .dsel__arrow:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--black); }
+
+  /* ===== pannello come la scheda del gioco ===== */
+  .dsh { --paper: #f3f6ec; --ink2: #1d2130; --cc: color-mix(in srgb, var(--c) 72%, #1d2130); border: 4px solid var(--ink2); background: var(--paper); box-shadow: 8px 8px 0 var(--black); color: var(--ink2); }
+  .dsel__panel[hidden] { display: none; }
+  .dsh__bar { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px 6px 14px; background: var(--c); border-bottom: 4px solid var(--ink2); }
+  .dsh__brand { font-family: var(--font-pixel); font-size: 20px; color: var(--ink); text-shadow: 2px 2px 0 rgba(10, 13, 36, .25); }
+  .dsh__btns { display: flex; gap: 6px; }
+  .dsh__btns i { display: grid; place-items: center; width: 24px; height: 24px; font-style: normal; font-family: var(--font-label); font-weight: 700; font-size: 14px; line-height: 1; color: var(--ink2); background: var(--paper); border: 3px solid var(--ink2); }
+  .dsh__body { display: flex; flex-direction: column; gap: 14px; padding: 14px; background-image: radial-gradient(circle, rgba(29, 33, 48, .09) 1.2px, transparent 1.5px); background-size: 10px 10px; }
+  .dsh__top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0; background: var(--paper); border: 3px solid var(--ink2); }
+  .dsel__scene { position: relative; min-height: 340px; background: var(--night) center / cover no-repeat; image-rendering: pixelated; overflow: hidden; }
+  .dsh__dither { position: absolute; top: 0; right: 0; bottom: 0; width: 72px; background: url(/img/marsylvania/dither.png) right top / 72px 100% no-repeat; image-rendering: pixelated; pointer-events: none; }
+  .dsel__ready { position: absolute; left: 45%; top: 36%; width: 82%; }
+  .dsh__id { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px 16px 8px; }
+  .dsh__id h3 { margin: 0; font-family: var(--font-pixel); font-size: 36px; line-height: 1.05; color: var(--c); text-shadow: 3px 3px 0 var(--ink2); }
+  .dsh__id dl { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+  .dsh__id dl div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+  .dsh__id dt, .dsh__k { margin: 0; font-family: var(--font-pixel); font-size: 15px; color: var(--cc); }
+  .dsh__id dd { margin: 0; font-family: var(--font-label); font-size: 17px; font-weight: 600; text-transform: uppercase; }
+  .dsh__focus { text-transform: none; font-weight: 400; font-size: 14px; color: #4a5068; }
+  .dsh__quote { margin: 0; font-family: var(--font-pixel); font-size: 18px; color: var(--ink2); }
+  .dsh__bio { margin: 0; font-size: 14px; line-height: 1.5; color: #3b4057; }
+  .dsh__brief { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
+  .dsh__brief ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .dsh__brief li { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .dsh__slot { display: grid; place-items: center; width: 100%; aspect-ratio: 5 / 6; background: #fff; border: 3px solid var(--ink2); border-radius: 6px; }
+  .dsh__slot img { width: 70%; height: auto; image-rendering: pixelated; }
+  .dsh__brief li.is-lock .dsh__slot { background: color-mix(in srgb, var(--c) 28%, #fff); box-shadow: inset 0 0 0 2px var(--c); }
+  .dsh__slotname { font-family: var(--font-pixel); font-size: 10px; text-align: center; color: var(--ink2); }
+
+  .dsh__bottom { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, .7fr) minmax(0, 1.4fr); gap: 14px; align-items: stretch; }
+  .dsh__box { display: flex; flex-direction: column; background: var(--paper); border: 3px solid var(--ink2); }
+  .dsh__box h4 { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0; padding: 7px 12px; background: var(--c); color: var(--ink); font-family: var(--font-pixel); font-size: 19px; font-weight: 400; border-bottom: 3px solid var(--ink2); }
+  .dsh__stats ul { list-style: none; margin: 0; padding: 4px 14px; }
+  .dsh__stats li { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 2px solid rgba(29, 33, 48, .18); }
+  .dsh__stats li:last-child { border-bottom: 0; }
+  .dsh__stats img { width: 26px; height: 26px; image-rendering: pixelated; }
+  .dsh__stats .lbl { font-family: var(--font-pixel); font-size: 15px; }
+  .dsh__stats b { font-family: var(--font-pixel); font-weight: 400; font-size: 22px; color: var(--cc); }
+  .dsh__stats .v2.up { color: #2f8f2f; }
+  .dsh__stats .v2.up::after { content: ' ▲'; font-size: 12px; }
+  [data-lv='1'] .v2, [data-lv='1'] .lv2only, [data-lv='2'] .v1 { display: none; }
+  .dsh__starter-in { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 12px; text-align: center; }
+  .dsh__starter-in img { width: 96px; height: 96px; image-rendering: pixelated; }
+  .dsh__eqname { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; font-family: var(--font-pixel); font-size: 16px; }
+  .dsh__eqtext { margin: 0; font-size: 13px; line-height: 1.45; color: #3b4057; }
+  .dsh__lv { display: flex; gap: 4px; }
+  .dsh__lv button { padding: 2px 8px; font-family: var(--font-label); font-weight: 700; font-size: 12px; color: var(--ink2); background: var(--paper); border: 2px solid var(--ink2); cursor: pointer; }
+  .dsh__lv button[aria-pressed='true'] { background: var(--ink2); color: var(--paper); }
+  .dsh__abil ul { list-style: none; margin: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 12px; }
+  .dsh__abil li { display: flex; flex-direction: column; gap: 3px; font-size: 14px; line-height: 1.45; text-transform: uppercase; }
+  .dsh__abil li b { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-weight: 400; }
+  .dsh__aname { font-family: var(--font-pixel); font-size: 15px; color: var(--cc); }
+  .dsh__acost { font-family: var(--font-label); font-size: 12px; color: #4a5068; }
+  .dsh__acost :global(.ds-ico), .dsh__abil :global(.ds-ico), .dsh__eqtext :global(.ds-ico), .dsh__eqname :global(.ds-ico) { vertical-align: -4px; image-rendering: pixelated; }
+  .dsh .ds-new { padding: 0 5px; font-family: var(--font-label); font-size: 10px; color: #fff; background: #2f8f2f; }
+  .dsel__panel.is-lvup .lv2only { animation: dselPop .4s ease-out backwards; }
+  @media (max-width: 960px) {
+    .dsh__bottom { grid-template-columns: 1fr 1fr; }
+    .dsh__abil { grid-column: 1 / -1; }
+  }
+  @media (max-width: 860px) {
+    .dsh__top { grid-template-columns: 1fr; }
+    .dsel__scene { aspect-ratio: 3 / 2; min-height: 0; }
+    .dsh__dither { display: none; }
+    .dsh__id { padding: 14px 16px 16px; }
+    .dsh__id h3 { font-size: 30px; }
+    .dsh__brand { font-size: 16px; }
+  }
+  @media (max-width: 560px) {
+    .dsh__body { padding: 8px; gap: 10px; }
+    .dsh__bottom { grid-template-columns: 1fr; }
+  }
 
   @keyframes dselBob { 50% { transform: translate(-50%, -3px); } }
   @keyframes dselIdle { 50% { transform: translateY(-3px); } }
@@ -177,13 +231,8 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
     .dsel__roster { grid-template-columns: repeat(3, 1fr); gap: 22px 8px; padding-top: 14px; }
     .dsel__face { width: 52px; height: 52px; }
     .dsel__pname { font-size: 8px; }
-    .dsel__panel { grid-template-columns: 1fr; }
-    .dsel__scene { border-right: 0; border-bottom: 3px solid var(--black); aspect-ratio: 3 / 2; min-height: 0; }
-    .dsel__arrow { top: 0; margin-top: calc(min(100vw - 48px, 760px) / 3 - 22px); }
+    .dsel__arrow { top: 0; margin-top: calc(min(100vw - 48px, 760px) * .3 + 20px); }
     .dsel__arrow--l { left: -10px; } .dsel__arrow--r { right: -10px; }
-    .dsel__info { padding: 16px; }
-    .dsel__info header h3 { font-size: 28px; }
-    .dsel__stats li { grid-template-columns: 20px 64px 1fr 34px; gap: 8px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .dsel *, .dsel *::before { animation: none !important; }
