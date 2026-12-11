@@ -1,0 +1,174 @@
+---
+// Briefing + rotta di Marsylvania in un'unica interazione: un pianeta in pixel art che ruota
+// sotto un Dreamspacer. A ogni passo il pianeta porta sotto i suoi piedi la tappa successiva,
+// dal lato sempre al sole a quello sempre al buio, fino alla fortezza del Lord Vampiro.
+import { makeL } from '../data/testi';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang; b: any; walker?: string }
+const { lang, b, walker = '/img/marsylvania/sprite-prof-giraf.webp' } = Astro.props;
+const L = makeL(lang);
+const paras: string[] = b.paragraphs[lang];
+const stops = b.stops as any[];
+// tappe sul pianeta: il sole è a 0°, il terminatore a ±90°
+const kinds = ['portal', 'desert', 'boss', 'dark', 'fortress'];
+const angles = [-62, -18, 84, 132, 176];
+const danger = [0, 1, 3, 4, 5];
+const steps = [
+  { label: b.title[lang], title: 'Marsylvania', text: paras[0], danger: -1, dark: false },
+  ...stops.map((s, i) => ({ label: s.label[lang], title: s.title[lang], text: s.text[lang], danger: danger[i] ?? 0, dark: !!s.dark })),
+];
+const data = JSON.stringify({ stops: stops.map((_, i) => ({ kind: kinds[i] ?? 'desert', angle: angles[i] ?? i * 40 })) });
+---
+<section class="mp" data-mp>
+  <div class="container stack pad" style="gap: 28px;">
+    <div class="stack" style="gap: 10px;">
+      <p class="label" style="margin: 0; color: var(--teal);">{b.kicker[lang]}</p>
+      <h2 class="pixel" style="font-size: 40px;">{b.title[lang]}</h2>
+    </div>
+
+    <div class="mp__box">
+      <div class="mp__view">
+        <canvas class="mp__cv" width="300" height="230" aria-hidden="true"></canvas>
+        <img class="mp__walker" src={walker} alt="" width="64" height="72" />
+        <noscript><p class="mp__nojs">{L('Il pianeta animato ha bisogno di JavaScript.', 'The animated planet needs JavaScript.')}</p></noscript>
+      </div>
+
+      <div class="mp__side">
+        <div class="mp__cards" aria-live="polite">
+          {steps.map((s, i) => (
+            <article class={`mp__card${s.dark ? ' is-night' : ''}`} data-i={i} hidden={i !== 0}>
+              <p class="mp__label">{s.label}</p>
+              <h3 class="pixel">{s.title}</h3>
+              <p class="mp__txt">{s.text}</p>
+              {s.danger >= 0 && (
+                <p class="mp__danger">
+                  <span>{s.danger === 0 ? L('Zona sicura', 'Safe zone') : L('Pericolo', 'Danger')}</span>
+                  <span class="mp__skulls" aria-label={`${s.danger} / 5`}>{Array.from({ length: 5 }, (_, k) => <i class={k < s.danger ? 'on' : undefined}></i>)}</span>
+                </p>
+              )}
+            </article>
+          ))}
+        </div>
+        <ol class="mp__steps">
+          {steps.map((s, i) => (
+            <li><button type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'} class={s.dark ? 'is-night' : undefined}><b>{i === 0 ? '◉' : i}</b><span>{s.title}</span></button></li>
+          ))}
+        </ol>
+        <button type="button" class="mp__go" data-go data-start={L('Inizia la missione ▶', 'Start the mission ▶')} data-next={L('Avanti ▶', 'Next ▶')} data-again={L('↺ Ricomincia', '↺ Start again')}>{L('Inizia la missione ▶', 'Start the mission ▶')}</button>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" data-mp-json set:html={data} />
+</section>
+
+<style>
+  .mp { padding-block: 24px 80px; }
+  .mp__box { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); border: 3px solid var(--black); box-shadow: 6px 6px 0 var(--black); background: #070a1f; }
+  .mp__view { position: relative; aspect-ratio: 300 / 230; overflow: hidden; border-right: 3px solid var(--black); }
+  .mp__cv { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+  /* il Dreamspacer sta in cima al pianeta: bordo superiore del disco a y = 55 su 230 */
+  .mp__walker { position: absolute; left: 50%; bottom: calc(100% - 55 / 230 * 100% - 1px); height: 17%; width: auto; transform: translateX(-62%); image-rendering: pixelated; filter: drop-shadow(2px 2px 0 rgba(10, 13, 36, .6)); opacity: 0; transition: opacity .4s, filter .8s; animation: mpIdle 1.4s steps(2) infinite; pointer-events: none; }
+  .mp.is-on .mp__walker { opacity: 1; }
+  .mp.is-walking .mp__walker { animation: mpWalk .28s steps(2) infinite; }
+  .mp.is-dark .mp__walker { filter: drop-shadow(2px 2px 0 rgba(10, 13, 36, .6)) brightness(.62) saturate(.75) hue-rotate(-10deg); }
+  .mp__side { display: flex; flex-direction: column; gap: 16px; padding: 22px 22px 20px; background: var(--night-2); }
+  .mp__cards { flex: 1; }
+  .mp__card { display: flex; flex-direction: column; gap: 8px; padding-left: 14px; border-left: 4px solid var(--accent); animation: mpIn .35s ease-out; }
+  .mp__card.is-night { border-left-color: #8a5cd8; }
+  .mp__card[hidden] { display: none; }
+  .mp__label { margin: 0; font-family: var(--font-label); font-size: 12px; text-transform: uppercase; color: var(--teal); }
+  .mp__card.is-night .mp__label { color: #b79cf2; }
+  .mp__card h3 { margin: 0; font-size: 30px; line-height: 1.1; color: #fff4dd; }
+  .mp__txt { margin: 0; font-size: 16px; line-height: 1.6; color: var(--cream); }
+  .mp__danger { display: flex; align-items: center; gap: 10px; margin: 4px 0 0; font-family: var(--font-label); font-size: 12px; text-transform: uppercase; color: var(--soft); }
+  .mp__skulls { display: flex; gap: 4px; }
+  .mp__skulls i { width: 18px; height: 18px; background: url(/img/marsylvania/icons/skull.png) center / contain no-repeat; image-rendering: pixelated; opacity: .2; filter: grayscale(1); }
+  .mp__skulls i.on { opacity: 1; filter: none; }
+  .mp__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .mp__steps button { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px; font-family: var(--font-label); color: var(--soft); background: var(--night); border: 2px solid var(--black); cursor: pointer; }
+  .mp__steps b { font-size: 14px; color: #f2c230; }
+  .mp__steps button.is-night b { color: #b79cf2; }
+  .mp__steps span { font-size: 9px; line-height: 1.2; text-transform: uppercase; text-align: center; }
+  .mp__steps button[aria-pressed='true'] { color: var(--black); background: #f2c230; }
+  .mp__steps button.is-night[aria-pressed='true'] { background: #8a5cd8; color: #fff4dd; }
+  .mp__steps button[aria-pressed='true'] b { color: inherit; }
+  .mp__go { align-self: flex-end; padding: 10px 18px; font-family: var(--font-label); font-size: 14px; text-transform: uppercase; color: var(--black); background: var(--teal); border: 3px solid var(--black); box-shadow: 3px 3px 0 var(--black); cursor: pointer; }
+  .mp__go:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--black); }
+  .mp__steps button:focus-visible, .mp__go:focus-visible { outline: 3px dashed var(--teal); outline-offset: 2px; }
+  .mp__nojs { position: absolute; inset: auto 0 0; margin: 0; padding: 8px; font-size: 13px; text-align: center; }
+  @keyframes mpIdle { 50% { transform: translateX(-62%) translateY(-2px); } }
+  @keyframes mpWalk { 50% { transform: translateX(-62%) translateY(-3px); } }
+  @keyframes mpIn { from { opacity: 0; transform: translateY(6px); } }
+  @media (max-width: 900px) {
+    .mp__box { grid-template-columns: 1fr; }
+    .mp__view { border-right: 0; border-bottom: 3px solid var(--black); }
+    .mp__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .mp__card h3 { font-size: 26px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mp__walker, .mp__card { animation: none !important; }
+  }
+</style>
+
+<script>
+  import { makePlanet, stars, drawSun } from '../scripts/pixelPlanet';
+  document.querySelectorAll<HTMLElement>('[data-mp]').forEach((root) => {
+    const D = JSON.parse(root.querySelector('[data-mp-json]')!.textContent || '{}');
+    const cv = root.querySelector<HTMLCanvasElement>('.mp__cv')!, x = cv.getContext('2d')!;
+    x.imageSmoothingEnabled = false;
+    const W = cv.width, H = cv.height, R = 80, CX = 150, CY = 135;
+    const planet = makePlanet({ R, stops: D.stops });
+    const sky = stars(W, H, 90);
+    const cards = [...root.querySelectorAll<HTMLElement>('.mp__card')], chips = [...root.querySelectorAll<HTMLButtonElement>('.mp__steps button')];
+    const go = root.querySelector<HTMLButtonElement>('[data-go]')!;
+    const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // rotazione per ogni passo: 0 = panoramica col sole a sinistra; poi la tappa poco a destra della cima
+    const rotFor = (i: number) => (i === 0 ? -90 : 16 - D.stops[i - 1].angle);
+    let cur = 0, rot = rotFor(0), from = rot, to = rot, t0 = 0, dur = 1;
+    const ease = (k: number) => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);
+
+    function draw(now: number) {
+      const t = now / 1000;
+      x.fillStyle = '#070a1f'; x.fillRect(0, 0, W, H);
+      for (const s of sky) { if ((Math.floor(t * 1.5 + s.tw) % 7) !== 0) { x.fillStyle = s.c; x.fillRect(s.x, s.y, 1, 1); } }
+      // il sole sta a 0° nel sistema del pianeta: sullo schermo è all'angolo «rot»
+      const a = (rot * Math.PI) / 180, sr = R + 26;
+      if (Math.cos(a) > -0.45) drawSun(x, CX + Math.sin(a) * sr, CY - Math.cos(a) * sr, 6, t);
+      // alone
+      x.save(); x.translate(CX, CY); x.rotate(a);
+      x.drawImage(planet, -planet.width / 2, -planet.height / 2);
+      x.restore();
+    }
+    function frame(now: number) {
+      const k = Math.min(1, (now - t0) / dur);
+      rot = from + (to - from) * ease(k);
+      draw(now);
+      if (k < 1) requestAnimationFrame(frame);
+      else { root.classList.remove('is-walking'); idle(); }
+    }
+    let idling = false;
+    function idle() { if (idling) return; idling = true; const loop = (now: number) => { if (!idling) return; draw(now); setTimeout(() => requestAnimationFrame(loop), 120); }; requestAnimationFrame(loop); }
+
+    function show(i: number) {
+      cur = (i + cards.length) % cards.length;
+      cards.forEach((c, j) => (c.hidden = j !== cur));
+      chips.forEach((c, j) => c.setAttribute('aria-pressed', String(j === cur)));
+      root.classList.toggle('is-on', cur > 0);
+      const target = rotFor(cur);
+      // lato buio sotto i piedi: il sole è oltre l'orizzonte
+      root.classList.toggle('is-dark', cur > 0 && Math.cos((target * Math.PI) / 180) < 0);
+      go.textContent = cur === 0 ? go.dataset.start! : cur === cards.length - 1 ? go.dataset.again! : go.dataset.next!;
+      idling = false;
+      from = rot; to = target; t0 = performance.now(); dur = quick ? 1 : 900 + Math.abs(to - from) * 6;
+      if (!quick) root.classList.add('is-walking');
+      requestAnimationFrame(frame);
+    }
+    go.addEventListener('click', () => show(cur === cards.length - 1 ? 0 : cur + 1));
+    chips.forEach((c, j) => c.addEventListener('click', () => show(j)));
+    root.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { show(cur + 1); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { show(cur - 1); e.preventDefault(); }
+    });
+    draw(performance.now()); idle();
+  });
+</script>
