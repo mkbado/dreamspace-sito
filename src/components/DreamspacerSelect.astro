@@ -91,7 +91,8 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
                   <h4>Starter:</h4>
                   <div class="dsh__starter-in">
                     {c.equip.icon && <img src={c.equip.icon} alt="" width="96" height="96" loading="lazy" />}
-                    <p class="dsh__eqname">{c.equip.name[lang]}{c.equip.cost && <span class="ds-cost" set:html={withIcons(c.equip.cost, lang)} />}</p>
+                    <p class="dsh__eqname">{c.equip.name[lang]}</p>
+                    {c.equip.cost && <p class="dsh__eqtext dsh__eqcost">{L('Costo', 'Cost')}: <span set:html={withIcons(c.equip.cost, lang)} /></p>}
                     {c.equip.text?.[lang] && <p class="dsh__eqtext" set:html={withIcons(c.equip.text[lang], lang)} />}
                   </div>
                 </section>
@@ -192,6 +193,7 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
   .dsh__starter-in img { width: 96px; height: 96px; image-rendering: pixelated; }
   .dsh__eqname { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; font-family: var(--font-pixel); font-size: 16px; }
   .dsh__eqtext { margin: 0; font-size: 13px; line-height: 1.45; color: #3b4057; }
+  .dsh__eqcost { margin-top: -4px; }
   .dsh__head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 14px; }
   .dsh__lv { display: flex; flex: none; border: 3px solid var(--ink2); box-shadow: 3px 3px 0 var(--ink2); }
   .dsh__lv button { padding: 6px 12px; font-family: var(--font-pixel); font-size: 15px; color: var(--ink2); background: var(--paper); border: 0; cursor: pointer; }

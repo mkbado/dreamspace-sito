@@ -46,7 +46,7 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
       const id = slugOf(c.name);
       return (
         <div class="ds-pop mh-pop" id={`pop-${id}`} role="dialog" aria-label={c.name} hidden style={`--c: ${c.color}; --ink: ${c.ink};`}>
-          <header class="mh-pop__bar"><span>Dreamspace</span><button type="button" class="ds-pop__x" aria-label={L('Chiudi', 'Close')}>×</button></header>
+          <header class="mh-pop__bar"><span>Dreamspace</span><button type="button" class="ds-pop__x" aria-label={L('Chiudi', 'Close')}><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M1 1L9 9M9 1L1 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" fill="none"/></svg></button></header>
           <div class="mh-pop__body">
             <div class="mh-pop__id">
               <img src={c.image} alt="" width="72" height="72" />
@@ -65,7 +65,7 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
     })}
     {extras.map((x) => (
       <div class="ds-pop mh-pop" id={`pop-${slugOf(x.name)}`} role="dialog" aria-label={x.name} hidden style={`--c: ${x.color}; --ink: ${x.ink};`}>
-        <header class="mh-pop__bar"><span>Dreamspace</span><button type="button" class="ds-pop__x" aria-label={L('Chiudi', 'Close')}>×</button></header>
+        <header class="mh-pop__bar"><span>Dreamspace</span><button type="button" class="ds-pop__x" aria-label={L('Chiudi', 'Close')}><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M1 1L9 9M9 1L1 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" fill="none"/></svg></button></header>
         <div class="mh-pop__body">
           <div class="mh-pop__id">
             <img src={x.sprite || x.image} alt="" width="72" height="72" />
@@ -88,7 +88,7 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
   .mh__head { position: absolute; left: 50%; top: 9%; width: min(76%, 900px); transform: translateX(-50%); z-index: 2; }
   .mh__title { display: block; width: 100%; overflow: visible; pointer-events: none; }
   /* Pixel seduto sopra la scritta DREAMSPACE (sulla C) */
-  .mh .mh__head .mh__pet.ds-spot { position: absolute; left: 78%; bottom: 75%; height: 3.4em; font-size: clamp(14px, 1.6vw, 26px); }
+  .mh .mh__head .mh__pet.ds-spot { position: absolute; left: 83.9%; translate: -61.6% 0; bottom: 75%; height: 3.4em; font-size: clamp(14px, 1.6vw, 26px); }
   .mh__crew { position: absolute; left: 0; right: 0; bottom: 17%; z-index: 1; display: flex; justify-content: center; align-items: flex-end; gap: clamp(4px, 1.6vw, 26px); padding: 0 3%; }
   .mh__char { position: relative; display: block; flex: none; height: clamp(96px, 13.5vw, 230px); padding: 0; background: none; border: 0; cursor: pointer; }
   .mh__char img { display: block; height: 100%; width: auto; image-rendering: pixelated; filter: drop-shadow(4px 4px 0 rgba(10, 13, 36, .55)); transition: transform .15s; }
@@ -106,7 +106,7 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
   .mh-pop { background: #f3f6ec; color: #1d2130; border: 4px solid #1d2130; }
   .mh-pop__bar { display: flex; align-items: center; justify-content: space-between; padding: 4px 6px 4px 10px; background: var(--c); border-bottom: 3px solid #1d2130; }
   .mh-pop__bar span { font-family: var(--font-pixel); font-size: 15px; color: var(--ink); }
-  .mh-pop .ds-pop__x { display: grid; place-items: center; width: 24px; height: 24px; font-size: 16px; line-height: 1; color: #1d2130; background: #f3f6ec; border: 3px solid #1d2130; cursor: pointer; }
+  .mh-pop .ds-pop__x { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; font-size: 0; line-height: 0; color: #1d2130; background: #f3f6ec; border: 3px solid #1d2130; cursor: pointer; }
   .mh-pop__body { display: flex; flex-direction: column; gap: 10px; padding: 12px; }
   .mh-pop__id { display: flex; gap: 10px; align-items: center; }
   .mh-pop__id img { flex: none; width: 72px; height: 72px; object-fit: contain; image-rendering: pixelated; background: #fff; border: 3px solid #1d2130; padding: 3px; }

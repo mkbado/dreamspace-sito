@@ -31,7 +31,7 @@ const extras = g.bannerExtras ?? [];
         <div class="ds-pop" id={`pop-${id}`} role="dialog" aria-label={c.name} hidden style={`--c: ${c.color}; --ink: ${c.ink};`}>
           <header class="ds-pop__head">
             <div><b>{c.name}</b><span>{c.planet?.[lang]}{c.role && <> · {c.role[lang]}</>}</span></div>
-            <button type="button" class="ds-pop__x" aria-label={L('Chiudi', 'Close')}>×</button>
+            <button type="button" class="ds-pop__x" aria-label={L('Chiudi', 'Close')}><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M1 1L9 9M9 1L1 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" fill="none"/></svg></button>
           </header>
           {c.focus && <p class="ds-pop__focus">{c.focus[lang]}</p>}
           {c.bio[lang] && <p class="ds-pop__bio">{c.bio[lang]}</p>}
@@ -70,7 +70,7 @@ const extras = g.bannerExtras ?? [];
         <div class="ds-pop ds-pop--mini" id={`pop-${id}`} role="dialog" aria-label={x.name} hidden style={`--c: ${x.color}; --ink: ${x.ink};`}>
           <header class="ds-pop__head">
             <div><b>{x.name}</b><span>{x.role[lang]}</span></div>
-            <button type="button" class="ds-pop__x" aria-label={L('Chiudi', 'Close')}>×</button>
+            <button type="button" class="ds-pop__x" aria-label={L('Chiudi', 'Close')}><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M1 1L9 9M9 1L1 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" fill="none"/></svg></button>
           </header>
           <div class="ds-pop__pet">
             <img src={x.image} alt="" width="72" height="72" />

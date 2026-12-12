@@ -830,7 +830,8 @@ html.ds-intro-on body { overflow: hidden; }
 .ds-pop__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; background: var(--c); color: var(--ink); border-bottom: 3px solid var(--black); }
 .ds-pop__head b { display: block; font-family: var(--font-pixel); font-size: 20px; line-height: 1.1; }
 .ds-pop__head span { font-family: var(--font-label); font-size: 11px; text-transform: uppercase; opacity: .85; }
-.ds-pop__x { background: var(--black); color: var(--cream); border: 0; width: 28px; height: 28px; font-size: 20px; line-height: 1; cursor: pointer; flex: none; }
+.ds-pop__x { display: grid; place-items: center; padding: 0; background: var(--black); color: var(--cream); border: 0; width: 28px; height: 28px; font-size: 0; line-height: 0; cursor: pointer; flex: none; }
+.ds-pop__x svg { display: block; }
 .ds-pop__focus { margin: 8px 12px 0; font-family: var(--font-label); font-size: 11px; text-transform: uppercase; color: var(--teal); }
 .ds-pop__stats { list-style: none; margin: 8px 12px; padding: 6px; display: flex; justify-content: space-between; background: var(--black); }
 .ds-pop__stats li { display: flex; align-items: center; gap: 4px; }
@@ -2148,7 +2149,7 @@ body:not(.skin-fiaba) .nv--fiaba .nv__title { font-family: 'Cinzel', Georgia, se
 .ds-intro__line { font-family: var(--font-pixel); font-weight: 700; font-size: clamp(24px, 2.8vw, 38px); line-height: 1.2; }
 @media (max-aspect-ratio: 1/1) { .ds-intro__line { font-size: clamp(22px, 6.4vw, 32px); } }
 /* banner di Marsylvania in home: si taglia il titolo già scritto nell'immagine, restano i Dreamspacer */
-@media (min-width: 761px) { .flag__art { overflow: hidden; } .flag__art { background: #14133a; } .flag__art img { object-position: 85% 100%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%); mask-image: linear-gradient(90deg, transparent 0, #000 14%); } }
+@media (min-width: 761px) { .flag__art { overflow: hidden; } .flag__art { background: #14133a; } .flag__art img { object-position: 100% 100%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%); mask-image: linear-gradient(90deg, transparent 0, #000 14%); } }
 /* home: niente stacco tra il portale e il riquadro di Marsylvania */
 .portal-hero { border-bottom: 0; }
 .portal-hero + .flag, .portal-hero ~ .flag { border-top: 0; background: #14133a; }
@@ -2424,3 +2425,8 @@ html, body { overflow-x: clip; }
 .card__title-link { color: inherit; text-decoration: none; transition: color .15s; }
 .card__title-link:hover, .card__title-link:focus-visible { color: var(--yellow); }
 .card__title-link:focus-visible { outline: 3px dashed var(--teal); outline-offset: 4px; }
+/* missione di punta: l'immagine occupa la parte destra, così i Dreamspacer non finiscono sotto al testo */
+@media (min-width: 761px) {
+  .flag__art img { width: 64%; margin-left: auto; object-position: 100% 100%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%); mask-image: linear-gradient(90deg, transparent 0, #000 18%); }
+  .portal-hero ~ .flag .flag__art::after, .flag__art::after { background: linear-gradient(90deg, rgba(20, 19, 58, .96) 0%, rgba(20, 19, 58, .85) 34%, rgba(20, 19, 58, .15) 50%, rgba(20, 19, 58, 0) 62%); }
+}
