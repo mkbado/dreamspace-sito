@@ -2419,3 +2419,8 @@ html.ds-cursor:has(dialog[open]) input[type="checkbox"], html.ds-cursor:has(dial
 
 /* niente scorrimento orizzontale della pagina su telefono, se qualche carta sporge */
 html, body { overflow-x: clip; }
+
+/* catalogo: il titolo del gioco porta alla sua pagina */
+.card__title-link { color: inherit; text-decoration: none; transition: color .15s; }
+.card__title-link:hover, .card__title-link:focus-visible { color: var(--yellow); }
+.card__title-link:focus-visible { outline: 3px dashed var(--teal); outline-offset: 4px; }
