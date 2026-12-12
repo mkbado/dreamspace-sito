@@ -109,7 +109,7 @@ const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)
       <div class="container flag__in">
         <div class="flag__text">
           <p class="flag__kicker"><span class="flag__dot" aria-hidden="true"></span>{L('Missione di punta · Kickstarter in arrivo', 'Flagship mission · Kickstarter coming')}</p>
-          <h2 id="flag-t" class="pixel flag__title">{itemTitle(lang, flag)}</h2>
+          <h2 id="flag-t" class="pixel flag__title"><a href={itemPath(lang, flag)}>{itemTitle(lang, flag)}</a></h2>
           <p class="flag__pitch">{flag.pitch[lang]}</p>
           <ul class="flag__facts">
             <li><b>{flag.players}</b><span>{L('giocatori', 'players')}</span></li>

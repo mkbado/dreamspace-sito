@@ -2411,3 +2411,11 @@ html.ds-cursor:has(dialog[open]) input[type="checkbox"], html.ds-cursor:has(dial
 @media (max-width: 900px) {
   .portal-hero__bg--solo { top: 18px; right: -6vw; width: min(62vw, 360px); height: auto; min-height: 0; opacity: .5; }
 }
+
+/* missione di punta: anche il titolo porta alla pagina del gioco */
+.flag__title a { color: inherit; text-decoration: none; transition: color .15s, text-shadow .15s; }
+.flag__title a:hover, .flag__title a:focus-visible { color: var(--yellow); text-shadow: 4px 4px 0 var(--black), 0 0 18px rgba(242, 194, 48, .35); }
+.flag__title a:focus-visible { outline: 3px dashed var(--teal); outline-offset: 6px; }
+
+/* niente scorrimento orizzontale della pagina su telefono, se qualche carta sporge */
+html, body { overflow-x: clip; }

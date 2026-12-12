@@ -110,7 +110,7 @@ const n = list.length;
   .fpk__card:not([data-pos='0']) .fpk__frame { filter: brightness(.7); }
   .fpk--aperta .fpk__stage { min-height: 490px; }
   .fpk.is-open:not(.fpk--aperta) .fpk__card { animation: fpkOut .6s var(--d) cubic-bezier(.2, .9, .3, 1.2) backwards; }
-  .fpk__frame { height: 100%; display: flex; flex-direction: column; gap: 10px; padding: 12px 14px 14px; border: 3px solid var(--c); background: linear-gradient(#1b2150, #141a44); transition: filter .35s; }
+  .fpk__frame { min-height: 100%; height: 100%; display: flex; flex-direction: column; gap: 10px; padding: 12px 14px 14px; border: 3px solid var(--c); background: linear-gradient(#1b2150, #141a44); transition: filter .35s; }
   .fpk__top { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-label); }
   .fpk__top b { font-size: 20px; font-weight: 400; color: var(--black); background: var(--c); padding: 2px 8px; }
   .fpk__top span { font-size: 11px; color: var(--mute); }
@@ -143,6 +143,9 @@ const n = list.length;
     .fpk__fan { height: 400px; }
     .fpk__card { width: 250px; height: 380px; margin-left: -125px; }
     .fpk__card p { font-size: 14px; }
+    .fpk__card h3 { font-size: 18px; }
+    .fpk__icon { height: 80px; }
+    .fpk--aperta .fpk__stage { min-height: 0; }
     .fpk__card[data-pos='1'] { transform: translateX(34%) translateY(22px) rotate(6deg) scale(.86); }
     .fpk__card[data-pos='-1'] { transform: translateX(-34%) translateY(22px) rotate(-6deg) scale(.86); }
     .fpk__card[data-pos='2'], .fpk__card[data-pos='-2'] { opacity: 0; pointer-events: none; }
@@ -161,6 +164,16 @@ const n = list.length;
     const cards = [...root.querySelectorAll('.fpk__card')], dots = [...root.querySelectorAll('.fpk__dots i')];
     const n = cards.length;
     let cur = 0;
+    // tutte le carte alte quanto la più lunga, così il testo resta sempre dentro
+    const fit = () => {
+      if (!fan || deck.hidden) return;
+      cards.forEach((c) => { c.style.height = 'auto'; });
+      const h = Math.max(...cards.map((c) => c.offsetHeight));
+      cards.forEach((c) => { c.style.height = h + 'px'; });
+      fan.style.height = h + 30 + 'px';
+    };
+    addEventListener('resize', fit);
+    if (document.fonts) document.fonts.ready.then(fit);
     const show = (i) => {
       cur = (i + n) % n;
       cards.forEach((c, j) => {
@@ -175,7 +188,7 @@ const n = list.length;
     const open = () => {
       root.classList.add('is-open');
       pack.setAttribute('aria-expanded', 'true');
-      show(0);
+      show(0); fit();
       const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
       setTimeout(() => { deck.hidden = false; root.classList.add('is-done'); fan.focus({ preventScroll: true }); }, quick ? 0 : 650);
     };
@@ -185,7 +198,7 @@ const n = list.length;
       pack.setAttribute('aria-expanded', 'false');
       pack.focus({ preventScroll: true });
     };
-    if (pack) pack.addEventListener('click', open); else show(0);
+    if (pack) pack.addEventListener('click', open); else { show(0); fit(); }
     root.querySelector('.fpk__again')?.addEventListener('click', close);
     root.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => show(cur + +b.dataset.go)));
     dots.forEach((d) => d.addEventListener('click', () => show(+d.dataset.i)));
