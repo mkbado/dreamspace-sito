@@ -16,6 +16,7 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
 <section class="mh ds-banner-wrap">
   <div class="mh__stage ds-banner">
     <canvas class="mh__cv" aria-hidden="true"></canvas>
+    <div class="mh__head">
     <svg class="mh__title" viewBox="0 0 1000 250" role="img" aria-label={`${t1}: ${t2}`}>
       <g font-family="'Dreamspace Display', 'Chakra Petch', sans-serif">
         <text x="8" y="158" font-size="172" textLength="992" lengthAdjust="spacingAndGlyphs" fill="#0a0d24">{t1}</text>
@@ -24,18 +25,19 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
         <text x="0" y="234" font-size="70" textLength="992" lengthAdjust="spacingAndGlyphs" fill="#f2c230">{t2}</text>
       </g>
     </svg>
+      {extras.map((x) => (
+        <button type="button" class="mh__char mh__char--pet mh__pet ds-spot" data-pop={`pop-${slugOf(x.name)}`} aria-controls={`pop-${slugOf(x.name)}`} aria-expanded="false" style={`--c: ${x.color};`} aria-label={L(`Chi è ${x.name}?`, `Who is ${x.name}?`)}>
+          <img src={x.sprite || x.image} alt="" loading="eager" />
+          <span class="mh__tag">{x.name}</span>
+        </button>
+      ))}
+    </div>
 
     <div class="mh__crew">
       {chars.map((c) => (
         <button type="button" class={`mh__char ds-spot${c.spriteWide ? ' is-wide' : ''}`} data-pop={`pop-${slugOf(c.name)}`} aria-controls={`pop-${slugOf(c.name)}`} aria-expanded="false" style={`--c: ${c.color};`} aria-label={L(`Apri la scheda di ${c.name}`, `Open ${c.name}’s file`)}>
           <img src={c.image} alt="" loading="eager" />
           <span class="mh__tag">{c.name}</span>
-        </button>
-      ))}
-      {extras.map((x) => (
-        <button type="button" class="mh__char mh__char--pet ds-spot" data-pop={`pop-${slugOf(x.name)}`} aria-controls={`pop-${slugOf(x.name)}`} aria-expanded="false" style={`--c: ${x.color};`} aria-label={L(`Chi è ${x.name}?`, `Who is ${x.name}?`)}>
-          <img src={x.sprite || x.image} alt="" loading="eager" />
-          <span class="mh__tag">{x.name}</span>
         </button>
       ))}
     </div>
@@ -83,12 +85,14 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
   .mh { position: relative; background: #070a1f; border-bottom: 4px solid var(--black); }
   .mh__stage { position: relative; height: clamp(420px, 44vw, 660px); overflow: hidden; }
   .mh__cv { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
-  .mh__title { position: absolute; left: 50%; top: 7%; width: min(76%, 900px); transform: translateX(-50%); overflow: visible; pointer-events: none; }
+  .mh__head { position: absolute; left: 50%; top: 9%; width: min(76%, 900px); transform: translateX(-50%); z-index: 2; }
+  .mh__title { display: block; width: 100%; overflow: visible; pointer-events: none; }
+  /* Pixel seduto sopra la scritta DREAMSPACE (sulla C) */
+  .mh .mh__head .mh__pet.ds-spot { position: absolute; left: 78%; bottom: 75%; height: 3.4em; font-size: clamp(14px, 1.6vw, 26px); }
   .mh__crew { position: absolute; left: 0; right: 0; bottom: 17%; z-index: 1; display: flex; justify-content: center; align-items: flex-end; gap: clamp(4px, 1.6vw, 26px); padding: 0 3%; }
   .mh__char { position: relative; display: block; flex: none; height: clamp(96px, 13.5vw, 230px); padding: 0; background: none; border: 0; cursor: pointer; }
   .mh__char img { display: block; height: 100%; width: auto; image-rendering: pixelated; filter: drop-shadow(4px 4px 0 rgba(10, 13, 36, .55)); transition: transform .15s; }
   .mh__char.is-wide { height: clamp(74px, 9.8vw, 168px); }
-  .mh__char--pet { height: clamp(46px, 5.8vw, 100px); }
   .mh__char:hover img, .mh__char.is-on img { transform: translateY(-6px); }
   .mh__char:nth-child(odd) img { animation: mhIdle 1.6s steps(2) infinite; }
   .mh__char:nth-child(even) img { animation: mhIdle 1.6s .8s steps(2) infinite; }
@@ -122,18 +126,18 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
   /* mobile: formato quasi quadrato, i Dreamspacer sparsi sul pianeta su due file, più grandi */
   @media (max-width: 760px) {
     .mh__stage { height: auto; aspect-ratio: 1 / 1.04; container-type: inline-size; }
-    .mh__title { top: 7%; width: 90%; }
+    .mh__head { top: 12%; width: 90%; }
+    .mh .mh__head .mh__pet.ds-spot { font-size: 3.4cqw; }
     .mh__crew { position: absolute; inset: 0; display: block; padding: 0; }
     .mh .mh__crew .mh__char.ds-spot { position: absolute; z-index: 2; bottom: 6%; height: 27cqw; }
     .mh__char img { filter: drop-shadow(3px 3px 0 rgba(10, 13, 36, .55)); }
-    .mh .mh__crew .mh__char.ds-spot:nth-child(1) { left: 3%; }
-    .mh .mh__crew .mh__char.ds-spot:nth-child(3) { left: 28%; }
-    .mh .mh__crew .mh__char.ds-spot:nth-child(6) { left: 58%; height: 20cqw; bottom: 8%; }
-    .mh .mh__crew .mh__char.ds-spot:nth-child(7) { left: 88%; height: 12cqw; bottom: 8%; }
-    .mh .mh__crew .mh__char.ds-spot:is(:nth-child(2), :nth-child(4), :nth-child(5)) { z-index: 1; bottom: 33%; height: 23cqw; }
-    .mh .mh__crew .mh__char.ds-spot:nth-child(2) { left: 13%; }
-    .mh .mh__crew .mh__char.ds-spot:nth-child(4) { left: 41%; }
-    .mh .mh__crew .mh__char.ds-spot:nth-child(5) { left: 63%; }
+    /* due file alternate e non allineate: dietro, davanti, dietro... */
+    .mh .mh__crew .mh__char.ds-spot:nth-child(1) { left: 2%; bottom: 9%; }
+    .mh .mh__crew .mh__char.ds-spot:nth-child(2) { left: 17%; bottom: 35%; height: 24cqw; z-index: 1; }
+    .mh .mh__crew .mh__char.ds-spot:nth-child(3) { left: 32%; bottom: 4%; height: 26cqw; }
+    .mh .mh__crew .mh__char.ds-spot:nth-child(4) { left: 46%; bottom: 29%; height: 25cqw; z-index: 1; }
+    .mh .mh__crew .mh__char.ds-spot:nth-child(5) { left: 73%; bottom: 36%; height: 23cqw; z-index: 1; }
+    .mh .mh__crew .mh__char.ds-spot:nth-child(6) { left: 63%; bottom: 10%; height: 20cqw; }
     .mh__tag { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .mh__char img { animation: none !important; transition: none; } }
@@ -219,7 +223,7 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
     // i Dreamspacer appoggiano i piedi sulla curva del pianeta
     function placeCrew() {
       const box = cv!.getBoundingClientRect(), k = box.height / LH;
-      document.querySelectorAll<HTMLElement>('.mh__char').forEach((b) => {
+      document.querySelectorAll<HTMLElement>('.mh__crew .mh__char').forEach((b) => {
         b.style.translate = '';
         if (tall0()) return; // su mobile le posizioni sono già scelte a mano
         const r = b.getBoundingClientRect();
