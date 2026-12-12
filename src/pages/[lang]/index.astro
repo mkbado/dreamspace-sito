@@ -54,7 +54,7 @@ const inFront = <T extends { slug: string }>(list: T[], slug: string) => {
   return lead ? [...rest, lead] : rest;
 };
 const doors = [
-  { key: 'games', href: `/${lang}/${sections[lang].games}/`, title: t(lang, 'nav.games'), thumbs: inFront(games, 'marsylvania').map((g) => localImg(g.image, lang)),
+  { key: 'games', href: `/${lang}/${sections[lang].games}/`, title: t(lang, 'nav.games'), thumbs: inFront(games, 'marsylvania').map((g) => localImg(g.thumb ?? g.image, lang)),
     count: plural(games.length, ['gioco', 'game'], ['giochi', 'games']),
     desc: L('Party game e giochi di carte: regole, carte e personaggi, in attesa del lancio.', 'Party and card games: rules, cards and characters, ahead of launch.'),
     cta: L('Scopri i giochi', 'Discover the games') },

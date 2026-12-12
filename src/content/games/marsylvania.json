@@ -49,8 +49,8 @@
   },
   "image": "/img/marsylvania/card.webp",
   "imageAlt": {
-    "it": "La copertina di Dreamspace: Mission to Marsylvania: i sei Dreamspacer visti di spalle tra il deserto di Marte col sole e la foresta con la luna, con il gatto Pixel, in pixel art",
-    "en": "The Dreamspace: Mission to Marsylvania cover: the six Dreamspacers seen from behind between the sunlit Martian desert and the moonlit forest, with Pixel the cat, in pixel art"
+    "it": "La copertina di Dreamspace: Mission to Marsylvania in pixel art: i sei Dreamspacer e il gatto Pixel sulla superficie del pianeta, metà deserto al sole e metà notte, con la luna alle spalle",
+    "en": "The Dreamspace: Mission to Marsylvania cover in pixel art: the six Dreamspacers and Pixel the cat on the planet's surface, half sunlit desert and half night, with the moon behind them"
   },
   "heroPortrait": false,
   "heroSquare": false,
@@ -1855,5 +1855,6 @@
       "en": "Three friends and long-time lovers of board games, RPGs and video games. The idea came after a game of Talisman: make it faster and give classic fantasy a fresh twist. Marsylvania is only the first planet: the game is built for expansions."
     }
   },
-  "heroPlanet": true
+  "heroPlanet": true,
+  "thumb": "/img/marsylvania/thumb.webp"
 }

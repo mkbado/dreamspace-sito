@@ -119,15 +119,21 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
   .mh-pop__equip span { font-family: var(--font-pixel); font-size: 12px; color: color-mix(in srgb, var(--c) 72%, #1d2130); }
   .mh-pop .ds-pop__more { align-self: flex-start; color: #1d2130; font-weight: 700; }
   @keyframes mhIdle { 50% { transform: translateY(-3px); } }
-  /* mobile: formato quasi quadrato, i Dreamspacer tutti in fila sulla curva del pianeta */
+  /* mobile: formato quasi quadrato, i Dreamspacer sparsi sul pianeta su due file, più grandi */
   @media (max-width: 760px) {
-    .mh__stage { height: auto; aspect-ratio: 1 / 1.04; }
-    .mh__title { top: 8%; width: 90%; }
-    .mh__crew { --u: calc((100vw - 20px) / 5.75); bottom: 25%; flex-wrap: nowrap; justify-content: center; gap: 0; padding: 0 10px; }
-    .mh__char { height: var(--u); }
-    .mh__char.is-wide { height: calc(var(--u) * .74); }
-    .mh__char--pet { height: calc(var(--u) * .45); }
-    .mh__char img { filter: drop-shadow(2px 2px 0 rgba(10, 13, 36, .55)); }
+    .mh__stage { height: auto; aspect-ratio: 1 / 1.04; container-type: inline-size; }
+    .mh__title { top: 7%; width: 90%; }
+    .mh__crew { position: absolute; inset: 0; display: block; padding: 0; }
+    .mh .mh__crew .mh__char.ds-spot { position: absolute; z-index: 2; bottom: 6%; height: 27cqw; }
+    .mh__char img { filter: drop-shadow(3px 3px 0 rgba(10, 13, 36, .55)); }
+    .mh .mh__crew .mh__char.ds-spot:nth-child(1) { left: 3%; }
+    .mh .mh__crew .mh__char.ds-spot:nth-child(3) { left: 28%; }
+    .mh .mh__crew .mh__char.ds-spot:nth-child(6) { left: 58%; height: 20cqw; bottom: 8%; }
+    .mh .mh__crew .mh__char.ds-spot:nth-child(7) { left: 88%; height: 12cqw; bottom: 8%; }
+    .mh .mh__crew .mh__char.ds-spot:is(:nth-child(2), :nth-child(4), :nth-child(5)) { z-index: 1; bottom: 33%; height: 23cqw; }
+    .mh .mh__crew .mh__char.ds-spot:nth-child(2) { left: 13%; }
+    .mh .mh__crew .mh__char.ds-spot:nth-child(4) { left: 41%; }
+    .mh .mh__crew .mh__char.ds-spot:nth-child(5) { left: 63%; }
     .mh__tag { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .mh__char img { animation: none !important; transition: none; } }
@@ -156,7 +162,7 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
     const RIM_D = [255, 210, 122], RIM_N = [138, 92, 216];
     function resize() {
       const r = cv!.getBoundingClientRect();
-      W = Math.max(200, Math.round((r.width / r.height) * LH));
+      W = Math.max(120, Math.round((r.width / r.height) * LH));
       cv!.width = W; cv!.height = LH; x.imageSmoothingEnabled = false;
       buildGround();
       if (quick) requestAnimationFrame(frame);
@@ -175,7 +181,7 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
     function buildGround() {
       ground.width = W; ground.height = LH;
       const g = ground.getContext('2d')!, id = g.createImageData(W, LH), d = id.data;
-      const top = tall0() ? 130 : 146;
+      const top = tall0() ? 104 : 146;
       const Rb = tall0() ? 380 : Math.max(W * 2, 600), cx0 = W / 2, cy0 = top + Rb;
       curve = (px: number) => cy0 - Math.sqrt(Math.max(0, Rb * Rb - (px - cx0) ** 2));
       const rr = (() => { let q = 7; return () => ((q = (q * 1103515245 + 12345) >>> 0) / 4294967296); })();
@@ -215,6 +221,7 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
       const box = cv!.getBoundingClientRect(), k = box.height / LH;
       document.querySelectorAll<HTMLElement>('.mh__char').forEach((b) => {
         b.style.translate = '';
+        if (tall0()) return; // su mobile le posizioni sono già scelte a mano
         const r = b.getBoundingClientRect();
         const gxp = (r.left + r.width / 2 - box.left) / k, foot = (r.bottom - box.top) / k;
         const want = curve(gxp) + 1.5;
@@ -241,7 +248,7 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
       x.globalAlpha = 1;
       // pianeta
       const tall = W < LH * 1.2;
-      const R = tall ? 42 : 50, cx = Math.round(W * (tall ? 0.72 : 0.78)), cy = tall ? 74 : 70, spin = quick ? 0 : t * 0.05;
+      const R = tall ? 22 : 50, cx = Math.round(W * (tall ? 0.76 : 0.78)), cy = tall ? 64 : 70, spin = quick ? 0 : t * 0.05;
       const img = x.getImageData(cx - R - 2, cy - R - 2, 2 * R + 4, 2 * R + 4), d = img.data, S = 2 * R + 4;
       for (let py = 0; py < S; py++) for (let px = 0; px < S; px++) {
         const dx = px - R - 2 + 0.5, dy = py - R - 2 + 0.5, r2 = dx * dx + dy * dy;
