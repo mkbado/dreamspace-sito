@@ -2433,12 +2433,12 @@ html, body { overflow-x: clip; }
 }
 
 /* home: il benvenuto del CEO, largo quanto la pagina, sul cielo stellato */
-.ceo { position: relative; z-index: 1; margin: 0; padding: clamp(22px, 3vw, 40px) clamp(20px, 3.4vw, 48px); border: 3px solid var(--teal); box-shadow: 6px 6px 0 var(--black); }
+.ceo { position: relative; z-index: 1; margin: 0; padding: 0; }
 .ceo__title { margin: 0 0 14px; font-size: clamp(28px, 4vw, 52px); line-height: 1.05; color: var(--cream); text-shadow: 4px 4px 0 var(--black); }
 .ceo__text { margin: 0; }
-.ceo__text p { margin: 0; max-width: 62ch; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.55; color: var(--cream); }
+.ceo__text p { margin: 0; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.55; color: var(--cream); }
 .ceo__sig { margin: 16px 0 0; font-size: clamp(14px, 1.2vw, 17px); color: var(--yellow); }
-.hero-wrap .ceo { flex: 1 1 100%; order: 1; margin-top: -12px; }
+.hero-wrap .ceo { flex: 1 1 100%; order: 1; margin-top: 0; }
 
 /* pagina di Marsylvania: tutto sul cielo stellato, senza righe tra le sezioni e con meno spazio vuoto */
 body:has(.mh) :is(.tt, .deck, .deck--dark, .band-cream, .band-orange, .pt, .quotes) { background: transparent; border-block: 0; }
