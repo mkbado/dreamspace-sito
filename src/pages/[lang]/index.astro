@@ -82,12 +82,9 @@ const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)
     {h.subtitle && <p class="hero__sub">{h.subtitle[lang]}</p>}
    </div>
   <figure class="ceo">
-    <img class="ceo__face" src="/img/misterioso.svg" alt="" width="72" height="72" />
-    <div>
-      <p class="ceo__label">{L('Messaggio dal CEO', 'A message from the CEO')}</p>
-      <blockquote class="ceo__text"><p>{h.bubble[lang].trim()}</p></blockquote>
-      <figcaption class="ceo__sig pixel">{h.signature[lang]}</figcaption>
-    </div>
+    <h2 class="pixel ceo__title">{h.welcome[lang]}</h2>
+    <blockquote class="ceo__text"><p>{h.bubble[lang].trim()}</p></blockquote>
+    <figcaption class="ceo__sig pixel">{h.signature[lang]}</figcaption>
   </figure>
   <nav class="doors" aria-label={L('Cosa trovi in Dreamspace', 'What you will find in Dreamspace')}>
     {doors.map((d) => (

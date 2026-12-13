@@ -16,6 +16,7 @@
   --accent: #2ec4b6;      /* colore principale (stellina del logo) */
   --accent-ink: #0f7f76;  /* turchese scuro per testi su crema */
   --gold: #f5c542;        /* pulsanti d'azione */
+  --yellow: #f2c230;
   --orange-ink: #b8431a;
   --teal: #2ec4b6;
   --cream: #fff4dc;
@@ -2431,15 +2432,22 @@ html, body { overflow-x: clip; }
   .portal-hero ~ .flag .flag__art::after, .flag__art::after { background: linear-gradient(90deg, rgba(20, 19, 58, .96) 0%, rgba(20, 19, 58, .85) 34%, rgba(20, 19, 58, .15) 50%, rgba(20, 19, 58, 0) 62%); }
 }
 
-/* home: il messaggio del CEO, in evidenza sotto al titolo */
-.ceo { position: relative; z-index: 1; display: grid; grid-template-columns: 72px 1fr; gap: 20px; align-items: start; max-width: 860px; margin: 0 0 40px; padding: 22px 26px 22px 22px; background: rgba(13, 15, 42, .82); border: 3px solid var(--teal); box-shadow: 6px 6px 0 var(--black); }
-.ceo__face { width: 72px; height: 72px; image-rendering: pixelated; background: #1d1f4a; border: 3px solid var(--black); }
-.ceo__label { margin: 0 0 8px; font-family: var(--font-label); font-size: 13px; color: var(--teal); }
+/* home: il benvenuto del CEO, largo quanto la pagina, sul cielo stellato */
+.ceo { position: relative; z-index: 1; margin: 0; padding: clamp(22px, 3vw, 40px) clamp(20px, 3.4vw, 48px); border: 3px solid var(--teal); box-shadow: 6px 6px 0 var(--black); }
+.ceo__title { margin: 0 0 14px; font-size: clamp(28px, 4vw, 52px); line-height: 1.05; color: var(--cream); text-shadow: 4px 4px 0 var(--black); }
 .ceo__text { margin: 0; }
-.ceo__text p { margin: 0; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.55; color: var(--cream); }
-.ceo__sig { margin: 14px 0 0; font-size: clamp(14px, 1.2vw, 17px); color: var(--yellow); }
-@media (max-width: 720px) {
-  .ceo { grid-template-columns: 1fr; gap: 12px; padding: 18px; margin-bottom: 28px; }
-  .ceo__face { width: 56px; height: 56px; }
-}
-.hero-wrap .ceo { flex: 1 1 100%; order: 1; margin: -12px 0 0; }
+.ceo__text p { margin: 0; max-width: 62ch; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.55; color: var(--cream); }
+.ceo__sig { margin: 16px 0 0; font-size: clamp(14px, 1.2vw, 17px); color: var(--yellow); }
+.hero-wrap .ceo { flex: 1 1 100%; order: 1; margin-top: -12px; }
+
+/* pagina di Marsylvania: tutto sul cielo stellato, senza righe tra le sezioni e con meno spazio vuoto */
+body:has(.mh) :is(.tt, .deck, .deck--dark, .band-cream, .band-orange, .pt, .quotes) { background: transparent; border-block: 0; }
+body:has(.mh) .band-orange { color: var(--cream); }
+body:has(.mh) .band-orange .btn--dark { background: var(--yellow); color: var(--black); }
+body:has(.mh) .mh { border-bottom: 0; }
+body:has(.mh) .mp { padding-block: 8px 32px; }
+body:has(.mh) .fpk { padding-bottom: 32px; }
+body:has(.mh) .pad { padding-block: 40px; }
+body:has(.mh) #dreamspacer { padding-block: 40px !important; }
+body:has(.mh) .pt, body:has(.mh) .quotes { padding-block: 40px; }
+body:has(.mh) #scatola > .container { padding-block: 40px !important; }
