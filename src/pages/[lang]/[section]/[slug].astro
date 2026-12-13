@@ -14,6 +14,7 @@ import DreamspacerSelect from '../../../components/DreamspacerSelect.astro';
 import DeckShowcase from '../../../components/DeckShowcase.astro';
 import FeaturePack from '../../../components/FeaturePack.astro';
 import MissionPlanet from '../../../components/MissionPlanet.astro';
+import NextStep from '../../../components/NextStep.astro';
 import { t, langs, otherLang, sections, type Lang } from '../../../i18n/ui';
 import { games, rpgs, settings, type Game, type Rpg, type Setting, oneshots, type OneShot, localImg, itemTitle, novels, type Novel } from '../../../data/catalog';
 import SettingPage from '../../../components/SettingPage.astro';
@@ -84,8 +85,10 @@ const os = item.kind === 'oneshot' ? item : null;
       {g.banner && <div style="flex: 1 1 380px; min-width: 0; align-self: center;"><NotifyBox lang={lang} game={g} /></div>}
     </div>
   </section>
+  <NextStep lang={lang} step={g.percorso?.intro} />
 
   {g.features?.bustina && <FeaturePack lang={lang} title={g.features.title[lang]} list={g.features.list} aperta />}
+  {g.features?.bustina && <NextStep lang={lang} step={g.percorso?.features} />}
   {g.features && !g.features.bustina && (
     <section class="container stack" style="padding-bottom: 72px; gap: 28px;">
       <h2 class="pixel" style="font-size: 40px;">{g.features.title[lang]}</h2>
@@ -102,6 +105,7 @@ const os = item.kind === 'oneshot' ? item : null;
   )}
 
   {g.briefing?.layout === 'mappa' && <MissionPlanet lang={lang} b={g.briefing} />}
+  {g.briefing?.layout === 'mappa' && <NextStep lang={lang} step={g.percorso?.mission} />}
   {g.briefing && g.briefing.layout !== 'mappa' && (
     <section class={`brief brief--${g.briefing.layout ?? 'tessere'}`} data-brief>
       <div class="container stack pad" style="gap: 28px;">
@@ -129,7 +133,7 @@ const os = item.kind === 'oneshot' ? item : null;
   )}
 
   {g.characters && (
-    <section class="container stack" style="padding-block: 80px; gap: 28px;">
+    <section class="container stack" id="dreamspacer" style="padding-block: 80px; gap: 28px;">
       <div class="row" style="align-items: end; justify-content: space-between; gap: 12px;">
         <h2 class="pixel" style="font-size: 40px;">{g.characters.title[lang]}</h2>
         {g.characters.note?.[lang] && <p class="muted" style="margin: 0; font-size: 14px;">{g.characters.note[lang]}</p>}
@@ -169,7 +173,10 @@ const os = item.kind === 'oneshot' ? item : null;
     </section>
   )}
 
+  {g.characters && <NextStep lang={lang} step={g.percorso?.characters} />}
+
   {g.howToPlay?.phases?.length && <TurnTrack lang={lang} kicker={g.howToPlay.kicker?.[lang]} title={g.howToPlay.title[lang]} phases={g.howToPlay.phases} />}
+  {g.howToPlay?.phases?.length && <NextStep lang={lang} step={g.percorso?.turn} />}
 
   {g.howToPlay && !g.howToPlay.phases?.length && (
     <section class="container row" style="padding-bottom: 80px; gap: 48px; align-items: center;">
@@ -189,6 +196,7 @@ const os = item.kind === 'oneshot' ? item : null;
   )}
 
   {(g.itemsShow || g.enemiesShow) && <DeckShowcase lang={lang} g={g} />}
+  {g.enemiesShow && <NextStep lang={lang} step={g.percorso?.enemies} />}
 
   {g.tableSections?.map((ts) => (
     <section class={ts.dark ? 'play-dark' : 'band-cream'} style="border-top: 4px solid var(--black);">
@@ -252,7 +260,7 @@ const os = item.kind === 'oneshot' ? item : null;
   )}
 
   {g.components && (
-    <section class="band-cream" style={`border-bottom: 0;${g.gallery || g.roster ? ' border-top: 0;' : ''}`}>
+    <section class="band-cream" id="scatola" style={`border-bottom: 0;${g.gallery || g.roster ? ' border-top: 0;' : ''}`}>
       <div class="container stack" style={`padding-block: ${g.gallery || g.roster ? '0 64px' : '64px'}; gap: 24px;`}>
         <div class="row" style="align-items: end; justify-content: space-between; gap: 12px;">
           <h2 class="pixel" style="font-size: 36px;">{t(lang, 'game.components')}</h2>
@@ -266,6 +274,7 @@ const os = item.kind === 'oneshot' ? item : null;
     </section>
   )}
 
+  {g.components && <NextStep lang={lang} step={g.percorso?.box} />}
   <Playtest lang={lang} p={g.playtest} />
   <Quotes lang={lang} quotes={g.quotes} />
 

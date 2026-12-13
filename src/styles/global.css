@@ -2430,3 +2430,16 @@ html, body { overflow-x: clip; }
   .flag__art img { width: 64%; margin-left: auto; object-position: 100% 100%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%); mask-image: linear-gradient(90deg, transparent 0, #000 18%); }
   .portal-hero ~ .flag .flag__art::after, .flag__art::after { background: linear-gradient(90deg, rgba(20, 19, 58, .96) 0%, rgba(20, 19, 58, .85) 34%, rgba(20, 19, 58, .15) 50%, rgba(20, 19, 58, 0) 62%); }
 }
+
+/* home: il messaggio del CEO, in evidenza sotto al titolo */
+.ceo { position: relative; z-index: 1; display: grid; grid-template-columns: 72px 1fr; gap: 20px; align-items: start; max-width: 860px; margin: 0 0 40px; padding: 22px 26px 22px 22px; background: rgba(13, 15, 42, .82); border: 3px solid var(--teal); box-shadow: 6px 6px 0 var(--black); }
+.ceo__face { width: 72px; height: 72px; image-rendering: pixelated; background: #1d1f4a; border: 3px solid var(--black); }
+.ceo__label { margin: 0 0 8px; font-family: var(--font-label); font-size: 13px; color: var(--teal); }
+.ceo__text { margin: 0; }
+.ceo__text p { margin: 0; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.55; color: var(--cream); }
+.ceo__sig { margin: 14px 0 0; font-size: clamp(14px, 1.2vw, 17px); color: var(--yellow); }
+@media (max-width: 720px) {
+  .ceo { grid-template-columns: 1fr; gap: 12px; padding: 18px; margin-bottom: 28px; }
+  .ceo__face { width: 56px; height: 56px; }
+}
+.hero-wrap .ceo { flex: 1 1 100%; order: 1; margin: -12px 0 0; }

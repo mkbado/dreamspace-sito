@@ -242,8 +242,8 @@
   },
   "features": {
     "title": {
-      "it": "Cosa troviamo in Dreamspace?",
-      "en": "What’s inside Dreamspace?"
+      "it": "Cosa troviamo nella missione a Marsylvania?",
+      "en": "What awaits us on the Marsylvania mission?"
     },
     "bustina": true,
     "hint": {
@@ -1856,5 +1856,95 @@
     }
   },
   "heroPlanet": true,
-  "thumb": "/img/marsylvania/thumb.webp"
+  "thumb": "/img/marsylvania/thumb.webp",
+  "percorso": {
+    "intro": {
+      "q": {
+        "it": "Curioso di sapere cosa ti aspetta lassù?",
+        "en": "Curious about what awaits you up there?"
+      },
+      "cta": {
+        "it": "Scopri il gioco",
+        "en": "Discover the game"
+      },
+      "to": "cosa"
+    },
+    "features": {
+      "q": {
+        "it": "Ora che sai cosa ti aspetta, è il momento di atterrare.",
+        "en": "Now you know what awaits you, it’s time to land."
+      },
+      "cta": {
+        "it": "Esplora Marsylvania",
+        "en": "Explore Marsylvania"
+      },
+      "to": "missione"
+    },
+    "mission": {
+      "q": {
+        "it": "Sei pronto a partire? Quale Dreamspacer sarai?",
+        "en": "Ready to go? Which Dreamspacer will you be?"
+      },
+      "cta": {
+        "it": "Scegli il tuo Dreamspacer",
+        "en": "Pick your Dreamspacer"
+      },
+      "to": "dreamspacer"
+    },
+    "characters": {
+      "q": {
+        "it": "Scelto il tuo Dreamspacer? Ecco come si gioca un turno.",
+        "en": "Picked your Dreamspacer? Here’s how a turn plays out."
+      },
+      "cta": {
+        "it": "Scopri come si gioca",
+        "en": "See how to play"
+      },
+      "to": "turno"
+    },
+    "turn": {
+      "q": {
+        "it": "Per riscuotere le taglie serve l’attrezzatura giusta.",
+        "en": "To collect bounties you need the right gear."
+      },
+      "cta": {
+        "it": "Apri l’armeria",
+        "en": "Open the armoury"
+      },
+      "to": "item"
+    },
+    "items": {
+      "q": {
+        "it": "Armato fino ai denti? Ecco chi ti aspetta là fuori.",
+        "en": "Armed to the teeth? Here’s who’s waiting out there."
+      },
+      "cta": {
+        "it": "Guarda i nemici",
+        "en": "Meet the enemies"
+      },
+      "to": "nemici"
+    },
+    "enemies": {
+      "q": {
+        "it": "Ti abbiamo convinto? Ecco cosa troverai nella scatola.",
+        "en": "Convinced? Here’s what you’ll find in the box."
+      },
+      "cta": {
+        "it": "Apri la scatola",
+        "en": "Open the box"
+      },
+      "to": "scatola"
+    },
+    "box": {
+      "q": {
+        "it": "Vuoi provare la missione prima di tutti gli altri?",
+        "en": "Want to try the mission before everyone else?"
+      },
+      "cta": {
+        "it": "Diventa Dream-tester",
+        "en": "Become a Dream-tester"
+      },
+      "to": "dream-tester"
+    }
+  }
 }

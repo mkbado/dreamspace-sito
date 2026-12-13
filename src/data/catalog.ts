@@ -84,6 +84,8 @@ export interface Game {
     categories: { key: string; icon: string; name: L<string>; text: L<string>; cards: DeckCard[] }[];
     relics?: { kicker: L<string>; title: L<string>; text: L<string>; cards: DeckCard[] } };
   /** schede piccole aggiuntive sul banner (es. Pixel il gatto) */
+  /** ponti tra le sezioni della pagina: una domanda e un pulsante verso la sezione dopo */
+  percorso?: Record<string, { q: Record<Lang, string>; cta: Record<Lang, string>; to: string }>;
   /** miniatura verticale 4:5 per i ventagli della home */
   thumb?: string;
   /** copertina in pixel art col pianeta giorno/notte (al posto del banner) */

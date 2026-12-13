@@ -20,7 +20,7 @@ const steps = [
 ];
 const data = JSON.stringify({ stops: stops.map((_, i) => ({ kind: kinds[i] ?? 'desert', angle: angles[i] ?? i * 40 })) });
 ---
-<section class="mp" data-mp>
+<section class="mp" id="missione" data-mp>
   <div class="container stack pad" style="gap: 28px;">
     <div class="stack" style="gap: 10px;">
       <p class="label" style="margin: 0; color: var(--teal);">{b.kicker[lang]}</p>
@@ -55,7 +55,10 @@ const data = JSON.stringify({ stops: stops.map((_, i) => ({ kind: kinds[i] ?? 'd
             <li><button type="button" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'} class={s.dark ? 'is-night' : undefined}><b>{i === 0 ? '◉' : i}</b><span>{s.title}</span></button></li>
           ))}
         </ol>
-        <button type="button" class="mp__go" data-go data-start={L('Inizia la missione ▶', 'Start the mission ▶')} data-next={L('Avanti ▶', 'Next ▶')} data-again={L('↺ Ricomincia', '↺ Start again')}>{L('Inizia la missione ▶', 'Start the mission ▶')}</button>
+        <div class="mp__acts">
+          <button type="button" class="mp__go" data-go data-start={L('Inizia la missione ▶', 'Start the mission ▶')} data-next={L('Avanti ▶', 'Next ▶')} data-again={L('↺ Ricomincia', '↺ Start again')}>{L('Inizia la missione ▶', 'Start the mission ▶')}</button>
+          <a class="mp__next" href="#dreamspacer" hidden>{L('Missione chiara! Scegli il tuo Dreamspacer ↓', 'Mission clear! Pick your Dreamspacer ↓')}</a>
+        </div>
       </div>
     </div>
   </div>
@@ -94,6 +97,14 @@ const data = JSON.stringify({ stops: stops.map((_, i) => ({ kind: kinds[i] ?? 'd
   .mp__steps button[aria-pressed='true'] { color: var(--black); background: #f2c230; }
   .mp__steps button.is-night[aria-pressed='true'] { background: #8a5cd8; color: #fff4dd; }
   .mp__steps button[aria-pressed='true'] b { color: inherit; }
+  .mp__acts { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 10px; }
+  .mp__next { padding: 10px 18px; font-family: var(--font-label); font-size: 14px; text-transform: uppercase; text-decoration: none; color: var(--black); background: var(--yellow); border: 3px solid var(--black); box-shadow: 3px 3px 0 var(--black); animation: mpPulse 1.6s steps(2) infinite; }
+  .mp__next[hidden] { display: none; }
+  .mp__next:hover { background: #ffd65a; }
+  .mp__next:focus-visible { outline: 3px dashed var(--teal); outline-offset: 2px; }
+  .mp__go.is-quiet { background: transparent; color: var(--cream); border-color: var(--cream); box-shadow: none; }
+  @keyframes mpPulse { 50% { box-shadow: 3px 3px 0 var(--black), 0 0 0 4px rgba(242, 194, 48, .35); } }
+  @media (prefers-reduced-motion: reduce) { .mp__next { animation: none; } }
   .mp__go { align-self: flex-end; padding: 10px 18px; font-family: var(--font-label); font-size: 14px; text-transform: uppercase; color: var(--black); background: var(--teal); border: 3px solid var(--black); box-shadow: 3px 3px 0 var(--black); cursor: pointer; }
   .mp__go:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--black); }
   .mp__steps button:focus-visible, .mp__go:focus-visible { outline: 3px dashed var(--teal); outline-offset: 2px; }
@@ -186,6 +197,9 @@ const data = JSON.stringify({ stops: stops.map((_, i) => ({ kind: kinds[i] ?? 'd
       // lato buio sotto i piedi: il sole è oltre l'orizzonte
       root.classList.toggle('is-dark', cur > 0 && Math.cos((target * Math.PI) / 180) < 0);
       go.textContent = cur === 0 ? go.dataset.start! : cur === cards.length - 1 ? go.dataset.again! : go.dataset.next!;
+      const nx = root.querySelector<HTMLElement>('.mp__next');
+      if (nx) nx.hidden = cur !== cards.length - 1;
+      go.classList.toggle('is-quiet', cur === cards.length - 1);
       idling = false;
       from = rot; to = target; t0 = performance.now(); dur = quick ? 1 : 900 + Math.abs(to - from) * 6;
       shipFrom = shipK; shipTo = cur === 0 ? 0 : 1;

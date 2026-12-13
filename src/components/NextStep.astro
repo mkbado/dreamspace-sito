@@ -1,0 +1,27 @@
+---
+// Ponte tra una sezione e l'altra della pagina di un gioco: una domanda e un pulsante che porta giù
+// alla sezione successiva, così chi legge capisce che la pagina continua.
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang; step?: { q: Record<Lang, string>; cta: Record<Lang, string>; to: string } }
+const { lang, step } = Astro.props;
+---
+{step && (
+  <div class="nstep">
+    <p class="nstep__q">{step.q[lang]}</p>
+    <a class="nstep__go" href={`#${step.to}`}>
+      <span>{step.cta[lang]}</span>
+      <svg viewBox="0 0 7 5" width="14" height="10" aria-hidden="true"><path d="M0 0h7v1H6v1H5v1H4v1H3V3H2V2H1V1H0z" fill="currentColor" /></svg>
+    </a>
+  </div>
+)}
+
+<style>
+  .nstep { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 40px 20px 56px; text-align: center; }
+  .nstep__q { margin: 0; max-width: 34ch; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.4; color: var(--cream); }
+  .nstep__go { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; font-family: var(--font-label); font-size: 14px; text-transform: uppercase; text-decoration: none; color: var(--teal); border: 3px solid var(--teal); box-shadow: 3px 3px 0 var(--black); transition: background .15s, color .15s; }
+  .nstep__go:hover, .nstep__go:focus-visible { color: var(--black); background: var(--teal); }
+  .nstep__go:focus-visible { outline: 3px dashed var(--cream); outline-offset: 3px; }
+  .nstep__go svg { image-rendering: pixelated; animation: nstepDrop 1.4s steps(2) infinite; }
+  @keyframes nstepDrop { 50% { transform: translateY(3px); } }
+  @media (prefers-reduced-motion: reduce) { .nstep__go svg { animation: none; } }
+</style>

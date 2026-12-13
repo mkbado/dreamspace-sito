@@ -4,6 +4,7 @@ import type { Game } from '../data/catalog';
 import type { Lang } from '../i18n/ui';
 import { withIcons } from './dreamspacer';
 import EnemyLab from './EnemyLab.astro';
+import NextStep from './NextStep.astro';
 interface Props { lang: Lang; g: Game }
 const { lang, g } = Astro.props;
 const it = g.itemsShow;
@@ -99,6 +100,7 @@ const posOf = (i: number) => { const n = fanCards.length; let p = (i - startAt +
   </section>
 )}
 
+{en && <NextStep lang={lang} step={g.percorso?.items} />}
 {en && (
   <section class="deck deck--dark" id="nemici">
     <div class="container stack pad" style="gap: 32px;">
