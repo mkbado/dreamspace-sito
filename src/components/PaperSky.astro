@@ -1,0 +1,76 @@
+---
+// Cielo «di carta» per le fasce chiare della pagina di Marsylvania: stelline a pixel dorate e arancioni
+// che brillano piano e un piccolo pianeta che ruota, sempre dietro ai contenuti.
+---
+<script>
+  const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const P = 3; // un «pixel» del disegno = 3 px sullo schermo
+  const COLS = ['#f2c230', '#f2c230', '#f5a623', '#f26b1d', '#ffd27a'];
+  const rnd = (s: number) => () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+  // superficie del pianeta (0 base, 1 chiaro, 2 scuro), girata col tempo
+  const TW = 64, TH = 32, tex = new Uint8Array(TW * TH);
+  { const r = rnd(5); const cr = Array.from({ length: 12 }, () => ({ u: r() * TW, v: 4 + r() * (TH - 8), q: 1.2 + r() * 2.6 }));
+    for (let v = 0; v < TH; v++) for (let u = 0; u < TW; u++) {
+      const b = Math.sin(u * 0.4 + Math.sin(v * 0.5) * 2) * Math.sin(v * 0.45 + 1);
+      let k = b > 0.5 ? 1 : 0;
+      for (const c of cr) { let du = Math.abs(u - c.u); du = Math.min(du, TW - du); if (Math.hypot(du, v - c.v) < c.q) k = 2; }
+      tex[v * TW + u] = k;
+    } }
+  const LIT = [[242, 164, 74], [252, 202, 120], [214, 118, 52]], SHD = [[205, 110, 60], [222, 140, 80], [176, 84, 44]];
+
+  document.querySelectorAll<HTMLElement>('body:has(.mh) :is(.mz-light, #dreamspacer, #item, #scatola)').forEach((sec, si) => {
+    const cv = document.createElement('canvas');
+    cv.className = 'psky'; cv.setAttribute('aria-hidden', 'true');
+    sec.prepend(cv);
+    const x = cv.getContext('2d')!;
+    let W = 0, H = 0, stars: { x: number; y: number; c: string; s: number; tw: number }[] = [];
+    const left = si % 2 === 1;
+    function size() {
+      const r = sec.getBoundingClientRect();
+      W = Math.ceil(document.documentElement.clientWidth / P); H = Math.ceil(r.height / P);
+      cv.width = W; cv.height = H;
+      const g = rnd(17 + si * 31);
+      stars = Array.from({ length: Math.round((W * H) / 900) }, () => ({ x: Math.floor(g() * W), y: Math.floor(g() * H), c: COLS[Math.floor(g() * COLS.length)], s: g() < 0.12 ? 2 : 1, tw: g() * 10 }));
+    }
+    function draw(t: number) {
+      x.clearRect(0, 0, W, H);
+      for (const s of stars) {
+        const on = quick || (Math.floor(t * 1.2 + s.tw) % 6) !== 0;
+        if (!on) continue;
+        x.fillStyle = s.c; x.globalAlpha = 0.55;
+        if (s.s === 2) { x.fillRect(s.x - 1, s.y, 3, 1); x.fillRect(s.x, s.y - 1, 1, 3); } else x.fillRect(s.x, s.y, 1, 1);
+      }
+      x.globalAlpha = 1;
+      // pianeta che ruota, in un angolo libero
+      const R = W < 200 ? 7 : 13, cx = Math.round(left ? Math.max(R * 2, W * 0.07) : Math.min(W - R * 2, W * 0.93)), cy = W < 200 ? R + 4 : Math.round(Math.min(H * 0.22, 60));
+      const spin = quick ? 0 : t * 0.04;
+      for (let py = -R; py <= R; py++) for (let px = -R; px <= R; px++) {
+        const r2 = px * px + py * py; if (r2 > R * R) continue;
+        const nx = px / R, ny = py / R, nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny));
+        const lit = -nx * 0.8 - ny * 0.4 + nz * 0.45 + ((px * 7 + py * 13) % 5 - 2) * 0.04;
+        const u = Math.floor((((Math.atan2(nx, nz) / (2 * Math.PI) + 0.5 + spin) % 1) * TW)) % TW;
+        const v = Math.min(TH - 1, Math.floor((Math.asin(ny) / Math.PI + 0.5) * TH));
+        let c = (lit > 0 ? LIT : SHD)[tex[v * TW + u]];
+        if (r2 > (R - 1.2) ** 2) c = lit > 0 ? [255, 222, 150] : [150, 70, 40];
+        x.fillStyle = `rgb(${c})`; x.fillRect(cx + px, cy + py, 1, 1);
+      }
+      // anello dorato davanti al pianeta
+      x.fillStyle = '#f2c230';
+      for (let a = 0; a < Math.PI * 2; a += 0.02) {
+        const rx = Math.cos(a) * R * 1.7, ry = Math.sin(a) * R * 0.38;
+        if (ry < 0 && rx * rx / (R * R) + (ry / 0.38) ** 2 / (R * R) < 1.1 && Math.hypot(rx, ry * 2.2) < R) continue;
+        x.fillRect(Math.round(cx + rx * Math.cos(-0.35) - ry * Math.sin(-0.35)), Math.round(cy + rx * Math.sin(-0.35) + ry * Math.cos(-0.35)), 1, 1);
+      }
+    }
+    size();
+    let on = false, last = 0;
+    const loop = (now: number) => { if (!on) return; if (now - last > 120) { draw(now / 1000); last = now; } requestAnimationFrame(loop); };
+    new IntersectionObserver((e) => { on = e[0].isIntersecting && !quick; if (on) requestAnimationFrame(loop); else draw(performance.now() / 1000); }).observe(sec);
+    new ResizeObserver(() => { size(); draw(performance.now() / 1000); }).observe(sec);
+    draw(0);
+  });
+</script>
+
+<style is:global>
+  .psky { position: absolute; top: 0; bottom: 0; left: calc(50% - 50vw); z-index: -1; width: 100vw; height: 100%; image-rendering: pixelated; pointer-events: none; }
+</style>

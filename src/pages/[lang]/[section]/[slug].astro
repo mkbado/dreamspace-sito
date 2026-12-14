@@ -9,6 +9,7 @@ import Consent from '../../../components/Consent.astro';
 import Quotes from '../../../components/Quotes.astro';
 import Playtest from '../../../components/Playtest.astro';
 import BannerSpots from '../../../components/BannerSpots.astro';
+import PaperSky from '../../../components/PaperSky.astro';
 import MarsHero from '../../../components/MarsHero.astro';
 import TurnTrack from '../../../components/TurnTrack.astro';
 import DreamspacerSelect from '../../../components/DreamspacerSelect.astro';
@@ -56,6 +57,7 @@ const os = item.kind === 'oneshot' ? item : null;
   {g.skin === 'abissi' && <SeaFX />}
   {g.skin === 'tavola' && <TableFX />}
   {g.heroPlanet && <MarsHero lang={lang} g={g} />}
+  {g.heroPlanet && <PaperSky />}
   {!g.heroPlanet && g.banner && g.characters?.list.some((c) => c.spot) && <BannerSpots lang={lang} g={g} />}
   {!g.heroPlanet && g.banner && !g.characters?.list.some((c) => c.spot) && (
     <section style="border-bottom: 4px solid var(--black); background: var(--black);">

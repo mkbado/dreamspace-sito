@@ -2502,11 +2502,11 @@ body:has(.mh) #dreamspacer > .row:first-child { flex-direction: column; align-it
 
 /* «Cosa troviamo»: carte con la stessa cornice delle carte ITEM vere */
 .mz-light .fpk { padding-bottom: 24px; }
-.mz-light .fpk__card { width: 300px; height: 420px; margin-left: -150px; padding: 0; background: #fff radial-gradient(circle at 50% 100%, #d8eef8 0, rgba(216, 238, 248, 0) 60%); border: 3px solid var(--paper-ink); box-shadow: 6px 6px 0 rgba(20, 23, 58, .25); }
-.mz-light .fpk__frame { gap: 10px; padding: 0 16px 14px; border: 0; background: none; }
+.mz-light .fpk__card { width: 300px; height: 419px; margin-left: -150px; padding: 0; background: #fff radial-gradient(circle at 50% 100%, #d8eef8 0, rgba(216, 238, 248, 0) 60%); border: 2px solid #d5dbe8; border-radius: 16px; box-shadow: 6px 8px 0 rgba(20, 23, 58, .18); overflow: hidden; }
+.mz-light .fpk__frame { gap: 9px; padding: 0 24px 22px; border: 0; background: none; }
 .mz-light .fpk__card:not([data-pos='0']) .fpk__frame { filter: none !important; }
 .mz-light .fpk__card:not([data-pos='0']) { filter: brightness(.94); }
-.mz-light .fpk__top { margin: 14px -16px 0; padding: 4px 8px; justify-content: flex-end; gap: 4px; background: #07a2b4; border-block: 3px solid var(--paper-ink); }
+.mz-light .fpk__top { margin: 20px -2px 0; padding: 4px 6px; justify-content: flex-end; gap: 4px; background: #07a2b4; border-block: 3px solid var(--paper-ink); }
 .mz-light .fpk__top b, .mz-light .fpk__top span { display: none; }
 .mz-light .fpk__top::after { content: ''; width: 62px; height: 18px; background: linear-gradient(90deg, #fff 0 16px, transparent 16px 23px, #fff 23px 39px, transparent 39px 46px, #fff 46px); outline: 0; }
 .mz-light .fpk__icon { order: 1; height: 130px; background: #fff radial-gradient(circle at 50% 55%, #cfe9f6 0, #fff 62%); border: 3px solid var(--paper-ink); border-radius: 6px; }
@@ -2567,3 +2567,9 @@ body:has(.mh) .mh { position: relative; z-index: 0; }
 /* spazio per i passaggi a pixel, così non coprono i testi delle fasce scure vicine */
 body:has(.mh) :is(.mz-light, #dreamspacer, #item, #scatola) { margin-block: 64px; }
 body:has(.mh) .mz-light { margin-top: 0; }
+
+/* come sulle carte vere: la «schermata» (barra azzurra e riquadri) sta dentro il bordo bianco arrotondato */
+.mz-light .fpk__top { border: 3px solid var(--paper-ink); border-radius: 3px 3px 0 0; }
+.mz-light .fpk__icon { height: 112px; }
+.mz-light .fpk__card h3 { margin: 4px 0 0 !important; padding: 8px 6px 2px; background: #fff; border: 3px solid var(--paper-ink); border-bottom: 0; border-radius: 6px 6px 0 0; }
+.mz-light .fpk__icon { margin-top: -9px; border-top: 0 !important; border-radius: 0 0 6px 6px !important; }
