@@ -18,3 +18,13 @@ carattere Dreamspace Display del sito (ingrassato di un pixel) nello stesso azzu
 partendo dalle carte `-it` senza nome tradotto: `python3 titoli.py public/img/marsylvania/carte <cartella delle -it>`.
 Le carte con il sottotitolo (ATTACCO, CURA…) tengono il nome su una riga sola.
 Gli stessi nomi sono in `nameIt` e nell'`alt` italiano delle carte in `src/content/games/marsylvania.json`.
+
+## Carte nuove dai PDF del graphic designer (dicembre 2026)
+
+Le carte ITEM e le reliquie ora arrivano come PDF con il testo vero (caratteri DePixel-Breit e 8-bit-Arcade-In
+incorporati). `da-pdf/` le trasforma direttamente:
+- `map.py`: quale PDF corrisponde a quale carta del sito (`BASE` = cartella dello zip estratto);
+- `render.py`: crea l'immagine inglese (840×1172, il doppio di 420×586) e una copia senza testo;
+- `it.py`: sulla copia senza testo riscrive il nome italiano (`nomi.json`) e il testo italiano (`testi.json`) con gli
+  stessi caratteri, riusando le icone della carta. Prima va estratto il font dai PDF in `/tmp/ce` (vedi l'inizio del file).
+Gli alleati non erano nello zip: restano le carte vecchie, fatte con `run.py` e `titoli.py`.

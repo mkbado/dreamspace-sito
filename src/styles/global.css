@@ -2498,7 +2498,7 @@ body:has(.mh) :is(.mz-light, #dreamspacer, #item, #scatola) :is(.muted, .deck__i
 body:has(.mh) :is(#item, #nemici, #dreamspacer) > .container > .stack:first-child,
 body:has(.mh) #item .container > .stack:first-child,
 body:has(.mh) #nemici .container > .stack:first-child { align-items: center; text-align: center; margin-inline: auto; }
-body:has(.mh) #dreamspacer > .row:first-child { flex-direction: column; align-items: center; text-align: center; }
+body:has(.mh) #dreamspacer > div.row:first-of-type { flex-direction: column; align-items: center; text-align: center; }
 
 /* «Cosa troviamo»: carte con la stessa cornice delle carte ITEM vere */
 .mz-light .fpk { padding-bottom: 24px; }
@@ -2532,8 +2532,8 @@ body:has(.mh) #dreamspacer > .row:first-child { flex-direction: column; align-it
 body:has(.mh) .mp__head h2 { text-align: center; }
 
 /* ritocchi delle fasce chiare */
-body:has(.mh) #dreamspacer > .row:first-child { flex-direction: column; align-items: center !important; justify-content: center !important; text-align: center; }
-body:has(.mh) #dreamspacer > .row:first-child p { max-width: 70ch; }
+body:has(.mh) #dreamspacer > div.row:first-of-type { flex-direction: column; align-items: center !important; justify-content: center !important; text-align: center; }
+body:has(.mh) #dreamspacer > div.row:first-of-type p { max-width: 70ch; }
 /* la fascia delle reliquie resta scura, con i suoi colori */
 body:has(.mh) #item .relics :is(h2, h3) { color: var(--yellow); text-shadow: 3px 3px 0 var(--black); }
 body:has(.mh) #item .relics .label { color: var(--teal); }
