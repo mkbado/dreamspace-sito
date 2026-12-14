@@ -118,7 +118,7 @@
         "Il vostro compito finale però è ancora più arduo: trovare la fortezza dei vampiri e sconfiggere il Lord Vampiro. La taglia è di 13 milioni di Kron. Non andrà a voi, naturalmente, ma la società vi nominerà Impiegato del Mese. Che emozione!"
       ],
       "en": [
-        "Welcome, interns. Marsylvania is just like the Milky Way’s Mars, except an ancient human civilisation, the Nuwa, settled it, and a curse has turned some of its people into werewolves and vampires.",
+        "Welcome, interns. Marsylvania is just like the Milky Way’s Mars, except that in this universe an ancient human civilisation, the Nuwa, settled it, and a curse has turned some of its people into werewolves and vampires.",
         "The planet does not rotate: one half is always day, the other always night. You cross them in that order, one grid of squares at a time, and to move from the first to the second you must find and beat the Nuwa Boss.",
         "Your final task, however, is even more arduous: finding the vampire fortress and defeating the Vampire Lord. The bounty is 13 million kron. It won't go to you, of course, but the company will appoint you Employee of the Month. How exciting!"
       ]
@@ -136,7 +136,7 @@
         },
         "text": {
           "it": "Qui c'è un caldo allucinante, ma sembra il posto giusto per trovare oggetti e potenziamenti. Se cadete qui, i droni vi riportano alla partenza.",
-          "en": "You arrive here through the Dream-Portal. Blistering heat, but the right place to find items and upgrades. Fall here and the drones bring you back to the start."
+          "en": "The heat is brutal, but it looks like the right place to find items and upgrades. Fall here and the drones bring you back to the start."
         },
         "dark": false
       },
@@ -151,7 +151,7 @@
         },
         "text": {
           "it": "Il sole non sorge mai e da qui non si torna indietro. Appena qualcuno entra parte il conto alla rovescia: se ve la prendete comoda, sarà il Lord Vampiro a trovare voi.",
-          "en": "The sun never rises and there is no way back. As soon as someone enters, the countdown starts: take your time, and the Vampire Lord will find you first."
+          "en": "The sun never rises and there is no way back. As soon as someone enters, the countdown starts: dawdle, and the Vampire Lord will find you first."
         },
         "dark": true
       }
@@ -168,7 +168,7 @@
         },
         "text": {
           "it": "Il portale della Dreamspace vi lascia ai margini del deserto. Buona fortuna cacciatori!",
-          "en": "The Dreamspace portal drops you at the edge of the desert. Good luck bounty-hunters!"
+          "en": "The Dreamspace portal drops you at the edge of the desert. Good luck, bounty hunters!"
         },
         "icon": "/img/marsylvania/rotta/portale.webp",
         "dark": false
@@ -184,7 +184,7 @@
         },
         "text": {
           "it": "Tralasciando il caldo allucinante e qualche mostro che sbuca dal terreno, sembra il posto giusto per trovare oggetti e potenziamenti. Se cadete qui, i droni vi riportano al portale.",
-          "en": "Leaving aside the mind-blowing heat and a few monsters emerging from the ground, it seems like the right place to find items and power-ups. If you fall here, the drones will take you back to the portal."
+          "en": "Brutal heat and the odd monster popping out of the sand aside, it looks like the right place to find items and upgrades. Fall here and the drones bring you back to the portal."
         },
         "icon": "/img/marsylvania/rotta/deserto.webp",
         "dark": false
@@ -200,7 +200,7 @@
         },
         "text": {
           "it": "Fra il giorno e la notte c’è lui. Trovatelo e battetelo: solo così si passa nella Terra Oscura. E come bonus per la fatica, otterrete anche la sua reliquia!",
-          "en": "Between day and night stands the Boss of Nuwa. Find it and beat it: it is the only way into the Dark Land. And as a bonus for the effort, you will also get his relic!"
+          "en": "Between day and night stands the Nuwa Boss. Find him and beat him: it’s the only way into the Dark Land. And as a reward for your trouble, you get his relic too!"
         },
         "icon": "/img/marsylvania/rotta/boss.webp",
         "dark": false
@@ -216,7 +216,7 @@
         },
         "text": {
           "it": "Il sole non sorge mai e da qui non si torna indietro. Appena qualcuno entra parte il conto alla rovescia: se ve la prendete comoda, sarà il Lord Vampiro a trovare voi. E fidatevi, non volete che succeda.",
-          "en": "The sun never rises and there is no way back. As soon as someone enters, the countdown starts: take your time, and the Vampire Lord will find you first. And trust me, you don't want that to happen."
+          "en": "The sun never rises and there is no way back. As soon as someone enters, the countdown starts: dawdle, and the Vampire Lord will find you first. Trust us, you don’t want that."
         },
         "icon": "/img/marsylvania/rotta/foresta.webp",
         "dark": true
@@ -232,7 +232,7 @@
         },
         "text": {
           "it": "Sconfiggete il Lord Vampiro per completare la missione. Taglia: 13 milioni di Kron. Per voi: il titolo di Impiegato del Mese.",
-          "en": "Defeat the Vampire Lord to complete your mission. Bounty: 13 million kron. Your reward: Employee of the Month."
+          "en": "Defeat the Vampire Lord to complete the mission. Bounty: 13 million kron. Your reward: Employee of the Month."
         },
         "icon": "/img/marsylvania/rotta/fortezza.webp",
         "dark": true
