@@ -1070,8 +1070,7 @@
                   "it": "Giocatore di Poker",
                   "en": "Poker Player"
                 },
-                "cost": "0 {mana}",
-                "passive": false,
+                "passive": true,
                 "text": {
                   "it": "Prima di un combattimento tira 1 {die}: se esce {atk} ottieni +1 {atk}, se esce {def} +1 {def}, se esce {skull} perdi 1 {life}.",
                   "en": "Before a combat roll 1 {die}: on {atk} get +1 {atk}, on {def} +1 {def}, on {skull} lose 1 {life}."

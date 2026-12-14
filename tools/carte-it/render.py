@@ -81,7 +81,8 @@ def process(name,spec,sub=None):
     L=H.lines_of(letters,icons)
     # le righe di soli cuori (vita degli alleati) restano dove sono
     keep=[l for l in L if all(c.get('icon') for c in l['items']) and all(c['h']>=30 for c in l['items'])]
-    text=[l for l in L if l not in keep]
+    # le righe in basso sono il bollino del tipo di carta, non testo
+    text=[l for l in L if l not in keep and not (l['top']>472 and all(c['x']>=168 and c['x']+c['w']<=252 for c in l['items']))]
     ic=[c for l in text for c in l['items'] if c.get('icon')]
     for c in ic: c['patch']=orig[c['y']:c['y']+c['h'],c['x']:c['x']+c['w']]
     ytop=min(min(c['y'] for c in l['items']) for l in text); ybot=max(max(c['y']+c['h'] for c in l['items']) for l in text)
