@@ -18,19 +18,21 @@
     } }
   const LIT = [[242, 164, 74], [252, 202, 120], [214, 118, 52]], SHD = [[205, 110, 60], [222, 140, 80], [176, 84, 44]];
 
-  document.querySelectorAll<HTMLElement>('body:has(.mh) :is(.mz-light, #dreamspacer, #item, #scatola)').forEach((sec, si) => {
+  // fasce chiare: stelline + pianeta a sinistra; fasce blu: solo il pianeta, a destra (le stelle ci sono già nel cielo della pagina)
+  document.querySelectorAll<HTMLElement>('body:has(.mh) :is(.mz-light, #dreamspacer, #item, #scatola, #missione, #turno, #nemici, #dream-tester)').forEach((sec) => {
+    const dark = sec.matches('#missione, #turno, #nemici, #dream-tester');
     const cv = document.createElement('canvas');
     cv.className = 'psky'; cv.setAttribute('aria-hidden', 'true');
     sec.prepend(cv);
     const x = cv.getContext('2d')!;
     let W = 0, H = 0, stars: { x: number; y: number; c: string; s: number; tw: number }[] = [];
-    const left = si % 2 === 1;
+    const left = !dark;
     function size() {
       const r = sec.getBoundingClientRect();
       W = Math.ceil(document.documentElement.clientWidth / P); H = Math.ceil(r.height / P);
       cv.width = W; cv.height = H;
-      const g = rnd(17 + si * 31);
-      stars = Array.from({ length: Math.round((W * H) / 900) }, () => ({ x: Math.floor(g() * W), y: Math.floor(g() * H), c: COLS[Math.floor(g() * COLS.length)], s: g() < 0.12 ? 2 : 1, tw: g() * 10 }));
+      const g = rnd(17 + Math.round(r.top) % 997);
+      stars = dark ? [] : Array.from({ length: Math.round((W * H) / 900) }, () => ({ x: Math.floor(g() * W), y: Math.floor(g() * H), c: COLS[Math.floor(g() * COLS.length)], s: g() < 0.12 ? 2 : 1, tw: g() * 10 }));
     }
     function draw(t: number) {
       x.clearRect(0, 0, W, H);
@@ -42,8 +44,9 @@
       }
       x.globalAlpha = 1;
       // pianeta che ruota, in un angolo libero (su telefono non c'è spazio: solo le stelle)
-      if (W < 200) return;
-      const R = W < 200 ? 7 : 13, cx = Math.round(left ? Math.max(R * 2, W * 0.07) : Math.min(W - R * 2, W * 0.93)), cy = W < 200 ? R + 4 : Math.round(Math.min(H * 0.22, 60));
+      // solo dove c'è un margine libero ai lati del contenuto (schermi larghi)
+      if (W * P < 1380) return;
+      const R = 10, side = Math.round((W - 1200 / P) / 4), cx = left ? side : W - side, cy = W < 200 ? R + 4 : Math.round(Math.min(H * 0.22, 60));
       const spin = quick ? 0 : t * 0.04;
       for (let py = -R; py <= R; py++) for (let px = -R; px <= R; px++) {
         const r2 = px * px + py * py; if (r2 > R * R) continue;
@@ -73,5 +76,6 @@
 </script>
 
 <style is:global>
+  :is(#missione, #turno, #nemici, #dream-tester):has(> .psky) { position: relative; z-index: 0; }
   .psky { position: absolute; top: 0; bottom: 0; left: calc(50% - 50vw); z-index: -1; width: 100vw; height: 100%; image-rendering: pixelated; pointer-events: none; }
 </style>
