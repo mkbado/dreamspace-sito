@@ -1876,16 +1876,6 @@
     "it": "Le carte: 32 Nemici, 61 oggetti tra equipaggiamenti, incantesimi e alleati, 3 Reliquie dei Boss, 6 Ostilità planetarie, 4 Licantropia e 4 riepiloghi del turno.",
     "en": "The cards: 32 Enemies, 61 items among equips, spells and allies, 3 Boss Relics, 6 Planetary Hostilities, 4 Lycanthropy and 4 turn summaries."
   },
-  "team": {
-    "title": {
-      "it": "Chi c’è dietro",
-      "en": "Who’s behind it"
-    },
-    "text": {
-      "it": "Tre amici, da sempre appassionati di giochi da tavolo, giochi di ruolo e videogiochi. L’idea è nata dopo una partita a Talisman: renderlo più veloce e dare al fantasy classico una svolta tutta nuova. Marsylvania è solo il primo pianeta: il gioco è pensato per le espansioni.",
-      "en": "Three friends and long-time lovers of board games, RPGs and video games. The idea came after a game of Talisman: make it faster and give classic fantasy a fresh twist. Marsylvania is only the first planet: the game is built for expansions."
-    }
-  },
   "heroPlanet": true,
   "thumb": "/img/marsylvania/thumb.webp",
   "percorso": {

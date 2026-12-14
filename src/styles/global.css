@@ -2478,7 +2478,7 @@ body:has(.mh) #scatola > .container { padding-block: 40px !important; }
    → turno scuro → ITEM su bianco → nemici scuri → scatola su bianco → resto scuro. Titoli e testi centrati. */
 body:has(.mh) { --paper: #f4f7fb; --paper-ink: #14173a; --paper-dim: #4a4f7a; }
 /* le fasce chiare vanno da bordo a bordo anche quando la sezione è larga quanto il contenuto */
-body:has(.mh) :is(.mz-light, #dreamspacer, #item, #scatola) { position: relative; z-index: 1; background: var(--paper); box-shadow: 0 0 0 100vmax var(--paper); clip-path: inset(0 -100vmax); color: var(--paper-ink); }
+body:has(.mh) :is(.mz-light, #dreamspacer, #item, #scatola) { position: relative; z-index: 1; background: var(--paper); border-image: linear-gradient(var(--paper) 0 0) fill 0 / 0 / 0 100vmax; color: var(--paper-ink); }
 body:has(.mh) .mz-light { padding-bottom: 24px; }
 body:has(.mh) :is(.mz-light, #dreamspacer, #item, #scatola) :is(h1, h2, h3):not(.mh-pop *) { color: var(--paper-ink); text-shadow: none; }
 body:has(.mh) :is(.mz-light, #dreamspacer, #item, #scatola) :is(.label, .deck__kicker) { color: var(--accent-ink); }
@@ -2554,3 +2554,16 @@ body:has(.mh) #lancio .consent, body:has(.mh) .lancio__count { text-align: cente
 body:has(.mh) .team { justify-content: center; }
 body:has(.mh) .team .stack { flex: 0 1 760px !important; align-items: center; text-align: center; }
 @media (max-width: 760px) { body:has(.mh) .fpk__h { font-size: 28px; } }
+
+/* passaggi tra fasce chiare e scure: quadratini di pixel che si diradano */
+body:has(.mh) :is(.mz-light, #dreamspacer, #item, #scatola)::before,
+body:has(.mh) :is(.mz-light, #dreamspacer, #item, #scatola)::after { content: ''; position: absolute; left: -100vmax; right: -100vmax; height: 64px; pointer-events: none; image-rendering: pixelated; background-repeat: repeat-x; background-size: 256px 64px; }
+body:has(.mh) :is(.mz-light, #dreamspacer, #item, #scatola)::before { top: -64px; background-image: url(/img/marsylvania/merge.png); }
+body:has(.mh) :is(.mz-light, #dreamspacer, #item, #scatola)::after { bottom: -64px; background-image: url(/img/marsylvania/merge-down.png); }
+body:has(.mh) .mh { position: relative; z-index: 0; }
+
+/* «Cosa troviamo»: i tre pulsanti della finestra con le loro iconcine, come sulle carte vere */
+.mz-light .fpk__top::after { width: 64px; height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 18' shape-rendering='crispEdges'%3E%3Cg fill='%23fff' stroke='%2314173a' stroke-width='2'%3E%3Crect x='1' y='1' width='18' height='16'/%3E%3Crect x='23' y='1' width='18' height='16'/%3E%3Crect x='45' y='1' width='18' height='16'/%3E%3C/g%3E%3Cg fill='none' stroke='%2314173a' stroke-width='2'%3E%3Cpath d='M5 13h10'/%3E%3Crect x='28' y='5' width='8' height='8'/%3E%3Cpath d='M50 5l8 8M58 5l-8 8'/%3E%3C/g%3E%3C/svg%3E") center / 64px 18px no-repeat; }
+/* spazio per i passaggi a pixel, così non coprono i testi delle fasce scure vicine */
+body:has(.mh) :is(.mz-light, #dreamspacer, #item, #scatola) { margin-block: 64px; }
+body:has(.mh) .mz-light { margin-top: 0; }
