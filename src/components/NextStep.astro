@@ -51,6 +51,9 @@ const close = lang === 'it' ? 'Chiudi il suggerimento' : 'Close the tip';
       if (cur) closed.add(cur);
       pop.classList.remove('is-on'); cur = null;
       t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      // se lì c'è il modulo d'iscrizione, il cursore è già nel campo email
+      const em = t.querySelector<HTMLInputElement>('input[type=email]');
+      if (em) setTimeout(() => em.focus({ preventScroll: true }), 600);
     });
     x.addEventListener('click', () => { if (cur) closed.add(cur); pop.classList.remove('is-on'); cur = null; });
     pick();

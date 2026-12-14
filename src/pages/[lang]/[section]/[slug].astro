@@ -292,8 +292,7 @@ const os = item.kind === 'oneshot' ? item : null;
   <section class="band-orange" id="lancio">
     <div class="container row" style="padding-block: 48px; align-items: center; justify-content: space-between; gap: 24px;">
       <h2 class="pixel" style="flex: 1 1 520px; font-size: 34px;">{g.cta?.[lang] ?? t(lang, 'game.cta')}</h2>
-      <button type="button" class="btn btn--dark btn--big lancio__open" aria-controls="lancio-form" aria-expanded="false">{t(lang, 'card.notify')}</button>
-      <form class="js-interest lancio__form" id="lancio-form" action="/api/iscrizione" method="post" hidden>
+      <form class="js-interest lancio__form" id="lancio-form" action="/api/iscrizione" method="post">
         <label class="sr-only" for="email-lancio">{t(lang, 'list.email')}</label>
         <input id="email-lancio" name="email" type="email" required autocomplete="email" placeholder={t(lang, 'list.email')} />
         <input type="hidden" name="giochi" value={catOf(g.slug) || 'tutto'} />
@@ -304,14 +303,6 @@ const os = item.kind === 'oneshot' ? item : null;
       </form>
     </div>
   </section>
-  <script>
-    // in fondo alla pagina «Avvisami» apre il modulo lì, senza riportare su
-    document.querySelectorAll<HTMLButtonElement>('.lancio__open').forEach((b) => {
-      const f = document.getElementById(b.getAttribute('aria-controls') || '') as HTMLFormElement | null;
-      if (!f) return;
-      b.addEventListener('click', () => { f.hidden = false; b.hidden = true; b.setAttribute('aria-expanded', 'true'); f.querySelector<HTMLInputElement>('input[type=email]')?.focus(); });
-    });
-  </script>
 </Base>
 )}
 
