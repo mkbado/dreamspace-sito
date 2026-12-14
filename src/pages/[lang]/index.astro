@@ -74,18 +74,13 @@ const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)
 ---
 <Base lang={lang} title={lang === 'it' ? 'Dreamspace Ltd — Giochi da tavolo, GDR e romanzi' : 'Dreamspace Ltd — Board games, RPGs and novels'} altPath={`/${otherLang(lang)}/`} spaceIntro>
   <section class="portal-hero">
-   <img class="portal-hero__bg portal-hero__bg--solo" src={testiImg.portaleSolo} alt="" width="845" height="632" fetchpriority="high" />
    <div class="container hero-wrap">
-   <div class="hero">
-    <p class="label hero__kicker">{h.kicker[lang]}</p>
-    <h1 class="pixel hero__title">{h.title[lang]}</h1>
-    {h.subtitle && <p class="hero__sub">{h.subtitle[lang]}</p>}
-   </div>
   <figure class="ceo">
-    <h2 class="pixel ceo__title">{h.welcome[lang]}</h2>
+    <h1 class="pixel ceo__title">{h.welcome[lang]}</h1>
     <blockquote class="ceo__text"><p>{h.bubble[lang].trim()}</p></blockquote>
     <figcaption class="ceo__sig pixel">{h.signature[lang]}</figcaption>
   </figure>
+  <img class="ceo__portal" src={testiImg.portaleSolo} alt="" width="845" height="632" fetchpriority="high" />
   <nav class="doors" aria-label={L('Cosa trovi in Dreamspace', 'What you will find in Dreamspace')}>
     {doors.map((d) => (
       <a class={`door door--${d.key}`} href={d.href}>

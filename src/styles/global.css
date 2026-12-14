@@ -2461,3 +2461,14 @@ body:has(.mh) #scatola > .container { padding-block: 40px !important; }
 .lancio__form .form-msg { flex: 1 1 100%; margin: 0; font-weight: 600; }
 .lancio__form > :not(input):not(button):not(.form-msg) { flex: 1 1 100%; }
 .lancio__open[hidden] { display: none; }
+
+/* home: niente titolo d'apertura; il benvenuto del CEO a sinistra, il portale a destra, sotto le tre porte */
+.portal-hero .hero-wrap { align-items: center; column-gap: clamp(24px, 4vw, 64px); padding-top: clamp(40px, 5vw, 72px); }
+.hero-wrap .ceo { flex: 1 1 480px; max-width: 680px; }
+.ceo__portal { flex: 0 1 440px; order: 2; min-width: 0; width: 100%; max-width: 440px; height: auto; margin-left: auto; image-rendering: pixelated; filter: drop-shadow(0 0 40px rgba(47, 196, 178, .18)); }
+.hero-wrap .doors { order: 3; }
+@media (max-width: 900px) {
+  .portal-hero .hero-wrap { position: relative; }
+  .ceo__portal { position: absolute; z-index: 0; top: 8px; right: -8vw; width: min(58vw, 340px); opacity: .45; pointer-events: none; }
+  .hero-wrap .ceo { max-width: none; }
+}
