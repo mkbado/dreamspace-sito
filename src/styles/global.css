@@ -2453,3 +2453,11 @@ body:has(.mh) .pt, body:has(.mh) .quotes { padding-block: 40px; }
 body:has(.mh) #scatola > .container { padding-block: 40px !important; }
 
 .ds-nowrap { white-space: nowrap; }
+
+/* fondo della pagina di un gioco: il modulo «Avvisami» si apre lì */
+.lancio__form { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.lancio__form[hidden] { display: none; }
+.lancio__form input[type=email] { flex: 1 1 280px; min-width: 0; padding: 12px 14px; font: inherit; font-size: 16px; color: var(--black); background: var(--cream); border: 3px solid var(--black); }
+.lancio__form .form-msg { flex: 1 1 100%; margin: 0; font-weight: 600; }
+.lancio__form > :not(input):not(button):not(.form-msg) { flex: 1 1 100%; }
+.lancio__open[hidden] { display: none; }

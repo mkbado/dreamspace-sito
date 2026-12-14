@@ -6,7 +6,6 @@
     "stato": "aperto",
     "apre": "2026-12-04",
     "nascondi": [
-      "itemsShow.relics",
       "components",
       "componentsExtra"
     ],
@@ -1926,14 +1925,14 @@
     },
     "enemies": {
       "q": {
-        "it": "Ti abbiamo convinto? Ecco cosa troverai nella scatola.",
-        "en": "Convinced? Here’s what you’ll find in the box."
+        "it": "Vuoi sapere quando parte la missione?",
+        "en": "Want to know when the mission starts?"
       },
       "cta": {
-        "it": "Apri la scatola",
-        "en": "Open the box"
+        "it": "Avvisami al lancio",
+        "en": "Notify me at launch"
       },
-      "to": "scatola"
+      "to": "lancio"
     },
     "box": {
       "q": {
