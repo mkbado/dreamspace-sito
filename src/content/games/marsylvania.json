@@ -1052,8 +1052,8 @@
           "type": "other",
           "icon": "/img/marsylvania/icons/item-cheaters-cards.png",
           "text": {
-            "it": "Due volte per turno puoi ritirare un {die}: devi accettare il secondo risultato.",
-            "en": "Twice per turn you can re-roll a {die}; you have to accept the second result."
+            "it": "Due volte per turno puoi ritirare un {die}, ma devi accettare il secondo risultato.",
+            "en": "Twice per turn you can re-roll a {die}, but you have to accept the second result."
           }
         },
         "levels": [
@@ -1086,8 +1086,8 @@
                 "cost": "1 {mana}",
                 "passive": false,
                 "text": {
-                  "it": "Tira 1 {die}: se esce {atk} aggiungi 2 al tuo {atk}.",
-                  "en": "Roll 1 {die}: on {atk} add 2 to your {atk}."
+                  "it": "Tira 1 {die}: se esce {atk} ottieni +2 {atk} al tuo prossimo attacco.",
+                  "en": "Roll 1 {die}: if you roll {atk}, get +2 {atk} on your next attack."
                 }
               }
             ]

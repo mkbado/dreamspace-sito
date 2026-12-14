@@ -2451,3 +2451,5 @@ body:has(.mh) .pad { padding-block: 40px; }
 body:has(.mh) #dreamspacer { padding-block: 40px !important; }
 body:has(.mh) .pt, body:has(.mh) .quotes { padding-block: 40px; }
 body:has(.mh) #scatola > .container { padding-block: 40px !important; }
+
+.ds-nowrap { white-space: nowrap; }

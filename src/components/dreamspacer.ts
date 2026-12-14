@@ -28,6 +28,10 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 /** Testo con {life} {atk} {def} {mana} {speed} {die} trasformati in icone pixel */
 export function withIcons(text: string, lang: 'it' | 'en'): string {
+  // l'icona resta attaccata alla punteggiatura che la segue (niente «:» o «,» da soli a inizio riga)
+  return iconsRaw(text, lang).replace(/(<img class="ds-ico"[^>]*>)([:;,.!?)]+)/g, '<span class="ds-nowrap">$1$2</span>');
+}
+function iconsRaw(text: string, lang: 'it' | 'en'): string {
   return esc(text || '').replace(/\{(\w+)\}/g, (m, k) => {
     const kl = k.toLowerCase();
     if (kl === 'skull') return `<img class="ds-ico" src="${ICON}skull.png" alt="${lang === 'it' ? 'teschio' : 'skull'}" title="${lang === 'it' ? 'teschio' : 'skull'}" width="20" height="20">`;
