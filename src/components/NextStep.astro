@@ -11,7 +11,8 @@ const close = lang === 'it' ? 'Chiudi il suggerimento' : 'Close the tip';
 
 <script>
   const marks = [...document.querySelectorAll<HTMLElement>('.nstep')];
-  if (marks.length) {
+  // su telefono niente suggerimenti a comparsa: coprirebbero metà dello schermo mentre si scorre
+  if (marks.length && !matchMedia('(max-width: 760px)').matches) {
     const pop = document.createElement('aside');
     pop.className = 'nstep-pop';
     pop.setAttribute('aria-live', 'polite');
@@ -72,8 +73,6 @@ const close = lang === 'it' ? 'Chiudi il suggerimento' : 'Close the tip';
   .nstep-pop__x { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; color: var(--soft); background: transparent; border: 0; cursor: pointer; }
   .nstep-pop__x:hover { color: var(--cream); }
   @keyframes nstepDrop { 50% { transform: translateY(3px); } }
-  @media (max-width: 640px) {
-    .nstep-pop { flex-direction: column; align-items: flex-start; gap: 10px; bottom: 12px; width: calc(100vw - 24px); padding: 14px 44px 14px 16px; }
-  }
+  @media (max-width: 760px) { .nstep-pop { display: none; } }
   @media (prefers-reduced-motion: reduce) { .nstep-pop { transition: opacity .2s; } .nstep-pop__go svg { animation: none; } }
 </style>
