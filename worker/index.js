@@ -130,11 +130,10 @@ async function conteggio(url, env) {
     await env.DB.prepare(SCHEMA).run();
     const out = {};
     if (giochi.length) {
-      // chi ha scelto un gioco preciso conta solo per quello; chi segue i giochi da tavolo in generale conta per tutti
-      const segni = giochi.map(() => '?').join(',');
-      const q = env.DB.prepare(`SELECT COUNT(DISTINCT email) AS n FROM iscritti WHERE interesse = ?
-        OR (interesse IN ('giochi-da-tavolo', 'tutto') AND email NOT IN (SELECT email FROM iscritti WHERE interesse IN (${segni})))`);
-      const res = await env.DB.batch(giochi.map((g) => q.bind(g, ...giochi)));
+      // per ogni gioco: chi l'ha scelto + chi segue i giochi da tavolo in generale, contati una volta sola.
+      // Il numero non dipende da quali altri giochi sono mostrati nella pagina, così è uguale ovunque.
+      const q = env.DB.prepare(`SELECT COUNT(DISTINCT email) AS n FROM iscritti WHERE interesse IN (?, 'giochi-da-tavolo', 'tutto')`);
+      const res = await env.DB.batch(giochi.map((g) => q.bind(g)));
       giochi.forEach((g, i) => { out[g] = res[i].results[0]?.n || 0; });
     } else {
       const { results } = await env.DB.prepare('SELECT interesse, COUNT(*) AS n FROM iscritti GROUP BY interesse').all();
