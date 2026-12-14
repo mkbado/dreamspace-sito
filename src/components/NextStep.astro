@@ -1,78 +1,43 @@
 ---
-// Segnaposto alla fine di una sezione della pagina di un gioco. Non si vede: quando chi legge arriva
-// in fondo alla sezione, compare in basso un riquadro con una domanda e un pulsante verso la sezione
-// dopo, così si capisce che la pagina continua. Sparisce quando la sezione successiva è sullo schermo.
+// Alla fine di una sezione della pagina di un gioco: una domanda e un pulsante verso la sezione dopo,
+// fermi nella pagina, così si capisce che c'è ancora altro da scoprire scendendo.
+// I testi sono nel campo «percorso» del gioco (modificabili dal pannello).
 import type { Lang } from '../i18n/ui';
 interface Props { lang: Lang; step?: { q: Record<Lang, string>; cta: Record<Lang, string>; to: string } }
 const { lang, step } = Astro.props;
-const close = lang === 'it' ? 'Chiudi il suggerimento' : 'Close the tip';
 ---
-{step && <div class="nstep" data-q={step.q[lang]} data-cta={step.cta[lang]} data-to={step.to} data-close={close} aria-hidden="true"></div>}
+{step && (
+  <div class="nstep">
+    <p class="nstep__q">{step.q[lang]}</p>
+    <a class="nstep__go" href={`#${step.to}`} data-to={step.to}>
+      <span>{step.cta[lang]}</span>
+      <svg viewBox="0 0 7 5" width="14" height="10" aria-hidden="true"><path d="M0 0h7v1H6v1H5v1H4v1H3V3H2V2H1V1H0z" fill="currentColor"/></svg>
+    </a>
+  </div>
+)}
 
 <script>
-  const marks = [...document.querySelectorAll<HTMLElement>('.nstep')];
-  // su telefono niente suggerimenti a comparsa: coprirebbero metà dello schermo mentre si scorre
-  if (marks.length && !matchMedia('(max-width: 760px)').matches) {
-    const pop = document.createElement('aside');
-    pop.className = 'nstep-pop';
-    pop.setAttribute('aria-live', 'polite');
-    pop.innerHTML = '<p class="nstep-pop__q"></p><a class="nstep-pop__go" href="#"><span></span><svg viewBox="0 0 7 5" width="14" height="10" aria-hidden="true"><path d="M0 0h7v1H6v1H5v1H4v1H3V3H2V2H1V1H0z" fill="currentColor"/></svg></a><button type="button" class="nstep-pop__x"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M1 1L9 9M9 1L1 9" stroke="currentColor" stroke-width="2.2" fill="none"/></svg></button>';
-    document.body.appendChild(pop);
-    const q = pop.querySelector('.nstep-pop__q')!, go = pop.querySelector<HTMLAnchorElement>('.nstep-pop__go')!, x = pop.querySelector<HTMLButtonElement>('.nstep-pop__x')!;
-    x.setAttribute('aria-label', marks[0].dataset.close || 'Close');
-    let cur: HTMLElement | null = null;
-    const closed = new Set<HTMLElement>();
-    function pick() {
-      const H = innerHeight;
-      let best: HTMLElement | null = null;
-      for (const m of marks) {
-        const t = document.getElementById(m.dataset.to || '');
-        const mt = m.getBoundingClientRect().top;
-        const tt = t ? t.getBoundingClientRect().top : Infinity;
-        // in fondo alla sezione, ma la successiva non è ancora davvero sullo schermo
-        if (mt < H * 1.05 && mt > -H * 0.6 && tt > H * 0.55 && !closed.has(m)) best = m;
-      }
-      if (best !== cur) {
-        cur = best;
-        if (best) {
-          q.textContent = best.dataset.q || '';
-          go.querySelector('span')!.textContent = best.dataset.cta || '';
-          go.href = '#' + best.dataset.to;
-        }
-        pop.classList.toggle('is-on', !!best);
-      }
-    }
-    let raf = 0;
-    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; pick(); }); }, { passive: true });
-    addEventListener('resize', pick);
-    go.addEventListener('click', (e) => {
-      const t = document.getElementById((cur && cur.dataset.to) || '');
+  // se la sezione di arrivo ha il modulo d'iscrizione, il cursore va già nel campo email
+  document.querySelectorAll<HTMLAnchorElement>('.nstep__go').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const t = document.getElementById(a.dataset.to || '');
       if (!t) return;
       e.preventDefault();
-      if (cur) closed.add(cur);
-      pop.classList.remove('is-on'); cur = null;
       t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-      // se lì c'è il modulo d'iscrizione, il cursore è già nel campo email
+      history.replaceState(null, '', '#' + t.id);
       const em = t.querySelector<HTMLInputElement>('input[type=email]');
       if (em) setTimeout(() => em.focus({ preventScroll: true }), 600);
     });
-    x.addEventListener('click', () => { if (cur) closed.add(cur); pop.classList.remove('is-on'); cur = null; });
-    pick();
-  }
+  });
 </script>
 
 <style is:global>
-  .nstep { height: 0; }
-  .nstep-pop { position: fixed; left: 50%; bottom: 22px; z-index: 900; display: flex; align-items: center; gap: 14px 18px; width: max-content; max-width: min(760px, calc(100vw - 24px)); padding: 14px 52px 14px 22px; background: rgba(13, 15, 42, .96); border: 3px solid var(--teal); box-shadow: 6px 6px 0 var(--black); transform: translate(-50%, calc(100% + 40px)); opacity: 0; pointer-events: none; transition: transform .35s cubic-bezier(.2, .9, .3, 1.2), opacity .2s; }
-  .nstep-pop.is-on { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
-  .nstep-pop__q { margin: 0; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.35; color: var(--cream); }
-  .nstep-pop__go { flex: none; display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; font-family: var(--font-label); font-size: 14px; text-transform: uppercase; text-decoration: none; color: var(--black); background: var(--yellow); border: 3px solid var(--black); box-shadow: 3px 3px 0 var(--black); }
-  .nstep-pop__go:hover { background: #ffd65a; }
-  .nstep-pop__go:focus-visible, .nstep-pop__x:focus-visible { outline: 3px dashed var(--teal); outline-offset: 3px; }
-  .nstep-pop__go svg { image-rendering: pixelated; animation: nstepDrop 1.4s steps(2) infinite; }
-  .nstep-pop__x { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; color: var(--soft); background: transparent; border: 0; cursor: pointer; }
-  .nstep-pop__x:hover { color: var(--cream); }
+  .nstep { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 8px 20px 40px; text-align: center; }
+  .nstep__q { margin: 0; max-width: 34ch; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.35; color: var(--cream); text-wrap: balance; }
+  .nstep__go { display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px; font-family: var(--font-label); font-size: 14px; text-transform: uppercase; text-decoration: none; color: var(--black); background: var(--yellow); border: 3px solid var(--black); box-shadow: 4px 4px 0 var(--black); transition: transform .1s; }
+  .nstep__go:hover { background: #ffd65a; color: var(--black); transform: translate(-1px, -1px); }
+  .nstep__go:focus-visible { outline: 3px dashed var(--teal); outline-offset: 4px; }
+  .nstep__go svg { image-rendering: pixelated; animation: nstepDrop 1.4s steps(2) infinite; }
   @keyframes nstepDrop { 50% { transform: translateY(3px); } }
-  @media (max-width: 760px) { .nstep-pop { display: none; } }
-  @media (prefers-reduced-motion: reduce) { .nstep-pop { transition: opacity .2s; } .nstep-pop__go svg { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .nstep__go svg { animation: none; } }
 </style>
