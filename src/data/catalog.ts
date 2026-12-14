@@ -243,6 +243,12 @@ export const localImg = (src: string | undefined, lang: Lang) => {
   const en = src.replace(/(\.\w+)$/, '-en$1');
   return existsSync(`public${en}`) ? en : src;
 };
+/** carta di gioco: in italiano usa la versione «-it» se c'è (le carte originali sono in inglese) */
+export const cardImg = (src: string, lang: Lang) => {
+  if (lang !== 'it') return src;
+  const it = src.replace(/(\.\w+)$/, '-it$1');
+  return existsSync(`public${it}`) ? it : src;
+};
 export const tl = (lang: Lang, it?: string, en?: string) => (lang === 'en' && en ? en : it ?? '');
 export const itemTitle = (lang: Lang, x: { title: string; titleEn?: string }) => tl(lang, x.title, x.titleEn);
 

@@ -1,0 +1,206 @@
+{
+ "service-rifle-b-43": {
+  "t": [
+   "OTTIENI +1 {0}"
+  ]
+ },
+ "breach-carbine": {
+  "t": [
+   "OTTIENI +2 {0} AL TUO PRIMO ATTACCO DEL TURNO"
+  ]
+ },
+ "blood-seekers-dagger": {
+  "t": [
+   "OTTIENI +1 {0} CONTRO {1} E +1 {2} NEI DUELLI"
+  ]
+ },
+ "druidic-staff": {
+  "t": [
+   "RECUPERA 1 {0} A FINE TURNO; QUANDO LANCI UNA CURA RECUPERI 1 {1} EXTRA"
+  ]
+ },
+ "plasma-gun": {
+  "t": [
+   "OTTIENI +1 {0}; SE SEI UN ESPLORATORE RECUPERA 1 {1} QUANDO SCONFIGGI UN NEMICO"
+  ]
+ },
+ "blessed-blade": {
+  "t": [
+   "OTTIENI +1 {0} CONTRO {1} E {2}; SE SEI UN COMBATTENTE OTTIENI +1 {3} EXTRA"
+  ]
+ },
+ "nuwa-studded-leather": {
+  "t": [
+   "OTTIENI +1 {0}"
+  ]
+ },
+ "guards-helmet": {
+  "t": [
+   "QUANDO STAI PER PERDERE {0}, TIRA 1 {1}: SE ESCE {2} NON PERDI {3}"
+  ]
+ },
+ "nuwa-sandmantle": {
+  "t": [
+   "SE SEI FERITO,|OTTIENI +2 {0}"
+  ]
+ },
+ "alliance-armor": {
+  "t": [
+   "OTTIENI +2 {0}"
+  ]
+ },
+ "cloak-of-invisibility": {
+  "t": [
+   "I NEMICI OTTENGONO|-1 {0} E SEI IMMUNE|AI FURTI"
+  ]
+ },
+ "reactive-shield-harness": {
+  "t": [
+   "DOPO AVER TIRATO {0} PUOI RITIRARE FINO A 2 {1}. DEVI TENERE I NUOVI RISULTATI"
+  ]
+ },
+ "fiery-ray": {
+  "t": [
+   "!COSTO 1 {0}",
+   "TIRA 3 {1}"
+  ],
+  "sub": [
+   "ATTACK",
+   "ATTACCO"
+  ]
+ },
+ "laser-dart": {
+  "t": [
+   "!COSTO 1 {0}",
+   "TIRA 2 {1}, IL NEMICO OTTIENE -1 {2} PER QUESTO ROUND (MIN. 1)"
+  ],
+  "sub": [
+   "ATTACK",
+   "ATTACCO"
+  ]
+ },
+ "alchemical-healing": {
+  "t": [
+   "!COSTO 1 {0}",
+   "TIRA 2 {1}, RECUPERA 1 {2} PER OGNI {3}"
+  ],
+  "sub": [
+   "HEALING",
+   "CURA"
+  ]
+ },
+ "plasma-blast": {
+  "t": [
+   "!COSTO 3 {0}",
+   "TIRA 5 {1}"
+  ],
+  "sub": [
+   "ATTACK",
+   "ATTACCO"
+  ]
+ },
+ "vampiric-touch": {
+  "t": [
+   "!COSTO 1 {0}",
+   "TIRA 3 {1}, SE INFLIGGI DANNI RECUPERA 1 {2}"
+  ],
+  "sub": [
+   "ATTACK",
+   "ATTACCO"
+  ]
+ },
+ "holy-light": {
+  "t": [
+   "!COSTO 3 {0}",
+   "TIRA 5 {1},|+1 {2} CONTRO {3}"
+  ],
+  "sub": [
+   "ATTACK",
+   "ATTACCO"
+  ]
+ },
+ "pixel-dreamspace-assistant": {
+  "t": [
+   "I NEMICI OTTENGONO|-1 {0}"
+  ]
+ },
+ "alatar-dreamspace-spellcaster": {
+  "t": [
+   "OTTIENI +1 {0} SUGLI INCANTESIMI DI ATTACCO"
+  ]
+ },
+ "tulipa-forest-dryad": {
+  "t": [
+   "INCANTESIMI E ABILITÀ CHE RECUPERANO {0} NE RECUPERANO 1 EXTRA {1}"
+  ]
+ },
+ "kurian-brave-guard": {
+  "t": [
+   "OTTIENI +1 {0}"
+  ]
+ },
+ "bt1084-fearless-android": {
+  "t": [
+   "OTTIENI +1 {0}"
+  ]
+ },
+ "endira-vampire-hunter": {
+  "t": [
+   "OTTIENI +1 {0}|CONTRO I NEMICI {1}"
+  ]
+ },
+ "full-energy-drink": {
+  "t": [
+   "RECUPERA 2 {0} E 4 {1}"
+  ],
+  "sub": [
+   "CONSUMABLE",
+   "CONSUMABILE"
+  ]
+ },
+ "multiverse-goggles": {
+  "t": [
+   "A INIZIO TURNO PUOI SPIARE UNA ZONA COPERTA; IGNORA {0}"
+  ]
+ },
+ "surfurius-jetpack": {
+  "t": [
+   "OTTIENI +1 {0} E +1 {1} NELLE DISTRAZIONI"
+  ]
+ },
+ "holy-water": {
+  "t": [
+   "RECUPERA TUTTI I {0} E I {1} E RIMUOVI UNA MALEDIZIONE"
+  ],
+  "sub": [
+   "CONSUMABLE",
+   "CONSUMABILE"
+  ]
+ },
+ "mystic-tablet": {
+  "t": [
+   "RECUPERA 1 {0} A FINE TURNO; IGNORA {1}"
+  ]
+ },
+ "vial-of-sunlight": {
+  "t": [
+   "RECUPERA 1 {0} A FINE TURNO; IGNORA {1}"
+  ]
+ },
+ "yathos-sword": {
+  "t": [
+   "OTTIENI +1 {0} E {1}"
+  ]
+ },
+ "shivas-staff": {
+  "t": [
+   "I TUOI INCANTESIMI DI ATTACCO OTTENGONO +1 {0}; SE SCONFIGGI UN NEMICO RECUPERA 1 {1}"
+  ]
+ },
+ "mamas-magic-bile": {
+  "t": [
+   "!COSTO 2 {0}",
+   "OTTIENI +3 {1} PER QUESTO ROUND"
+  ]
+ }
+}
