@@ -1563,7 +1563,8 @@
         "it": "Vedi la sua carta ↓",
         "en": "See his card ↓"
       },
-      "link": "#tab-ally"
+      "link": "#tab-ally",
+      "sprite": "/img/marsylvania/sprite-pixel.webp"
     }
   ],
   "enemiesShow": {
@@ -1883,6 +1884,98 @@
     "text": {
       "it": "Tre amici, da sempre appassionati di giochi da tavolo, giochi di ruolo e videogiochi. L’idea è nata dopo una partita a Talisman: renderlo più veloce e dare al fantasy classico una svolta tutta nuova. Marsylvania è solo il primo pianeta: il gioco è pensato per le espansioni.",
       "en": "Three friends and long-time lovers of board games, RPGs and video games. The idea came after a game of Talisman: make it faster and give classic fantasy a fresh twist. Marsylvania is only the first planet: the game is built for expansions."
+    }
+  },
+  "heroPlanet": true,
+  "thumb": "/img/marsylvania/thumb.webp",
+  "percorso": {
+    "intro": {
+      "q": {
+        "it": "Curioso di sapere cosa ti aspetta lassù?",
+        "en": "Curious about what awaits you up there?"
+      },
+      "cta": {
+        "it": "Scopri il gioco",
+        "en": "Discover the game"
+      },
+      "to": "cosa"
+    },
+    "features": {
+      "q": {
+        "it": "Ora che sai cosa ti aspetta, è il momento di atterrare.",
+        "en": "Now you know what awaits you, it’s time to land."
+      },
+      "cta": {
+        "it": "Esplora Marsylvania",
+        "en": "Explore Marsylvania"
+      },
+      "to": "missione"
+    },
+    "mission": {
+      "q": {
+        "it": "Sei pronto a partire? Quale Dreamspacer sarai?",
+        "en": "Ready to go? Which Dreamspacer will you be?"
+      },
+      "cta": {
+        "it": "Scegli il tuo Dreamspacer",
+        "en": "Pick your Dreamspacer"
+      },
+      "to": "dreamspacer"
+    },
+    "characters": {
+      "q": {
+        "it": "Scelto il tuo Dreamspacer? Ecco come si gioca un turno.",
+        "en": "Picked your Dreamspacer? Here’s how a turn plays out."
+      },
+      "cta": {
+        "it": "Scopri come si gioca",
+        "en": "See how to play"
+      },
+      "to": "turno"
+    },
+    "turn": {
+      "q": {
+        "it": "Per riscuotere le taglie serve l’attrezzatura giusta.",
+        "en": "To collect bounties you need the right gear."
+      },
+      "cta": {
+        "it": "Apri l’armeria",
+        "en": "Open the armoury"
+      },
+      "to": "item"
+    },
+    "items": {
+      "q": {
+        "it": "Armato fino ai denti? Ecco chi ti aspetta là fuori.",
+        "en": "Armed to the teeth? Here’s who’s waiting out there."
+      },
+      "cta": {
+        "it": "Guarda i nemici",
+        "en": "Meet the enemies"
+      },
+      "to": "nemici"
+    },
+    "enemies": {
+      "q": {
+        "it": "Vuoi sapere quando parte la missione?",
+        "en": "Want to know when the mission starts?"
+      },
+      "cta": {
+        "it": "Avvisami al lancio",
+        "en": "Notify me at launch"
+      },
+      "to": "lancio"
+    },
+    "box": {
+      "q": {
+        "it": "Vuoi provare la missione prima di tutti gli altri?",
+        "en": "Want to try the mission before everyone else?"
+      },
+      "cta": {
+        "it": "Diventa Dream-tester",
+        "en": "Become a Dream-tester"
+      },
+      "to": "dream-tester"
     }
   }
 }

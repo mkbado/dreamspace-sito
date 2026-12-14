@@ -74,6 +74,16 @@ content:
       - name: en
         label: English
         type: text
+    - name: welcome
+      label: Titolo di benvenuto
+      type: object
+      fields:
+      - name: it
+        label: Italiano
+        type: string
+      - name: en
+        label: English
+        type: string
     - name: bubble
       label: Messaggio di benvenuto
       type: object
@@ -276,6 +286,11 @@ content:
         media: images
     - name: portale
       label: Portale (intro e home)
+      type: image
+      options:
+        media: images
+    - name: portaleSolo
+      label: Portale piccolo della home
       type: image
       options:
         media: images
@@ -1298,6 +1313,9 @@ content:
         - name: name
           label: Nome (come sulla carta)
           type: string
+        - name: nameIt
+          label: Nome in italiano (sulla carta italiana)
+          type: string
         - name: alt
           label: Descrizione immagine
           type: object
@@ -1359,6 +1377,9 @@ content:
         - name: name
           label: Nome (come sulla carta)
           type: string
+        - name: nameIt
+          label: Nome in italiano (sulla carta italiana)
+          type: string
         - name: alt
           label: Descrizione immagine
           type: object
@@ -1402,6 +1423,11 @@ content:
     - name: ink
       label: Colore testo intestazione
       type: string
+    - name: sprite
+      label: Sprite animato (pixel art)
+      type: image
+      options:
+        media: images
     - name: image
       label: Immagine
       type: image
@@ -1835,6 +1861,234 @@ content:
       - name: en
         label: English
         type: text
+  - name: heroPlanet
+    label: Banner animato con il pianeta (solo Marsylvania)
+    type: boolean
+  - name: thumb
+    label: Copertina verticale per la home (800×1000)
+    type: image
+    options:
+      media: images
+  - name: percorso
+    label: Percorso guidato (suggerimenti a comparsa tra le sezioni)
+    type: object
+    fields:
+    - name: intro
+      label: Dopo la sezione «intro»
+      type: object
+      fields:
+      - name: q
+        label: Domanda
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: text
+        - name: en
+          label: English
+          type: text
+      - name: cta
+        label: Pulsante
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: string
+        - name: en
+          label: English
+          type: string
+      - name: to
+        label: Va alla sezione (id)
+        type: string
+    - name: features
+      label: Dopo la sezione «features»
+      type: object
+      fields:
+      - name: q
+        label: Domanda
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: text
+        - name: en
+          label: English
+          type: text
+      - name: cta
+        label: Pulsante
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: string
+        - name: en
+          label: English
+          type: string
+      - name: to
+        label: Va alla sezione (id)
+        type: string
+    - name: mission
+      label: Dopo la sezione «mission»
+      type: object
+      fields:
+      - name: q
+        label: Domanda
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: text
+        - name: en
+          label: English
+          type: text
+      - name: cta
+        label: Pulsante
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: string
+        - name: en
+          label: English
+          type: string
+      - name: to
+        label: Va alla sezione (id)
+        type: string
+    - name: characters
+      label: Dopo la sezione «characters»
+      type: object
+      fields:
+      - name: q
+        label: Domanda
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: text
+        - name: en
+          label: English
+          type: text
+      - name: cta
+        label: Pulsante
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: string
+        - name: en
+          label: English
+          type: string
+      - name: to
+        label: Va alla sezione (id)
+        type: string
+    - name: turn
+      label: Dopo la sezione «turn»
+      type: object
+      fields:
+      - name: q
+        label: Domanda
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: text
+        - name: en
+          label: English
+          type: text
+      - name: cta
+        label: Pulsante
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: string
+        - name: en
+          label: English
+          type: string
+      - name: to
+        label: Va alla sezione (id)
+        type: string
+    - name: items
+      label: Dopo la sezione «items»
+      type: object
+      fields:
+      - name: q
+        label: Domanda
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: text
+        - name: en
+          label: English
+          type: text
+      - name: cta
+        label: Pulsante
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: string
+        - name: en
+          label: English
+          type: string
+      - name: to
+        label: Va alla sezione (id)
+        type: string
+    - name: enemies
+      label: Dopo la sezione «enemies»
+      type: object
+      fields:
+      - name: q
+        label: Domanda
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: text
+        - name: en
+          label: English
+          type: text
+      - name: cta
+        label: Pulsante
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: string
+        - name: en
+          label: English
+          type: string
+      - name: to
+        label: Va alla sezione (id)
+        type: string
+    - name: box
+      label: Dopo la sezione «box»
+      type: object
+      fields:
+      - name: q
+        label: Domanda
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: text
+        - name: en
+          label: English
+          type: text
+      - name: cta
+        label: Pulsante
+        type: object
+        fields:
+        - name: it
+          label: Italiano
+          type: string
+        - name: en
+          label: English
+          type: string
+      - name: to
+        label: Va alla sezione (id)
+        type: string
 - name: rpgs
   label: "Giochi di ruolo: campagne"
   type: collection
