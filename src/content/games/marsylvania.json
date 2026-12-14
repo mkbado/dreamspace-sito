@@ -113,7 +113,7 @@
     },
     "paragraphs": {
       "it": [
-        "Benvenuti, stagisti. Marsylvania è come il Marte della Via Lattea, ma qui l'ha colonizzato un'antica civiltà umana, i Nuwa, e una maledizione ha trasformato parte degli abitanti in lupi mannari e vampiri.",
+        "Benvenuti, stagisti. Marsylvania è come il Marte della Via Lattea, ma in questo universo è stato colonizzato da un'antica civiltà umana, i Nuwa, e una maledizione ha trasformato parte degli abitanti in lupi mannari e vampiri.",
         "Il pianeta non ruota: una metà è sempre giorno, l’altra sempre notte. Le attraverserete in quest’ordine, una griglia di caselle alla volta, e per passare dalla prima alla seconda dovrete trovare e battere il Boss di Nuwa.",
         "Il vostro compito finale però è ancora più arduo: trovare la fortezza dei vampiri e sconfiggere il Lord Vampiro. La taglia è di 13 milioni di Kron. Non andrà a voi, naturalmente, ma la società vi nominerà Impiegato del Mese. Che emozione!"
       ],
@@ -135,7 +135,7 @@
           "en": "The Nuwa Desert"
         },
         "text": {
-          "it": "Qui arrivate con il Dream-Portal. Caldo allucinante, ma il posto giusto per trovare oggetti e potenziamenti. Se cadete qui, i droni vi riportano alla partenza.",
+          "it": "Qui c'è un caldo allucinante, ma sembra il posto giusto per trovare oggetti e potenziamenti. Se cadete qui, i droni vi riportano alla partenza.",
           "en": "You arrive here through the Dream-Portal. Blistering heat, but the right place to find items and upgrades. Fall here and the drones bring you back to the start."
         },
         "dark": false
@@ -167,8 +167,8 @@
           "en": "The Dream-Portal"
         },
         "text": {
-          "it": "Il portale della Dreamspace vi lascia ai margini del deserto. È anche il punto in cui i droni riportano chi cade nell’Area 1.",
-          "en": "The Dreamspace portal drops you at the edge of the desert. It is also where the drones bring back anyone who falls in Area 1."
+          "it": "Il portale della Dreamspace vi lascia ai margini del deserto. Buona fortuna cacciatori!",
+          "en": "The Dreamspace portal drops you at the edge of the desert. Good luck bounty-hunters!"
         },
         "icon": "/img/marsylvania/rotta/portale.webp",
         "dark": false
@@ -183,8 +183,8 @@
           "en": "The Nuwa Desert"
         },
         "text": {
-          "it": "Qui arrivate con il Dream-Portal. Caldo allucinante, ma il posto giusto per trovare oggetti e potenziamenti. Se cadete qui, i droni vi riportano alla partenza.",
-          "en": "You arrive here through the Dream-Portal. Blistering heat, but the right place to find items and upgrades. Fall here and the drones bring you back to the start."
+          "it": "Tralasciando il caldo allucinante e qualche mostro che sbuca dal terreno, sembra il posto giusto per trovare oggetti e potenziamenti. Se cadete qui, i droni vi riportano al portale.",
+          "en": "Leaving aside the mind-blowing heat and a few monsters emerging from the ground, it seems like the right place to find items and power-ups. If you fall here, the drones will take you back to the portal."
         },
         "icon": "/img/marsylvania/rotta/deserto.webp",
         "dark": false
@@ -199,8 +199,8 @@
           "en": "The Nuwa Boss"
         },
         "text": {
-          "it": "Fra il giorno e la notte c’è lui. Trovatelo e battetelo: solo così si passa nella Terra Oscura.",
-          "en": "Between day and night stands the Boss. Find and beat him: it is the only way into the Dark Land."
+          "it": "Fra il giorno e la notte c’è lui. Trovatelo e battetelo: solo così si passa nella Terra Oscura. E come bonus per la fatica, otterrete anche la sua reliquia!",
+          "en": "Between day and night stands the Boss of Nuwa. Find it and beat it: it is the only way into the Dark Land. And as a bonus for the effort, you will also get his relic!"
         },
         "icon": "/img/marsylvania/rotta/boss.webp",
         "dark": false
@@ -215,8 +215,8 @@
           "en": "The Dark Land"
         },
         "text": {
-          "it": "Il sole non sorge mai e da qui non si torna indietro. Appena qualcuno entra parte il conto alla rovescia: se ve la prendete comoda, sarà il Lord Vampiro a trovare voi.",
-          "en": "The sun never rises and there is no way back. As soon as someone enters, the countdown starts: take your time, and the Vampire Lord will find you first."
+          "it": "Il sole non sorge mai e da qui non si torna indietro. Appena qualcuno entra parte il conto alla rovescia: se ve la prendete comoda, sarà il Lord Vampiro a trovare voi. E fidatevi, non volete che succeda.",
+          "en": "The sun never rises and there is no way back. As soon as someone enters, the countdown starts: take your time, and the Vampire Lord will find you first. And trust me, you don't want that to happen."
         },
         "icon": "/img/marsylvania/rotta/foresta.webp",
         "dark": true
@@ -231,8 +231,8 @@
           "en": "The Vampire Lord’s fortress"
         },
         "text": {
-          "it": "Sconfiggete il Lord Vampiro. Taglia: 13 milioni di Kron. Per voi: il titolo di Impiegato del Mese.",
-          "en": "Defeat the Vampire Lord. Bounty: 13 million kron. Your reward: Employee of the Month."
+          "it": "Sconfiggete il Lord Vampiro per completare la missione. Taglia: 13 milioni di Kron. Per voi: il titolo di Impiegato del Mese.",
+          "en": "Defeat the Vampire Lord to complete your mission. Bounty: 13 million kron. Your reward: Employee of the Month."
         },
         "icon": "/img/marsylvania/rotta/fortezza.webp",
         "dark": true
@@ -1530,8 +1530,7 @@
         "it": "Vedi la sua carta ↓",
         "en": "See his card ↓"
       },
-      "link": "#tab-ally",
-      "sprite": "/img/marsylvania/sprite-pixel.webp"
+      "link": "#tab-ally"
     }
   ],
   "enemiesShow": {
@@ -1851,98 +1850,6 @@
     "text": {
       "it": "Tre amici, da sempre appassionati di giochi da tavolo, giochi di ruolo e videogiochi. L’idea è nata dopo una partita a Talisman: renderlo più veloce e dare al fantasy classico una svolta tutta nuova. Marsylvania è solo il primo pianeta: il gioco è pensato per le espansioni.",
       "en": "Three friends and long-time lovers of board games, RPGs and video games. The idea came after a game of Talisman: make it faster and give classic fantasy a fresh twist. Marsylvania is only the first planet: the game is built for expansions."
-    }
-  },
-  "heroPlanet": true,
-  "thumb": "/img/marsylvania/thumb.webp",
-  "percorso": {
-    "intro": {
-      "q": {
-        "it": "Curioso di sapere cosa ti aspetta lassù?",
-        "en": "Curious about what awaits you up there?"
-      },
-      "cta": {
-        "it": "Scopri il gioco",
-        "en": "Discover the game"
-      },
-      "to": "cosa"
-    },
-    "features": {
-      "q": {
-        "it": "Ora che sai cosa ti aspetta, è il momento di atterrare.",
-        "en": "Now you know what awaits you, it’s time to land."
-      },
-      "cta": {
-        "it": "Esplora Marsylvania",
-        "en": "Explore Marsylvania"
-      },
-      "to": "missione"
-    },
-    "mission": {
-      "q": {
-        "it": "Sei pronto a partire? Quale Dreamspacer sarai?",
-        "en": "Ready to go? Which Dreamspacer will you be?"
-      },
-      "cta": {
-        "it": "Scegli il tuo Dreamspacer",
-        "en": "Pick your Dreamspacer"
-      },
-      "to": "dreamspacer"
-    },
-    "characters": {
-      "q": {
-        "it": "Scelto il tuo Dreamspacer? Ecco come si gioca un turno.",
-        "en": "Picked your Dreamspacer? Here’s how a turn plays out."
-      },
-      "cta": {
-        "it": "Scopri come si gioca",
-        "en": "See how to play"
-      },
-      "to": "turno"
-    },
-    "turn": {
-      "q": {
-        "it": "Per riscuotere le taglie serve l’attrezzatura giusta.",
-        "en": "To collect bounties you need the right gear."
-      },
-      "cta": {
-        "it": "Apri l’armeria",
-        "en": "Open the armoury"
-      },
-      "to": "item"
-    },
-    "items": {
-      "q": {
-        "it": "Armato fino ai denti? Ecco chi ti aspetta là fuori.",
-        "en": "Armed to the teeth? Here’s who’s waiting out there."
-      },
-      "cta": {
-        "it": "Guarda i nemici",
-        "en": "Meet the enemies"
-      },
-      "to": "nemici"
-    },
-    "enemies": {
-      "q": {
-        "it": "Vuoi sapere quando parte la missione?",
-        "en": "Want to know when the mission starts?"
-      },
-      "cta": {
-        "it": "Avvisami al lancio",
-        "en": "Notify me at launch"
-      },
-      "to": "lancio"
-    },
-    "box": {
-      "q": {
-        "it": "Vuoi provare la missione prima di tutti gli altri?",
-        "en": "Want to try the mission before everyone else?"
-      },
-      "cta": {
-        "it": "Diventa Dream-tester",
-        "en": "Become a Dream-tester"
-      },
-      "to": "dream-tester"
     }
   }
 }
