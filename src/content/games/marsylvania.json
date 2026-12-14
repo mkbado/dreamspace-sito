@@ -1166,49 +1166,55 @@
             "image": "/img/marsylvania/carte/service-rifle-b-43.webp",
             "name": "Service Rifle B-43",
             "alt": {
-              "it": "Carta ITEM Service Rifle B-43 (Arma)",
+              "it": "Carta ITEM Fucile d'ordinanza B-43 (Arma)",
               "en": "ITEM card Service Rifle B-43 (Weapon)"
-            }
+            },
+            "nameIt": "Fucile d'ordinanza B-43"
           },
           {
             "image": "/img/marsylvania/carte/breach-carbine.webp",
             "name": "Breach Carbine",
             "alt": {
-              "it": "Carta ITEM Breach Carbine (Arma)",
+              "it": "Carta ITEM Carabina da sfondamento (Arma)",
               "en": "ITEM card Breach Carbine (Weapon)"
-            }
+            },
+            "nameIt": "Carabina da sfondamento"
           },
           {
             "image": "/img/marsylvania/carte/blood-seekers-dagger.webp",
             "name": "Blood Seekers' Dagger",
             "alt": {
-              "it": "Carta ITEM Blood Seekers' Dagger (Arma)",
+              "it": "Carta ITEM Pugnale dei Blood Seekers (Arma)",
               "en": "ITEM card Blood Seekers' Dagger (Weapon)"
-            }
+            },
+            "nameIt": "Pugnale dei Blood Seekers"
           },
           {
             "image": "/img/marsylvania/carte/druidic-staff.webp",
             "name": "Druidic Staff",
             "alt": {
-              "it": "Carta ITEM Druidic Staff (Arma)",
+              "it": "Carta ITEM Bastone druidico (Arma)",
               "en": "ITEM card Druidic Staff (Weapon)"
-            }
+            },
+            "nameIt": "Bastone druidico"
           },
           {
             "image": "/img/marsylvania/carte/plasma-gun.webp",
             "name": "Plasma Gun",
             "alt": {
-              "it": "Carta ITEM Plasma Gun (Arma)",
+              "it": "Carta ITEM Pistola al plasma (Arma)",
               "en": "ITEM card Plasma Gun (Weapon)"
-            }
+            },
+            "nameIt": "Pistola al plasma"
           },
           {
             "image": "/img/marsylvania/carte/blessed-blade.webp",
             "name": "Blessed Blade",
             "alt": {
-              "it": "Carta ITEM Blessed Blade (Arma)",
+              "it": "Carta ITEM Lama benedetta (Arma)",
               "en": "ITEM card Blessed Blade (Weapon)"
-            }
+            },
+            "nameIt": "Lama benedetta"
           }
         ]
       },
@@ -1228,49 +1234,55 @@
             "image": "/img/marsylvania/carte/nuwa-studded-leather.webp",
             "name": "Nuwa Studded Leather",
             "alt": {
-              "it": "Carta ITEM Nuwa Studded Leather (Armatura)",
+              "it": "Carta ITEM Cuoio borchiato di Nuwa (Armatura)",
               "en": "ITEM card Nuwa Studded Leather (Armor)"
-            }
+            },
+            "nameIt": "Cuoio borchiato di Nuwa"
           },
           {
             "image": "/img/marsylvania/carte/guards-helmet.webp",
             "name": "Guards' Helmet",
             "alt": {
-              "it": "Carta ITEM Guards' Helmet (Armatura)",
+              "it": "Carta ITEM Elmo delle guardie (Armatura)",
               "en": "ITEM card Guards' Helmet (Armor)"
-            }
+            },
+            "nameIt": "Elmo delle guardie"
           },
           {
             "image": "/img/marsylvania/carte/nuwa-sandmantle.webp",
             "name": "Nuwa Sandmantle",
             "alt": {
-              "it": "Carta ITEM Nuwa Sandmantle (Armatura)",
+              "it": "Carta ITEM Mantello delle sabbie di Nuwa (Armatura)",
               "en": "ITEM card Nuwa Sandmantle (Armor)"
-            }
+            },
+            "nameIt": "Mantello delle sabbie di Nuwa"
           },
           {
             "image": "/img/marsylvania/carte/alliance-armor.webp",
             "name": "Alliance Armor",
             "alt": {
-              "it": "Carta ITEM Alliance Armor (Armatura)",
+              "it": "Carta ITEM Armatura dell'Alleanza (Armatura)",
               "en": "ITEM card Alliance Armor (Armor)"
-            }
+            },
+            "nameIt": "Armatura dell'Alleanza"
           },
           {
             "image": "/img/marsylvania/carte/cloak-of-invisibility.webp",
             "name": "Cloak of Invisibility",
             "alt": {
-              "it": "Carta ITEM Cloak of Invisibility (Armatura)",
+              "it": "Carta ITEM Mantello dell'invisibilità (Armatura)",
               "en": "ITEM card Cloak of Invisibility (Armor)"
-            }
+            },
+            "nameIt": "Mantello dell'invisibilità"
           },
           {
             "image": "/img/marsylvania/carte/reactive-shield-harness.webp",
             "name": "Reactive Shield Harness",
             "alt": {
-              "it": "Carta ITEM Reactive Shield Harness (Armatura)",
+              "it": "Carta ITEM Corazza a scudo reattivo (Armatura)",
               "en": "ITEM card Reactive Shield Harness (Armor)"
-            }
+            },
+            "nameIt": "Corazza a scudo reattivo"
           }
         ]
       },
@@ -1290,49 +1302,55 @@
             "image": "/img/marsylvania/carte/fiery-ray.webp",
             "name": "Fiery Ray",
             "alt": {
-              "it": "Carta ITEM Fiery Ray (Incantesimo)",
+              "it": "Carta ITEM Raggio infuocato (Incantesimo)",
               "en": "ITEM card Fiery Ray (Spell)"
-            }
+            },
+            "nameIt": "Raggio infuocato"
           },
           {
             "image": "/img/marsylvania/carte/laser-dart.webp",
             "name": "Laser Dart",
             "alt": {
-              "it": "Carta ITEM Laser Dart (Incantesimo)",
+              "it": "Carta ITEM Dardo laser (Incantesimo)",
               "en": "ITEM card Laser Dart (Spell)"
-            }
+            },
+            "nameIt": "Dardo laser"
           },
           {
             "image": "/img/marsylvania/carte/alchemical-healing.webp",
             "name": "Alchemical Healing",
             "alt": {
-              "it": "Carta ITEM Alchemical Healing (Incantesimo)",
+              "it": "Carta ITEM Guarigione alchemica (Incantesimo)",
               "en": "ITEM card Alchemical Healing (Spell)"
-            }
+            },
+            "nameIt": "Guarigione alchemica"
           },
           {
             "image": "/img/marsylvania/carte/plasma-blast.webp",
             "name": "Plasma Blast",
             "alt": {
-              "it": "Carta ITEM Plasma Blast (Incantesimo)",
+              "it": "Carta ITEM Esplosione al plasma (Incantesimo)",
               "en": "ITEM card Plasma Blast (Spell)"
-            }
+            },
+            "nameIt": "Esplosione al plasma"
           },
           {
             "image": "/img/marsylvania/carte/vampiric-touch.webp",
             "name": "Vampiric Touch",
             "alt": {
-              "it": "Carta ITEM Vampiric Touch (Incantesimo)",
+              "it": "Carta ITEM Tocco vampirico (Incantesimo)",
               "en": "ITEM card Vampiric Touch (Spell)"
-            }
+            },
+            "nameIt": "Tocco vampirico"
           },
           {
             "image": "/img/marsylvania/carte/holy-light.webp",
             "name": "Holy Light",
             "alt": {
-              "it": "Carta ITEM Holy Light (Incantesimo)",
+              "it": "Carta ITEM Luce sacra (Incantesimo)",
               "en": "ITEM card Holy Light (Spell)"
-            }
+            },
+            "nameIt": "Luce sacra"
           }
         ]
       },
@@ -1352,49 +1370,55 @@
             "image": "/img/marsylvania/carte/pixel-dreamspace-assistant.webp",
             "name": "Pixel, Dreamspace Assistant",
             "alt": {
-              "it": "Carta ITEM Pixel, Dreamspace Assistant (Alleato)",
+              "it": "Carta ITEM Pixel, assistente Dreamspace (Alleato)",
               "en": "ITEM card Pixel, Dreamspace Assistant (Ally)"
-            }
+            },
+            "nameIt": "Pixel, assistente Dreamspace"
           },
           {
             "image": "/img/marsylvania/carte/alatar-dreamspace-spellcaster.webp",
             "name": "Alatar, Dreamspace Spellcaster",
             "alt": {
-              "it": "Carta ITEM Alatar, Dreamspace Spellcaster (Alleato)",
+              "it": "Carta ITEM Alatar, incantatore Dreamspace (Alleato)",
               "en": "ITEM card Alatar, Dreamspace Spellcaster (Ally)"
-            }
+            },
+            "nameIt": "Alatar, incantatore Dreamspace"
           },
           {
             "image": "/img/marsylvania/carte/tulipa-forest-dryad.webp",
             "name": "Tulipa, Forest Dryad",
             "alt": {
-              "it": "Carta ITEM Tulipa, Forest Dryad (Alleato)",
+              "it": "Carta ITEM Tulipa, driade della foresta (Alleato)",
               "en": "ITEM card Tulipa, Forest Dryad (Ally)"
-            }
+            },
+            "nameIt": "Tulipa, driade della foresta"
           },
           {
             "image": "/img/marsylvania/carte/kurian-brave-guard.webp",
             "name": "Kurian, Brave Guard",
             "alt": {
-              "it": "Carta ITEM Kurian, Brave Guard (Alleato)",
+              "it": "Carta ITEM Kurian, guardia coraggiosa (Alleato)",
               "en": "ITEM card Kurian, Brave Guard (Ally)"
-            }
+            },
+            "nameIt": "Kurian, guardia coraggiosa"
           },
           {
             "image": "/img/marsylvania/carte/bt1084-fearless-android.webp",
             "name": "BT1084, Fearless Android",
             "alt": {
-              "it": "Carta ITEM BT1084, Fearless Android (Alleato)",
+              "it": "Carta ITEM BT1084, androide impavido (Alleato)",
               "en": "ITEM card BT1084, Fearless Android (Ally)"
-            }
+            },
+            "nameIt": "BT1084, androide impavido"
           },
           {
             "image": "/img/marsylvania/carte/endira-vampire-hunter.webp",
             "name": "Endira, Vampire Hunter",
             "alt": {
-              "it": "Carta ITEM Endira, Vampire Hunter (Alleato)",
+              "it": "Carta ITEM Endira, cacciatrice di vampiri (Alleato)",
               "en": "ITEM card Endira, Vampire Hunter (Ally)"
-            }
+            },
+            "nameIt": "Endira, cacciatrice di vampiri"
           }
         ]
       },
@@ -1414,49 +1438,55 @@
             "image": "/img/marsylvania/carte/full-energy-drink.webp",
             "name": "Full-Energy Drink",
             "alt": {
-              "it": "Carta ITEM Full-Energy Drink (Altro)",
+              "it": "Carta ITEM Bevanda Full-Energy (Altro)",
               "en": "ITEM card Full-Energy Drink (Other)"
-            }
+            },
+            "nameIt": "Bevanda Full-Energy"
           },
           {
             "image": "/img/marsylvania/carte/multiverse-goggles.webp",
             "name": "Multiverse Goggles",
             "alt": {
-              "it": "Carta ITEM Multiverse Goggles (Altro)",
+              "it": "Carta ITEM Occhiali del multiverso (Altro)",
               "en": "ITEM card Multiverse Goggles (Other)"
-            }
+            },
+            "nameIt": "Occhiali del multiverso"
           },
           {
             "image": "/img/marsylvania/carte/surfurius-jetpack.webp",
             "name": "Surfurius JetPack",
             "alt": {
-              "it": "Carta ITEM Surfurius JetPack (Altro)",
+              "it": "Carta ITEM Jetpack Surfurius (Altro)",
               "en": "ITEM card Surfurius JetPack (Other)"
-            }
+            },
+            "nameIt": "Jetpack Surfurius"
           },
           {
             "image": "/img/marsylvania/carte/holy-water.webp",
             "name": "Holy Water",
             "alt": {
-              "it": "Carta ITEM Holy Water (Altro)",
+              "it": "Carta ITEM Acqua santa (Altro)",
               "en": "ITEM card Holy Water (Other)"
-            }
+            },
+            "nameIt": "Acqua santa"
           },
           {
             "image": "/img/marsylvania/carte/mystic-tablet.webp",
             "name": "Mystic Tablet",
             "alt": {
-              "it": "Carta ITEM Mystic Tablet (Altro)",
+              "it": "Carta ITEM Tavoletta mistica (Altro)",
               "en": "ITEM card Mystic Tablet (Other)"
-            }
+            },
+            "nameIt": "Tavoletta mistica"
           },
           {
             "image": "/img/marsylvania/carte/vial-of-sunlight.webp",
             "name": "Vial of Sunlight",
             "alt": {
-              "it": "Carta ITEM Vial of Sunlight (Altro)",
+              "it": "Carta ITEM Fiala di luce solare (Altro)",
               "en": "ITEM card Vial of Sunlight (Other)"
-            }
+            },
+            "nameIt": "Fiala di luce solare"
           }
         ]
       }
@@ -1479,25 +1509,28 @@
           "image": "/img/marsylvania/carte/yathos-sword.webp",
           "name": "Yatho's Sword",
           "alt": {
-            "it": "Carta ITEM Yatho's Sword (Reliquia)",
+            "it": "Carta ITEM Spada di Yatho (Reliquia)",
             "en": "ITEM card Yatho's Sword (Relic)"
-          }
+          },
+          "nameIt": "Spada di Yatho"
         },
         {
           "image": "/img/marsylvania/carte/shivas-staff.webp",
           "name": "Shiva's Staff",
           "alt": {
-            "it": "Carta ITEM Shiva's Staff (Reliquia)",
+            "it": "Carta ITEM Bastone di Shiva (Reliquia)",
             "en": "ITEM card Shiva's Staff (Relic)"
-          }
+          },
+          "nameIt": "Bastone di Shiva"
         },
         {
           "image": "/img/marsylvania/carte/mamas-magic-bile.webp",
           "name": "Mama's Magic Bile",
           "alt": {
-            "it": "Carta ITEM Mama's Magic Bile (Reliquia)",
+            "it": "Carta ITEM Bile magica di Mama (Reliquia)",
             "en": "ITEM card Mama's Magic Bile (Relic)"
-          }
+          },
+          "nameIt": "Bile magica di Mama"
         }
       ]
     }
