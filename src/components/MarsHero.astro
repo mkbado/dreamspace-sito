@@ -168,7 +168,11 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
     const RIM_D = [255, 252, 240], RIM_N = [138, 92, 216];
     function resize() {
       const r = cv!.getBoundingClientRect();
-      W = Math.max(120, Math.round((r.width / r.height) * LH));
+      const nw = Math.max(120, Math.round((r.width / r.height) * LH));
+      // su telefono, scorrendo, la barra del browser compare e sparisce e lancia «resize»:
+      // se la tela non cambia misura non ridisegniamo nulla (prima le stelle saltavano)
+      if (nw === W && cv!.width === nw) { placeCrew(); return; }
+      W = nw;
       cv!.width = W; cv!.height = LH; x.imageSmoothingEnabled = false;
       buildGround();
       if (quick) requestAnimationFrame(frame);

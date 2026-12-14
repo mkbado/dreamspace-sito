@@ -2573,3 +2573,5 @@ body:has(.mh) .mz-light { margin-top: 0; }
 .mz-light .fpk__icon { height: 112px; }
 .mz-light .fpk__card h3 { margin: 4px 0 0 !important; padding: 8px 6px 2px; background: #fff; border: 3px solid var(--paper-ink); border-bottom: 0; border-radius: 6px 6px 0 0; }
 .mz-light .fpk__icon { margin-top: -9px; border-top: 0 !important; border-radius: 0 0 6px 6px !important; }
+/* la scheda del Dreamspacer aperta dal banner sta sopra la fascia bianca che segue */
+body:has(.mh) .mh:has(.mh-pop:not([hidden])) { z-index: 5; }

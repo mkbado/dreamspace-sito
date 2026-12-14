@@ -41,7 +41,8 @@
         if (s.s === 2) { x.fillRect(s.x - 1, s.y, 3, 1); x.fillRect(s.x, s.y - 1, 1, 3); } else x.fillRect(s.x, s.y, 1, 1);
       }
       x.globalAlpha = 1;
-      // pianeta che ruota, in un angolo libero
+      // pianeta che ruota, in un angolo libero (su telefono non c'è spazio: solo le stelle)
+      if (W < 200) return;
       const R = W < 200 ? 7 : 13, cx = Math.round(left ? Math.max(R * 2, W * 0.07) : Math.min(W - R * 2, W * 0.93)), cy = W < 200 ? R + 4 : Math.round(Math.min(H * 0.22, 60));
       const spin = quick ? 0 : t * 0.04;
       for (let py = -R; py <= R; py++) for (let px = -R; px <= R; px++) {
