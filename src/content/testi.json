@@ -849,8 +849,8 @@
     {
       "chiave": "ui:list.consent",
       "zona": "Iscrizione alla lista",
-      "it": "Acconsento a ricevere email sui giochi Dreamspace e ho letto l’",
-      "en": "I agree to receive emails about Dreamspace games and I have read the "
+      "it": "Iscrivendoti accetti di ricevere email sui giochi Dreamspace (ti chiederemo di confermare). Leggi l’",
+      "en": "By signing up you agree to receive emails about Dreamspace games (we’ll ask you to confirm). Read the "
     },
     {
       "chiave": "ui:list.consentLink",
@@ -873,8 +873,8 @@
     {
       "chiave": "ui:list.errPrivacy",
       "zona": "Iscrizione alla lista",
-      "it": "Per iscriverti serve il consenso qui sotto.",
-      "en": "Please tick the consent box to sign up."
+      "it": "Qualcosa non è andato: ricarica la pagina e riprova.",
+      "en": "Something went wrong: reload the page and try again."
     },
     {
       "chiave": "ui:list.errOther",

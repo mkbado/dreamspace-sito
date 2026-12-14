@@ -368,7 +368,7 @@ a:hover { color: #7fe3d9; }
 .prose code { font-size: .9em; background: #0a0d2410; padding: 1px 5px; }
 
 /* Consenso nei moduli */
-.consent { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; cursor: pointer; }
+.consent { display: block; margin: 0; font-size: 13px; line-height: 1.45; color: var(--soft); }
 .consent input[type="checkbox"] { margin: 3px 0 0; padding: 0; flex: 0 0 18px; width: 18px !important; min-width: 0; height: 18px; min-height: 0; border: 0; box-shadow: none; accent-color: var(--accent); }
 .notify__form { flex-wrap: wrap; }
 .notify__form .consent { flex: 1 1 100%; color: var(--soft); }
