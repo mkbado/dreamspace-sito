@@ -85,10 +85,10 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
   .mh { position: relative; background: #070a1f; border-bottom: 4px solid var(--black); }
   .mh__stage { position: relative; height: clamp(420px, 44vw, 660px); overflow: hidden; }
   .mh__cv { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
-  .mh__head { position: absolute; left: 50%; top: 9%; width: min(76%, 900px); transform: translateX(-50%); z-index: 2; }
+  .mh__head { position: absolute; left: 50%; top: 10%; width: min(62%, 720px); transform: translateX(-50%); z-index: 2; }
   .mh__title { display: block; width: 100%; overflow: visible; pointer-events: none; }
   /* Pixel seduto sopra la scritta DREAMSPACE (sulla C) */
-  .mh .mh__head .mh__pet.ds-spot { position: absolute; left: 83.9%; translate: -61.6% 0; bottom: 75%; height: 3.4em; font-size: clamp(14px, 1.6vw, 26px); }
+  .mh .mh__head .mh__pet.ds-spot { position: absolute; left: 83.9%; translate: -61.6% 0; bottom: 74%; height: 3.4em; font-size: clamp(10px, 1vw, 17px); }
   .mh__crew { position: absolute; left: 0; right: 0; bottom: 17%; z-index: 1; display: flex; justify-content: center; align-items: flex-end; gap: clamp(4px, 1.6vw, 26px); padding: 0 3%; }
   .mh__char { position: relative; display: block; flex: none; height: clamp(96px, 13.5vw, 230px); padding: 0; background: none; border: 0; cursor: pointer; }
   .mh__char img { display: block; height: 100%; width: auto; image-rendering: pixelated; filter: drop-shadow(4px 4px 0 rgba(10, 13, 36, .55)); transition: transform .15s; }
@@ -128,8 +128,8 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
   /* mobile: formato quasi quadrato, i Dreamspacer sparsi sul pianeta su due file, più grandi */
   @media (max-width: 760px) {
     .mh__stage { height: auto; aspect-ratio: 1 / 1.04; }
-    .mh__head { top: 12%; width: 90%; }
-    .mh .mh__head .mh__pet.ds-spot { font-size: 3.4vw; }
+    .mh__head { top: 12%; width: 80%; }
+    .mh .mh__head .mh__pet.ds-spot { font-size: 2.3vw; }
     .mh__crew { position: absolute; inset: 0; display: block; padding: 0; }
     .mh .mh__crew .mh__char.ds-spot { position: absolute; z-index: 2; bottom: 6%; height: 27vw; }
     .mh__char img { filter: drop-shadow(3px 3px 0 rgba(10, 13, 36, .55)); }
@@ -139,7 +139,7 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
     .mh .mh__crew .mh__char.ds-spot:nth-child(3) { left: 69%; bottom: 5%; height: 26vw; }
     .mh .mh__crew .mh__char.ds-spot:nth-child(4) { left: 46%; bottom: 29%; height: 25vw; z-index: 1; }
     .mh .mh__crew .mh__char.ds-spot:nth-child(5) { left: 73%; bottom: 36%; height: 23vw; z-index: 1; }
-    .mh .mh__crew .mh__char.ds-spot:nth-child(6) { left: 31%; bottom: 8%; height: 20vw; }
+    .mh .mh__crew .mh__char.ds-spot:nth-child(6) { left: 31%; bottom: 7%; height: 25vw; }
     .mh__tag { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .mh__char img { animation: none !important; transition: none; } }
@@ -239,10 +239,9 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
     function frame(now: number) {
       const t = now / 1000;
       // fase: 0 = pieno giorno, 0.5 = notte; giro completo in 26 s
-      const ph = quick ? 0.18 : (t / 26) % 1;
-      const ang = ph * Math.PI * 2;
-      const L = [Math.sin(ang), -0.3, Math.cos(ang)]; const ln = Math.hypot(...L); L[0] /= ln; L[1] /= ln; L[2] /= ln;
-      const dayK = Math.max(0, Math.cos(ang)); // quanto «giorno» c'è nel cielo
+      // la luce arriva da sinistra: metà pianeta di giorno e metà di notte, come Marsylvania
+      const L = [-1, 0, 0];
+      const dayK = 0.35; // cielo fermo, a metà tra giorno e notte
       // cielo a fasce
       const top = mix([7, 10, 31], [18, 22, 58], dayK), mid = mix([18, 18, 52], [52, 36, 96], dayK), low = mix([36, 26, 78], [120, 62, 98], dayK);
       const bands = 9;
@@ -254,7 +253,7 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
       x.globalAlpha = 1;
       // pianeta
       const tall = W < LH * 1.2;
-      const R = tall ? 22 : 50, cx = Math.round(W * (tall ? 0.76 : 0.78)), cy = tall ? 64 : 70, spin = quick ? 0 : t * 0.05;
+      const R = tall ? 9 : 25, cx = Math.round(W * (tall ? 0.5 : 0.84)), cy = tall ? 64 : 42, spin = quick ? 0 : t * 0.05;
       const img = x.getImageData(cx - R - 2, cy - R - 2, 2 * R + 4, 2 * R + 4), d = img.data, S = 2 * R + 4;
       for (let py = 0; py < S; py++) for (let px = 0; px < S; px++) {
         const dx = px - R - 2 + 0.5, dy = py - R - 2 + 0.5, r2 = dx * dx + dy * dy;

@@ -26,7 +26,7 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
     <button type="button" class="dsel__arrow dsel__arrow--l" data-go="-1" aria-label={L('Dreamspacer precedente', 'Previous Dreamspacer')}>◀</button>
     {list.map((c, i) => {
       const lv = c.levels!;
-      const l1 = lv[0], l2 = lv[1];
+      const l1 = lv[0], l2 = undefined as typeof lv[1] | undefined; // per ora solo il livello 1
       return (
         <article class={`dsel__panel dsh${i === 0 ? ' is-on' : ''}`} id={`dsel-${slugOf(c.name)}`} role="tabpanel" data-lv="1" hidden={i !== 0} style={`--c: ${c.color}; --ink: ${c.ink};`}>
           <div class="dsh__bar" aria-hidden="true"><span class="dsh__brand">Dreamspace</span><span class="dsh__btns"><i>_</i><i>□</i><i>×</i></span></div>
@@ -34,7 +34,7 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
             <div class="dsh__top">
               <div class="dsel__scene" style={c.scene ? `background-image: url(${c.scene});` : ''}>
                 <img class={`dsel__sprite${c.spriteWide ? ' is-wide' : ''}`} src={c.image} alt={c.alt[lang]} loading="lazy" />
-                <span class="dsel__ready" aria-hidden="true">{c.motto?.[lang] || L('Pronto!', 'Ready!')}</span>
+                <span class="dsel__ready" aria-hidden="true">«{c.motto?.[lang] || L('Pronto!', 'Ready!')}»</span>
                 <span class="dsh__dither" aria-hidden="true"></span>
               </div>
               <div class="dsh__id">
@@ -51,7 +51,6 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
                   <div><dt>{L('Ruolo', 'Job title')}:</dt><dd>{c.role?.[lang]}{c.focus && <span class="dsh__focus"> · {c.focus[lang]}</span>}</dd></div>
                   {c.planet && <div><dt>{L('Pianeta', 'Planet')}:</dt><dd>{c.planet[lang]}</dd></div>}
                 </dl>
-                {c.motto?.[lang] && <p class="dsh__quote">«{c.motto[lang]}»</p>}
                 {c.briefcase?.length && (() => {
                   const lock = c.briefcase!.indexOf(c.equip?.type === 'equip' ? 'other' : c.equip?.type ?? '');
                   return (
@@ -140,7 +139,7 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
   .dsel__panel.is-on .dsel__scene { animation: dselScene .45s ease-out backwards; }
   .dsel__sprite.is-wide { left: -1%; width: 112%; max-width: none; height: auto; max-height: 86%; object-position: left bottom; }
   .dsel__ready { position: absolute; left: 50%; top: 40%; width: 92%; text-align: center; transform: translate(-50%, -50%); font-family: var(--font-pixel); font-size: 40px; line-height: 1.05; color: #fff4dd; text-shadow: 4px 4px 0 var(--black); opacity: 0; pointer-events: none; }
-  .dsel__panel.is-on .dsel__ready { animation: dselReady .9s .15s ease-out; }
+  .dsel__panel.is-on .dsel__ready { animation: dselReady 3.2s .2s ease-out; }
 
 
   .dsel__arrow { position: absolute; top: 50%; z-index: 3; width: 44px; height: 44px; margin-top: -22px; border: 3px solid var(--black); background: var(--accent); color: var(--black); font-size: 16px; cursor: pointer; box-shadow: 3px 3px 0 var(--black); }
@@ -230,7 +229,7 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
   @keyframes dselIdle { 50% { transform: translateY(-3px); } }
   @keyframes dselIn { from { transform: translateX(-60%) scale(.8); opacity: 0; } }
   @keyframes dselScene { from { filter: brightness(2.2) saturate(.2); } }
-  @keyframes dselReady { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.4); } 30% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -70%) scale(1); } }
+  @keyframes dselReady { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.4); } 10% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); } 16% { transform: translate(-50%, -50%) scale(1); } 82% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -62%) scale(1); } }
   @keyframes dselFill { from { background: #1d2450; } }
   @keyframes dselPop { from { transform: translateX(-12px); opacity: 0; } }
 

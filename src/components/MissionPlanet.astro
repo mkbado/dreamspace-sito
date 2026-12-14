@@ -22,7 +22,7 @@ const data = JSON.stringify({ stops: stops.map((_, i) => ({ kind: kinds[i] ?? 'd
 ---
 <section class="mp" id="missione" data-mp>
   <div class="container stack pad" style="gap: 28px;">
-    <div class="stack" style="gap: 10px;">
+    <div class="stack mp__head" style="gap: 10px; align-items: center; text-align: center;">
       <p class="label" style="margin: 0; color: var(--teal);">{b.kicker[lang]}</p>
       <h2 class="pixel" style="font-size: 40px;">{b.title[lang]}</h2>
     </div>
@@ -57,7 +57,6 @@ const data = JSON.stringify({ stops: stops.map((_, i) => ({ kind: kinds[i] ?? 'd
         </ol>
         <div class="mp__acts">
           <button type="button" class="mp__go" data-go data-start={L('Inizia la missione ▶', 'Start the mission ▶')} data-next={L('Avanti ▶', 'Next ▶')} data-again={L('↺ Ricomincia', '↺ Start again')}>{L('Inizia la missione ▶', 'Start the mission ▶')}</button>
-          <a class="mp__next" href="#dreamspacer" hidden>{L('Missione chiara! Scegli il tuo Dreamspacer ↓', 'Mission clear! Pick your Dreamspacer ↓')}</a>
         </div>
       </div>
     </div>
@@ -67,15 +66,15 @@ const data = JSON.stringify({ stops: stops.map((_, i) => ({ kind: kinds[i] ?? 'd
 
 <style>
   .mp { padding-block: 24px 80px; }
-  .mp__box { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); border: 3px solid var(--black); box-shadow: 6px 6px 0 var(--black); background: #070a1f; }
-  .mp__view { position: relative; aspect-ratio: 300 / 230; overflow: hidden; border-right: 3px solid var(--black); }
+  .mp__box { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 24px; }
+  .mp__view { position: relative; aspect-ratio: 300 / 230; overflow: hidden; }
   .mp__cv { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
   /* il Dreamspacer sta in cima al pianeta: bordo superiore del disco a y = 55 su 230 */
   .mp__walker { position: absolute; left: 50%; bottom: calc(100% - 55 / 230 * 100% - 1px); height: 17%; width: auto; transform: translateX(-62%); image-rendering: pixelated; filter: drop-shadow(2px 2px 0 rgba(10, 13, 36, .6)); opacity: 0; transition: opacity .4s, filter .8s; animation: mpIdle 1.4s steps(2) infinite; pointer-events: none; }
   .mp.is-on .mp__walker { opacity: 1; transition: opacity .4s .7s, filter .8s; }
   .mp.is-walking .mp__walker { animation: mpWalk .28s steps(2) infinite; }
   .mp.is-dark .mp__walker { filter: drop-shadow(2px 2px 0 rgba(10, 13, 36, .6)) brightness(.62) saturate(.75) hue-rotate(-10deg); }
-  .mp__side { display: flex; flex-direction: column; gap: 16px; padding: 22px 22px 20px; background: var(--night-2); }
+  .mp__side { display: flex; flex-direction: column; gap: 18px; padding: 0; }
   .mp__cards { flex: 1; }
   .mp__card { display: flex; flex-direction: column; gap: 8px; padding-left: 14px; border-left: 4px solid var(--accent); animation: mpIn .35s ease-out; }
   .mp__card.is-night { border-left-color: #8a5cd8; }
@@ -114,7 +113,6 @@ const data = JSON.stringify({ stops: stops.map((_, i) => ({ kind: kinds[i] ?? 'd
   @keyframes mpIn { from { opacity: 0; transform: translateY(6px); } }
   @media (max-width: 900px) {
     .mp__box { grid-template-columns: 1fr; }
-    .mp__view { border-right: 0; border-bottom: 3px solid var(--black); }
     .mp__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .mp__card h3 { font-size: 26px; }
   }
@@ -160,13 +158,27 @@ const data = JSON.stringify({ stops: stops.map((_, i) => ({ kind: kinds[i] ?? 'd
       x.drawImage(ship, -ship.width / 2, -ship.height / 2);
       x.restore(); x.globalAlpha = 1;
     }
+    // bordo del pianeta ridisegnato dritto dopo la rotazione, così il disco resta perfettamente tondo
+    const ring: [number, number, number, number][] = [];
+    for (let py = -R - 2; py <= R + 2; py++) for (let px = -R - 2; px <= R + 2; px++) {
+      const r = Math.hypot(px + 0.5, py + 0.5);
+      if (r > R - 1.6 && r <= R + 1.4) ring.push([px, py, (px + 0.5) / r, (py + 0.5) / r]);
+    }
+    function rim(a: number) {
+      const sx = Math.sin(a), sy = -Math.cos(a);
+      for (const [px, py, nx, ny] of ring) {
+        const lit = nx * sx + ny * sy + (((px * 7 + py * 13) % 5 + 5) % 5 - 2) * 0.035;
+        x.fillStyle = lit > 0 ? '#ffd27a' : '#8a5cd8';
+        x.fillRect(CX + px, CY + py, 1, 1);
+      }
+    }
     let cur = 0, rot = rotFor(0), from = rot, to = rot, t0 = 0, dur = 1;
     const ease = (k: number) => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);
 
     function draw(now: number) {
       const t = now / 1000;
-      x.fillStyle = '#070a1f'; x.fillRect(0, 0, W, H);
-      for (const s of sky) { if ((Math.floor(t * 1.5 + s.tw) % 7) !== 0) { x.fillStyle = s.c; x.fillRect(s.x, s.y, 1, 1); } }
+      // niente riquadro: il pianeta sta direttamente sul cielo della pagina
+      x.clearRect(0, 0, W, H);
       // il sole sta a 0° nel sistema del pianeta: sullo schermo è all'angolo «rot»
       const a = (rot * Math.PI) / 180, sr = R + 26;
       drawSun(x, CX + Math.sin(a) * sr, CY - Math.cos(a) * sr, 6, t);
@@ -174,6 +186,7 @@ const data = JSON.stringify({ stops: stops.map((_, i) => ({ kind: kinds[i] ?? 'd
       x.save(); x.translate(CX, CY); x.rotate(a);
       x.drawImage(planet, -planet.width / 2, -planet.height / 2);
       x.restore();
+      rim(a);
       drawShipAt(t);
     }
     function frame(now: number) {

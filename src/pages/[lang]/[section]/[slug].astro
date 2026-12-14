@@ -10,13 +10,11 @@ import Quotes from '../../../components/Quotes.astro';
 import Playtest from '../../../components/Playtest.astro';
 import BannerSpots from '../../../components/BannerSpots.astro';
 import MarsHero from '../../../components/MarsHero.astro';
-import DreamspacerSheets from '../../../components/DreamspacerSheets.astro';
 import TurnTrack from '../../../components/TurnTrack.astro';
 import DreamspacerSelect from '../../../components/DreamspacerSelect.astro';
 import DeckShowcase from '../../../components/DeckShowcase.astro';
 import FeaturePack from '../../../components/FeaturePack.astro';
 import MissionPlanet from '../../../components/MissionPlanet.astro';
-import NextStep from '../../../components/NextStep.astro';
 import { t, langs, otherLang, sections, type Lang } from '../../../i18n/ui';
 import { games, rpgs, settings, type Game, type Rpg, type Setting, oneshots, type OneShot, localImg, itemTitle, novels, type Novel } from '../../../data/catalog';
 import SettingPage from '../../../components/SettingPage.astro';
@@ -64,33 +62,48 @@ const os = item.kind === 'oneshot' ? item : null;
       <img src={g.banner} width="1881" height="836" alt={g.bannerAlt![lang]} style="width: 100%; max-height: 640px; object-fit: cover; object-position: center;" />
     </section>
   )}
-  <section class="container stack" style="padding-block: 40px 72px; gap: 28px;">
-    <nav class="crumbs" aria-label={L('Percorso', 'Breadcrumb')}><a href={`/${lang}/`}>{t(lang, 'crumb.home')}</a> › <a href={`/${lang}/${sections[lang].games}/`}>{t(lang, 'nav.games')}</a> › {itemTitle(lang, g)}</nav>
-    <div class="row" style="gap: 48px; align-items: flex-start;">
-      {!g.banner && <div class="window" style={g.heroPortrait ? 'flex: 0 1 380px; min-width: 0; margin-inline: auto;' : g.heroSquare ? 'flex: 0 1 460px; min-width: 0; margin-inline: auto;' : 'flex: 1 1 520px; min-width: 0;'}>
-        <div class="window__bar"><span>{g.fileName ?? `${g.slug.toUpperCase()}.PNG`}</span><span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
-        {g.heroImage
-          ? <img src={localImg(g.heroImage, lang)} alt={g.heroAlt![lang]} style={`width: 100%; aspect-ratio: ${g.heroPortrait ? '2 / 3' : g.heroSquare ? '1 / 1' : '16 / 10'}; object-fit: cover;`} />
-          : <img src={localImg(g.image, lang)} alt={g.imageAlt![lang]} style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover;" />}
-      </div>}
-      <div class="stack" style="flex: 1 1 400px; min-width: 0; gap: 20px;">
-        <p class="label" style="margin: 0; color: var(--teal);">{g.tag[lang]}</p>
-        <h1 class="pixel" style="font-size: clamp(38px, 5vw, 56px);">{itemTitle(lang, g)}</h1>
-        <div class="row" style="gap: 12px;">
-          <div class="stat"><b>{g.players}</b><span>{t(lang, 'game.players')}</span></div>
-          <div class="stat"><b>{g.minutes}</b><span>{t(lang, 'game.minutes')}</span></div>
-          {g.age && <div class="stat"><b>{g.age}</b><span>{t(lang, 'game.age')}</span></div>}
-        </div>
-        <p style="margin: 0; font-size: 18px; color: #dde1f7;">{g.pitch[lang]}</p>
-        {!g.banner && <NotifyBox lang={lang} game={g} />}
-      </div>
-      {g.banner && <div style="flex: 1 1 380px; min-width: 0; align-self: center;"><NotifyBox lang={lang} game={g} /></div>}
+  {g.heroPlanet ? (
+    <div class="mz-light mz-open">
+      <section class="container mi">
+        <nav class="crumbs" aria-label={L('Percorso', 'Breadcrumb')}><a href={`/${lang}/`}>{t(lang, 'crumb.home')}</a> › <a href={`/${lang}/${sections[lang].games}/`}>{t(lang, 'nav.games')}</a> › {itemTitle(lang, g)}</nav>
+        <p class="label mi__tag">{g.tag[lang]}</p>
+        <h1 class="pixel mi__title">{itemTitle(lang, g)}</h1>
+        <p class="mi__pitch">{g.pitch[lang]}</p>
+        <ul class="mi__facts">
+          <li><b>{g.players}</b> {t(lang, 'game.players')}</li>
+          <li><b>{g.minutes}</b> {t(lang, 'game.minutes')}</li>
+          {g.age && <li><b>{g.age}</b> {t(lang, 'game.age')}</li>}
+        </ul>
+      </section>
+      {g.features?.bustina && <FeaturePack lang={lang} title={g.features.title[lang]} list={g.features.list} aperta />}
     </div>
-  </section>
-  <NextStep lang={lang} step={g.percorso?.intro} />
+  ) : (
+  <section class="container stack" style="padding-block: 40px 72px; gap: 28px;">
+      <nav class="crumbs" aria-label={L('Percorso', 'Breadcrumb')}><a href={`/${lang}/`}>{t(lang, 'crumb.home')}</a> › <a href={`/${lang}/${sections[lang].games}/`}>{t(lang, 'nav.games')}</a> › {itemTitle(lang, g)}</nav>
+      <div class="row" style="gap: 48px; align-items: flex-start;">
+        {!g.banner && <div class="window" style={g.heroPortrait ? 'flex: 0 1 380px; min-width: 0; margin-inline: auto;' : g.heroSquare ? 'flex: 0 1 460px; min-width: 0; margin-inline: auto;' : 'flex: 1 1 520px; min-width: 0;'}>
+          <div class="window__bar"><span>{g.fileName ?? `${g.slug.toUpperCase()}.PNG`}</span><span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          {g.heroImage
+            ? <img src={localImg(g.heroImage, lang)} alt={g.heroAlt![lang]} style={`width: 100%; aspect-ratio: ${g.heroPortrait ? '2 / 3' : g.heroSquare ? '1 / 1' : '16 / 10'}; object-fit: cover;`} />
+            : <img src={localImg(g.image, lang)} alt={g.imageAlt![lang]} style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover;" />}
+        </div>}
+        <div class="stack" style="flex: 1 1 400px; min-width: 0; gap: 20px;">
+          <p class="label" style="margin: 0; color: var(--teal);">{g.tag[lang]}</p>
+          <h1 class="pixel" style="font-size: clamp(38px, 5vw, 56px);">{itemTitle(lang, g)}</h1>
+          <div class="row" style="gap: 12px;">
+            <div class="stat"><b>{g.players}</b><span>{t(lang, 'game.players')}</span></div>
+            <div class="stat"><b>{g.minutes}</b><span>{t(lang, 'game.minutes')}</span></div>
+            {g.age && <div class="stat"><b>{g.age}</b><span>{t(lang, 'game.age')}</span></div>}
+          </div>
+          <p style="margin: 0; font-size: 18px; color: #dde1f7;">{g.pitch[lang]}</p>
+          {!g.banner && <NotifyBox lang={lang} game={g} />}
+        </div>
+        {g.banner && <div style="flex: 1 1 380px; min-width: 0; align-self: center;"><NotifyBox lang={lang} game={g} /></div>}
+      </div>
+    </section>
+  )}
 
-  {g.features?.bustina && <FeaturePack lang={lang} title={g.features.title[lang]} list={g.features.list} aperta />}
-  {g.features?.bustina && <NextStep lang={lang} step={g.percorso?.features} />}
+  {!g.heroPlanet && g.features?.bustina && <FeaturePack lang={lang} title={g.features.title[lang]} list={g.features.list} aperta />}
   {g.features && !g.features.bustina && (
     <section class="container stack" style="padding-bottom: 72px; gap: 28px;">
       <h2 class="pixel" style="font-size: 40px;">{g.features.title[lang]}</h2>
@@ -107,7 +120,6 @@ const os = item.kind === 'oneshot' ? item : null;
   )}
 
   {g.briefing?.layout === 'mappa' && <MissionPlanet lang={lang} b={g.briefing} />}
-  {g.briefing?.layout === 'mappa' && <NextStep lang={lang} step={g.percorso?.mission} />}
   {g.briefing && g.briefing.layout !== 'mappa' && (
     <section class={`brief brief--${g.briefing.layout ?? 'tessere'}`} data-brief>
       <div class="container stack pad" style="gap: 28px;">
@@ -141,14 +153,7 @@ const os = item.kind === 'oneshot' ? item : null;
         {g.characters.note?.[lang] && <p class="muted" style="margin: 0; font-size: 14px;">{g.characters.note[lang]}</p>}
       </div>
       {g.characters.list.some((c) => c.levels?.length) ? (
-        <div class="dsv" data-dsv>
-          <div class="dsv__switch" role="group" aria-label={L('Vista', 'View')}>
-            <button type="button" data-view="sel" aria-pressed="true">▶ {L('Uno alla volta', 'One at a time')}</button>
-            <button type="button" data-view="all" aria-pressed="false">▦ {L('Tutti affiancati', 'All side by side')}</button>
-          </div>
-          <div class="dsv__sel"><DreamspacerSelect lang={lang} list={g.characters.list} /></div>
-          <div class="dsv__all" hidden><DreamspacerSheets lang={lang} list={g.characters.list} /></div>
-        </div>
+        <div class="dsv__sel"><DreamspacerSelect lang={lang} list={g.characters.list} /></div>
       ) :
       <div class="row hero-row" style="gap: 20px;">
         {g.characters.list.map((c) => (
@@ -175,10 +180,8 @@ const os = item.kind === 'oneshot' ? item : null;
     </section>
   )}
 
-  {g.characters && <NextStep lang={lang} step={g.percorso?.characters} />}
 
   {g.howToPlay?.phases?.length && <TurnTrack lang={lang} kicker={g.howToPlay.kicker?.[lang]} title={g.howToPlay.title[lang]} phases={g.howToPlay.phases} />}
-  {g.howToPlay?.phases?.length && <NextStep lang={lang} step={g.percorso?.turn} />}
 
   {g.howToPlay && !g.howToPlay.phases?.length && (
     <section class="container row" style="padding-bottom: 80px; gap: 48px; align-items: center;">
@@ -198,7 +201,6 @@ const os = item.kind === 'oneshot' ? item : null;
   )}
 
   {(g.itemsShow || g.enemiesShow) && <DeckShowcase lang={lang} g={g} />}
-  {g.enemiesShow && <NextStep lang={lang} step={g.percorso?.enemies} />}
 
   {g.tableSections?.map((ts) => (
     <section class={ts.dark ? 'play-dark' : 'band-cream'} style="border-top: 4px solid var(--black);">
@@ -276,12 +278,11 @@ const os = item.kind === 'oneshot' ? item : null;
     </section>
   )}
 
-  {g.components && <NextStep lang={lang} step={g.percorso?.box} />}
   <Playtest lang={lang} p={g.playtest} />
   <Quotes lang={lang} quotes={g.quotes} />
 
   {g.team && (
-    <section class="container row" style="padding-block: 72px; gap: 40px; align-items: center;">
+    <section class="container row team" style="padding-block: 72px; gap: 40px; align-items: center;">
       <div class="stack" style="flex: 1 1 480px; min-width: 0; gap: 16px;">
         <h2 class="pixel" style="font-size: 40px;">{g.team.title[lang]}</h2>
         <p style="margin: 0; color: var(--soft);">{g.team.text[lang]}</p>
@@ -299,6 +300,7 @@ const os = item.kind === 'oneshot' ? item : null;
         <input type="hidden" name="fonte" value={g.slug} />
         <button class="btn btn--dark" type="submit">{t(lang, 'card.notify')}</button>
         <Consent lang={lang} id="privacy-lancio" />
+        {g.heroPlanet && <p class="lancio__count" data-count={g.slug} data-who={g.waitingWho[lang]} data-line={t(lang, 'game.waitingLine')}>{/^\d+$/.test(g.waiting) ? <><strong>{g.waiting} {g.waitingWho[lang]}</strong> {t(lang, 'game.waitingLine')}</> : t(lang, 'list.first')}</p>}
         <p class="form-msg" role="status" aria-live="polite"></p>
       </form>
     </div>

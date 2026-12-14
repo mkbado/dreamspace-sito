@@ -2472,3 +2472,85 @@ body:has(.mh) #scatola > .container { padding-block: 40px !important; }
   .ceo__portal { position: absolute; z-index: 0; top: 8px; right: -8vw; width: min(58vw, 340px); opacity: .45; pointer-events: none; }
   .hero-wrap .ceo { max-width: none; }
 }
+
+/* ===== Marsylvania: ritmo chiaro/scuro come nella campagna Kickstarter =====
+   banner scuro → introduzione e «Cosa troviamo» su bianco → missione scura → Dreamspacer su bianco
+   → turno scuro → ITEM su bianco → nemici scuri → scatola su bianco → resto scuro. Titoli e testi centrati. */
+body:has(.mh) { --paper: #f4f7fb; --paper-ink: #14173a; --paper-dim: #4a4f7a; }
+/* le fasce chiare vanno da bordo a bordo anche quando la sezione è larga quanto il contenuto */
+body:has(.mh) :is(.mz-light, #dreamspacer, #item, #scatola) { position: relative; z-index: 1; background: var(--paper); box-shadow: 0 0 0 100vmax var(--paper); clip-path: inset(0 -100vmax); color: var(--paper-ink); }
+body:has(.mh) .mz-light { padding-bottom: 24px; }
+body:has(.mh) :is(.mz-light, #dreamspacer, #item, #scatola) :is(h1, h2, h3):not(.mh-pop *) { color: var(--paper-ink); text-shadow: none; }
+body:has(.mh) :is(.mz-light, #dreamspacer, #item, #scatola) :is(.label, .deck__kicker) { color: var(--accent-ink); }
+body:has(.mh) :is(.mz-light, #dreamspacer, #item, #scatola) :is(.muted, .deck__intro, .deck__cattext, .crumbs, .crumbs a) { color: var(--paper-dim); }
+
+/* introduzione: tutto al centro, i dati del gioco in una riga sola */
+.mi { display: flex; flex-direction: column; align-items: center; gap: 16px; padding-block: 28px 40px; text-align: center; }
+.mi .crumbs { margin-bottom: 18px; }
+.mi__tag { margin: 0; }
+.mi__title { margin: 0; font-size: clamp(32px, 4.4vw, 54px); line-height: 1.05; text-wrap: balance; }
+.mi__pitch { margin: 0; max-width: 62ch; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55; color: var(--paper-ink); text-wrap: pretty; }
+.mi__facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 6px 0 0; padding: 0; list-style: none; }
+.mi__facts li { padding: 8px 14px; font-family: var(--font-label); font-size: 14px; text-transform: uppercase; color: var(--paper-ink); background: #fff; border: 3px solid var(--paper-ink); box-shadow: 4px 4px 0 var(--paper-ink); }
+.mi__facts b { font-family: var(--font-pixel); font-weight: 400; font-size: 18px; color: var(--orange-ink); margin-right: 4px; }
+
+/* titoli delle sezioni al centro */
+body:has(.mh) :is(#item, #nemici, #dreamspacer) > .container > .stack:first-child,
+body:has(.mh) #item .container > .stack:first-child,
+body:has(.mh) #nemici .container > .stack:first-child { align-items: center; text-align: center; margin-inline: auto; }
+body:has(.mh) #dreamspacer > .row:first-child { flex-direction: column; align-items: center; text-align: center; }
+
+/* «Cosa troviamo»: carte con la stessa cornice delle carte ITEM vere */
+.mz-light .fpk { padding-bottom: 24px; }
+.mz-light .fpk__card { width: 300px; height: 420px; margin-left: -150px; padding: 0; background: #fff radial-gradient(circle at 50% 100%, #d8eef8 0, rgba(216, 238, 248, 0) 60%); border: 3px solid var(--paper-ink); box-shadow: 6px 6px 0 rgba(20, 23, 58, .25); }
+.mz-light .fpk__frame { gap: 10px; padding: 0 16px 14px; border: 0; background: none; }
+.mz-light .fpk__card:not([data-pos='0']) .fpk__frame { filter: none !important; }
+.mz-light .fpk__card:not([data-pos='0']) { filter: brightness(.94); }
+.mz-light .fpk__top { margin: 14px -16px 0; padding: 4px 8px; justify-content: flex-end; gap: 4px; background: #07a2b4; border-block: 3px solid var(--paper-ink); }
+.mz-light .fpk__top b, .mz-light .fpk__top span { display: none; }
+.mz-light .fpk__top::after { content: ''; width: 62px; height: 18px; background: linear-gradient(90deg, #fff 0 16px, transparent 16px 23px, #fff 23px 39px, transparent 39px 46px, #fff 46px); outline: 0; }
+.mz-light .fpk__icon { order: 1; height: 130px; background: #fff radial-gradient(circle at 50% 55%, #cfe9f6 0, #fff 62%); border: 3px solid var(--paper-ink); border-radius: 6px; }
+.mz-light .fpk__icon img { width: 80px; height: 80px; }
+.mz-light .fpk__card h3 { order: 0; margin: 6px 0 0; text-align: center; font-size: 19px; color: #07a2b4 !important; text-transform: uppercase; }
+.mz-light .fpk__card p { order: 2; flex: 1; display: grid; place-items: center; padding: 10px 12px; text-align: center; font-size: 14px; line-height: 1.45; color: var(--paper-ink) !important; background: #fff; border: 3px solid var(--paper-ink); border-radius: 6px; }
+.mz-light .fpk__arrow { color: var(--paper-ink); }
+.mz-light .fpk__dots i { background: #c7cde6 !important; }
+.mz-light .fpk__dots i.on { background: #07a2b4 !important; }
+
+/* fascia finale: quanti sono già in lista */
+.lancio__count { flex: 1 1 100%; margin: 0; font-size: 14px; color: var(--cream); }
+
+/* nemici: testo in un terzo a sinistra, radar negli altri due terzi; le abilità sotto, a tutta larghezza */
+@media (min-width: 901px) {
+  body:has(.mh) #nemici > .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 48px; row-gap: 32px; align-items: center; }
+  body:has(.mh) #nemici .foe { display: contents; }
+  body:has(.mh) #nemici > .container > .stack:first-child { align-items: flex-start; text-align: left; margin: 0; }
+  body:has(.mh) #nemici .foe__top { grid-column: 2; }
+  body:has(.mh) #nemici .foe > .stack, body:has(.mh) #nemici .deck__note { grid-column: 1 / -1; }
+}
+/* missione: titolo al centro, pianeta senza riquadro */
+body:has(.mh) .mp__head h2 { text-align: center; }
+
+/* ritocchi delle fasce chiare */
+body:has(.mh) #dreamspacer > .row:first-child { flex-direction: column; align-items: center !important; justify-content: center !important; text-align: center; }
+body:has(.mh) #dreamspacer > .row:first-child p { max-width: 70ch; }
+/* la fascia delle reliquie resta scura, con i suoi colori */
+body:has(.mh) #item .relics :is(h2, h3) { color: var(--yellow); text-shadow: 3px 3px 0 var(--black); }
+body:has(.mh) #item .relics .label { color: var(--teal); }
+body:has(.mh) #item .dfan__type b { color: var(--orange-ink); }
+body:has(.mh) #item .dfan__type span, body:has(.mh) #item .dfan__count { color: var(--paper-dim); }
+body:has(.mh) #item .deck__note { color: var(--paper-dim); }
+/* scatola: riquadri bianchi come i dati del gioco in alto */
+body:has(.mh) #scatola > .container > .row:first-child { flex-direction: column; align-items: center !important; text-align: center; }
+body:has(.mh) #scatola .box { background: #fff; color: var(--paper-ink) !important; border-color: var(--paper-ink); box-shadow: 4px 4px 0 var(--paper-ink); }
+body:has(.mh) #scatola .box b { color: #b8431a; font-family: var(--font-pixel); }
+body:has(.mh) #scatola p { color: var(--paper-dim) !important; text-align: center; }
+/* turno e chi c'è dietro: titoli al centro */
+body:has(.mh) .tt > .container > .stack:first-child { align-items: center; text-align: center; }
+body:has(.mh) #lancio .row { flex-direction: column; text-align: center; }
+body:has(.mh) #lancio h2 { flex: none !important; }
+body:has(.mh) #lancio .lancio__form { max-width: 720px; justify-content: center; }
+body:has(.mh) #lancio .consent, body:has(.mh) .lancio__count { text-align: center; }
+body:has(.mh) .team { justify-content: center; }
+body:has(.mh) .team .stack { flex: 0 1 760px !important; align-items: center; text-align: center; }
+@media (max-width: 760px) { body:has(.mh) .fpk__h { font-size: 28px; } }
