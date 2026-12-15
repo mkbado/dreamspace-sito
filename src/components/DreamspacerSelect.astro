@@ -28,89 +28,13 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
       const lv = c.levels!;
       const l1 = lv[0], l2 = undefined as typeof lv[1] | undefined; // per ora solo il livello 1
       return (
-        <article class={`dsel__panel dsh${i === 0 ? ' is-on' : ''}`} id={`dsel-${slugOf(c.name)}`} role="tabpanel" data-lv="1" hidden={i !== 0} style={`--c: ${c.color}; --ink: ${c.ink};`}>
-          <div class="dsh__bar" aria-hidden="true"><span class="dsh__brand">Dreamspace</span><span class="dsh__btns"><i>_</i><i>□</i><i>×</i></span></div>
-          <div class="dsh__body">
-            <div class="dsh__top">
-              <div class="dsel__scene" style={c.scene ? `background-image: url(${c.scene});` : ''}>
-                <img class={`dsel__sprite${c.spriteWide ? ' is-wide' : ''}`} src={c.image} alt={c.alt[lang]} loading="lazy" />
-                <span class="dsel__ready" aria-hidden="true">«{c.motto?.[lang] || L('Pronto!', 'Ready!')}»</span>
-                <span class="dsh__dither" aria-hidden="true"></span>
-              </div>
-              <div class="dsh__id">
-                <div class="dsh__head">
-                  <h3>{c.name}</h3>
-                  {l2 && (
-                    <span class="dsh__lv dsel__lv" role="group" aria-label={L('Livello', 'Level')}>
-                      <button type="button" data-set="1" aria-pressed="true">LV 1</button>
-                      <button type="button" data-set="2" aria-pressed="false">LV 2 ▲</button>
-                    </span>
-                  )}
-                </div>
-                <dl>
-                  <div><dt>{L('Ruolo', 'Job title')}:</dt><dd>{c.role?.[lang]}{c.focus && <span class="dsh__focus"> · {c.focus[lang]}</span>}</dd></div>
-                  {c.planet && <div><dt>{L('Pianeta', 'Planet')}:</dt><dd>{c.planet[lang]}</dd></div>}
-                </dl>
-                {c.briefcase?.length && (() => {
-                  const lock = c.briefcase!.indexOf(c.equip?.type === 'equip' ? 'other' : c.equip?.type ?? '');
-                  return (
-                    <div class="dsh__brief">
-                      <p class="dsh__k">Briefcase:</p>
-                      <ul>
-                        {c.briefcase!.map((t, k) => (
-                          <li class={k === lock ? 'is-lock' : ''} title={k === lock ? `${c.equip!.name[lang]} · ${L('equipaggiamento iniziale', 'starting equipment')}` : typeLabel[t]?.[lang]}>
-                            <span class="dsh__slot"><img src={k === lock && c.equip?.icon ? c.equip.icon : typeIcon(t)} alt="" width="40" height="40" loading="lazy" /></span>
-                            <span class="dsh__slotname">{t === 'spell' ? L('Magia', 'Spell') : typeLabel[t]?.[lang]}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  );
-                })()}
-              </div>
-            </div>
-            <div class="dsh__bottom">
-              <section class="dsh__box dsh__stats">
-                <h4>{L('Statistiche', 'Stats')}:</h4>
-                <ul>
-                  {statKeys.map((k) => {
-                    const a = l1.stats[k], b = l2 ? l2.stats[k] : a;
-                    return (
-                      <li>
-                        <img src={statIcon(k)} alt="" width="26" height="26" />
-                        <span class="lbl">{statLabel[k][lang]}</span>
-                        <b><span class="v1">{a}</span>{l2 && <span class={`v2${b > a ? ' up' : ''}`}>{b}</span>}</b>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-              {c.equip && (
-                <section class="dsh__box dsh__starter">
-                  <h4>Starter:</h4>
-                  <div class="dsh__starter-in">
-                    {c.equip.icon && <img src={c.equip.icon} alt="" width="96" height="96" loading="lazy" />}
-                    <p class="dsh__eqname">{c.equip.name[lang]}</p>
-                    {c.equip.cost && <p class="dsh__eqtext dsh__eqcost">{L('Costo', 'Cost')}: <span set:html={withIcons(c.equip.cost, lang)} /></p>}
-                    {c.equip.text?.[lang] && <p class="dsh__eqtext" set:html={withIcons(c.equip.text[lang], lang)} />}
-                  </div>
-                </section>
-              )}
-              <section class="dsh__box dsh__abil">
-                <h4>
-                  <span>{L('Abilità', 'Abilities')} LV <span class="v1">1</span>{l2 && <span class="v2">2</span>}</span>
-                </h4>
-                <ul>
-                  {lv.map((level, li) => level.abilities.map((a) => (
-                    <li class={li > 0 ? 'lv2only' : ''}>
-                      <b><span class="dsh__aname">{nameOf(a.name, lang)}</span>{li > 0 && <span class="ds-new">LV 2</span>}{a.cost ? <span class="dsh__acost">({L('costo', 'cost')}: <span set:html={withIcons(a.cost, lang)} />)</span> : a.passive && <span class="dsh__acost">({L('passiva', 'passive')})</span>}</b>
-                      {a.text?.[lang] && <span set:html={withIcons(a.text[lang], lang)} />}
-                    </li>
-                  )))}
-                </ul>
-              </section>
-            </div>
-          </div>
+        <article class={`dsel__panel dshi${i === 0 ? ' is-on' : ''}`} id={`dsel-${slugOf(c.name)}`} role="tabpanel" data-lv="1" hidden={i !== 0} style={`--c: ${c.color}; --ink: ${c.ink};`}>
+          {/* la scheda del gioco così com'è, disegnata dal graphic designer (inglese o italiano) */}
+          <a class="dshi__zoom" href={`/img/marsylvania/schede/${slugOf(c.name)}-${lang}.webp`} target="_blank" rel="noopener" aria-label={L(`Apri la scheda di ${c.name} a tutta grandezza`, `Open ${c.name}’s sheet full size`)}>
+          <img class="dshi__img" src={`/img/marsylvania/schede/${slugOf(c.name)}-${lang}.webp`} width="1871" height="1344" loading={i === 0 ? 'eager' : 'lazy'}
+            alt={L(`Scheda di ${c.name}: ${c.role?.it ?? ''}, pianeta ${c.planet?.it ?? ''}. Statistiche, starter e abilità di livello 1.`, `${c.name} character sheet: ${c.role?.en ?? ''}, planet ${c.planet?.en ?? ''}. Stats, starter and level 1 abilities.`)} />
+          </a>
+          <span class="dsel__ready" aria-hidden="true">«{c.motto?.[lang] || L('Pronto!', 'Ready!')}»</span>
         </article>
       );
     })}
@@ -119,6 +43,11 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
 </div>
 
 <style>
+  .dshi { position: relative; display: block; }
+  .dshi__zoom { display: block; cursor: zoom-in; }
+  .dshi__img { display: block; width: 100%; height: auto; image-rendering: auto; filter: drop-shadow(6px 6px 0 rgba(20, 23, 58, .25)); }
+  /* la citazione compare sopra l'illustrazione della scheda e poi sparisce */
+  .dshi .dsel__ready { left: 30%; top: 33%; width: 52%; font-size: clamp(20px, 3.2vw, 44px); }
   .dsel { display: flex; flex-direction: column; gap: 22px; }
   .dsel__roster { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
   .dsel__pick { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 6px 10px; background: var(--night-2); border: 3px solid var(--black); box-shadow: 4px 4px 0 var(--black); cursor: pointer; color: var(--cream); transition: transform .15s, background .15s; }
@@ -238,8 +167,8 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
     .dsel__roster { grid-template-columns: repeat(3, 1fr); gap: 22px 8px; padding-top: 14px; }
     .dsel__face { width: 52px; height: 52px; }
     .dsel__pname { font-size: 8px; }
-    .dsel__arrow { top: 0; margin-top: calc(min(100vw - 48px, 760px) * .3 + 20px); }
-    .dsel__arrow--l { left: -10px; } .dsel__arrow--r { right: -10px; }
+    /* su schermi stretti la scheda è piccola: le frecce non la coprono (si cambia con i ritratti o scorrendo), e la scheda si apre a tutta grandezza */
+    .dsel__arrow { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     .dsel *, .dsel *::before { animation: none !important; }
@@ -275,7 +204,7 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
     })));
     // swipe sulla scena (telefono)
     let x0 = null;
-    root.querySelector('.dsel__stage').addEventListener('pointerdown', (e) => { if (e.target.closest('.dsel__scene')) x0 = e.clientX; });
+    root.querySelector('.dsel__stage').addEventListener('pointerdown', (e) => { if (e.target.closest('.dshi')) x0 = e.clientX; });
     root.querySelector('.dsel__stage').addEventListener('pointerup', (e) => {
       if (x0 === null) return; const dx = e.clientX - x0; x0 = null;
       if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
