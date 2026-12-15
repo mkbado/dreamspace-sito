@@ -78,12 +78,17 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
       </div>
     ))}
   </div>
+  {/* il terreno del pianeta continua sotto il banner e si sfalda in pixel nel blu */}
+  <canvas class="mh__tail" aria-hidden="true"></canvas>
   {g.bannerHint && <p class="ds-banner__hint"><span aria-hidden="true">▶</span> {g.bannerHint[lang]}</p>}
 </section>
 
 <style>
   .mh { position: relative; background: #070a1f; border-bottom: 4px solid var(--black); }
   .mh__stage { position: relative; height: clamp(420px, 44vw, 660px); overflow: hidden; }
+  .mh__tail { position: absolute; left: 0; top: 100%; z-index: 0; display: block; width: 100%; height: var(--mh-tail, 0); image-rendering: pixelated; pointer-events: none; }
+  .mh :global(.ds-banner__hint) { position: relative; z-index: 1; width: fit-content; margin: 8px auto 0; padding: 6px 14px; background: rgba(7, 10, 31, .82); border: 2px solid var(--black); }
+  @media (max-width: 760px) { .mh :global(.ds-banner__hint) { margin-top: calc(var(--mh-tail, 90px) * .75); font-size: 11px; } }
   .mh__cv { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
   .mh__head { position: absolute; left: 50%; top: 10%; width: min(62%, 720px); transform: translateX(-50%); z-index: 2; }
   .mh__title { display: block; width: 100%; overflow: visible; pointer-events: none; }
@@ -94,7 +99,15 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
   .mh__char img { display: block; height: 100%; width: auto; image-rendering: pixelated; filter: drop-shadow(4px 4px 0 rgba(10, 13, 36, .55)); transition: transform .15s; }
   .mh__char.is-wide { height: clamp(74px, 9.8vw, 168px); }
   /* Prof Giraf ha il fuoco accanto: un po' più alto per avere la stessa presenza degli altri */
-  .mh__char--prof-giraf { height: clamp(112px, 15.8vw, 270px); }
+  /* stessa grandezza del pixel per tutti: altezza = righe dello sprite x lato del pixel */
+  .mh__crew { --px: clamp(1.15px, .155vw, 2.6px); }
+  .mh__crew .mh__char--prof-giraf { --rows: 80; }
+  .mh__crew .mh__char--lord-caramel { --rows: 92; }
+  .mh__crew .mh__char--chat-blob { --rows: 77; }
+  .mh__crew .mh__char--queen-illuminati { --rows: 82; }
+  .mh__crew .mh__char--venusian-ronin { --rows: 99; }
+  .mh__crew .mh__char--alligactor { --rows: 76; }
+  .mh__crew .mh__char[class*="mh__char--"]:not(.mh__pet) { height: calc(var(--rows, 90) * var(--px)); }
   .mh__char:hover img, .mh__char.is-on img { transform: translateY(-6px); }
   .mh__char:nth-child(odd) img { animation: mhIdle 1.6s steps(2) infinite; }
   .mh__char:nth-child(even) img { animation: mhIdle 1.6s .8s steps(2) infinite; }
@@ -133,15 +146,16 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
     .mh__head { top: 12%; width: 80%; }
     .mh .mh__head .mh__pet.ds-spot { font-size: 2.3vw; }
     .mh__crew { position: absolute; inset: 0; display: block; padding: 0; }
-    .mh .mh__crew .mh__char.ds-spot { position: absolute; z-index: 2; bottom: 6%; height: 27vw; }
+    .mh .mh__crew .mh__char.ds-spot { position: absolute; z-index: 2; bottom: 6%; height: calc(var(--rows, 90) * var(--px)); }
+    .mh__crew { --px: .27vw; }
     .mh__char img { filter: drop-shadow(3px 3px 0 rgba(10, 13, 36, .55)); }
     /* due file alternate e non allineate: dietro, davanti, dietro... */
-    .mh .mh__crew .mh__char.ds-spot:nth-child(1) { left: 1%; bottom: 9%; height: 30vw; }
-    .mh .mh__crew .mh__char.ds-spot:nth-child(2) { left: 17%; bottom: 35%; height: 24vw; z-index: 1; }
-    .mh .mh__crew .mh__char.ds-spot:nth-child(3) { left: 69%; bottom: 5%; height: 26vw; }
-    .mh .mh__crew .mh__char.ds-spot:nth-child(4) { left: 46%; bottom: 29%; height: 25vw; z-index: 1; }
-    .mh .mh__crew .mh__char.ds-spot:nth-child(5) { left: 73%; bottom: 36%; height: 23vw; z-index: 1; }
-    .mh .mh__crew .mh__char.ds-spot:nth-child(6) { left: 37%; bottom: 7%; height: 25vw; }
+    .mh .mh__crew .mh__char.ds-spot:nth-child(1) { left: 1%; bottom: 9%; }
+    .mh .mh__crew .mh__char.ds-spot:nth-child(2) { left: 17%; bottom: 35%; z-index: 1; }
+    .mh .mh__crew .mh__char.ds-spot:nth-child(3) { left: 69%; bottom: 5%; }
+    .mh .mh__crew .mh__char.ds-spot:nth-child(4) { left: 46%; bottom: 29%; z-index: 1; }
+    .mh .mh__crew .mh__char.ds-spot:nth-child(5) { left: 73%; bottom: 36%; z-index: 1; }
+    .mh .mh__crew .mh__char.ds-spot:nth-child(6) { left: 37%; bottom: 7%; }
     .mh__tag { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .mh__char img { animation: none !important; transition: none; } }
@@ -190,16 +204,38 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
     const GN = ['#141130', '#1c183d', '#2a2457', '#3b3478', '#5a45a6', '#8a5cd8'].map(hex);
     const tall0 = () => W < LH * 1.2;
     let curve = (_x: number) => 0;
+    // coda sotto il banner: le righe del terreno dopo l'ultima visibile, che perdono pixel scendendo
+    const tail = document.querySelector<HTMLCanvasElement>('.mh__tail');
+    const TAIL = 40;
+    function drawTail() {
+      if (!tail) return;
+      tail.width = W; tail.height = TAIL;
+      const t = tail.getContext('2d')!;
+      t.clearRect(0, 0, W, TAIL); t.drawImage(ground, 0, LH, W, TAIL, 0, 0, W, TAIL);
+      const id = t.getImageData(0, 0, W, TAIL), d = id.data;
+      for (let py = 0; py < TAIL; py++) {
+        const k = py / (TAIL * 0.78); // quanto è già sfaldato
+        for (let px = 0; px < W; px++) {
+          const jit = (((px * 73856093) ^ (py * 19349663)) >>> 0) % 1000 / 1000;
+          if (bay(px, py) * 0.6 + jit * 0.4 < k) d[(py * W + px) * 4 + 3] = 0;
+        }
+      }
+      t.putImageData(id, 0, 0);
+      // la tela è larga come il banner: altezza in proporzione ai pixel del banner
+      const st = cv!.getBoundingClientRect().height;
+      tail.style.top = `${st}px`;
+      document.body.style.setProperty('--mh-tail', `${Math.round((TAIL * st) / LH)}px`);
+    }
     function buildGround() {
-      ground.width = W; ground.height = LH;
-      const g = ground.getContext('2d')!, id = g.createImageData(W, LH), d = id.data;
+      ground.width = W; ground.height = LH + TAIL;
+      const g = ground.getContext('2d')!, id = g.createImageData(W, LH + TAIL), d = id.data;
       const top = tall0() ? 104 : 146;
       const Rb = tall0() ? 380 : Math.max(W * 2, 600), cx0 = W / 2, cy0 = top + Rb;
       curve = (px: number) => cy0 - Math.sqrt(Math.max(0, Rb * Rb - (px - cx0) ** 2));
       const rr = (() => { let q = 7; return () => ((q = (q * 1103515245 + 12345) >>> 0) / 4294967296); })();
       // crateri: posizione lungo l'arco (u) e profondità (v), schiacciati dalla prospettiva
       const craters = Array.from({ length: Math.round(W / 26) }, () => ({ u: (rr() - 0.5) * W * 1.1, v: 4 + rr() * (LH - top - 8), r: 2 + rr() * 5 }));
-      for (let py = top - 8; py < LH; py++) for (let px = 0; px < W; px++) {
+      for (let py = top - 8; py < LH + TAIL; py++) for (let px = 0; px < W; px++) {
         const dx = px + 0.5 - cx0, dy = py + 0.5 - cy0, r = Math.hypot(dx, dy), depth = Rb - r;
         const f = px / W, tt = Math.min(1, Math.max(0, (f - 0.47) / 0.06)); // metà giorno e metà notte, il confine al centro
         const night = bay(px, py) < tt;
@@ -226,6 +262,7 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
         const c = P[k]; d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255;
       }
       g.putImageData(id, 0, 0);
+      drawTail();
       placeCrew();
     }
     // i Dreamspacer appoggiano i piedi sulla curva del pianeta

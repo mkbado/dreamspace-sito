@@ -2560,7 +2560,7 @@ body:has(.mh) :is(.mz-light, #dreamspacer, #item, #scatola)::before,
 body:has(.mh) :is(.mz-light, #dreamspacer, #item, #scatola)::after { content: ''; position: absolute; left: -100vmax; right: -100vmax; height: 96px; pointer-events: none; image-rendering: pixelated; background-repeat: repeat-x; background-size: 256px 96px; }
 body:has(.mh) :is(.mz-light, #dreamspacer, #item, #scatola)::before { top: -96px; background-image: url(/img/marsylvania/merge.png); }
 body:has(.mh) :is(.mz-light, #dreamspacer, #item, #scatola)::after { bottom: -96px; background-image: url(/img/marsylvania/merge-down.png); }
-body:has(.mh) .mh { position: relative; z-index: 0; }
+body:has(.mh) .mh { position: relative; z-index: 2; overflow-x: clip; overflow-y: visible; background: none; }
 
 /* «Cosa troviamo»: i tre pulsanti della finestra con le loro iconcine, come sulle carte vere */
 .mz-light .fpk__top::after { width: 64px; height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 18' shape-rendering='crispEdges'%3E%3Cg fill='%23fff' stroke='%2314173a' stroke-width='2'%3E%3Crect x='1' y='1' width='18' height='16'/%3E%3Crect x='23' y='1' width='18' height='16'/%3E%3Crect x='45' y='1' width='18' height='16'/%3E%3C/g%3E%3Cg fill='none' stroke='%2314173a' stroke-width='2'%3E%3Cpath d='M5 13h10'/%3E%3Crect x='28' y='5' width='8' height='8'/%3E%3Cpath d='M50 5l8 8M58 5l-8 8'/%3E%3C/g%3E%3C/svg%3E") center / 64px 18px no-repeat; }
@@ -2576,5 +2576,9 @@ body:has(.mh) .mz-light { margin-top: 0; }
 /* la scheda del Dreamspacer aperta dal banner sta sopra la fascia bianca che segue */
 body:has(.mh) .mh:has(.mh-pop:not([hidden])) { z-index: 5; }
 /* più cielo blu fra il banner di Marsylvania e la prima fascia chiara */
-body:has(.mh) .mz-light.mz-open { margin-top: 168px; }
-@media (max-width: 760px) { body:has(.mh) .mz-light.mz-open { margin-top: 120px; } }
+/* sotto il banner: la coda del pianeta che si sfalda (alta 40 pixel del banner), un po' di blu, poi i pixel bianchi */
+body:has(.mh) .mz-light.mz-open { margin-top: calc(var(--mh-tail, 120px) + 110px) !important; }
+@media (max-width: 760px) { body:has(.mh) .mz-light.mz-open { margin-top: 150px !important; } }
+
+/* «Un nemico seduto accanto a te»: la zampa dei nemici animali, in grande */
+.mz-light .fpk__card .fpk__icon img[src*="feat-zampa"] { height: 108px; max-width: 70%; }

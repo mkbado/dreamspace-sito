@@ -259,7 +259,7 @@
           "it": "Combatti i vampiri con pistole laser e armature medievali, tutto in pixel art. Carte e caselle vengono dal datato archivio del computer aziendale. ",
           "en": "Fight vampires with laser guns and medieval armor, all in pixel art. Cards and tiles come from the outdated company computer archive. "
         },
-        "icon": "/img/marsylvania/items/feat-vampiro-pistola.png"
+        "icon": "/img/marsylvania/items/plasma-gun.png"
       },
       {
         "title": {
@@ -281,7 +281,7 @@
           "it": "I nemici li muove il giocatore alla tua sinistra, che tira i dadi per loro. Prova a immaginarlo trasformato in un Wormalien affamato.",
           "en": "Enemies are played by the player on your left, who rolls the dice for them. Try picturing them as a hungry Wormalien."
         },
-        "icon": "/img/marsylvania/items/feat-vermalieno.png"
+        "icon": "/img/marsylvania/items/feat-zampa.png"
       },
       {
         "title": {

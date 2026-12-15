@@ -207,6 +207,8 @@ def draw_abilities(img, d, k, lang, col, ic):
             y += lh
         y += 10 * SC
 
+ZOOM = {'prof-giraf': (1.1, 50, 106), 'chat-blob': (1.2, 45, 108)}
+
 def illustration(img, k):
     import json as J
     nat = f'/tmp/sh/r/{k}-native-fix.png'
@@ -215,16 +217,48 @@ def illustration(img, k):
     a = Image.open(nat).convert('RGB'); info = J.load(open(f'/tmp/sh/r/{k}-native.json'))
     p = info['p'] * SC / 10; X0 = info['x0'] * SC / 10; Y0 = info['y0'] * SC / 10
     arr = np.asarray(a).astype(int)
-    # fin dove arriva la scena piena (prima della dissolvenza a quadretti)
-    whiteish = (arr.min(2) > 200).mean(0)
+    # fin dove arriva la scena piena (prima della dissolvenza a quadretti): misurato sul disegno originale,
+    # così gli oggetti chiari aggiunti (le carte di Alligactor) non la accorciano
+    orig_arr = np.asarray(Image.open(f'/tmp/sh/r/{k}-native.png').convert('RGB')).astype(int)
+    whiteish = (orig_arr.min(2) > 200).mean(0)
     stop = next((i for i in range(arr.shape[1] // 2, arr.shape[1]) if whiteish[i] > 0.05), arr.shape[1]) - 1
-    big = a.crop((0, 0, stop, a.size[1])).resize((round(stop * p), round(a.size[1] * p)), Image.NEAREST)
+    # ingrandimento della scena per i personaggi più piccoli: (fattore, punto fermo x, y in pixel d'arte)
+    z, ax, ay = ZOOM.get(k, (1.0, 0, 0))
+    box = (ax - ax / z, ay - ay / z, ax + (stop - ax) / z, ay + (a.size[1] - ay) / z)
+    big = a.resize((round(stop * p), round(a.size[1] * p)), Image.NEAREST, box=box)
     img.paste(big, (round(X0), round(Y0)))
+    if z != 1.0:
+        # la dissolvenza a quadretti resta sulla griglia originale, ma prende i colori della scena ingrandita
+        for j in range(a.size[1]):
+            for i in range(stop, a.size[0]):
+                c = arr[j, i]
+                if c.min() > 190: continue                      # quadretto di sfondo: resta com'è
+                sx = int(ax + (i + 0.5 - ax) / z); sy = int(ay + (j + 0.5 - ay) / z)
+                if not (0 <= sx < a.size[0] and 0 <= sy < a.size[1]): continue
+                col = tuple(int(v) for v in arr[sy, sx])
+                if min(col) > 190: col = tuple(int(v) for v in c)
+                x0 = round(X0 + i * p); y0 = round(Y0 + j * p)
+                img.paste(col, (x0, y0, round(X0 + (i + 1) * p), round(Y0 + (j + 1) * p)))
+
+def seams(a):
+    # righe chiare di 1-2 px che il rendering del PDF lascia dentro le icone della valigetta (es. il gatto dell'Alleato)
+    y0, y1, x0, x1 = 420, 660, 1060, 1840
+    r = a[y0:y1, x0:x1].astype(int)
+    for _ in range(2):
+        for t in (1, 2):
+            up = r[:-2 * t] if t else r; mid = r[t:-t]; dn = r[2 * t:]
+            light = mid.min(2) > 200
+            # a questa scala un pixel del disegno è alto ~8 px: una riga chiara di 1-2 px fra due pixel scuri è una giunzione
+            dark = (up.max(2) < 190) & (dn.max(2) < 190)
+            fix = light & dark
+            mid[fix] = up[fix]
+    a[y0:y1, x0:x1] = r.astype(np.uint8)
+    return a
 
 def compose(k, lang, ic):
     orig = np.asarray(Image.open(f'/tmp/sh/r/{k}.png').convert('RGB'))
     nt = np.asarray(Image.open(f'/tmp/sh/r/{k}-notext.png').convert('RGB'))
-    img = Image.fromarray(nt.copy()); illustration(img, k); d = ImageDraw.Draw(img)
+    img = Image.fromarray(seams(nt.copy())); import illu2; illu2.illustration(img, k); img = illu2.hairlines(img); d = ImageDraw.Draw(img)
     its = items(k, orig, nt)
     # cima delle maiuscole misurata sul disegno originale
     for it in its:
