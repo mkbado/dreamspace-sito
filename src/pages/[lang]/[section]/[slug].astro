@@ -273,7 +273,7 @@ const os = item.kind === 'oneshot' ? item : null;
           <p style="margin: 0; font-size: 14px; color: var(--text-dim);">{L('Contenuto previsto, può cambiare', 'Planned contents, may change')}</p>
         </div>
         <div class="row" style="gap: 14px;">
-          {g.components.map((c) => <div class="box"><b>{c.n}</b>{c.label[lang]}</div>)}
+          {g.components.map((c) => <div class="box"><b>{lang === 'en' && c.nEn ? c.nEn : c.n}</b>{c.label[lang]}</div>)}
         </div>
         {g.componentsExtra && <p style="margin: 0; color: var(--text-dim);">{g.componentsExtra[lang]}</p>}
       </div>

@@ -1,6 +1,8 @@
 import sys, json, re
 sys.path.insert(0,'/tmp/ce')
 from map import M, BASE
+from al_map import AL
+M.update(AL)
 import numpy as np, pdfplumber
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage
@@ -145,6 +147,7 @@ EN = {"service-rifle-b-43": "Service Rifle B-43", "breach-carbine": "Breach Carb
       "plasma-blast": "Plasma Blast", "vampiric-touch": "Vampiric Touch", "holy-light": "Holy Light", "full-energy-drink": "Full-Energy Drink",
       "multiverse-goggles": "Multiverse Goggles", "surfurius-jetpack": "Surfurius JetPack", "holy-water": "Holy Water", "mystic-tablet": "Mystic Tablet",
       "vial-of-sunlight": "Vial of Sunlight", "yathos-sword": "Yatho's Sword", "shivas-staff": "Shiva's Staff", "mamas-magic-bile": "Mama's Magic Bile"}
+EN.update({'alatar-dreamspace-spellcaster': 'Alatar Dreamspace Spellcaster', 'artur-werebear': 'Artur Werebear', 'bt1084-fearless-android': 'BT1084 Fearless Android', 'bip-multiverse-firefly': 'Bip Multiverse Firefly', 'cisco-dreamspace-steed': 'Cisco Dreamspace Steed', 'ekey-young-alchemist': 'Ekey Young Alchemist', 'endira-vampire-hunter': 'Endira Vampire Hunter', 'juan-tin-can-robot': 'Juan Tin-Can Robot', 'kurian-brave-guard': 'Kurian Brave Guard', 'maali-exiled-savage': 'Maali Exiled Savage', 'pixel-dreamspace-assistant': 'Pixel Dreamspace Assistant', 'tulipa-forest-dryad': 'Tulipa Forest Dryad'})
 def en_name(slug): return EN[slug]
 
 import bg as BGM
@@ -165,40 +168,63 @@ def place_sprite(img, a, target_top):
     img.paste(Image.fromarray(arr))
     return dy
 
+# testi inglesi riscritti dove il linguaggio va uniformato («ADD 1» -> «GET +1»)
+EN_T = {'plasma-gun': ['GET +1 {0}, IF YOU ARE AN EXPLORER, RECOVER 1 {1} AFTER YOU DEFEAT AN ENEMY'],
+        'holy-light': ['!COST 3 {0}', 'ROLL 5 {1},|GET +1 {2} AGAINST {3}']}
+# sottotipo sotto il nome (dal file delle statistiche): incantesimi e consumabili
+SUBT = {'fiery-ray': 'ATTACK', 'laser-dart': 'ATTACK', 'plasma-blast': 'ATTACK', 'vampiric-touch': 'ATTACK', 'holy-light': 'ATTACK',
+        'alchemical-healing': 'HEALING', 'mamas-magic-bile': 'BUFF', 'full-energy-drink': 'CONSUMABLE', 'holy-water': 'CONSUMABLE'}
 SUB_IT = {'SPELL': 'INCANTESIMO', 'ATTACK': 'ATTACCO', 'HEALING': 'CURA', 'CONSUMABLE': 'CONSUMABILE', 'BUFF': 'POTENZIAMENTO'}
 GAP = 40   # px tra il fondo del nome (o del sottotitolo) e la cima dell'illustrazione
 
 def make(slug, lang, out):
     base = Image.open(f'/tmp/ce/out/{slug}-notext.png').convert('RGB'); a = np.asarray(base)
     orig = np.asarray(Image.open(f'/tmp/ce/out/{slug}.png').convert('RGB'))
-    b = box(a); icos = icons(a, b)
+    b = box(a)
+    if slug in AL:
+        # carte Alleato: in cima al riquadro ci sono i cuori della vita, il testo va sotto
+        l_, t_, r_, bo_ = b; sub_ = a[t_ + 6:bo_ - 40, l_ + 6:r_ - 6].astype(int)
+        red = (sub_[..., 0] > 190) & (sub_[..., 1] < 90) & (sub_[..., 2] < 90)
+        rows = np.where(red.sum(1) > 2)[0]; rows = rows[rows < 120]
+        b = (l_, t_ + 6 + rows.max() + 8, r_, bo_)
+    icos = icons(a, b)
     img = base.copy(); d = ImageDraw.Draw(img)
     l, t, r, bo = b
     # testo del riquadro in basso
-    if lang == 'en':
+    if (lang == 'en' and slug not in EN_T) or not testi[slug]['t']:
         arr = np.array(img); arr[t:bo + 1, l:r + 1] = orig[t:bo + 1, l:r + 1]; img = Image.fromarray(arr); d = ImageDraw.Draw(img)
     else:
-        d.rectangle((l + 4, t + 4, r - 4, bo - 46), fill=(255, 255, 255))
+        d.rectangle((l + 4, t + (0 if slug in AL else 4), r - 4, bo - 46), fill=(255, 255, 255))
         blocks = []
-        for para in testi[slug]['t']:
+        for para in (EN_T[slug] if lang == 'en' else testi[slug]['t']):
             if para.startswith('!'):
                 ls, w, sp = layout(para[1:], icos, (r - l) - 60, COST); blocks.append((ls, w, sp, COST, 14 * S * 0.9))
             else:
                 ls, w, sp = layout(para, icos, (r - l) - 70, BODY); blocks.append((ls, w, sp, BODY, 10 * S))
+        if sum(len(bl[0]) for bl in blocks) >= 5:   # testo lungo: righe un po' più strette, così non tocca l'icona del tipo
+            blocks = [(a_, b_, c_, f_, p_ * 0.9) for a_, b_, c_, f_, p_ in blocks]
         total = sum(len(bl[0]) * bl[4] for bl in blocks) + 4 * S * (len(blocks) - 1)
-        y = (t + bo - 30) / 2 - total / 2
+        y = (t + bo - (40 if slug in AL else 30)) / 2 - total / 2
         for ls, w, sp, f, pitch in blocks:
             for ln in ls:
                 draw_line(img, d, ln, w, sp, f, (l + r) / 2, y + pitch / 2, icos); y += pitch
             y += 4 * S
     # nome, sottotitolo e illustrazione
-    L = title_layout(d, nomi[slug] if lang == 'it' else en_name(slug))
+    nm = nomi[slug] if lang == 'it' else en_name(slug)
+    if slug in AL: nm = nm.replace(',', '')   # come sulle carte del grafico: niente virgola
+    L = title_layout(d, nm)
+    if slug in SUBT and len(L['lines']) > 1:
+        # con il sottotitolo serve spazio: se il nome ci sta su una riga (un po' più piccolo) lo mettiamo su una
+        L1 = title_layout(d, nm, maxw=104)
+        if len(L1['lines']) == 1 and L1['pt'] >= 11: L = L1
     with pdfplumber.open(BASE + M[slug]) as pdf:
         sub = [c for c in pdf.pages[0].chars if 'DePixel' in c['fontname'] and 50 < c['top'] < 80 and c['text'].strip()]
     bottom = L['bottom']
+    size = sub[0]['size'] if sub else 6.0
+    if slug in SUBT: sub = True
     if sub:
-        txt = ''.join(c['text'] for c in sub); txt = SUB_IT.get(txt, txt) if lang == 'it' else txt
-        fs = ImageFont.truetype('/tmp/ce/DePixel-Breit.cff', round(sub[0]['size'] * S))
+        txt = SUBT.get(slug) or ''.join(c['text'] for c in sub); txt = SUB_IT.get(txt, txt) if lang == 'it' else txt
+        fs = ImageFont.truetype('/tmp/ce/DePixel-Breit.cff', round(size * S))
         sb = d.textbbox((0, 0), txt, font=fs); yy = bottom + 18 - sb[1]
         bottom = yy + sb[3]
     dy = place_sprite(img, np.asarray(img), bottom + GAP)

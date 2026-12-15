@@ -112,7 +112,7 @@
  "holy-light": {
   "t": [
    "!COSTO 3 {0}",
-   "TIRA 5 {1},|+1 {2} CONTRO {3}"
+   "TIRA 5 {1}, OTTIENI|+1 {2} CONTRO {3}"
   ],
   "sub": [
    "ATTACK",
@@ -126,12 +126,12 @@
  },
  "alatar-dreamspace-spellcaster": {
   "t": [
-   "OTTIENI +1 {0} SUGLI INCANTESIMI DI ATTACCO"
+   "OTTIENI +1 {0} SUGLI|INCANTESIMI DI ATTACCO"
   ]
  },
  "tulipa-forest-dryad": {
   "t": [
-   "INCANTESIMI E ABILITÀ CHE RECUPERANO {0} NE RECUPERANO 1 EXTRA {1}"
+   "INCANTESIMI E ABILITÀ|DI CURA RECUPERANO|1 {0} EXTRA"
   ]
  },
  "kurian-brave-guard": {
@@ -202,5 +202,33 @@
    "!COSTO 2 {0}",
    "OTTIENI +3 {1} PER QUESTO ROUND"
   ]
+ },
+ "artur-werebear": {
+  "t": [
+   "OTTIENI +1 {0} CONTRO I NEMICI {1}; SEI IMMUNE A {2}"
+  ]
+ },
+ "bip-multiverse-firefly": {
+  "t": [
+   "LE ABILITÀ COSTANO|1 {0} IN MENO"
+  ]
+ },
+ "cisco-dreamspace-steed": {
+  "t": [
+   "OTTIENI +1 {0}"
+  ]
+ },
+ "ekey-young-alchemist": {
+  "t": [
+   "GLI INCANTESIMI|COSTANO 1 {0} IN MENO"
+  ]
+ },
+ "maali-exiled-savage": {
+  "t": [
+   "OTTIENI +1 {0}|CONTRO {1}"
+  ]
+ },
+ "juan-tin-can-robot": {
+  "t": []
  }
 }

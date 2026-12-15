@@ -6,7 +6,6 @@
     "stato": "aperto",
     "apre": "2026-12-04",
     "nascondi": [
-      "components",
       "componentsExtra"
     ],
     "carte": [
@@ -260,7 +259,7 @@
           "it": "Combatti i vampiri con pistole laser e armature medievali, tutto in pixel art. Carte e caselle vengono dal datato archivio del computer aziendale. ",
           "en": "Fight vampires with laser guns and medieval armor, all in pixel art. Cards and tiles come from the outdated company computer archive. "
         },
-        "icon": "/img/marsylvania/icons/weapon.png"
+        "icon": "/img/marsylvania/items/plasma-gun.png"
       },
       {
         "title": {
@@ -271,7 +270,7 @@
           "it": "Due aree da 12 caselle, coperte finché non ci mettete piede. Sotto ognuna può esserci una ricompensa, un nemico o una trappola: occhi aperti!",
           "en": "Two areas of 12 tiles, face down until you step onto them. Under each one there may be a reward, an enemy or a trap: keep your eyes open!"
         },
-        "icon": "/img/marsylvania/icons/speed.png"
+        "icon": "/img/marsylvania/items/multiverse-goggles.png"
       },
       {
         "title": {
@@ -282,7 +281,7 @@
           "it": "I nemici li muove il giocatore alla tua sinistra, che tira i dadi per loro. Prova a immaginarlo trasformato in un Wormalien affamato.",
           "en": "Enemies are played by the player on your left, who rolls the dice for them. Try picturing them as a hungry Wormalien."
         },
-        "icon": "/img/marsylvania/enemies/enemy-animal.png"
+        "icon": "/img/marsylvania/items/blood-seekers-dagger.png"
       },
       {
         "title": {
@@ -293,7 +292,7 @@
           "it": "Finisci sulla casella di un collega? Puoi scambiare, rubare, distrarlo o sfidarlo a duello. Del resto vince uno solo, e su un pianeta lontano dicono: Mors tua, vita mea.",
           "en": "Land on a colleague’s tile? Trade, steal, distract them or challenge them to a duel. After all, only one can win, and on a distant planet they say: Mors tua, vita mea."
         },
-        "icon": "/img/marsylvania/icons/item-cheaters-cards.png"
+        "icon": "/img/marsylvania/items/cloak-of-invisibility.png"
       },
       {
         "title": {
@@ -304,7 +303,7 @@
           "it": "Ogni area conquistata fa salire di livello il tuo Dreamspacer, con nuove abilità e statistiche migliori. Dal Lord Vampiro arriverai al massimo del tuo splendore!",
           "en": "Every area you conquer levels up your Dreamspacer, with new abilities and better stats. You’ll reach the Vampire Lord at the height of your powers!"
         },
-        "icon": "/img/marsylvania/icons/mana.png"
+        "icon": "/img/marsylvania/items/full-energy-drink.png"
       },
       {
         "title": {
@@ -315,7 +314,7 @@
           "it": "Nella Terra Oscura ogni turno lo porta più vicino. Chi arriva preparato vince, chi tentenna viene trovato. E fidati: non vuoi essere trovato.",
           "en": "In the Dark Land every turn brings him closer. The prepared win, the hesitant get found. And trust us: you don’t want to be found."
         },
-        "icon": "/img/marsylvania/enemies/enemy-vampire.png"
+        "icon": "/img/marsylvania/items/vial-of-sunlight.png"
       }
     ]
   },
@@ -404,12 +403,12 @@
               {
                 "name": {
                   "it": "Conoscenza del Multiverso",
-                  "en": "Knowledge of the Multiverse"
+                  "en": "Multiverse Knowledge"
                 },
                 "passive": true,
                 "text": {
-                  "it": "Quando stai per pescare 1 magia, pescane 2 e scegline 1.",
-                  "en": "When you are about to draw 1 spell, draw 2 and choose 1 instead."
+                  "it": "All’inizio del tuo turno puoi spiare una zona coperta.",
+                  "en": "At the start of your turn you can spy on a hidden zone."
                 }
               },
               {
@@ -537,10 +536,11 @@
                   "it": "Glucosio Plus",
                   "en": "Glucose Plus"
                 },
+                "cost": "1 {life}",
                 "passive": false,
                 "text": {
-                  "it": "Ottieni -1 {life} per ottenere +1 {atk} per questo round.",
-                  "en": "Get -1 {life} to get +1 {atk} for this round."
+                  "it": "Ottieni +1 {atk} per il turno.",
+                  "en": "Get +1 {atk} for the turn."
                 }
               },
               {
@@ -548,10 +548,11 @@
                   "it": "Pelle di Caramello",
                   "en": "Caramel Skin"
                 },
+                "cost": "1 {mana}",
                 "passive": false,
                 "text": {
-                  "it": "Il nemico ottiene -1 {atk} per questo turno (min. 1).",
-                  "en": "Enemy gets -1 {atk} for this turn (min. 1)."
+                  "it": "Il nemico ottiene −1 {atk} per un round.",
+                  "en": "The enemy gets −1 {atk} for a round."
                 }
               }
             ]
@@ -680,12 +681,12 @@
                   "it": "Cyber Assorbimento",
                   "en": "Cyber Absorption"
                 },
+                "cost": "2 {mana}",
                 "passive": false,
                 "text": {
                   "it": "Attivala quando sconfiggi un nemico: tieni la carta, puoi scartarla per aggiungere il suo {atk} al tuo per un attacco (se lo fai, non prendi il segnalino taglia).",
-                  "en": "Activate when you defeat an enemy: keep the card, you can discard it to add its {atk} to yours for one attack (if you do, do not take the bounty token)."
-                },
-                "cost": "2 {mana}"
+                  "en": "When you defeat an enemy, keep its card: discard it to add its {atk} to yours for one attack (if you do, skip the bounty token)."
+                }
               }
             ]
           },
@@ -801,14 +802,14 @@
               {
                 "name": {
                   "it": "Charme",
-                  "en": "Charme"
+                  "en": "Charm"
                 },
+                "cost": "1 {mana}",
                 "passive": false,
                 "text": {
-                  "it": "Il nemico ottiene -1 {def} per il turno.",
-                  "en": "Enemy gets -1 {def} for the turn."
-                },
-                "cost": "1 {mana}"
+                  "it": "Il nemico ottiene −1 {def} per il turno.",
+                  "en": "The enemy gets −1 {def} for the turn."
+                }
               },
               {
                 "name": {
@@ -818,7 +819,7 @@
                 "passive": true,
                 "text": {
                   "it": "Alla fine del tuo turno tira un {die}: se esce {atk} recupera 1 {life} e 1 {mana}.",
-                  "en": "At the end of your turn roll a {die}: if {atk} comes out, recover 1 {life} and 1 {mana}."
+                  "en": "At the end of your turn roll a {die}: on {atk} recover 1 {life} and 1 {mana}."
                 }
               }
             ]
@@ -946,12 +947,12 @@
                   "it": "Zenkutsu Dachi",
                   "en": "Zenkutsu Dachi"
                 },
+                "cost": "0 {mana}",
                 "passive": false,
                 "text": {
-                  "it": "Ottieni +1 {atk} e -1 {def} per un round.",
-                  "en": "Get +1 {atk} and -1 {def} for a round."
-                },
-                "cost": "0 {mana}"
+                  "it": "Ottieni +1 {atk} e −1 {def} per un round.",
+                  "en": "Get +1 {atk} and −1 {def} for a round."
+                }
               }
             ]
           },
@@ -1070,8 +1071,8 @@
                 },
                 "passive": true,
                 "text": {
-                  "it": "Prima del combattimento tira 1 {die}: se esce {atk} ottieni +1 {atk}, se esce {def} +1 {def}, se esce {skull} perdi 1 {life}.",
-                  "en": "Before combat roll 1 {die}: on {atk} get +1 {atk}, on {def} get +1 {def}, on {skull} lose 1 {life}."
+                  "it": "Prima di un combattimento tira 1 {die}: se esce {atk} ottieni +1 {atk}, se esce {def} +1 {def}, se esce {skull} perdi 1 {life}.",
+                  "en": "Before a combat roll 1 {die}: on {atk} get +1 {atk}, on {def} +1 {def}, on {skull} lose 1 {life}."
                 }
               },
               {
@@ -1079,12 +1080,12 @@
                   "it": "Asso nella Manica",
                   "en": "Ace in the Hole"
                 },
+                "cost": "1 {mana}",
                 "passive": false,
                 "text": {
                   "it": "Tira 1 {die}: se esce {atk} ottieni +2 {atk} al tuo prossimo attacco.",
-                  "en": "Roll 1 {die}: on {atk} get +2 {atk} on your next attack."
-                },
-                "cost": "1 {mana}"
+                  "en": "Roll 1 {die}: if you roll {atk}, get +2 {atk} on your next attack."
+                }
               }
             ]
           },
@@ -1550,12 +1551,8 @@
         "en": "Dreamspace Assistant · space cat"
       },
       "text": {
-        "it": "È salito su una Dream-ship per sbaglio, ha trovato la ciotola della mensa e non è più sceso. Sulla carta è l’assistente ufficiale dei Dreamspacer; in pratica vuole solo cibo e coccole. Però nessuno distrae i nemici come lui: anche il mostro più malvagio si ferma a fargli un grattino.",
-        "en": "He boarded a Dream-ship by mistake, found the canteen bowl and never got off. On paper he is the Dreamspacers’ official assistant; in practice he only wants food and cuddles. Still, nobody distracts enemies like him: even the most evil monster stops for a scratch behind his ears."
-      },
-      "game": {
-        "it": "Nel gioco è una carta Alleato: 1 {life}, i nemici ottengono −1 {def}.",
-        "en": "In the game he is an Ally card: 1 {life}, enemies get −1 {def}."
+        "it": "È salito su una Dream-ship per sbaglio, ha trovato la ciotola della mensa e non è più sceso. Sulla carta è l’assistente ufficiale dei Dreamspacer; in pratica vuole solo cibo e coccole. Però nessuno distrae i nemici come lui: anche il mostro più malvagio si ferma a fargli una carezza.",
+        "en": "He boarded a Dream-ship by mistake, found the canteen bowl and never got off. On paper he is the Dreamspacers’ official assistant; in practice he only wants food and cuddles. Still, nobody distracts enemies like him: even the most evil monster stops to give him a pat."
       },
       "more": {
         "it": "Vedi la sua carta ↓",
@@ -1842,17 +1839,25 @@
       }
     },
     {
-      "n": "105",
+      "n": "TANTI",
       "label": {
         "it": "token",
         "en": "tokens"
+      },
+      "nEn": "LOTS"
+    },
+    {
+      "n": "6",
+      "label": {
+        "it": "Dreamspacer",
+        "en": "Dreamspacers"
       }
     },
     {
-      "n": "8",
+      "n": "2",
       "label": {
-        "it": "miniature",
-        "en": "miniatures"
+        "it": "Boss Finali",
+        "en": "Final Bosses"
       }
     },
     {

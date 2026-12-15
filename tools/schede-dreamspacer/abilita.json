@@ -1,0 +1,164 @@
+{
+ "prof-giraf": [
+  {
+   "it": [
+    "CONOSCENZA DEL MULTIVERSO",
+    true,
+    "ALL'INIZIO DEL TUO TURNO PUOI SPIARE UNA ZONA COPERTA."
+   ],
+   "en": [
+    "MULTIVERSE KNOWLEDGE",
+    true,
+    "AT THE START OF YOUR TURN YOU CAN SPY ON A HIDDEN ZONE."
+   ]
+  },
+  {
+   "it": [
+    "RECUPERO ARCANO",
+    true,
+    "RECUPERA 1 {mana} ALLA FINE DEL TUO TURNO."
+   ],
+   "en": [
+    "ARCANE RECOVERY",
+    true,
+    "RECOVER 1 {mana} AT THE END OF YOUR TURN."
+   ]
+  }
+ ],
+ "lord-caramel": [
+  {
+   "it": [
+    "GLUCOSIO PLUS",
+    false,
+    "OTTIENI +1 {atk} PER IL TURNO."
+   ],
+   "en": [
+    "GLUCOSE PLUS",
+    false,
+    "GET +1 {atk} FOR THE TURN."
+   ],
+   "cost": "1 {life}"
+  },
+  {
+   "it": [
+    "PELLE DI CARAMELLO",
+    false,
+    "IL NEMICO OTTIENE -1 {atk} PER UN ROUND."
+   ],
+   "en": [
+    "CARAMEL SKIN",
+    false,
+    "THE ENEMY GETS -1 {atk} FOR A ROUND."
+   ],
+   "cost": "1 {mana}"
+  }
+ ],
+ "chat-blob": [
+  {
+   "it": [
+    "ALGORITMO",
+    true,
+    "DUE VOLTE PER TURNO PUOI COSTRINGERE UN NEMICO A RITIRARE UN {die} E AD ACCETTARE IL SECONDO RISULTATO."
+   ],
+   "en": [
+    "ALGORITHM",
+    true,
+    "TWICE PER TURN, YOU CAN FORCE AN ENEMY TO RE-ROLL A {die} AND ACCEPT THE SECOND RESULT."
+   ]
+  },
+  {
+   "it": [
+    "CYBER ASSORBIMENTO",
+    false,
+    "ATTIVALA QUANDO SCONFIGGI UN NEMICO: TIENI LA CARTA, PUOI SCARTARLA PER AGGIUNGERE IL SUO {atk} AL TUO PER UN ATTACCO (SE LO FAI, NON PRENDI IL SEGNALINO TAGLIA)."
+   ],
+   "en": [
+    "CYBER ABSORPTION",
+    false,
+    "WHEN YOU DEFEAT AN ENEMY, KEEP ITS CARD: DISCARD IT TO ADD ITS {atk} TO YOURS FOR ONE ATTACK (IF YOU DO, SKIP THE BOUNTY TOKEN)."
+   ],
+   "cost": "2 {mana}"
+  }
+ ],
+ "queen-illuminati": [
+  {
+   "it": [
+    "CHARME",
+    false,
+    "IL NEMICO OTTIENE -1 {def} PER IL TURNO."
+   ],
+   "en": [
+    "CHARM",
+    false,
+    "THE ENEMY GETS -1 {def} FOR THE TURN."
+   ],
+   "cost": "1 {mana}"
+  },
+  {
+   "it": [
+    "CERIMONIA DEGLI ADEPTI",
+    true,
+    "ALLA FINE DEL TUO TURNO TIRA UN {die}: SE ESCE {atk} RECUPERA 1 {life} E 1 {mana}."
+   ],
+   "en": [
+    "ADEPT CEREMONY",
+    true,
+    "AT THE END OF YOUR TURN ROLL A {die}: ON {atk} RECOVER 1 {life} AND 1 {mana}."
+   ]
+  }
+ ],
+ "venusian-ronin": [
+  {
+   "it": [
+    "ARTI MARZIALI",
+    true,
+    "OTTIENI +1 {atk} PERMANENTE."
+   ],
+   "en": [
+    "MARTIAL ARTS",
+    true,
+    "YOU GET +1 {atk} PERMANENTLY."
+   ]
+  },
+  {
+   "it": [
+    "ZENKUTSU DACHI",
+    false,
+    "OTTIENI +1 {atk} E -1 {def} PER UN ROUND."
+   ],
+   "en": [
+    "ZENKUTSU DACHI",
+    false,
+    "GET +1 {atk} AND -1 {def} FOR A ROUND."
+   ],
+   "cost": "0 {mana}"
+  }
+ ],
+ "alligactor": [
+  {
+   "it": [
+    "GIOCATORE DI POKER",
+    true,
+    "PRIMA DI UN COMBATTIMENTO TIRA 1 {die}: SE ESCE {atk} OTTIENI +1 {atk}, SE ESCE {def} +1 {def}, SE ESCE {skull} PERDI 1 {life}."
+   ],
+   "en": [
+    "POKER PLAYER",
+    true,
+    "BEFORE A COMBAT ROLL 1 {die}: ON {atk} GET +1 {atk}, ON {def} +1 {def}, ON {skull} LOSE 1 {life}."
+   ]
+  },
+  {
+   "it": [
+    "ASSO NELLA MANICA",
+    false,
+    "TIRA 1 {die}: SE ESCE {atk} OTTIENI +2 {atk} AL TUO PROSSIMO ATTACCO."
+   ],
+   "en": [
+    "ACE IN THE HOLE",
+    false,
+    "ROLL 1 {die}: IF YOU ROLL {atk}, GET +2 {atk} ON YOUR NEXT ATTACK."
+   ],
+   "cost": "1 {mana}"
+  }
+ ]
+}

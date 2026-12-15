@@ -35,7 +35,7 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
 
     <div class="mh__crew">
       {chars.map((c) => (
-        <button type="button" class={`mh__char ds-spot${c.spriteWide ? ' is-wide' : ''}`} data-pop={`pop-${slugOf(c.name)}`} aria-controls={`pop-${slugOf(c.name)}`} aria-expanded="false" style={`--c: ${c.color};`} aria-label={L(`Apri la scheda di ${c.name}`, `Open ${c.name}’s file`)}>
+        <button type="button" class={`mh__char mh__char--${slugOf(c.name)} ds-spot${c.spriteWide ? ' is-wide' : ''}`} data-pop={`pop-${slugOf(c.name)}`} aria-controls={`pop-${slugOf(c.name)}`} aria-expanded="false" style={`--c: ${c.color};`} aria-label={L(`Apri la scheda di ${c.name}`, `Open ${c.name}’s file`)}>
           <img src={c.image} alt="" loading="eager" />
           <span class="mh__tag">{c.name}</span>
         </button>
@@ -93,6 +93,8 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
   .mh__char { position: relative; display: block; flex: none; height: clamp(96px, 13.5vw, 230px); padding: 0; background: none; border: 0; cursor: pointer; }
   .mh__char img { display: block; height: 100%; width: auto; image-rendering: pixelated; filter: drop-shadow(4px 4px 0 rgba(10, 13, 36, .55)); transition: transform .15s; }
   .mh__char.is-wide { height: clamp(74px, 9.8vw, 168px); }
+  /* Prof Giraf ha il fuoco accanto: un po' più alto per avere la stessa presenza degli altri */
+  .mh__char--prof-giraf { height: clamp(112px, 15.8vw, 270px); }
   .mh__char:hover img, .mh__char.is-on img { transform: translateY(-6px); }
   .mh__char:nth-child(odd) img { animation: mhIdle 1.6s steps(2) infinite; }
   .mh__char:nth-child(even) img { animation: mhIdle 1.6s .8s steps(2) infinite; }
@@ -134,12 +136,12 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
     .mh .mh__crew .mh__char.ds-spot { position: absolute; z-index: 2; bottom: 6%; height: 27vw; }
     .mh__char img { filter: drop-shadow(3px 3px 0 rgba(10, 13, 36, .55)); }
     /* due file alternate e non allineate: dietro, davanti, dietro... */
-    .mh .mh__crew .mh__char.ds-spot:nth-child(1) { left: 2%; bottom: 9%; }
+    .mh .mh__crew .mh__char.ds-spot:nth-child(1) { left: 1%; bottom: 9%; height: 30vw; }
     .mh .mh__crew .mh__char.ds-spot:nth-child(2) { left: 17%; bottom: 35%; height: 24vw; z-index: 1; }
     .mh .mh__crew .mh__char.ds-spot:nth-child(3) { left: 69%; bottom: 5%; height: 26vw; }
     .mh .mh__crew .mh__char.ds-spot:nth-child(4) { left: 46%; bottom: 29%; height: 25vw; z-index: 1; }
     .mh .mh__crew .mh__char.ds-spot:nth-child(5) { left: 73%; bottom: 36%; height: 23vw; z-index: 1; }
-    .mh .mh__crew .mh__char.ds-spot:nth-child(6) { left: 31%; bottom: 7%; height: 25vw; }
+    .mh .mh__crew .mh__char.ds-spot:nth-child(6) { left: 37%; bottom: 7%; height: 25vw; }
     .mh__tag { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .mh__char img { animation: none !important; transition: none; } }

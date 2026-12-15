@@ -19,7 +19,7 @@
   const LIT = [[242, 164, 74], [252, 202, 120], [214, 118, 52]], SHD = [[205, 110, 60], [222, 140, 80], [176, 84, 44]];
 
   // fasce chiare: stelline + pianeta a sinistra; fasce blu: solo il pianeta, a destra (le stelle ci sono già nel cielo della pagina)
-  document.querySelectorAll<HTMLElement>('body:has(.mh) :is(.mz-light, #dreamspacer, #item, #scatola, #missione, #turno, #nemici, #dream-tester)').forEach((sec) => {
+  document.querySelectorAll<HTMLElement>('body:has(.mh) :is(.mz-light, #dreamspacer, #item, #scatola, #missione, #turno, #nemici, #dream-tester)').forEach((sec, idx) => {
     const dark = sec.matches('#missione, #turno, #nemici, #dream-tester');
     const cv = document.createElement('canvas');
     cv.className = 'psky'; cv.setAttribute('aria-hidden', 'true');
@@ -45,7 +45,8 @@
       x.globalAlpha = 1;
       // pianeta che ruota, in un angolo libero (su telefono non c'è spazio: solo le stelle)
       // solo dove c'è un margine libero ai lati del contenuto (schermi larghi)
-      if (W * P < 1380) return;
+      // niente pianeta nella prima fascia chiara, subito sotto il banner: lì finiva mezzo nascosto dal passaggio a pixel
+      if (W * P < 1380 || idx === 0) return;
       const R = 10, side = Math.round((W - 1200 / P) / 4), cx = left ? side : W - side, cy = W < 200 ? R + 4 : Math.round(Math.min(H * 0.22, 60));
       const spin = quick ? 0 : t * 0.04;
       for (let py = -R; py <= R; py++) for (let px = -R; px <= R; px++) {

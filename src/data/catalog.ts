@@ -95,7 +95,7 @@ export interface Game {
   enemiesShow?: { kicker: L<string>; title: L<string>; intro: L<string>; note?: L<string>;
     typesTitle: L<string>; types: { icon: string; name: L<string>; text: L<string> }[];
     abilitiesTitle: L<string>; abilities: { icon: string; name: string | L<string>; text: L<string> }[] };
-  components?: { n: string; label: L<string> }[];
+  components?: { n: string; nEn?: string; label: L<string> }[];
   componentsExtra?: L<string>;
   team?: { title: L<string>; text: L<string> };
   fileName?: string;

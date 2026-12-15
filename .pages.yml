@@ -1816,6 +1816,9 @@ content:
     - name: n
       label: Quantità
       type: string
+    - name: nEn
+      label: Quantità in inglese (se diversa, es. LOTS)
+      type: string
     - name: label
       label: Componente
       type: object
