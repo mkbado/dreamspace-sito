@@ -2581,4 +2581,4 @@ body:has(.mh) .mz-light.mz-open { margin-top: calc(var(--mh-tail, 120px) + 110px
 @media (max-width: 760px) { body:has(.mh) .mz-light.mz-open { margin-top: 150px !important; } }
 
 /* «Un nemico seduto accanto a te»: la zampa dei nemici animali, in grande */
-.mz-light .fpk__card .fpk__icon img[src*="feat-zampa"] { height: 108px; max-width: 70%; }
+.mz-light .fpk__card .fpk__icon img[src*="feat-zampa"] { height: 94px; max-width: 64%; }

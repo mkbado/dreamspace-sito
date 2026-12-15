@@ -34,3 +34,7 @@ show = lambda im: Image.alpha_composite(Image.new('RGBA', (W, H), (150, 120, 180
 c = Image.new('RGB', (W * 16 + 20, H * 8), 'white'); c.paste(show(a if False else np.asarray(Image.open(src))), (0, 0)); c.paste(show(b), (W * 8 + 20, 0))
 c.crop((0, 0, W * 16 + 20, 400)).save('/tmp/sh/gfix_cmp.png')
 print('ok')
+# la lineetta che saliva a destra del monocolo, sopra il muso
+c = np.asarray(Image.open('/tmp/sh/L/prof-giraf-char.png')).copy()
+c[8:12, 64] = 0
+Image.fromarray(c).save('/tmp/sh/L/prof-giraf-char.png')

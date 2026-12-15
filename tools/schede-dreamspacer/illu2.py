@@ -125,5 +125,5 @@ def hairlines(img, box_pt=(29, 63, 352, 234)):
             lab, n = ndimage.label(bad)
             for i in range(1, n + 1):
                 idx = np.where(lab == i)[0]
-                if len(idx) >= 4: B[y, idx + alo] = A[y - 1, idx + alo]
+                if len(idx) >= 2: B[y, idx + alo] = A[y - 1, idx + alo]
     return Image.fromarray(b.astype(np.uint8))

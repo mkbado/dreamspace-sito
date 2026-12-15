@@ -96,18 +96,25 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
   .mh .mh__head .mh__pet.ds-spot { position: absolute; left: 83.9%; translate: -61.6% 0; bottom: 74%; height: 3.4em; font-size: clamp(10px, 1vw, 17px); }
   .mh__crew { position: absolute; left: 0; right: 0; bottom: 17%; z-index: 1; display: flex; justify-content: center; align-items: flex-end; gap: clamp(4px, 1.6vw, 26px); padding: 0 3%; }
   .mh__char { position: relative; display: block; flex: none; height: clamp(96px, 13.5vw, 230px); padding: 0; background: none; border: 0; cursor: pointer; }
-  .mh__char img { display: block; height: 100%; width: auto; image-rendering: pixelated; filter: drop-shadow(4px 4px 0 rgba(10, 13, 36, .55)); transition: transform .15s; }
+  .mh__char img { display: block; height: 100%; width: auto; image-rendering: pixelated; filter: drop-shadow(3px 3px 0 rgba(10, 13, 36, .38)); transition: transform .15s; }
   .mh__char.is-wide { height: clamp(74px, 9.8vw, 168px); }
   /* Prof Giraf ha il fuoco accanto: un po' più alto per avere la stessa presenza degli altri */
   /* stessa grandezza del pixel per tutti: altezza = righe dello sprite x lato del pixel */
-  .mh__crew { --px: clamp(1.15px, .155vw, 2.6px); }
-  .mh__crew .mh__char--prof-giraf { --rows: 80; }
-  .mh__crew .mh__char--lord-caramel { --rows: 92; }
-  .mh__crew .mh__char--chat-blob { --rows: 77; }
-  .mh__crew .mh__char--queen-illuminati { --rows: 82; }
-  .mh__crew .mh__char--venusian-ronin { --rows: 99; }
-  .mh__crew .mh__char--alligactor { --rows: 76; }
+  .mh { --px: clamp(1.15px, .155vw, 2.6px); }
+  .mh__crew .mh__char--prof-giraf { --rows: 80; --fx: 54%; --fw: 58; }
+  .mh__crew .mh__char--lord-caramel { --rows: 92; --fx: 57%; --fw: 74; }
+  .mh__crew .mh__char--chat-blob { --rows: 77; --fx: 50%; --fw: 87; }
+  .mh__crew .mh__char--queen-illuminati { --rows: 82; --fx: 46%; --fw: 44; }
+  .mh__crew .mh__char--venusian-ronin { --rows: 99; --fx: 50%; --fw: 48; }
+  .mh__crew .mh__char--alligactor { --rows: 84; --fx: 52%; --fw: 43; }
   .mh__crew .mh__char[class*="mh__char--"]:not(.mh__pet) { height: calc(var(--rows, 90) * var(--px)); }
+  /* la stessa ombra a pixel sotto i piedi di tutti: centro pieno e bordo a scacchi, come nelle schede */
+  .mh__crew .mh__char::before { content: ''; position: absolute; z-index: 0; left: var(--fx, 50%); bottom: calc(var(--px) * -3); width: calc(var(--fw, 50) * var(--px)); height: calc(var(--px) * 7); translate: -50% 0; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(40, 14, 30, .5) 62%, transparent 63%), repeating-conic-gradient(rgba(40, 14, 30, .5) 0 25%, transparent 0 50%) 0 0 / calc(var(--px) * 2) calc(var(--px) * 2);
+    -webkit-mask: radial-gradient(closest-side, #000 99%, transparent 100%); mask: radial-gradient(closest-side, #000 99%, transparent 100%); }
+  .mh__crew .mh__char img { position: relative; z-index: 1; }
+  /* Pixel con lo stesso lato del pixel dei Dreamspacer */
+  .mh .mh__head .mh__pet.ds-spot { height: calc(26 * var(--px)) !important; font-size: inherit; }
   .mh__char:hover img, .mh__char.is-on img { transform: translateY(-6px); }
   .mh__char:nth-child(odd) img { animation: mhIdle 1.6s steps(2) infinite; }
   .mh__char:nth-child(even) img { animation: mhIdle 1.6s .8s steps(2) infinite; }
@@ -147,7 +154,7 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
     .mh .mh__head .mh__pet.ds-spot { font-size: 2.3vw; }
     .mh__crew { position: absolute; inset: 0; display: block; padding: 0; }
     .mh .mh__crew .mh__char.ds-spot { position: absolute; z-index: 2; bottom: 6%; height: calc(var(--rows, 90) * var(--px)); }
-    .mh__crew { --px: .27vw; }
+    .mh { --px: .27vw; }
     .mh__char img { filter: drop-shadow(3px 3px 0 rgba(10, 13, 36, .55)); }
     /* due file alternate e non allineate: dietro, davanti, dietro... */
     .mh .mh__crew .mh__char.ds-spot:nth-child(1) { left: 1%; bottom: 9%; }

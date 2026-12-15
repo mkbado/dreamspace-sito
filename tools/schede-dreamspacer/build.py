@@ -258,7 +258,7 @@ def seams(a):
 def compose(k, lang, ic):
     orig = np.asarray(Image.open(f'/tmp/sh/r/{k}.png').convert('RGB'))
     nt = np.asarray(Image.open(f'/tmp/sh/r/{k}-notext.png').convert('RGB'))
-    img = Image.fromarray(seams(nt.copy())); import illu2; illu2.illustration(img, k); img = illu2.hairlines(img); d = ImageDraw.Draw(img)
+    img = Image.fromarray(seams(nt.copy())); import illu2, illu3; illu3.illustration(img, k); img = illu2.hairlines(img); d = ImageDraw.Draw(img)
     its = items(k, orig, nt)
     # cima delle maiuscole misurata sul disegno originale
     for it in its:
