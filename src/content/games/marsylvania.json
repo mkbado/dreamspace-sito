@@ -9,11 +9,11 @@
       "componentsExtra"
     ],
     "carte": [
-      "Plasma Gun",
-      "Cloak of Invisibility",
+      "Service Rifle B-43",
+      "Alliance Armor",
       "Fiery Ray",
       "Pixel, Dreamspace Assistant",
-      "Multiverse Goggles"
+      "Surfurius JetPack"
     ]
   },
   "title": "Dreamspace: Mission to Marsylvania",
@@ -259,7 +259,7 @@
           "it": "Combatti i vampiri con pistole laser e armature medievali, tutto in pixel art. Carte e caselle vengono dal datato archivio del computer aziendale. ",
           "en": "Fight vampires with laser guns and medieval armor, all in pixel art. Cards and tiles come from the outdated company computer archive. "
         },
-        "icon": "/img/marsylvania/items/plasma-gun.png"
+        "icon": "/img/marsylvania/items/feat-vampiro-pistola.png"
       },
       {
         "title": {
@@ -281,7 +281,7 @@
           "it": "I nemici li muove il giocatore alla tua sinistra, che tira i dadi per loro. Prova a immaginarlo trasformato in un Wormalien affamato.",
           "en": "Enemies are played by the player on your left, who rolls the dice for them. Try picturing them as a hungry Wormalien."
         },
-        "icon": "/img/marsylvania/items/blood-seekers-dagger.png"
+        "icon": "/img/marsylvania/items/feat-vermalieno.png"
       },
       {
         "title": {
@@ -1434,6 +1434,15 @@
         },
         "cards": [
           {
+            "image": "/img/marsylvania/carte/surfurius-jetpack.webp",
+            "name": "Surfurius JetPack",
+            "alt": {
+              "it": "Carta ITEM Jetpack Surfurius (Altro)",
+              "en": "ITEM card Surfurius JetPack (Other)"
+            },
+            "nameIt": "Jetpack Surfurius"
+          },
+          {
             "image": "/img/marsylvania/carte/full-energy-drink.webp",
             "name": "Full-Energy Drink",
             "alt": {
@@ -1450,15 +1459,6 @@
               "en": "ITEM card Multiverse Goggles (Other)"
             },
             "nameIt": "Occhiali del multiverso"
-          },
-          {
-            "image": "/img/marsylvania/carte/surfurius-jetpack.webp",
-            "name": "Surfurius JetPack",
-            "alt": {
-              "it": "Carta ITEM Jetpack Surfurius (Altro)",
-              "en": "ITEM card Surfurius JetPack (Other)"
-            },
-            "nameIt": "Jetpack Surfurius"
           },
           {
             "image": "/img/marsylvania/carte/holy-water.webp",
@@ -1865,13 +1865,6 @@
       "label": {
         "it": "dadi",
         "en": "dice"
-      }
-    },
-    {
-      "n": "6+2",
-      "label": {
-        "it": "schede eroi e boss",
-        "en": "hero and boss boards"
       }
     }
   ],

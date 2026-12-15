@@ -107,6 +107,8 @@ const L = makeL(lang);
     });
   }
   function planet(t, scroll) {
+    // nella pagina di Marsylvania ogni fascia ha già il suo pianeta: qui niente pianeta grande
+    if (document.querySelector('.mh')) return;
     var R = 15, cx = W - 34, cy = 64 - scroll * 0.05 / S;
     if (cy < -40) return;
     // anello dietro

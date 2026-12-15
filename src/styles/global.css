@@ -1991,7 +1991,7 @@ body:not(.skin-fiaba) .nv--fiaba .nv__title { font-family: 'Cinzel', Georgia, se
 .door:hover .door__fan img { transform: rotate(calc(-12deg + var(--i) * 12deg)) translateY(-4px); }
 .door__text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .door__count { font-family: var(--font-label); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--c); }
-.door b { font-size: clamp(20px, 2vw, 26px); line-height: 1.1; font-weight: 400; color: var(--cream); }
+.door b { font-size: clamp(16px, 1.32vw, 19px); line-height: 1.15; font-weight: 400; color: var(--cream); }
 .door__desc { font-size: 15px; line-height: 1.45; color: var(--soft); }
 .door__cta { margin-top: 4px; font-family: var(--font-label); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--c); }
 @media (max-width: 1080px) { .doors { grid-template-columns: 1fr; max-width: 640px; } }
@@ -2510,7 +2510,7 @@ body:has(.mh) #dreamspacer > div.row:first-of-type { flex-direction: column; ali
 .mz-light .fpk__top b, .mz-light .fpk__top span { display: none; }
 .mz-light .fpk__top::after { content: ''; width: 62px; height: 18px; background: linear-gradient(90deg, #fff 0 16px, transparent 16px 23px, #fff 23px 39px, transparent 39px 46px, #fff 46px); outline: 0; }
 .mz-light .fpk__icon { order: 1; height: 130px; background: #fff radial-gradient(circle at 50% 55%, #cfe9f6 0, #fff 62%); border: 3px solid var(--paper-ink); border-radius: 6px; }
-.mz-light .fpk__card .fpk__icon img { width: auto; height: 88px; max-width: 64%; object-fit: contain; filter: drop-shadow(3px 3px 0 rgba(20, 23, 58, .18)); }
+.mz-light .fpk__card .fpk__icon img { width: auto; height: 88px; max-width: 84%; object-fit: contain; filter: drop-shadow(3px 3px 0 rgba(20, 23, 58, .18)); }
 .mz-light .fpk__card h3 { order: 0; margin: 6px 0 0; text-align: center; font-size: 19px; color: #07a2b4 !important; text-transform: uppercase; }
 .mz-light .fpk__card p { order: 2; flex: 1; display: grid; place-items: center; padding: 10px 12px; text-align: center; font-size: 14px; line-height: 1.45; color: var(--paper-ink) !important; background: #fff; border: 3px solid var(--paper-ink); border-radius: 6px; }
 .mz-light .fpk__arrow { color: var(--paper-ink); }
@@ -2575,3 +2575,6 @@ body:has(.mh) .mz-light { margin-top: 0; }
 .mz-light .fpk__icon { margin-top: -9px; border-top: 0 !important; border-radius: 0 0 6px 6px !important; }
 /* la scheda del Dreamspacer aperta dal banner sta sopra la fascia bianca che segue */
 body:has(.mh) .mh:has(.mh-pop:not([hidden])) { z-index: 5; }
+/* più cielo blu fra il banner di Marsylvania e la prima fascia chiara */
+body:has(.mh) .mz-light.mz-open { margin-top: 168px; }
+@media (max-width: 760px) { body:has(.mh) .mz-light.mz-open { margin-top: 120px; } }
