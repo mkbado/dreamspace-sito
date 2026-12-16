@@ -41,16 +41,18 @@ const { lang, title, description = t(lang, 'meta.description'), altPath, bodyCla
 const OG: Record<string, [string, boolean]> = {
   'dungeons-and-dugongs': ['dugongs', true],
   'intolleranti': ['intolleranti', true],
-  'marsylvania': ['marsylvania', false],
+  'marsylvania': ['marsylvania-pianeta', false],
   'meriggio': ['meriggio', false],
   'i-guardiani-di-primalba': ['meriggio', false],
   'il-circolo-del-venerdi': ['circolo', true],
   'la-notte-del-coro': ['circolo', true],
   'la-scomparsa-di-babbo-natale': ['natale', true],
 };
-const ogSlug = Astro.url.pathname.split('/').filter(Boolean)[2];
+const [, ogSection, ogSlug] = Astro.url.pathname.split('/').filter(Boolean);
 const ogEntry = ogSlug ? OG[ogSlug] : undefined;
-const ogPath = ogImage ?? (ogEntry ? `/img/og/${ogEntry[0]}${ogEntry[1] && lang === 'en' ? '-en' : ''}.jpg` : `/img/og/dreamspace${lang === 'en' ? '-en' : ''}.jpg`);
+const ogLocale = lang === 'en' ? '-en' : '';
+const ogDefault = !ogSection ? 'dreamspace-portale' : ogSection === sections[lang].games && !ogSlug ? 'giochi-da-tavolo' : 'dreamspace';
+const ogPath = ogImage ?? (ogEntry ? `/img/og/${ogEntry[0]}${ogEntry[1] ? ogLocale : ''}.jpg` : `/img/og/${ogDefault}${ogLocale}.jpg`);
 const ogUrl = new URL(ogPath, Astro.site);
 const other = otherLang(lang);
 const here = Astro.url.pathname;
