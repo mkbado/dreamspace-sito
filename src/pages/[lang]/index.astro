@@ -6,6 +6,7 @@ import KofiBand from '../../components/KofiBand.astro';
 import { t, langs, otherLang, sections, type Lang } from '../../i18n/ui';
 import { games, rpgs, settings, oneshots, novels, news, site, tl, localImg, itemTitle, chapterOnline, readingMinutes } from '../../data/catalog';
 import { itemPath, novelPath, novelsPath, chapterPath } from '../../data/paths';
+import { tables, testers, tablePath } from '../../data/playtests';
 import { aperto } from '../../data/edition';
 
 export function getStaticPaths() {
@@ -29,9 +30,7 @@ const slides = h.slides?.length ? h.slides : [...games, ...rpgs, ...settings].ma
 }));
 const fmt = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString(lang === 'it' ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const flag = games.find((g) => g.slug === 'marsylvania');
-const tested = [...games, ...rpgs, ...settings, ...oneshots].filter((x) => aperto(x) && x.playtest?.testers?.length);
-const testers = new Set(tested.flatMap((x) => x.playtest!.testers));
-const voices = tested.flatMap((x) => (x.playtest!.moments || []).slice(0, 1).map((m) => ({ text: m[lang], game: x, who: x.playtest!.testers })));
+const voices = tables.filter(table => table.story?.[lang]);
 
 // «Stasera si legge»: il primo capitolo online di un romanzo, con l'incipit
 const reads = novels
@@ -184,14 +183,16 @@ const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)
           <p class="label home-kicker" style="margin-top: 24px;">{L('Dal tavolo di prova', 'From the test table')}</p>
           <div class="voices__grid">
             {voices.map((v) => (
-              <a class="voice" href={`${itemPath(lang, v.game)}#dream-tester`}>
-                <p>{v.text}</p>
-                <span class="voice__who">{L('Al tavolo', 'At the table')}: {v.who.join(', ')}</span>
+              <a class="voice" href={tablePath(lang, v.game)}>
+                <p>{v.story[lang]}</p>
+                <span class="voice__who">{v.game.slug === 'marsylvania'
+                  ? L(`Tutti e ${testers.size} i Dream-Tester`, `All ${testers.size} Dream-Testers`)
+                  : v.names.join(', ')}</span>
                 <span class="voice__game">{itemTitle(lang, v.game)} →</span>
               </a>
             ))}
           </div>
-          <p style="margin: 0;"><a class="label" style="color: var(--teal);" href={`/${lang}/${lang === 'it' ? 'chi-siamo' : 'about'}/#dream-tester`}>{L(`Conosci i ${testers.size} Dream-tester`, `Meet the ${testers.size} Dream-testers`)} →</a></p>
+          <p style="margin: 0;"><a class="label" style="color: var(--teal);" href={`/${lang}/${lang === 'it' ? 'chi-siamo' : 'about'}/#dream-tester`}>{L(`Conosci i ${testers.size} Dream-Tester`, `Meet the ${testers.size} Dream-Testers`)} →</a></p>
         </>
       )}
     </section>
@@ -200,3 +201,11 @@ const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)
   <InterestForm lang={lang} />
   <KofiBand lang={lang} />
 </Base>
+
+<style>
+  .voices__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .voice p { flex: 1; text-wrap: pretty; }
+  @media (max-width: 700px) {
+    .voices__grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
