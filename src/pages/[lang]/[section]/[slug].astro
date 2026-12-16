@@ -78,10 +78,6 @@ const os = item.kind === 'oneshot' ? item : null;
           <li><b>{g.minutes}</b> {t(lang, 'game.minutes')}</li>
           {g.age && <li><b>{g.age}</b> {t(lang, 'game.age')}</li>}
         </ul>
-        <div class="mission-signup">
-          <h2 class="pixel">{L('Vuoi sapere quando parte la missione?', 'Want to know when the mission launches?')}</h2>
-          <NotifyBox lang={lang} game={g} />
-        </div>
       </section>
     </div>
     <div class="mz-light">
@@ -301,7 +297,7 @@ const os = item.kind === 'oneshot' ? item : null;
     </section>
   )}
 
-  <section class="band-orange" id="lancio">
+  <section class={g.heroPlanet ? "band-cream lancio--mission" : "band-orange"} id="lancio">
     <div class="container row" style="padding-block: 48px; align-items: center; justify-content: space-between; gap: 24px;">
       <h2 class="pixel" style="flex: 1 1 520px; font-size: 34px;">{g.cta?.[lang] ?? t(lang, 'game.cta')}</h2>
       <form class="js-interest lancio__form" id="lancio-form" action="/api/iscrizione" method="post">
@@ -340,11 +336,4 @@ const os = item.kind === 'oneshot' ? item : null;
 
 {r && <CircoloPage lang={lang} r={r} altPath={alt} />}
 
-<style>
-  .mission-signup { width: min(100%, 620px); margin-top: 20px; }
-  .mission-signup h2 { margin: 0 0 14px; color: var(--cream); font-size: clamp(18px, 2.4vw, 25px); text-wrap: balance; }
-  .mission-signup :global(.notify) { text-align: start; }
-  @media (max-width: 480px) {
-    .mission-signup :global(button[type="submit"]) { flex: 1 1 100%; }
-  }
-</style>
+

@@ -46,10 +46,10 @@ body:has(.mh) :is(.mz-light, #dreamspacer, #item, #scatola)::after {
   mask: url(/img/marsylvania/merge.png) repeat-x center / 256px 96px;
 }
 body:has(.mh) :is(.mz-light, #dreamspacer, #item, #scatola)::after { transform: scaleY(-1); }
-#dreamspacer .crew-story { margin: 24px auto 0; max-width: 56ch; text-align: center; color: #14173a; }
+#dreamspacer .crew-story { margin: 24px auto 0; text-align: center; color: #14173a; }
 #dreamspacer .crew-story h3 { font: 28px var(--font-pixel); margin: 0 0 6px; }
 #dreamspacer .crew-story strong { color: #13675f; }
-#dreamspacer .crew-story p { margin: 8px 0 0; line-height: 1.55; font-size: clamp(16px,1.3vw,19px); text-wrap: balance; }
+#dreamspacer .crew-story p { margin: 8px 0 0; line-height: 1.55; font-size: clamp(16px,1.3vw,19px); }
 #dreamspacer .dsel__panel { min-width: 0; }
 #dreamspacer .dsel__roster { align-self: center; }
 #dreamspacer .dsel__stage { align-self: center; width: 100%; }
@@ -69,3 +69,8 @@ body:has(.mh) :is(#missione,#turno,#nemici,#scatola,#lancio,#dreamspacer,#cosa) 
   #dreamspacer .dsel__pick { min-width: 0; }
 }
 body:has(.mh) main { overflow-x: clip; }
+
+body:has(.mh) #scatola::after { display: none; }
+body:has(.mh) #lancio.lancio--mission { background: var(--paper); color: #14173a; border-top: 0; }
+body:has(.mh) #lancio.lancio--mission :is(.consent, .lancio__count, .form-msg) { color: #343a56; }
+body:has(.mh) #lancio.lancio--mission a { color: #13675f; }

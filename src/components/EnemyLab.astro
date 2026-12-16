@@ -9,7 +9,7 @@ const { lang, en } = Astro.props;
 const L = makeL(lang);
 const nm = (n: string | { it: string; en: string }) => (typeof n === 'string' ? n : n[lang] || n.it);
 const key = (icon: string) => (icon.split('/').pop() || '').replace(/\.\w+$/, '').replace(/^(enemy|ab)-/, '');
-const types = en.types.map((t: any) => ({ k: key(t.icon), icon: t.icon, name: t.name[lang], text: t.text[lang] }));
+const types = en.types.map((t: any) => ({ k: key(t.icon), icon: key(t.icon) === 'robot' ? '/img/marsylvania/enemies/enemy-android.png' : t.icon, name: t.name[lang], text: t.text[lang] }));
 const abils = en.abilities.map((a: any) => ({ k: key(a.icon), icon: a.icon, name: nm(a.name), html: withIcons(a.text[lang], lang) }));
 const data = JSON.stringify({ types, abils });
 ---
@@ -68,10 +68,9 @@ const data = JSON.stringify({ types, abils });
   .foe-scan { display: flex; flex-direction: column; gap: 12px; }
   .foe-scan__screen { position: relative; flex: 1; min-height: 250px; overflow: hidden; border: 3px solid var(--black); box-shadow: 5px 5px 0 var(--black); background: radial-gradient(circle at 28% 50%, #12304a 0, #0a1426 55%, #070b1c 100%); }
   .foe-scan__radar { position: absolute; left: 28%; top: 50%; width: 260px; height: 260px; margin: -130px 0 0 -130px; border-radius: 50%; background: repeating-radial-gradient(circle, transparent 0 38px, rgba(47, 196, 178, .25) 38px 40px), conic-gradient(from 0deg, rgba(47, 196, 178, .45), transparent 70deg); animation: foeSweep 3s linear infinite; }
-  .foe-scan__item { position: absolute; inset: 0; display: grid; grid-template-columns: 56% 1fr; align-items: center; padding: 18px 22px 18px 0; opacity: 0; pointer-events: none; transition: opacity .3s; }
-  .foe-scan__item.is-on { opacity: 1; pointer-events: auto; }
+  .foe-scan__item { position: absolute; inset: 0; display: grid; grid-template-columns: 56% 1fr; align-items: center; padding: 18px 22px 18px 0; visibility: hidden; pointer-events: none; }
+  .foe-scan__item.is-on { visibility: visible; pointer-events: auto; }
   .foe-scan__item img { justify-self: center; width: 150px; height: 150px; image-rendering: pixelated; filter: drop-shadow(0 0 12px rgba(47, 196, 178, .55)); }
-  .foe-scan__item.is-on img { animation: foeMaterialize .6s steps(6) backwards; }
   .foe-scan__lbl { margin: 0; font-family: var(--font-label); font-size: 10px; text-transform: uppercase; color: var(--teal); }
   .foe-scan__item h4 { margin: 4px 0 8px; font-family: var(--font-pixel); font-size: 30px; color: #fff4dd; }
   .foe-scan__txt { margin: 0; font-size: 15px; line-height: 1.5; color: var(--cream); }
@@ -90,7 +89,7 @@ const data = JSON.stringify({ types, abils });
   .foe-flip__front { flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; }
   .foe-flip__front img { width: 48px; height: 48px; padding: 6px; box-sizing: content-box; background: #e9ecf7; border: 3px solid var(--black); border-radius: 50%; image-rendering: pixelated; }
   .foe-flip__front b, .foe-flip__back b { font-family: var(--font-pixel); font-size: 17px; }
-  .foe-flip__back { flex-direction: column; gap: 6px; transform: rotateY(180deg); border-color: var(--teal); background: #0e1a3d; font-size: 14px; line-height: 1.45; }
+  .foe-flip__back { flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; transform: rotateY(180deg); border-color: var(--teal); background: #0e1a3d; font-size: 14px; line-height: 1.45; }
   .foe-flip__tile[aria-pressed='true'] .foe-flip__front { transform: rotateY(-180deg); }
   .foe-flip__tile[aria-pressed='true'] .foe-flip__back { transform: rotateY(0); }
   @media (hover: hover) {
@@ -101,7 +100,6 @@ const data = JSON.stringify({ types, abils });
 
   @keyframes foeBlink { 50% { opacity: 0; } }
   @keyframes foeSweep { to { transform: rotate(360deg); } }
-  @keyframes foeMaterialize { from { opacity: 0; transform: scale(.6); filter: brightness(3); } }
   @keyframes foeType { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
   @keyframes foeShake { 50% { transform: translateY(-3px); } }
   @keyframes foeStop { 0% { transform: scale(1.25); } 100% { transform: scale(1); } }

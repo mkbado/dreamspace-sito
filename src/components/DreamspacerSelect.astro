@@ -14,7 +14,7 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
 <div class="dsel" data-dsel>
   <div class="dsel__roster" role="tablist" aria-label={L('Scegli il tuo Dreamspacer', 'Choose your Dreamspacer')}>
     {list.map((c, i) => (
-      <button type="button" role="tab" class="dsel__pick" data-i={i} data-slug={slugOf(c.name)} aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`dsel-${slugOf(c.name)}`} style={`--c: ${c.color}; --ink: ${c.ink};${c.facePos ? ` --fx: ${c.facePos.split(' ')[0]}; --fy: ${parseFloat(c.facePos.split(' ')[1]) / 100};` : ''}`}>
+      <button type="button" role="tab" class="dsel__pick" data-i={i} data-slug={slugOf(c.name)} data-sprite={`/img/marsylvania/sprite-${slugOf(c.name)}.webp`} aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`dsel-${slugOf(c.name)}`} style={`--c: ${c.color}; --ink: ${c.ink};${c.facePos ? ` --fx: ${c.facePos.split(' ')[0]}; --fy: ${parseFloat(c.facePos.split(' ')[1]) / 100};` : ''}`}>
         <span class="dsel__face"><img src={`/img/marsylvania/faces/${slugOf(c.name)}.png`} alt="" width="80" height="80" loading="lazy" /></span>
         <span class="dsel__pname">{c.name}</span>
         <span class="dsel__p1" aria-hidden="true">P1</span>
@@ -221,6 +221,7 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
         if (on) { void p.offsetWidth; p.classList.add('is-on'); }
       });
       picks.forEach((b, j) => b.setAttribute('aria-selected', String(j === cur)));
+      root.dispatchEvent(new Event('ds:select'));
       if (focus) picks[cur].focus({ preventScroll: true });
     };
     picks.forEach((b, j) => b.addEventListener('click', () => show(j)));
@@ -252,3 +253,4 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
     window.addEventListener('ds:open', (e) => { const j = picks.findIndex((b) => b.dataset.slug === e.detail); if (j >= 0) show(j); });
   });
 </script>
+
