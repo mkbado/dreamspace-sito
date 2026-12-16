@@ -17,11 +17,11 @@ import DeckShowcase from '../../../components/DeckShowcase.astro';
 import FeaturePack from '../../../components/FeaturePack.astro';
 import MissionPlanet from '../../../components/MissionPlanet.astro';
 import { t, langs, otherLang, sections, type Lang } from '../../../i18n/ui';
-import { games, rpgs, settings, type Game, type Rpg, type Setting, oneshots, type OneShot, localImg, itemTitle, novels, type Novel } from '../../../data/catalog';
+import { games, rpgs, settings, type Game, type Rpg, type Setting, oneshots, type OneShot, localImg, itemTitle, novels, chapterOnline, type Novel } from '../../../data/catalog';
 import SettingPage from '../../../components/SettingPage.astro';
 import CircoloPage from '../../../components/CircoloPage.astro';
 import OneShotPage from '../../../components/OneShotPage.astro';
-import { itemPath, novelPath } from '../../../data/paths';
+import { itemPath, novelPath, chapterPath } from '../../../data/paths';
 import TableFX from '../../../components/TableFX.astro';
 import SeaFX from '../../../components/SeaFX.astro';
 import NovelHome from '../../../components/NovelHome.astro';
@@ -44,6 +44,9 @@ const alt = item.kind === 'novel' ? novelPath(otherLang(lang), item) : itemPath(
 const nv = item.kind === 'novel' ? item : null;
 const L = makeL(lang);
 const g = item.kind === 'game' ? item : null;
+const stories = g?.slug === 'marsylvania' ? novels.find((novel) => novel.slug === 'racconti-della-dreamspace' && aperto(novel)) : undefined;
+const girafChapter = stories?.chapters.find((chapter) => chapter.slug === 'prof-giraf-e-il-dardo-della-savana' && chapterOnline(chapter, lang));
+const girafStory = stories && girafChapter ? { href: chapterPath(lang, stories, girafChapter), title: girafChapter.title[lang] } : undefined;
 const r = item.kind === 'rpg' ? item : null;
 const st = item.kind === 'setting' ? item : null;
 const os = item.kind === 'oneshot' ? item : null;
@@ -75,6 +78,10 @@ const os = item.kind === 'oneshot' ? item : null;
           <li><b>{g.minutes}</b> {t(lang, 'game.minutes')}</li>
           {g.age && <li><b>{g.age}</b> {t(lang, 'game.age')}</li>}
         </ul>
+        <div class="mission-signup">
+          <h2 class="pixel">{L('Vuoi sapere quando parte la missione?', 'Want to know when the mission launches?')}</h2>
+          <NotifyBox lang={lang} game={g} />
+        </div>
       </section>
     </div>
     <div class="mz-light">
@@ -157,7 +164,7 @@ const os = item.kind === 'oneshot' ? item : null;
         {g.characters.note?.[lang] && <p class="muted" style="margin: 0; font-size: 14px;">{g.characters.note[lang]}</p>}
       </div>
       {g.characters.list.some((c) => c.levels?.length) ? (
-        <div class="dsv__sel"><DreamspacerSelect lang={lang} list={g.characters.list} /></div>
+        <div class="dsv__sel"><DreamspacerSelect lang={lang} list={g.characters.list} girafStory={girafStory} /></div>
       ) :
       <div class="row hero-row" style="gap: 20px;">
         {g.characters.list.map((c) => (
@@ -332,3 +339,12 @@ const os = item.kind === 'oneshot' ? item : null;
 </script>
 
 {r && <CircoloPage lang={lang} r={r} altPath={alt} />}
+
+<style>
+  .mission-signup { width: min(100%, 620px); margin-top: 20px; }
+  .mission-signup h2 { margin: 0 0 14px; color: var(--cream); font-size: clamp(18px, 2.4vw, 25px); text-wrap: balance; }
+  .mission-signup :global(.notify) { text-align: start; }
+  @media (max-width: 480px) {
+    .mission-signup :global(button[type="submit"]) { flex: 1 1 100%; }
+  }
+</style>
