@@ -28,23 +28,29 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
       const lv = c.levels!;
       const l1 = lv[0], l2 = undefined as typeof lv[1] | undefined; // per ora solo il livello 1
       return (
-        <article class={`dsel__panel dshi${i === 0 ? ' is-on' : ''}`} id={`dsel-${slugOf(c.name)}`} role="tabpanel" data-lv="1" hidden={i !== 0} style={`--c: ${c.color}; --ink: ${c.ink};`}>
+        <article class={`dsel__panel dshi${i === 0 ? ' is-on' : ''}`} id={`dsel-${slugOf(c.name)}`} role="tabpanel" aria-describedby={`story-${slugOf(c.name)}`} data-lv="1" hidden={i !== 0} style={`--c: ${c.color}; --ink: ${c.ink};`}>
           {/* la scheda del gioco così com'è, disegnata dal graphic designer (inglese o italiano) */}
           <a class="dshi__zoom" href={`/img/marsylvania/schede/${slugOf(c.name)}-${lang}.webp`} target="_blank" rel="noopener" aria-label={L(`Apri la scheda di ${c.name} a tutta grandezza`, `Open ${c.name}’s sheet full size`)}>
           <img class="dshi__img" src={`/img/marsylvania/schede/${slugOf(c.name)}-${lang}.webp`} width="1871" height="1344" loading={i === 0 ? 'eager' : 'lazy'}
             alt={L(`Scheda di ${c.name}: ${c.role?.it ?? ''}, pianeta ${c.planet?.it ?? ''}. Statistiche, starter e abilità di livello 1.`, `${c.name} character sheet: ${c.role?.en ?? ''}, planet ${c.planet?.en ?? ''}. Stats, starter and level 1 abilities.`)} />
           </a>
-          {c.bio?.[lang] && (
-            <div class="crew-story">
-              <h3>{c.name}</h3>
-              <strong>{c.role?.[lang]} · {c.planet?.[lang]}</strong>
-              <p>{c.bio[lang]}</p>
-            </div>
-          )}
         </article>
       );
     })}
     <button type="button" class="dsel__arrow dsel__arrow--r" data-go="1" aria-label={L('Dreamspacer successivo', 'Next Dreamspacer')}>▶</button>
+  </div>
+  <div class="dsel__stories" aria-live="polite">
+    {list.map((c, i) => (
+      <div class="crew-story" id={`story-${slugOf(c.name)}`} hidden={i !== 0}>
+        {c.bio?.[lang] && (
+          <>
+            <h3>{c.name}</h3>
+            <strong>{c.role?.[lang]} · {c.planet?.[lang]}</strong>
+            <p>{c.bio[lang]}</p>
+          </>
+        )}
+      </div>
+    ))}
   </div>
 </div>
 
@@ -53,7 +59,9 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
   .dshi__zoom { display: block; cursor: zoom-in; }
   .dshi__img { display: block; width: 100%; height: auto; image-rendering: auto; filter: drop-shadow(6px 6px 0 rgba(20, 23, 58, .25)); }
   /* la citazione compare sopra l'illustrazione della scheda e poi sparisce */
+  .dsel__stories { width: 100%; text-align: center; }
   .dsel { display: flex; flex-direction: column; gap: 22px; }
+  @media (max-width: 860px) { .dsel__stories { margin-top: -22px; } }
   .dsel__roster { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
   .dsel__pick { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 6px 10px; background: var(--night-2); border: 3px solid var(--black); box-shadow: 4px 4px 0 var(--black); cursor: pointer; color: var(--cream); transition: transform .15s, background .15s; }
   .dsel__pick:hover { transform: translateY(-3px); }
@@ -69,10 +77,17 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
   .dsel__stage { position: relative; }
   /* computer: i sei ritratti a sinistra, la scheda (più piccola) a destra e scorre di lato */
   @media (min-width: 861px) {
-    .dsel { flex-direction: row; align-items: center; justify-content: center; gap: 40px; }
-    .dsel__roster { flex: none; width: 236px; grid-template-columns: repeat(2, 1fr); gap: 30px 14px; padding-top: 12px; }
-    .dsel__face { width: 80px; height: 80px; }
-    .dsel__stage { flex: 0 1 780px; min-width: 0; }
+    .dsel {
+      display: grid;
+      grid-template-columns: 236px minmax(0, 780px);
+      align-items: center;
+      justify-content: center;
+      gap: 0 40px;
+    }
+    .dsel__stories { grid-column: 1 / -1; }
+    .dsel__roster { grid-template-columns: repeat(2, 1fr); gap: clamp(22px, 2.5vw, 30px) 14px; }
+    .dsel__face { width: clamp(52px, 13vw - 60px, 80px); aspect-ratio: 1; height: auto; }
+    .dsel__stage { min-width: 0; }
   }
   .dsel__panel.is-on { animation: dselSlide .38s cubic-bezier(.2, .8, .3, 1); }
   @keyframes dselSlide { from { transform: translateX(calc(var(--dir, 1) * 60px)); opacity: 0; } }
@@ -188,6 +203,7 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
 <script is:inline>
   document.querySelectorAll('[data-dsel]').forEach((root) => {
     const picks = [...root.querySelectorAll('.dsel__pick')], panels = [...root.querySelectorAll('.dsel__panel')];
+    const stories = root.querySelectorAll('.crew-story');
     let cur = 0;
     const show = (i, focus) => {
       root.style.setProperty('--dir', i < cur ? '-1' : '1');
@@ -195,6 +211,7 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
       panels.forEach((p, j) => {
         const on = j === cur;
         p.hidden = !on;
+        stories[j].hidden = !on;
         p.classList.remove('is-on', 'is-lvup');
         if (on) { void p.offsetWidth; p.classList.add('is-on'); }
       });
