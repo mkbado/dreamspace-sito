@@ -1,15 +1,16 @@
 ---
-import { makeL, img as testiImg } from '../data/testi';
+import { makeL } from '../data/testi';
 // Tutti i Dream-tester, con i giochi che hanno provato
 import type { Lang } from '../i18n/ui';
-import { games, rpgs, settings, oneshots, itemTitle } from '../data/catalog';
-import { itemPath } from '../data/paths';
+import { itemTitle } from '../data/catalog';
+import { tables, tablePath } from '../data/playtests';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const L = makeL(lang);
-const all = [...games, ...rpgs, ...settings, ...oneshots].filter((x) => x.playtest?.testers?.length);
-const people = new Map<string, typeof all>();
-for (const g of all) for (const n of g.playtest!.testers) people.set(n, [...(people.get(n) || []), g]);
+const people = new Map<string, Array<(typeof tables)[number]['game']>>();
+for (const { game, names } of tables) {
+  for (const name of names) people.set(name, [...(people.get(name) ?? []), game]);
+}
 const list = [...people.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
 const hue = (s: string) => [...s].reduce((a, c) => a + c.charCodeAt(0) * 37, 0) % 360;
 ---
@@ -18,14 +19,14 @@ const hue = (s: string) => [...s].reduce((a, c) => a + c.charCodeAt(0) * 37, 0) 
     <div class="container stack" style="gap: 24px;">
       <p class="label" style="margin: 0; color: var(--teal);">{L('Grazie!', 'Thank you!')}</p>
       <h2 class="pixel" style="font-size: clamp(32px, 4vw, 44px);">{L('I Dream-tester', 'The Dream-testers')}</h2>
-      <p style="margin: 0; max-width: 640px; font-size: 19px;">{L('Amici e giocatori che si sono seduti al tavolo quando i giochi erano ancora prototipi. Ogni partita ci ha insegnato qualcosa.', 'Friends and players who sat down at the table while the games were still prototypes. Every session taught us something.')}</p>
+      <p style="margin: 0; max-width: 640px; font-size: 19px;">{L('Tutti hanno dato la caccia al Lord Vampiro su Marsylvania. C’è chi ha messo alla prova anche gli altri prototipi e chi ha scoperto con noi il suo primo gioco di ruolo.', 'Everyone here has hunted the Vampire Lord on Marsylvania. Some also tested our other prototypes, and some played their first roleplaying game with us.')}</p>
       <ul class="dt__grid">
         {list.map(([n, gs]) => (
           <li class="dt__card" style={`--h:${hue(n)}`}>
             <i aria-hidden="true">{n[0]}</i>
             <b>{n}</b>
             <span class="dt__badge">{gs.length > 1 ? L(`${gs.length} giochi provati`, `${gs.length} games tested`) : L('1 gioco provato', '1 game tested')}</span>
-            <span class="dt__games">{gs.map((g, i) => <>{i > 0 && ' · '}<a href={itemPath(lang, g)}>{itemTitle(lang, g)}</a></>)}</span>
+            <span class="dt__games">{gs.map((g, i) => <>{i > 0 && ' · '}<a href={tablePath(lang, g)}>{itemTitle(lang, g)}</a></>)}</span>
           </li>
         ))}
       </ul>
