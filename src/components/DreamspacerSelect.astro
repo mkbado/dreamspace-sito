@@ -5,8 +5,8 @@ import { makeL } from '../data/testi';
 import type { Character } from '../data/catalog';
 import type { Lang } from '../i18n/ui';
 import { statKeys, statLabel, typeLabel, withIcons, statIcon, typeIcon, slugOf, nameOf } from './dreamspacer';
-interface Props { lang: Lang; list: Character[] }
-const { lang, list } = Astro.props;
+interface Props { lang: Lang; list: Character[]; girafStory?: { href: string; title: string } }
+const { lang, list, girafStory } = Astro.props;
 const L = makeL(lang);
 // tacche per statistica = valore massimo raggiungibile; la barra resta lunga uguale per tutte
 const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, mana: 10 };
@@ -47,6 +47,9 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
             <h3>{c.name}</h3>
             <strong>{c.role?.[lang]} · {c.planet?.[lang]}</strong>
             <p>{c.bio[lang]}</p>
+            {slugOf(c.name) === 'prof-giraf' && girafStory && (
+              <a class="crew-story__link" href={girafStory.href}>{L('Leggi', 'Read')} «{girafStory.title}» →</a>
+            )}
           </>
         )}
       </div>
@@ -59,6 +62,8 @@ const MAX: Record<string, number> = { life: 5, attack: 5, defense: 5, speed: 3, 
   .dshi__zoom { display: block; cursor: zoom-in; }
   .dshi__img { display: block; width: 100%; height: auto; image-rendering: auto; filter: drop-shadow(6px 6px 0 rgba(20, 23, 58, .25)); }
   /* la citazione compare sopra l'illustrazione della scheda e poi sparisce */
+  .crew-story__link { display: inline-block; margin-top: 12px; color: #13675f; font-weight: 700; }
+  .crew-story__link:hover { color: #0a3935; }
   .dsel__stories { width: 100%; text-align: center; }
   .dsel { display: flex; flex-direction: column; gap: 22px; }
   @media (max-width: 860px) { .dsel__stories { margin-top: -22px; } }
