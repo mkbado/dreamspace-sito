@@ -88,7 +88,13 @@ document.addEventListener('DOMContentLoaded', () => {
           ctx.fillRect(x,y-1,1,3);
         }
       }
-      planet(Math.round(w*random()+dx), Math.round(band*120+random()*120-scroll), Math.round(4+random()*7), time, band);
+      const orbit = random();
+      const y = Math.round(band*120 + random()*120 - scroll);
+      const radius = Math.round(3 + random()*5);
+      const gutter = Math.max(0, Math.min(w*.09, (w - 1120/3)/2));
+      const edgeX = Math.round(gutter*orbit - radius*.5);
+      const x = band%2 ? w - 1 - edgeX : edgeX;
+      if (w >= 200) planet(x, y, radius, time, band);
     }
     if (!reduced.matches) fly(time,w,h);
     for(const copy of copies) {

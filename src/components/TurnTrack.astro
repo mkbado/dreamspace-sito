@@ -5,10 +5,10 @@ import { makeL } from '../data/testi';
 import type { Lang } from '../i18n/ui';
 interface Phase { title: Record<string, string>; text: Record<string, string>; icon: string }
 interface Props { lang: Lang; kicker?: string; title: string; phases: Phase[]; note?: string; walker?: string }
-const { lang, kicker, title, phases, note, walker = '/img/marsylvania/sprite-chat-blob.webp' } = Astro.props;
+const { lang, kicker, title, phases, note, walker = '/img/marsylvania/sprite-prof-giraf.webp' } = Astro.props;
 const L = makeL(lang);
 const n = phases.length;
-const x = (i: number) => 10 + (80 * i) / (n - 1);
+const x = (i: number) => 10 + (80 * i) / Math.max(1, n - 1);
 ---
 <section class="tt" id="turno" data-tt>
   <div class="container stack pad" style="gap: 28px;">
@@ -62,7 +62,7 @@ const x = (i: number) => 10 + (80 * i) / (n - 1);
   .tt__board { position: relative; height: 190px; border: 3px solid var(--black); box-shadow: 6px 6px 0 var(--black); background: linear-gradient(#1b1f55, #121543); overflow: hidden; }
   .tt__line { position: absolute; left: 10%; right: 10%; top: 116px; border-top: 5px dashed rgba(255, 255, 255, .35); }
   .tt__done { position: absolute; left: 10%; top: 114px; height: 9px; width: 0; background: var(--teal); box-shadow: 0 0 12px var(--teal); transition: width .7s steps(10); }
-  .tt__pawn { position: absolute; z-index: 5; left: 10%; top: 6px; width: 56px; height: 64px; margin-left: -28px; object-fit: contain; object-position: bottom; image-rendering: pixelated; filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, .5)); transition: left .7s steps(10); animation: ttBob .5s steps(2) infinite; z-index: 2; }
+  .tt__pawn { position: absolute; left: 10%; top: 6px; width: 56px; height: 64px; margin-left: -28px; object-fit: contain; object-position: bottom; image-rendering: pixelated; filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, .5)); transition: left .7s steps(10); z-index: 2; }
   .tt__pawn.is-left { transform: scaleX(-1); }
   .tt__tiles { position: absolute; inset: 0; list-style: none; margin: 0; padding: 0; }
   .tt__tiles li { position: absolute; left: var(--x); top: 88px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; width: 140px; }
@@ -91,7 +91,6 @@ const x = (i: number) => 10 + (80 * i) / (n - 1);
   .tt__btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--black); }
   .tt__btn--ghost { background: var(--night); color: var(--cream); }
   .tt__note { margin: 0; color: var(--soft); max-width: 760px; }
-  @keyframes ttBob { 50% { transform: translateY(-3px); } }
   @keyframes ttIn { from { opacity: 0; transform: translateX(14px); } }
   @keyframes ttBar { to { width: 100%; } }
   @media (max-width: 640px) {
@@ -105,7 +104,7 @@ const x = (i: number) => 10 + (80 * i) / (n - 1);
     .tt__card { flex-direction: column; align-items: flex-start; padding: 18px; }
     .tt__nav { justify-content: center; }
   }
-  @media (prefers-reduced-motion: reduce) { .tt__pawn { animation: none; } .tt__card { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .tt__pawn, .tt__done { transition: none; } .tt__card { animation: none; } }
 </style>
 
 <script is:inline>
@@ -115,12 +114,23 @@ const x = (i: number) => 10 + (80 * i) / (n - 1);
     const pawn = root.querySelector('.tt__pawn'), done = root.querySelector('.tt__done'), bar = root.querySelector('.tt__bar');
     const play = root.querySelector('[data-play]');
     const xs = tiles.map((t) => t.closest('li').style.getPropertyValue('--x'));
+    const roster = document.querySelector('#dreamspacer [data-dsel]');
+    const syncPawn = () => {
+      const sprite = roster?.querySelector('[data-sprite][aria-selected="true"]')?.dataset.sprite;
+      if (sprite && pawn.getAttribute('src') !== sprite) pawn.src = sprite;
+    };
+    roster?.addEventListener('ds:select', syncPawn);
+    syncPawn();
     let s = 0, timer = null;
     const go = (i) => {
-      const prev = s; s = (i + tiles.length) % tiles.length;
+      const next = (i + tiles.length) % tiles.length;
+      if (next === s) return;
+      pawn.classList.toggle('is-left', next < s);
+      s = next;
       tiles.forEach((t, j) => { t.classList.toggle('is-on', j === s); t.classList.toggle('is-done', j < s); t.setAttribute('aria-selected', String(j === s)); });
       cards.forEach((c, j) => { c.hidden = j !== s; });
-      pawn.classList.toggle('is-left', s < prev); pawn.style.left = xs[s]; done.style.width = `calc(${xs[s]} - 10%)`;
+      pawn.style.left = xs[s];
+      done.style.width = `calc(${xs[s]} - 10%)`;
     };
     const stop = () => { clearTimeout(timer); timer = null; play.textContent = play.dataset.playTxt; bar.classList.remove('is-run'); };
     const dur = quick ? 1500 : 5200;
