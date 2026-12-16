@@ -65,10 +65,9 @@ const os = item.kind === 'oneshot' ? item : null;
     </section>
   )}
   {g.heroPlanet ? (
-    <div class="mz-light mz-open">
+    <>
+    <div class="mission-intro">
       <section class="container mi">
-        <nav class="crumbs" aria-label={L('Percorso', 'Breadcrumb')}><a href={`/${lang}/`}>{t(lang, 'crumb.home')}</a> › <a href={`/${lang}/${sections[lang].games}/`}>{t(lang, 'nav.games')}</a> › {itemTitle(lang, g)}</nav>
-        <p class="label mi__tag">{g.tag[lang]}</p>
         <h1 class="pixel mi__title">{itemTitle(lang, g)}</h1>
         <p class="mi__pitch">{g.pitch[lang]}</p>
         <ul class="mi__facts">
@@ -77,8 +76,11 @@ const os = item.kind === 'oneshot' ? item : null;
           {g.age && <li><b>{g.age}</b> {t(lang, 'game.age')}</li>}
         </ul>
       </section>
+    </div>
+    <div class="mz-light">
       {g.features?.bustina && <FeaturePack lang={lang} title={g.features.title[lang]} list={g.features.list} aperta />}
     </div>
+    </>
   ) : (
   <section class="container stack" style="padding-block: 40px 72px; gap: 28px;">
       <nav class="crumbs" aria-label={L('Percorso', 'Breadcrumb')}><a href={`/${lang}/`}>{t(lang, 'crumb.home')}</a> › <a href={`/${lang}/${sections[lang].games}/`}>{t(lang, 'nav.games')}</a> › {itemTitle(lang, g)}</nav>
@@ -280,7 +282,7 @@ const os = item.kind === 'oneshot' ? item : null;
     </section>
   )}
 
-  <Playtest lang={lang} p={g.playtest} />
+  {g.slug !== 'marsylvania' && <Playtest lang={lang} p={g.playtest} />}
   <Quotes lang={lang} quotes={g.quotes} />
 
   {g.team && (
