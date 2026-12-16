@@ -15,8 +15,12 @@
       "it": "Tutti da consultare gratuitamente, e abbinati a romanzi avvincenti da leggere a puntate.",
       "en": "All free to browse, and paired with gripping novels you can read in instalments."
     },
+    "welcome": {
+      "it": "Benvenuti, Dreamspacer!",
+      "en": "Welcome, Dreamspacers!"
+    },
     "bubble": {
-      "it": "La Dreamspace Ltd è l’azienda di cacciatori di taglie più grande del multiverso. Esploriamo pianeti impossibili e affrontiamo mostri, tutto rigorosamente in orario d’ufficio. Nel tempo libero creiamo giochi da tavolo, avventure di ruolo e romanzi. Scegliete il vostro prossimo universo!",
+      "it": "La Dreamspace Ltd è l’azienda di cacciatori di taglie più grande del multiverso. Esploriamo pianeti impossibili e affrontiamo mostri, tutto rigorosamente in orario d’ufficio. Nel tempo libero creiamo giochi da tavolo, di ruolo e romanzi. Scegliete il vostro prossimo universo!",
       "en": "Dreamspace Ltd is the largest bounty-hunting company in the multiverse. We explore impossible planets and take on monsters, strictly during office hours. In our spare time, we make board games, roleplaying adventures, and novels. Choose your next universe!"
     },
     "signature": {
@@ -135,11 +139,7 @@
           "en": "/en/board-games/dungeons-and-dugongs/"
         }
       }
-    ],
-    "welcome": {
-      "it": "Benvenuti, Dreamspacer!",
-      "en": "Welcome, Dreamspacers!"
-    }
+    ]
   },
   "crew": {
     "kicker": {
