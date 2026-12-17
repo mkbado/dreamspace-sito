@@ -234,7 +234,7 @@
  "savanya-dart": {
   "t": [
    "!COSTO 1 {0}",
-   "ATTACCO 2, O ATTACCO 3 CONTRO ANIMALI E LUPI MANNARI"
+   "TIRA 2 {1} O TIRA 3 {1} CONTRO {2} O {3}"
   ]
  }
 }

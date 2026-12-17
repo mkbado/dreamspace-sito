@@ -2291,7 +2291,8 @@ body:not(.skin-fiaba) .nv--fiaba .nv__title { font-family: 'Cinzel', Georgia, se
 .rd--stars .rd__kicker a { color: #1c9c91; }
 .rd--stars .rd__kicker { color: #1c9c91; }
 /* stacco di scena: una striscia di pixel che si sfalda, con la fiammella dalla base blu */
-.rd--stars .rd-break { height: 44px; max-width: 256px; margin-inline: auto !important; background: url(/img/racconti/separatore.png) center / contain no-repeat; image-rendering: pixelated; }
+/* cambio di scena: solo uno spazio in più, senza la fiammella */
+.rd--stars .rd-break { height: 28px; max-width: 256px; margin-inline: auto !important; background: none; }
 .rd--stars .rd-break span { display: none; }
 .nv-toc__i--stars img { object-fit: cover; object-position: top; }
 .nv--stars .nv-card__img img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 64%; image-rendering: pixelated; }
@@ -2891,3 +2892,5 @@ body:has(.mh:not(.mh--embed)) .mz-light .fpk__card h3 { clip-path: polygon(6px 0
 .rd-fig--card figcaption a { color: #1c9c91; }
 @media (max-width: 560px) { .rd-fig--card, .rd-fig--card:nth-of-type(even) { float: none; width: 62%; margin: 22px auto; } }
 .rd-fig--card figcaption { hyphens: none; -webkit-hyphens: none; }
+/* la barra in alto resta sempre sopra ai banner che le scorrono sotto (pagina di Marsylvania): pulsanti cliccabili per intero */
+html body .site-header { position: relative; z-index: 60 !important; }

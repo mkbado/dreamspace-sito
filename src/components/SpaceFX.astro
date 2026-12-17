@@ -193,9 +193,9 @@ const L = makeL(lang);
   function drawCursor() {
     cctx.clearRect(0, 0, cur.width, cur.height);
     if (!ship.show || ship.hide) return;
+    // la punta sta sempre esattamente sul puntatore (niente ritardo): si clicca dove si vede la punta
     var px = ship.x, py = ship.y;
-    ship.x += (ship.tx - ship.x) * 0.45;
-    ship.y += (ship.ty - ship.y) * 0.45;
+    ship.x = ship.tx; ship.y = ship.ty;
     var da = ((ship.ta - ship.a + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
     ship.a += da * 0.25;
     var speed = Math.hypot(ship.x - px, ship.y - py);
