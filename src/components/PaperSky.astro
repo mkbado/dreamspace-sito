@@ -53,6 +53,8 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.fillRect(x+i,y-Math.round(i*.75),1,1);
       }
     }
+    // niente navicella sulla pagina del gioco: confondeva con le aree del pianeta
+    if (document.querySelector('.mh:not(.mh--embed)')) return;
     const pass = (time+10)%24;
     if (pass > 6) return;
     const trip = Math.floor((time+10)/24);

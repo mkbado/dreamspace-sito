@@ -2722,3 +2722,10 @@ body .flag .flag__art .mh img { width: auto; height: 100%; margin: 0; object-fit
   body:has(.portal-hero) .flag__art { order: 2; position: relative; inset: auto; height: 46vw; margin-top: -19vw; }
   body:has(.portal-hero) .flag__text { max-width: 60%; }
 }
+
+/* riquadri come la cornice delle carte: fondo bianco, bordo scuro sottile, angoli arrotondati, niente ombra a blocco */
+body:has(.mh:not(.mh--embed)) #scatola .box,
+body:has(.mh:not(.mh--embed)) .mz-light .fpk__card,
+.hz-light .crew__card,
+body .hz-light .voice { background: #fff !important; border: 3px solid #231f20 !important; border-radius: 12px !important; box-shadow: none !important; }
+.hz-light .voice:hover { border-color: #13675f !important; }
