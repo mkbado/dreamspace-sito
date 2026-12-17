@@ -2702,3 +2702,23 @@ body:has(.portal-hero) .news { padding-block: 40px 52px; }
 @media (max-width: 760px) { body:has(.portal-hero) .flag__in { padding-top: calc(var(--mh-tail, 90px) * .8); } }
 /* le vecchie regole per l'immagine della missione (larghezza e sfumatura a sinistra) non valgono per gli sprite del banner vero */
 body .flag .flag__art .mh img { width: auto; height: 100%; margin: 0; object-fit: initial; object-position: initial; -webkit-mask-image: none; mask-image: none; }
+/* missione di punta in home: il testo si allarga verso destra fino quasi alla luna, così è più basso e copre meno i Dreamspacer */
+@media (min-width: 1360px) {
+  body:has(.portal-hero) .flag__text { max-width: min(60vw, 1020px); }
+  body:has(.portal-hero) .flag__title { max-width: none; }
+  body:has(.portal-hero) .flag__pitch { max-width: 72ch; }
+}
+@media (min-width: 1360px) {
+  /* dati e pulsanti su una riga sola, e sotto lo spazio per i Dreamspacer sul pianeta */
+  body:has(.portal-hero) .flag__text { display: grid; grid-template-columns: auto 1fr; column-gap: 28px; row-gap: 18px; align-items: center; }
+  body:has(.portal-hero) .flag__text > :not(.flag__facts):not(.row) { grid-column: 1 / -1; }
+  body:has(.portal-hero) .flag { min-height: min(51vw, 900px); }
+  body:has(.portal-hero) .flag__in { padding-top: 32px; padding-bottom: 0; }
+}
+/* schermi medi: prima il testo, sotto il banner intero */
+@media (min-width: 761px) and (max-width: 1359px) {
+  body:has(.portal-hero) .flag { display: flex; flex-direction: column; min-height: 0; }
+  body:has(.portal-hero) .flag__in { order: 1; padding-bottom: 0; }
+  body:has(.portal-hero) .flag__art { order: 2; position: relative; inset: auto; height: 46vw; margin-top: -19vw; }
+  body:has(.portal-hero) .flag__text { max-width: 60%; }
+}
