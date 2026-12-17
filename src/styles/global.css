@@ -2597,23 +2597,25 @@ body:has(.portal-hero) .portal-hero .door { background: rgba(14, 16, 48, .78); b
 body:has(.portal-hero) .flag { background: none; border: 0; overflow: visible; }
 body:has(.portal-hero) .flag__art { overflow: visible; background: none; }
 body:has(.portal-hero) .flag__art::after { content: none; }
-body .flag .mh.mh--embed { height: 100%; background: none; border: 0; --px: clamp(1px, .13vw, 2.2px); }
+body .flag .mh.mh--embed { height: 100%; background: none; border: 0; --px: clamp(1px, .112vw, 1.9px); }
 body .flag .mh.mh--embed .mh__stage { height: 100%; background: none; }
-body .flag .mh.mh--embed .mh__crew { bottom: 13%; padding: 0 2% 0 40%; gap: clamp(4px, .9vw, 16px); }
+body .flag .mh.mh--embed .mh__crew { bottom: 17%; padding: 0 3%; gap: clamp(4px, 1.6vw, 26px); }
+body:has(.portal-hero) .flag__in { z-index: 3; }
+body .flag .mh.mh--embed .mh__crew, body .flag .mh.mh--embed .mh__char { pointer-events: none; }
 @media (max-width: 760px) { body .flag .mh.mh--embed .mh__crew { padding: 0; } }
 body .flag .mh.mh--embed .mh__char { cursor: default; }
 @media (max-width: 760px) {
   body:has(.portal-hero) .flag__art { position: relative; left: 0; height: 104vw; }
   body .flag .mh.mh--embed { --px: .27vw; }
 }
-body:has(.portal-hero) .hz-light--read { margin-top: 200px; }
+body:has(.portal-hero) .hz-light--read { margin-top: calc(var(--mh-tail, 160px) + 190px); }
 /* Ko-fi in fondo: sul blu della pagina, testo chiaro */
 body:has(.portal-hero) #sostienici { background: transparent; color: var(--cream); border-block: 0; }
 body:has(.portal-hero) #sostienici h2 { color: var(--cream); }
 body:has(.portal-hero) #sostienici .btn--dark { background: var(--yellow); color: var(--black); }
 
 /* fasce chiare */
-.hz-light { position: relative; z-index: 1; margin-block: 120px 150px; padding-bottom: 72px; background: var(--paper); border-image: linear-gradient(var(--paper) 0 0) fill 0 / 0 / 0 100vmax; color: var(--paper-ink); }
+.hz-light { position: relative; z-index: 1; margin-block: 150px; padding-bottom: 72px; background: var(--paper); border-image: linear-gradient(var(--paper) 0 0) fill 0 / 0 / 0 100vmax; color: var(--paper-ink); }
 .hz-light::before, .hz-light::after { content: ''; position: absolute; left: -100vmax; right: -100vmax; height: 96px; pointer-events: none; background: var(--paper);
   -webkit-mask: url(/img/marsylvania/merge.png) repeat-x center / 256px 96px; mask: url(/img/marsylvania/merge.png) repeat-x center / 256px 96px; }
 .hz-light::before { top: -96px; }
@@ -2640,7 +2642,8 @@ body:has(.portal-hero) #sostienici .btn--dark { background: var(--yellow); color
 .hz-light .voice .voice__who { color: var(--paper-dim); }
 .hz-light .voice .voice__game, .hz-light a.label { color: #13675f !important; }
 .hz-light .paper-orbit canvas { opacity: .35; }
-.hz-light + .news, .hz-light ~ .news { padding-top: 24px; }
+/* Novità: lo stesso blu sopra e sotto, fra le due fasce chiare */
+body:has(.portal-hero) .news { padding-block: 40px; }
 
 /* le tre porte: davanti il titolo di punta, dietro scorrono sfocati quelli che devono ancora uscire */
 .door { grid-template-columns: minmax(0, 1fr); align-content: start; align-items: stretch; gap: 14px; padding: 0 0 20px; overflow: hidden; }
@@ -2695,5 +2698,5 @@ body:has(.portal-hero) #sostienici .btn--dark { background: var(--yellow); color
   .nv-cover, .nv-elf__img img, .nv-place img, .nv-count__n { animation: none; }
 }
 /* home: il pianeta del banner sta tutto sotto al testo e ai pulsanti della missione */
-@media (min-width: 761px) { body:has(.portal-hero) .flag__in { padding-bottom: clamp(140px, 13vw, 220px); } }
+@media (min-width: 761px) { body:has(.portal-hero) .flag__in { padding-bottom: clamp(48px, 4vw, 72px); } }
 @media (max-width: 760px) { body:has(.portal-hero) .flag__in { padding-top: calc(var(--mh-tail, 90px) * .8); } }
