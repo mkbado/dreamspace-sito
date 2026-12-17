@@ -9,7 +9,7 @@ const { lang, en } = Astro.props;
 const L = makeL(lang);
 const nm = (n: string | { it: string; en: string }) => (typeof n === 'string' ? n : n[lang] || n.it);
 const key = (icon: string) => (icon.split('/').pop() || '').replace(/\.\w+$/, '').replace(/^(enemy|ab)-/, '');
-const types = en.types.map((t: any) => ({ k: key(t.icon), icon: key(t.icon) === 'robot' ? '/img/marsylvania/enemies/enemy-android.png' : t.icon, name: t.name[lang], text: t.text[lang] }));
+const types = en.types.map((t: any) => ({ k: key(t.icon), icon: t.icon, name: t.name[lang], text: t.text[lang] }));
 const abils = en.abilities.map((a: any) => ({ k: key(a.icon), icon: a.icon, name: nm(a.name), html: withIcons(a.text[lang], lang) }));
 const data = JSON.stringify({ types, abils });
 ---

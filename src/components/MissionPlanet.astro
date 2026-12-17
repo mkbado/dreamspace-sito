@@ -31,6 +31,9 @@ const data = JSON.stringify({ stops: stops.map((_, i) => ({ kind: kinds[i] ?? 'd
       <div class="mp__view">
         <canvas class="mp__cv" width="300" height="230" aria-hidden="true"></canvas>
         <img class="mp__walker" src={walker} alt="" width="64" height="72" />
+        {steps.slice(1).map((step) => (
+          <button class="mp__landmark" type="button" aria-label={step.title} aria-pressed="false" hidden></button>
+        ))}
         <noscript><p class="mp__nojs">{L('Il pianeta animato ha bisogno di JavaScript.', 'The animated planet needs JavaScript.')}</p></noscript>
       </div>
 
@@ -66,6 +69,8 @@ const data = JSON.stringify({ stops: stops.map((_, i) => ({ kind: kinds[i] ?? 'd
   .mp__box { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 24px; }
   .mp__view { position: relative; aspect-ratio: 300 / 230; overflow: hidden; }
   .mp__cv { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+  .mp__landmark { position: absolute; z-index: 1; width: 17%; height: 17%; padding: 0; border: 0; background: transparent; transform: translate(-50%, -50%) rotate(var(--angle, 0deg)); cursor: pointer; touch-action: manipulation; }
+  .mp__landmark:is(:hover, :focus-visible) { outline: 2px dashed var(--teal); outline-offset: 2px; }
   /* il Dreamspacer sta in cima al pianeta: bordo superiore del disco a y = 55 su 230 */
   .mp__walker { position: absolute; left: 50%; bottom: calc(100% - 55 / 230 * 100% - 1px); height: 17%; width: auto; transform: translateX(-62%); image-rendering: pixelated; filter: drop-shadow(2px 2px 0 rgba(10, 13, 36, .6)); opacity: 0; transition: opacity .4s, filter .8s; animation: mpIdle 1.4s steps(2) infinite; pointer-events: none; }
   .mp.is-on .mp__walker { opacity: 1; transition: opacity .4s .7s, filter .8s; }
@@ -122,6 +127,7 @@ const data = JSON.stringify({ stops: stops.map((_, i) => ({ kind: kinds[i] ?? 'd
     const planet = makePlanet({ R, stops: D.stops });
     const sky = stars(W, H, 90);
     const cards = [...root.querySelectorAll<HTMLElement>('.mp__card')], chips = [...root.querySelectorAll<HTMLButtonElement>('.mp__steps button')];
+    const landmarks = [...root.querySelectorAll<HTMLButtonElement>('.mp__landmark')];
     const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
     // rotazione per ogni passo: 0 = panoramica col sole a sinistra; poi la tappa poco a destra della cima
     // la panoramica è appena «prima» della prima tappa, così il pianeta gira sempre nello stesso verso
@@ -163,6 +169,7 @@ const data = JSON.stringify({ stops: stops.map((_, i) => ({ kind: kinds[i] ?? 'd
       }
     }
     let cur = 0, rot = rotFor(0), from = rot, to = rot, t0 = 0, dur = 1;
+    let activeFrame = 0;
     const ease = (k: number) => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);
 
     function draw(now: number) {
@@ -178,13 +185,22 @@ const data = JSON.stringify({ stops: stops.map((_, i) => ({ kind: kinds[i] ?? 'd
       x.restore();
       rim(a);
       drawShipAt(t);
+      landmarks.forEach((button, i) => {
+        const angle = D.stops[i].angle + rot;
+        const radians = (angle * Math.PI) / 180;
+        const radius = R + 12;
+        button.style.left = `${100 * (CX + Math.sin(radians) * radius) / W}%`;
+        button.style.top = `${100 * (CY - Math.cos(radians) * radius) / H}%`;
+        button.style.setProperty('--angle', `${angle}deg`);
+        button.hidden = false;
+      });
     }
     function frame(now: number) {
       const k = Math.min(1, (now - t0) / dur);
       rot = from + (to - from) * ease(k);
       shipK = shipFrom + (shipTo - shipFrom) * k;
       draw(now);
-      if (k < 1) requestAnimationFrame(frame);
+      if (k < 1) activeFrame = requestAnimationFrame(frame);
       else { root.classList.remove('is-walking'); idle(); }
     }
     let idling = false;
@@ -194,6 +210,7 @@ const data = JSON.stringify({ stops: stops.map((_, i) => ({ kind: kinds[i] ?? 'd
       cur = (i + cards.length) % cards.length;
       cards.forEach((c, j) => (c.hidden = j !== cur));
       chips.forEach((c, j) => c.setAttribute('aria-pressed', String(j === cur)));
+      landmarks.forEach((button, j) => button.setAttribute('aria-pressed', String(j + 1 === cur)));
       root.classList.toggle('is-on', cur > 0);
       let target = rotFor(cur);
       target += 360 * Math.round((rot - target) / 360);
@@ -206,9 +223,11 @@ const data = JSON.stringify({ stops: stops.map((_, i) => ({ kind: kinds[i] ?? 'd
       shipFrom = shipK; shipTo = cur === 0 ? 0 : 1;
       if (cur === 0) shipFrom = 0;
       if (!quick) root.classList.add('is-walking');
-      requestAnimationFrame(frame);
+      cancelAnimationFrame(activeFrame);
+      activeFrame = requestAnimationFrame(frame);
     }
     chips.forEach((c, j) => c.addEventListener('click', () => show(j)));
+    landmarks.forEach((button, j) => button.addEventListener('click', () => show(j + 1)));
     root.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') { show(cur + 1); e.preventDefault(); }
       if (e.key === 'ArrowLeft') { show(cur - 1); e.preventDefault(); }
