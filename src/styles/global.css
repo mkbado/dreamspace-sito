@@ -2822,8 +2822,6 @@ body:has(.mh:not(.mh--embed)) .tt__tile.is-on img { filter: drop-shadow(3px 0 0 
 body:has(.mh:not(.mh--embed)) .tt__big { background: none !important; border: 0 !important; border-image: none !important; box-shadow: none !important; clip-path: none !important; padding: 0 !important; filter: drop-shadow(4px 4px 0 rgba(10, 13, 36, .6)); }
 @media (max-width: 760px) { body:has(.mh:not(.mh--embed)) .tt__tile img { width: 40px; height: 40px; } }
 /* ombre a blocco: al posto di box-shadow + ritaglio, un drop-shadow che segue il gradino della cornice */
-body:has(.mh:not(.mh--embed)) :is(#scatola .box, .mz-light .fpk__card, .fpk__top, .mz-light .fpk__card h3, .mz-light .fpk__card p, .dsel__face, .tt__nav, .dfan__chips button, .foe-scan__tabs button, .lancio__form input, .fpk__arrow, .dsel__arrow, .tt__btn, .mi__facts li, .dsel__pick, .foe-flip__front, .foe-flip__back, .lancio__form .btn, .foe-scan__screen, .tt__board, .tt__cards, .relics),
-.hz-light .crew__card, body .hz-light .voice { clip-path: none !important; }
 body:has(.mh:not(.mh--embed)) :is(.fpk__arrow, .dsel__arrow, .tt__btn, .foe-scan__tabs button) { box-shadow: none !important; filter: drop-shadow(3px 3px 0 #0a0d24); }
 body:has(.mh:not(.mh--embed)) :is(.dsel__pick, .foe-flip__front, .foe-flip__back, .lancio__form .btn) { box-shadow: none !important; filter: drop-shadow(4px 4px 0 #0a0d24); }
 body:has(.mh:not(.mh--embed)) .mi__facts li { box-shadow: none !important; filter: drop-shadow(4px 4px 0 #14173a); }
@@ -2904,3 +2902,32 @@ body:has(.mh:not(.mh--embed)) :is(.fpk__arrow, .dsel__arrow, .tt__btn, .foe-scan
 /* altezze intere: la cornice a pixel non cade a metà di un pixel */
 body:has(.portal-hero) .btn { height: 45px; padding-block: 0 !important; }
 body:has(.portal-hero) .btn--big { height: 57px; }
+
+/* ===== cornice pixelata senza sbavature anche con lo zoom dello schermo (125%, 150%…) =====
+   Al posto dell'immagine della cornice: bordo pieno normale + i 4 pixel interni del gradino disegnati come fondo,
+   con gli angoli esterni tolti dal ritaglio. Bordo, gradino e fondo si allineano sugli stessi pixel: il colore
+   del pulsante non può più spuntare fuori dalla cornice. --pfc è il colore della cornice. */
+body:has(.mh:not(.mh--embed)) :is(.fpk__arrow, .dsel__arrow, .tt__btn, .foe-scan__tabs button, .lancio__form .btn, .lancio__form input, .dsel__pick, .dsel__face, .dfan__chips button, .mi__facts li, .foe-flip__front, .foe-flip__back, [id=scatola] .box, .fpk__top, .mz-light .fpk__card p, .tt__cards, .tt__nav),
+body:has(.portal-hero) :is(.btn, .signup, .signup input[type=email]),
+.hz-light .crew__card, body .hz-light .voice {
+  border: 3px solid var(--pfc, #0a0d24) !important;
+  border-image: none !important;
+  background-image: linear-gradient(var(--pfc, #0a0d24), var(--pfc, #0a0d24)), linear-gradient(var(--pfc, #0a0d24), var(--pfc, #0a0d24)), linear-gradient(var(--pfc, #0a0d24), var(--pfc, #0a0d24)), linear-gradient(var(--pfc, #0a0d24), var(--pfc, #0a0d24)) !important;
+  background-size: 3px 3px !important;
+  background-repeat: no-repeat !important;
+  background-position: 0 0, 100% 0, 0 100%, 100% 100% !important;
+  background-origin: padding-box !important;
+  background-clip: padding-box !important;
+}
+
+/* colore della cornice di base su ogni elemento (così non si eredita dal riquadro che lo contiene, es. il pulsante dentro al modulo) */
+:where(.fpk__arrow, .dsel__arrow, .tt__btn, .foe-scan__tabs button, .lancio__form .btn, .lancio__form input, .dsel__pick, .dsel__face, .dfan__chips button, .tt__cards, .tt__nav, .btn, .signup) { --pfc: #0a0d24; }
+
+body:has(.mh:not(.mh--embed)) :is([id=scatola] .box), .hz-light .crew__card, body .hz-light .voice { --pfc: #231f20; }
+body:has(.mh:not(.mh--embed)) :is(.fpk__top, .mz-light .fpk__card p) { --pfc: #14173a; }
+body:has(.mh:not(.mh--embed)) :is(.mi__facts li, .foe-flip__front) { --pfc: #394587; }
+body:has(.mh:not(.mh--embed)) :is(.foe-flip__back, .foe-scan__tabs button[aria-selected='true'], .dfan__chips button.on) { --pfc: #2ec4b6; }
+body:has(.portal-hero) .btn--line { --pfc: #fff4dc; }
+body:has(.portal-hero) .signup { --pfc: #2ec4b6; }
+body:has(.portal-hero) .signup input[type=email] { --pfc: #3a4590; }
+.hz-light .voice:hover { --pfc: #13675f; }
