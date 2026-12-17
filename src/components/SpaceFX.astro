@@ -294,7 +294,7 @@ const L = makeL(lang);
   }
   // ---------- il portale vivo: vortice in WebGL + particelle risucchiate ----------
   var gl = null, glc = intro.querySelector('.ds-intro__gl'), fx = intro.querySelector('.ds-intro__fx');
-  var fxc = fx.getContext('2d'), FXS = 3, parts = [], tEnter = null, DUR = 2100, prog;
+  var fxc = fx.getContext('2d'), FXS = 3, parts = [], tw = [], tEnter = null, DUR = 2100, prog;
   var U = {}, tex = null;
   function imgRect() {
     var r = intro.getBoundingClientRect(), cs = getComputedStyle(img);
@@ -380,6 +380,20 @@ const L = makeL(lang);
     var n = prog > 0 ? 14 : (Math.random() < 0.35 ? 1 : 0);
     for (var i = 0; i < n; i++) spawn(c, R, prog > 0);
     fxc.clearRect(0, 0, fx.width, fx.height);
+    // a riposo il portale luccica: scintille a croce che si accendono e si spengono lungo l'anello e dentro
+    if (prog === 0) {
+      if (Math.random() < 0.5) tw.push({ a: Math.random() * 6.283, d: R * (Math.random() < 0.7 ? 0.86 + Math.random() * 0.2 : Math.random() * 0.75), life: 0, max: 40 + Math.random() * 50, c: Math.random() < 0.6 ? '#7ff7ee' : '#fff4dc' });
+      for (var q = tw.length - 1; q >= 0; q--) {
+        var w_ = tw[q]; w_.life++;
+        if (w_.life > w_.max) { tw.splice(q, 1); continue; }
+        var ph = w_.life / w_.max, lit = ph < 0.5 ? ph * 2 : (1 - ph) * 2;
+        var sx = Math.round((c.x + Math.cos(w_.a) * w_.d) / FXS), sy = Math.round((c.y + Math.sin(w_.a) * w_.d * 0.96) / FXS);
+        fxc.globalAlpha = Math.min(1, lit * 1.4); fxc.fillStyle = w_.c;
+        fxc.fillRect(sx, sy, 1, 1);
+        if (lit > 0.55) { fxc.fillRect(sx - 1, sy, 1, 1); fxc.fillRect(sx + 1, sy, 1, 1); fxc.fillRect(sx, sy - 1, 1, 1); fxc.fillRect(sx, sy + 1, 1, 1); }
+      }
+      fxc.globalAlpha = 1;
+    }
     var speed = 1 + t * 14;
     for (var j = parts.length - 1; j >= 0; j--) {
       var p = parts[j];

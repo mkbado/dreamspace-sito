@@ -2308,8 +2308,9 @@ body:not(.skin-fiaba) .nv--fiaba .nv__title { font-family: 'Cinzel', Georgia, se
 .ds-intro__gl, .ds-intro__fx { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 .ds-intro__gl { image-rendering: pixelated; opacity: 0; }
 .ds-intro__fx { z-index: 1; image-rendering: pixelated; }
-#ds-intro.has-gl .ds-intro__gl { opacity: 1; }
-#ds-intro.has-gl .ds-intro__img { visibility: hidden; transition: none; }
+/* a riposo si vede l'immagine com'è (pixel e stelle dritti): il vortice in WebGL compare solo quando si entra */
+#ds-intro.has-gl.is-entering .ds-intro__gl { opacity: 1; }
+#ds-intro.has-gl.is-entering .ds-intro__img { visibility: hidden; transition: none; }
 #ds-intro.has-gl .ds-intro__flash { transition: opacity .5s ease-in 1.6s; }
 .ds-intro__line, .ds-intro__cta { color: #fff; }
 
@@ -2881,3 +2882,12 @@ body:has(.portal-hero) header .btn, body:has(.portal-hero) .tonight__foot .btn {
 body:has(.portal-hero) .btn:hover { transform: translate(2px, 2px); filter: drop-shadow(2px 2px 0 #0a0d24); }
 body:has(.mh:not(.mh--embed)) :is(.fpk__arrow, .dsel__arrow, .tt__btn, .foe-scan__tabs button, .lancio__form .btn):hover { filter: drop-shadow(2px 2px 0 #0a0d24); }
 body:has(.mh:not(.mh--embed)) .mz-light .fpk__card h3 { clip-path: polygon(6px 0, calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px, 100% 100%, 0 100%, 0 6px, 3px 6px, 3px 3px, 6px 3px) !important; }
+/* carte del gioco dentro i racconti: a lato del testo, un po' inclinate, come appoggiate sulla pagina */
+.rd-fig--card { float: right; width: min(220px, 42%); margin: 6px 0 18px 26px; text-align: center; rotate: 2.5deg; }
+.rd-fig--card:nth-of-type(even) { float: left; margin: 6px 26px 18px 0; rotate: -2.5deg; }
+.rd-fig--card img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 6px 8px 0 rgba(20, 23, 58, .22); }
+.rd-fig--card figcaption { margin-top: 10px; font-family: var(--font-label); font-size: 11px; line-height: 1.4; letter-spacing: .03em; text-transform: uppercase; color: var(--rd-soft); rotate: -2.5deg; }
+.rd-fig--card:nth-of-type(even) figcaption { rotate: 2.5deg; }
+.rd-fig--card figcaption a { color: #1c9c91; }
+@media (max-width: 560px) { .rd-fig--card, .rd-fig--card:nth-of-type(even) { float: none; width: 62%; margin: 22px auto; } }
+.rd-fig--card figcaption { hyphens: none; -webkit-hyphens: none; }

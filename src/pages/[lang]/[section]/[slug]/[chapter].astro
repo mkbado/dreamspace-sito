@@ -5,7 +5,7 @@ import '../../../../styles/novel-fonts';
 import { Marked } from 'marked';
 import Base from '../../../../layouts/Base.astro';
 import { t, langs, otherLang, sections, type Lang } from '../../../../i18n/ui';
-import { novels, chapterOnline, chapterOut, readingMinutes, type Novel, type NovelChapter } from '../../../../data/catalog';
+import { novels, chapterOnline, chapterOut, readingMinutes, localImg, type Novel, type NovelChapter } from '../../../../data/catalog';
 import { novelsPath, novelPath, chapterPath } from '../../../../data/paths';
 import { aperto } from '../../../../data/edition';
 
@@ -30,9 +30,11 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').repl
 const md = new Marked({
   renderer: {
     image({ href, title, text }) {
-      const cls = title === 'largo' ? 'wide' : title === 'destra' ? 'right' : title === 'sinistra' ? 'left' : title === 'documento' ? 'doc' : 'center';
+      const cls = title === 'largo' ? 'wide' : title === 'destra' ? 'right' : title === 'sinistra' ? 'left' : title === 'documento' ? 'doc' : title === 'carta' ? 'card' : 'center';
       const img = `<img src="${esc(href)}" alt="${esc(text)}" loading="lazy" />`;
-      return `<figure class="rd-fig rd-fig--${cls}">${cls === 'doc' ? `<a href="${esc(href)}" target="_blank" rel="noopener" title="${lang === 'it' ? 'Apri il documento' : 'Open the document'}">${img}</a>` : img}${text ? `<figcaption>${esc(text)}</figcaption>` : ''}</figure>`;
+      return cls === 'card'
+        ? `<figure class="rd-fig rd-fig--card">${img}<figcaption>${lang === 'it' ? 'Carta del gioco' : 'Game card'} · <a href="/${lang}/${lang === 'it' ? 'giochi-da-tavolo' : 'board-games'}/marsylvania/">Dreamspace: Mission to Marsylvania</a></figcaption></figure>`
+        : `<figure class="rd-fig rd-fig--${cls}">${cls === 'doc' ? `<a href="${esc(href)}" target="_blank" rel="noopener" title="${lang === 'it' ? 'Apri il documento' : 'Open the document'}">${img}</a>` : img}${text ? `<figcaption>${esc(text)}</figcaption>` : ''}</figure>`;
     },
     hr() { return '<p class="rd-break" aria-hidden="true"><span>✦</span></p>'; },
   },
@@ -53,7 +55,7 @@ const mins = readingMinutes(c.text[lang]);
       {c.intro?.[lang] && <p class="rd__intro">{c.intro[lang]}</p>}
       <p class="rd__meta">{L(`Circa ${mins} minuti di lettura`, `About ${mins} minutes to read`)}{c.pdf?.[lang] && <> · <a href={c.pdf[lang]} download>{L('Scarica il PDF', 'Download the PDF')}</a></>}</p>
     </header>
-    {c.image && <figure class="rd-fig rd-fig--opener"><img src={c.image} alt="" /></figure>}
+    {c.image && <figure class="rd-fig rd-fig--opener"><img src={localImg(c.image, lang)} alt="" /></figure>}
     <div class="rd__text" set:html={html} />
     <footer class="rd__end">
       <p class="rd-break" aria-hidden="true"><span>✦ ✦ ✦</span></p>
