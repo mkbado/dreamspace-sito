@@ -2643,7 +2643,7 @@ body:has(.portal-hero) #sostienici .btn--dark { background: var(--yellow); color
 .hz-light .voice .voice__game, .hz-light a.label { color: #13675f !important; }
 .hz-light .paper-orbit canvas { opacity: .35; }
 /* Novità: lo stesso blu sopra e sotto, fra le due fasce chiare */
-body:has(.portal-hero) .news { padding-block: 40px; }
+body:has(.portal-hero) .news { padding-block: 40px 52px; }
 
 /* le tre porte: davanti il titolo di punta, dietro scorrono sfocati quelli che devono ancora uscire */
 .door { grid-template-columns: minmax(0, 1fr); align-content: start; align-items: stretch; gap: 14px; padding: 0 0 20px; overflow: hidden; }
