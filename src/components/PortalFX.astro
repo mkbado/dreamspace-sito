@@ -1,0 +1,96 @@
+---
+// Il portale della home disegnato pixel per pixel (282×211): la base si sfalda e si ricompone di continuo,
+// e dai bordi si staccano pixel che scivolano via e si spengono. Passandoci sopra se ne staccano di più.
+interface Props { src: string }
+const { src } = Astro.props;
+---
+<div class="pfx">
+  <img class="pfx__img" src={src} alt="" width="845" height="632" fetchpriority="high" />
+  <canvas class="pfx__cv" width="342" height="251" aria-hidden="true"></canvas>
+</div>
+<script is:inline>
+(function () {
+  var box = document.currentScript.previousElementSibling;
+  var img = box.querySelector('img'), cv = box.querySelector('canvas');
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function start() {
+    var W = 282, H = 211, PX = 30, PY = 10, CW = W + 2 * PX, CH = H + 2 * PY;
+    var tmp = document.createElement('canvas'); tmp.width = W; tmp.height = H;
+    var t = tmp.getContext('2d'); t.imageSmoothingEnabled = false;
+    t.drawImage(img, 0, 0, img.naturalWidth, img.naturalHeight, 0, 0, W, H);
+    var src = t.getImageData(0, 0, W, H).data;
+    var ctx = cv.getContext('2d'), out = ctx.createImageData(CW, CH), d = out.data;
+    var B = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21];
+    var bay = function (x, y) { return B[(y & 7) * 8 + (x & 7)] / 64; };
+    // bordo: pixel pieni con almeno un vicino trasparente
+    var edge = [], solid = [];
+    var A = function (x, y) { return x < 0 || y < 0 || x >= W || y >= H ? 0 : src[(y * W + x) * 4 + 3]; };
+    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+      if (A(x, y) < 128) continue;
+      solid.push(x, y);
+      if (A(x - 1, y) < 128 || A(x + 1, y) < 128 || A(x, y - 1) < 128 || A(x, y + 1) < 128) edge.push(x, y);
+    }
+    var bits = [], hot = 0, BASE = 140; // da questa riga in giù la base si sfalda
+    box.addEventListener('pointerenter', function () { hot = 1; });
+    box.addEventListener('pointerleave', function () { hot = 0; });
+    function spawn(n) {
+      for (var i = 0; i < n; i++) {
+        var fromBase = Math.random() < .55, x, y;
+        if (fromBase) { var k = (Math.random() * solid.length / 2 | 0) * 2; x = solid[k]; y = solid[k + 1]; if (y < BASE) continue; }
+        else { var e = (Math.random() * edge.length / 2 | 0) * 2; x = edge[e]; y = edge[e + 1]; }
+        var p = (y * W + x) * 4, cx = W / 2, cy = H * .55;
+        var a = Math.atan2(y - cy, x - cx);
+        bits.push({ x: x, y: y, vx: fromBase ? (Math.random() - .5) * .25 : Math.cos(a) * (.15 + Math.random() * .3),
+          vy: fromBase ? .12 + Math.random() * .3 : Math.sin(a) * (.15 + Math.random() * .3) - .05,
+          r: src[p], g: src[p + 1], b: src[p + 2], s: Math.random() < .6 ? 2 : 3, life: 50 + Math.random() * 80, age: 0 });
+      }
+    }
+    function frame(now) {
+      var time = now / 1000;
+      d.fill(0);
+      for (var y = 0; y < H; y++) {
+        // sotto BASE i pixel si diradano sempre di più, con una soglia che ondeggia piano
+        var fade = y < BASE ? -1 : Math.pow((y - BASE) / (H - BASE), .8) * 1.05 - .05;
+        for (var x = 0; x < W; x++) {
+          var p = (y * W + x) * 4;
+          var a = src[p + 3];
+          if (a && fade > 0) {
+            var wob = .12 * Math.sin(x * .21 + time * 1.7) * Math.cos(y * .33 - time * 1.1);
+            if (bay(x + (time * 2 | 0), y) < fade + wob) a = 0;
+          }
+          var o2 = ((y + PY) * CW + x + PX) * 4;
+          d[o2] = src[p]; d[o2 + 1] = src[p + 1]; d[o2 + 2] = src[p + 2]; d[o2 + 3] = a;
+        }
+      }
+      spawn(hot ? 7 : 2);
+      for (var i = bits.length - 1; i >= 0; i--) {
+        var q = bits[i]; q.age++; q.x += q.vx; q.y += q.vy;
+        var px = Math.round(q.x), py = Math.round(q.y);
+        px += PX; py += PY;
+        if (q.age > q.life || px < 0 || py < 0 || px >= CW || py >= CH) { bits.splice(i, 1); continue; }
+        // si spegne a scatti, come un pixel che lampeggia
+        if (q.age > q.life * .55 && (q.age >> 2) % 2) continue;
+        for (var yy = 0; yy < q.s; yy++) for (var xx = 0; xx < q.s; xx++) {
+          var X = px + xx, Y = py + yy; if (X >= CW || Y >= CH) continue;
+          var o = (Y * CW + X) * 4; d[o] = q.r; d[o + 1] = q.g; d[o + 2] = q.b; d[o + 3] = 255;
+        }
+      }
+      ctx.putImageData(out, 0, 0);
+      if (!reduced) requestAnimationFrame(frame);
+    }
+    box.classList.add('is-live');
+    requestAnimationFrame(frame);
+  }
+  if (img.complete && img.naturalWidth) start(); else img.addEventListener('load', start, { once: true });
+})();
+</script>
+<style>
+  .pfx { position: relative; flex: 0 1 440px; order: 2; min-width: 0; width: 100%; max-width: 440px; margin-left: auto; aspect-ratio: 845 / 632; }
+  .pfx .pfx__img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; margin: 0; }
+  .pfx__cv { position: absolute; left: calc(-30 / 282 * 100%); top: calc(-10 / 211 * 100%); width: calc(342 / 282 * 100%); height: calc(251 / 211 * 100%); image-rendering: pixelated; filter: drop-shadow(0 0 40px rgba(47, 196, 178, .18)); opacity: 0; }
+  .pfx.is-live .pfx__img { opacity: 0; }
+  .pfx.is-live .pfx__cv { opacity: 1; }
+  @media (max-width: 900px) {
+    .pfx { position: absolute; z-index: 0; top: 8px; right: -8vw; width: min(58vw, 340px); opacity: .45; pointer-events: none; }
+  }
+</style>

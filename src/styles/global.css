@@ -2582,3 +2582,102 @@ body:has(.mh) .mz-light.mz-open { margin-top: calc(var(--mh-tail, 120px) + 110px
 
 /* «Un nemico seduto accanto a te»: la zampa dei nemici animali, in grande */
 .mz-light .fpk__card .fpk__icon img[src*="feat-zampa"] { height: 94px; max-width: 64%; }
+
+/* in lavorazione: la scritta sempre al centro e alla stessa altezza in tutte le schede; la data d'uscita in basso */
+.wip__tag small { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; }
+
+/* ===== Home: lo stesso cielo di Marsylvania, con le fasce chiare che arrivano a pixel =====
+   la barra in alto è trasparente sul cielo; il portale e il banner della missione si sfaldano a pixel nel fondo */
+body:has(.portal-hero) { --paper: #fffaf0; --paper-ink: #14173a; --paper-dim: #4a4f7a; overflow-x: clip; }
+body:has(.portal-hero) #ds-sky { display: none; }
+body:has(.portal-hero) .portal-hero { background: linear-gradient(180deg, transparent 0, transparent 34%, rgba(84, 36, 102, .38) 72%, transparent 100%); border: 0; overflow: visible; }
+body:has(.portal-hero) .portal-hero::before { content: none; }
+body:has(.portal-hero) .portal-hero .door { background: rgba(14, 16, 48, .78); backdrop-filter: blur(2px); }
+/* il banner della missione: niente cornice, l'immagine si sfalda da sola (pixel spenti, non sfumature) */
+body:has(.portal-hero) .flag { background: none; border: 0; overflow: visible; }
+body:has(.portal-hero) .flag__art::after { content: none; }
+body:has(.portal-hero) .flag__art img { -webkit-mask-image: none; mask-image: none; object-fit: contain; object-position: 100% 100%; }
+@media (max-width: 760px) { body:has(.portal-hero) .portal-hero ~ .flag .flag__art { background: none; } }
+
+/* fasce chiare */
+.hz-light { position: relative; z-index: 1; margin-block: 120px 150px; padding-bottom: 72px; background: var(--paper); border-image: linear-gradient(var(--paper) 0 0) fill 0 / 0 / 0 100vmax; color: var(--paper-ink); }
+.hz-light::before, .hz-light::after { content: ''; position: absolute; left: -100vmax; right: -100vmax; height: 96px; pointer-events: none; background: var(--paper);
+  -webkit-mask: url(/img/marsylvania/merge.png) repeat-x center / 256px 96px; mask: url(/img/marsylvania/merge.png) repeat-x center / 256px 96px; }
+.hz-light::before { top: -96px; }
+.hz-light::after { bottom: -96px; transform: scaleY(-1); }
+.hz-light > section { padding-top: 40px; }
+.hz-light :is(h2, h3) { color: var(--paper-ink); text-shadow: none; }
+.hz-light .home-kicker { color: #13675f; }
+.hz-light .tonight__meta, .hz-light .tonight__foot span, .hz-light .tonight__soon { color: var(--paper-dim); }
+.hz-light .tonight__soon a { color: #13675f; }
+.hz-light .tonight__page { color: #2a2d52; }
+.hz-light .tonight__page p:first-child::first-letter { color: #d9442b; }
+.hz-light .tonight__cover { border-color: var(--paper-ink); box-shadow: 8px 8px 0 var(--paper-ink); }
+.hz-light .crew__card { background: #fff; border-color: var(--paper-ink); box-shadow: 6px 6px 0 var(--paper-ink); }
+.hz-light .crew__card h3 { color: var(--paper-ink); }
+.hz-light .crew__card p, .hz-light .crew__badge span { color: var(--paper-dim); }
+.hz-light .crew__badge b { color: #d9442b; }
+.hz-light .crew__card--1 .crew__badge b { color: #13675f; }
+.hz-light .crew__card--2 .crew__badge b { color: #b8860b; }
+.hz-light .crew__card--3 .crew__badge b { color: #c43d86; }
+.hz-light .voice { background: #fff !important; color: var(--paper-ink) !important; border-color: var(--paper-ink) !important; box-shadow: 5px 5px 0 var(--paper-ink) !important; }
+.hz-light .voice:hover { border-color: #13675f; box-shadow: 7px 7px 0 var(--paper-ink); }
+.hz-light .voice p { color: var(--paper-ink); }
+.hz-light .voice p::before { color: #d99a00; }
+.hz-light .voice .voice__who { color: var(--paper-dim); }
+.hz-light .voice .voice__game, .hz-light a.label { color: #13675f !important; }
+.hz-light .paper-orbit canvas { opacity: .35; }
+.hz-light + .news, .hz-light ~ .news { padding-top: 24px; }
+
+/* le tre porte: davanti il titolo di punta, dietro scorrono sfocati quelli che devono ancora uscire */
+.door { grid-template-columns: minmax(0, 1fr); align-content: start; align-items: stretch; gap: 14px; padding: 0 0 20px; overflow: hidden; }
+.door__text { padding-inline: 20px; align-self: start; justify-content: flex-start; }
+.door__stage { position: relative; display: block; height: 176px; overflow: hidden; background: radial-gradient(ellipse at 50% 60%, color-mix(in srgb, var(--c) 22%, transparent), transparent 70%), rgba(5, 6, 22, .55); border-bottom: 3px solid var(--c); }
+.door__reel { position: absolute; inset: 0; display: flex; align-items: center; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+.door__track { display: flex; gap: 16px; padding-left: 16px; animation: door-reel calc(var(--n) * 5s) linear infinite; will-change: transform; }
+.door__track img { flex: none; width: 86px; height: 108px; object-fit: cover; border: 3px solid var(--black); filter: blur(2.5px) saturate(.75) brightness(.6); transform: rotate(-2deg); }
+.door__track img:nth-child(even) { transform: rotate(2deg) translateY(6px); }
+@keyframes door-reel { to { transform: translateX(calc(-50% - 8px)); } }
+.door__lead { position: absolute; left: 50%; top: 50%; z-index: 1; width: 112px; height: 140px; translate: -50% -50%; rotate: -3deg; transition: rotate .2s, scale .2s; }
+.door__lead img { display: block; width: 100%; height: 100%; object-fit: cover; border: 3px solid var(--black); box-shadow: 0 0 0 3px var(--c), 6px 6px 0 3px var(--black); image-rendering: pixelated; }
+.door__badge { position: absolute; left: 50%; bottom: -12px; translate: -50% 0; white-space: nowrap; padding: 3px 8px; font: 11px/1.2 var(--font-label); font-style: normal; letter-spacing: .04em; text-transform: uppercase; color: var(--black); background: var(--c); border: 2px solid var(--black); }
+.door:hover .door__lead, .door:focus-visible .door__lead { rotate: 0deg; scale: 1.06; }
+.door:hover .door__track { animation-duration: calc(var(--n) * 2.5s); }
+@media (prefers-reduced-motion: reduce) { .door__track { animation: none; } }
+@media (max-width: 480px) { .door__stage { height: 156px; } .door__lead { width: 96px; height: 120px; } }
+.wip__tag small { left: 50%; right: auto; translate: -50% 0; bottom: 14px; white-space: nowrap; padding: 4px 10px; background: rgba(10, 13, 36, .88); border: 2px solid var(--accent); text-shadow: none; }
+
+/* ===== La scomparsa di Babbo Natale: un po' di movimento, sempre nella notte di neve ===== */
+/* conto alla rovescia: numero grande a pixel, come una casella del calendario dell'Avvento */
+.nv-count { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0; padding: 8px 14px 8px 8px; width: fit-content; font-family: var(--font-label); font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: #fff6ea; background: rgba(10, 16, 42, .8); border: 3px solid #c8312f; box-shadow: 4px 4px 0 var(--black); }
+.nv-count[hidden] { display: none; }
+.nv-count__n { display: grid; place-items: center; min-width: 48px; height: 48px; padding: 0 6px; font-family: var(--font-pixel); font-size: 30px; line-height: 1; color: #fff; background: #c8312f; border: 3px solid var(--black); box-shadow: inset 0 -5px 0 rgba(0, 0, 0, .25); animation: nv-pulse 1.6s steps(2) infinite; }
+.nv-count b { color: #ffd34d; font-weight: 400; }
+.nv-count.is-today .nv-count__n { display: none; }
+@keyframes nv-pulse { 50% { transform: translateY(-2px); box-shadow: inset 0 -5px 0 rgba(0, 0, 0, .25), 0 0 0 3px rgba(255, 211, 77, .35); } }
+/* copertina: galleggia piano e si inclina verso il puntatore */
+.nv-intro { perspective: 900px; }
+.nv-cover { transform: rotate(-1deg) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out; animation: nv-float 6s ease-in-out infinite; }
+@keyframes nv-float { 50% { translate: 0 -8px; } }
+/* neve posata sopra schede, file e finestre dei luoghi */
+.nv-elf, .nv-place, .nv-sheet, .nv-file { position: relative; }
+.nv-elf::before, .nv-place::before, .nv-sheet::before, .nv-file::before { content: ''; position: absolute; z-index: 2; left: -6px; right: -6px; top: -11px; height: 14px; pointer-events: none; image-rendering: pixelated;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 14' shape-rendering='crispEdges'%3E%3Cpath fill='%23ffffff' d='M0 14V9h3V7h5V5h4V7h6V4h5V2h6v2h4v3h5V5h6v3h4v6z'/%3E%3Cpath fill='%239fd3ff' d='M0 12h48v2H0z'/%3E%3C/svg%3E") repeat-x 0 0 / 48px 14px; }
+/* le cose cadono al loro posto come fiocchi */
+.nv-fall { opacity: 0; translate: 0 -18px; transition: opacity .6s var(--d, 0s), translate .7s steps(6) var(--d, 0s); }
+.nv-fall.is-in { opacity: 1; translate: 0 0; }
+/* gli elfi saltellano a turno, e di più quando ci passi sopra */
+.nv-elf__img img { animation: nv-hop 2.4s steps(2) infinite; animation-delay: calc(var(--d, 0s) * 3); }
+.nv-elf:hover .nv-elf__img img { animation: nv-jump .5s steps(3) infinite; }
+@keyframes nv-hop { 0%, 70%, 100% { translate: 0 0; } 80% { translate: 0 -6px; } }
+@keyframes nv-jump { 50% { translate: 0 -14px; } }
+/* i luoghi: la finestra si muove piano sulla scena, come una telecamera */
+.nv-place__view { display: block; overflow: hidden; }
+.nv-place img { animation: nv-pan 22s ease-in-out infinite alternate; transform-origin: 50% 60%; }
+.nv-places .nv-place:nth-child(2) img { animation-delay: -7s; transform-origin: 30% 40%; }
+.nv-places .nv-place:nth-child(3) img { animation-delay: -14s; transform-origin: 70% 50%; }
+@keyframes nv-pan { from { scale: 1; } to { scale: 1.1; } }
+.nv-place:hover img { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .nv-cover, .nv-elf__img img, .nv-place img, .nv-count__n { animation: none; }
+}

@@ -7,7 +7,9 @@ import { t, langs, otherLang, sections, type Lang } from '../../i18n/ui';
 import { games, rpgs, settings, oneshots, novels, news, site, tl, localImg, itemTitle, chapterOnline, readingMinutes } from '../../data/catalog';
 import { itemPath, novelPath, novelsPath, chapterPath } from '../../data/paths';
 import { tables, testers, tablePath } from '../../data/playtests';
-import { aperto } from '../../data/edition';
+import { aperto, OGGI, dataBreve } from '../../data/edition';
+import PaperSky from '../../components/PaperSky.astro';
+import PortalFX from '../../components/PortalFX.astro';
 
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
@@ -52,19 +54,32 @@ const inFront = <T extends { slug: string }>(list: T[], slug: string) => {
   const rest = list.filter((x) => x !== lead).slice(0, lead ? 2 : 3);
   return lead ? [...rest, lead] : rest;
 };
+// già uscito al pubblico (anche nell'edizione privata, che mostra tutto): aperto o con la data d'uscita passata
+const isOut = (x: any) => x?.pubblico?.stato === 'aperto' || (!!x?.pubblico?.apre && x.pubblico.apre <= OGGI);
+const coverOf = (x: any) => localImg(x.kind === 'game' ? (x.thumb ?? x.image) : (x.cover && x.kind === 'novel' ? x.cover : (x.cardImage ?? x.image ?? x.cover)), lang);
+// Le tre porte della home: davanti il titolo di punta di ogni sezione, dietro scorrono sfocati quelli non ancora usciti
+const door = (key: string, href: string, title: string, list: any[], leadSlug: string, badge: string, count: string, desc: string, cta: string) => {
+  const lead = list.find((x) => x.slug === leadSlug) ?? list[0];
+  const reel = list.filter((x) => x !== lead && !isOut(x)).map(coverOf).filter(Boolean);
+  while (reel.length && reel.length < 4) reel.push(...reel.slice(0, 4 - reel.length));
+  return { key, href, title, lead: coverOf(lead), badge, reel, count, desc, cta };
+};
+const xmas = oneshots.find((x) => x.slug === 'la-scomparsa-di-babbo-natale');
+const xmasOut = isOut(xmas);
 const doors = [
-  { key: 'games', href: `/${lang}/${sections[lang].games}/`, title: t(lang, 'nav.games'), thumbs: inFront(games, 'marsylvania').map((g) => localImg(g.thumb ?? g.image, lang)),
-    count: plural(games.length, ['gioco', 'game'], ['giochi', 'games']),
-    desc: L('Party game e giochi di carte: regole, carte e personaggi, in attesa del lancio.', 'Party and card games: rules, cards and characters, ahead of launch.'),
-    cta: L('Scopri i giochi', 'Discover the games') },
-  { key: 'rpg', href: `/${lang}/${sections[lang].rpg}/`, title: t(lang, 'nav.rpg'), thumbs: rpgItems.map((x) => localImg((x as any).cardImage ?? (x as any).image, lang)).filter(Boolean),
-    count: plural(rpgItems.length, ['titolo', 'title'], ['titoli', 'titles']),
-    desc: L('Campagne, mondi e avventure da scaricare gratis, pronte per il vostro tavolo.', 'Campaigns, worlds and adventures to download for free, ready for your table.'),
-    cta: L('Scarica e gioca', 'Download & play') },
-  { key: 'novels', href: novelsPath(lang), title: t(lang, 'nav.novels'), thumbs: inFront(novels, 'la-notte-del-coro').map((n) => n.cover),
-    count: plural(novels.length, ['romanzo', 'novel'], ['romanzi', 'novels']),
-    desc: L('Le storie dietro le avventure, un capitolo alla settimana, da leggere online.', 'The stories behind the adventures, a chapter a week, to read online.'),
-    cta: L('Leggi online', 'Read online') },
+  door('games', `/${lang}/${sections[lang].games}/`, t(lang, 'nav.games'), games, 'marsylvania', L('Lista d’attesa aperta', 'Waitlist open'),
+    plural(games.length, ['gioco', 'game'], ['giochi', 'games']),
+    L('Party game e giochi di carte: regole, carte e personaggi, in attesa del lancio.', 'Party and card games: rules, cards and characters, ahead of launch.'),
+    L('Scopri i giochi', 'Discover the games')),
+  door('rpg', `/${lang}/${sections[lang].rpg}/`, t(lang, 'nav.rpg'), rpgItems, 'la-scomparsa-di-babbo-natale',
+    xmas?.pubblico?.apre && !xmasOut ? L(`Esce il ${dataBreve(xmas.pubblico.apre, 'it')}`, `Out on ${dataBreve(xmas.pubblico.apre, 'en')}`) : L('Novità', 'New'),
+    plural(rpgItems.length, ['titolo', 'title'], ['titoli', 'titles']),
+    L('Campagne, mondi e avventure da scaricare gratis, pronte per il vostro tavolo.', 'Campaigns, worlds and adventures to download for free, ready for your table.'),
+    L('Scarica e gioca', 'Download & play')),
+  door('novels', novelsPath(lang), t(lang, 'nav.novels'), novels, 'racconti-della-dreamspace', L('Online, gratis', 'Online, free'),
+    plural(novels.length, ['romanzo', 'novel'], ['romanzi', 'novels']),
+    L('Le storie dietro le avventure, un capitolo alla settimana, da leggere online.', 'The stories behind the adventures, a chapter a week, to read online.'),
+    L('Leggi online', 'Read online')),
 ];
 // edizione pubblica: niente novità che portano a pagine non ancora aperte
 const closedSlugs = new Set([...games, ...rpgs, ...settings, ...oneshots, ...novels].filter((x) => !aperto(x)).map((x) => x.slug));
@@ -72,6 +87,7 @@ const newsShown = news.filter((n) => !n.link?.[lang] || !n.link[lang].split('/')
 const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)));
 ---
 <Base lang={lang} title={lang === 'it' ? 'Dreamspace Ltd — Giochi da tavolo, GDR e romanzi' : 'Dreamspace Ltd — Board games, RPGs and novels'} altPath={`/${otherLang(lang)}/`} spaceIntro>
+  <PaperSky />
   <section class="portal-hero">
    <div class="container hero-wrap">
   <figure class="ceo">
@@ -79,12 +95,17 @@ const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)
     <blockquote class="ceo__text"><p>{h.bubble[lang].trim()}</p></blockquote>
     <figcaption class="ceo__sig pixel">{h.signature[lang]}</figcaption>
   </figure>
-  <img class="ceo__portal" src={testiImg.portaleSolo} alt="" width="845" height="632" fetchpriority="high" />
+  <PortalFX src={testiImg.portaleSolo} />
   <nav class="doors" aria-label={L('Cosa trovi in Dreamspace', 'What you will find in Dreamspace')}>
     {doors.map((d) => (
       <a class={`door door--${d.key}`} href={d.href}>
-        <span class="door__fan" aria-hidden="true">
-          {d.thumbs.slice(0, 3).map((src, i) => <img src={src} alt="" width="160" height="200" loading="eager" style={`--i:${i}`} />)}
+        <span class="door__stage" aria-hidden="true">
+          {d.reel.length > 0 && (
+            <span class="door__reel"><span class="door__track" style={`--n:${d.reel.length}`}>
+              {[...d.reel, ...d.reel].map((src) => <img src={src} alt="" width="96" height="120" loading="lazy" />)}
+            </span></span>
+          )}
+          <span class="door__lead"><img src={d.lead} alt="" width="160" height="200" loading="eager" /><em class="door__badge">{d.badge}</em></span>
         </span>
         <span class="door__text">
           <span class="door__count">{d.count}</span>
@@ -100,7 +121,10 @@ const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)
 
   {flag && (
     <section class="flag" aria-labelledby="flag-t">
-      <div class="flag__art"><img src={flag.banner.replace('banner.webp', 'banner-home.webp')} alt={flag.bannerAlt?.[lang] ?? ''} width="1600" height="960" loading="eager" /></div>
+      <div class="flag__art"><picture>
+        <source media="(max-width: 760px)" srcset={flag.banner.replace('banner.webp', 'banner-home-fade-m.webp')} />
+        <img src={flag.banner.replace('banner.webp', 'banner-home-fade.webp')} alt={flag.bannerAlt?.[lang] ?? ''} width="1600" height="960" loading="eager" />
+      </picture></div>
       <div class="container flag__in">
         <div class="flag__text">
           <p class="flag__kicker"><span class="flag__dot" aria-hidden="true"></span>{L('Missione di punta · Kickstarter in arrivo', 'Flagship mission · Kickstarter coming')}</p>
@@ -121,6 +145,7 @@ const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)
   )}
 
   {read && (
+   <div class="hz-light hz-light--read">
     <section class="container tonight" aria-labelledby="tonight-t">
       <p class="label home-kicker">{L('Stasera si legge', 'Tonight’s reading')}</p>
       <div class="tonight__box">
@@ -144,6 +169,7 @@ const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)
         </div>
       </div>
     </section>
+   </div>
   )}
 
   <section id="novita" class="container news" aria-labelledby="news-t">
@@ -166,6 +192,7 @@ const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)
   </section>
 
   {site.crew && (
+   <div class="hz-light">
     <section class="container crew" aria-labelledby="crew-t">
       <p class="label home-kicker">{site.crew.kicker[lang]}</p>
       <h2 id="crew-t" class="pixel h2">{site.crew.title[lang]}</h2>
@@ -196,6 +223,7 @@ const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)
         </>
       )}
     </section>
+   </div>
   )}
 
   <InterestForm lang={lang} />

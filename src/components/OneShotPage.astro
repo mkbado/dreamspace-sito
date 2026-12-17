@@ -27,6 +27,13 @@ const title = tl(lang, o.title, o.titleEn);
         </figure>
         <div class="stack" style="gap: 18px; flex: 1 1 480px; min-width: 0;">
           <p class="nv-kicker">❄ {o.kicker[lang]} · {L('gratis', 'free')}</p>
+          {o.pubblico?.apre && (
+            <p class="nv-count" data-apre={o.pubblico.apre} hidden>
+              <span class="nv-count__n">0</span>
+              <span class="nv-count__t" data-one={L('giorno all’uscita, il', 'day to go, out on')} data-many={L('giorni all’uscita, il', 'days to go, out on')} data-today={L('Esce oggi!', 'Out today!')}></span>
+              <b>{new Date(o.pubblico.apre + 'T12:00:00').toLocaleDateString(lang === 'it' ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'long' })}</b>
+            </p>
+          )}
           <h1 class="pixel nv-title">{title}</h1>
           <p class="label" style="margin: 0; color: #9fd3ff;">{o.tag[lang]}</p>
           {o.pitch[lang].map((p, i) => <p class={i === 0 ? 'nv-lead' : 'nv-body'}>{p}</p>)}
@@ -82,7 +89,7 @@ const title = tl(lang, o.title, o.titleEn);
         {o.places.map((p) => (
           <figure class="window nv-place">
             <div class="window__bar" style="background: #c8312f;"><span>{p.title[lang]}</span><span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
-            <img src={p.image} alt={`${p.title[lang]}: ${p.caption[lang]}`} loading="lazy" />
+            <span class="nv-place__view"><img src={p.image} alt={`${p.title[lang]}: ${p.caption[lang]}`} loading="lazy" /></span>
             <figcaption>{p.caption[lang]}</figcaption>
           </figure>
         ))}
@@ -104,6 +111,37 @@ const title = tl(lang, o.title, o.titleEn);
 
   <p slot="licence" style="margin: 0; font-size: 13px; color: var(--mute);">{o.licence[lang]}</p>
 </Base>
+
+<script is:inline>
+(function () {
+  // Conto alla rovescia per l'uscita (ora italiana): sparisce da solo dopo la data
+  var c = document.querySelector('.nv-count');
+  if (c) {
+    var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(new Date());
+    var days = Math.round((new Date(c.dataset.apre + 'T12:00:00Z') - new Date(today + 'T12:00:00Z')) / 864e5);
+    var t = c.querySelector('.nv-count__t');
+    if (days > 0) { c.querySelector('.nv-count__n').textContent = days; t.textContent = days === 1 ? t.dataset.one : t.dataset.many; c.hidden = false; }
+    else if (days === 0) { c.classList.add('is-today'); t.textContent = t.dataset.today; c.hidden = false; }
+  }
+  // Le cose arrivano come la neve: cadono piano al loro posto quando entrano nello schermo
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = document.querySelectorAll('.nv-elf, .nv-place, .nv-file, .nv-sheet');
+  if (!still && 'IntersectionObserver' in window) {
+    items.forEach(function (el, i) { el.classList.add('nv-fall'); el.style.setProperty('--d', (i % 4) * 0.12 + 's'); });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { threshold: .15 });
+    items.forEach(function (el) { io.observe(el); });
+  }
+  // la copertina si inclina verso il puntatore, come una cartolina tenuta in mano
+  var cover = document.querySelector('.nv-cover');
+  if (cover && !still) {
+    cover.addEventListener('pointermove', function (e) {
+      var r = cover.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      cover.style.setProperty('--rx', (-y * 8).toFixed(2) + 'deg'); cover.style.setProperty('--ry', (x * 10).toFixed(2) + 'deg');
+    });
+    cover.addEventListener('pointerleave', function () { cover.style.removeProperty('--rx'); cover.style.removeProperty('--ry'); });
+  }
+})();
+</script>
 
 <script is:inline>
 (function () {
