@@ -2729,3 +2729,85 @@ body:has(.mh:not(.mh--embed)) .mz-light .fpk__card,
 .hz-light .crew__card,
 body .hz-light .voice { background: #fff !important; border: 3px solid #231f20 !important; border-radius: 12px !important; box-shadow: none !important; }
 .hz-light .voice:hover { border-color: #13675f !important; }
+
+/* ===== riquadri pixelati: angoli a gradino come la cornice delle carte =====
+   Cornice disegnata da un SVG 7x7 (1 pixel = 3px, gradino di 2 pixel per angolo); il ritaglio toglie il fondo fuori dal gradino
+   e, dove c'è, comprende anche l'ombra a blocco con gli stessi angoli. Generato da uno script: per cambiare colori o ombre rigeneralo. */
+body:has(.mh:not(.mh--embed)) #scatola .box,
+body:has(.mh:not(.mh--embed)) .mz-light .fpk__card,
+.hz-light .crew__card,
+body .hz-light .voice,
+body:has(.mh:not(.mh--embed)) .fpk__top,
+body:has(.mh:not(.mh--embed)) .mz-light .fpk__card p,
+body:has(.mh:not(.mh--embed)) .mz-light .fpk__card h3,
+body:has(.mh:not(.mh--embed)) .fpk__arrow,
+body:has(.mh:not(.mh--embed)) .dsel__pick,
+body:has(.mh:not(.mh--embed)) .dsel__arrow,
+body:has(.mh:not(.mh--embed)) .dsel__face,
+body:has(.mh:not(.mh--embed)) .tt__board,
+body:has(.mh:not(.mh--embed)) .tt__tile,
+body:has(.mh:not(.mh--embed)) .tt__cards,
+body:has(.mh:not(.mh--embed)) .tt__big,
+body:has(.mh:not(.mh--embed)) .tt__btn,
+body:has(.mh:not(.mh--embed)) .foe-scan__tabs button,
+body:has(.mh:not(.mh--embed)) .foe-scan__screen,
+body:has(.mh:not(.mh--embed)) .relics,
+body:has(.mh:not(.mh--embed)) .lancio__form input,
+body:has(.mh:not(.mh--embed)) .lancio__form .btn,
+body:has(.mh:not(.mh--embed)) .dfan__chips button,
+body:has(.mh:not(.mh--embed)) .mi__facts li,
+body:has(.mh:not(.mh--embed)) .foe-flip__front,
+body:has(.mh:not(.mh--embed)) .foe-flip__back {
+  border-radius: 0 !important;
+  border-image-slice: 3 !important;
+  border-image-width: 9px !important;
+  border-image-repeat: stretch !important;
+  clip-path: polygon(6px 0px, calc(100% - 6px) 0px, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0px calc(100% - 6px), 0px 6px, 3px 6px, 3px 3px, 6px 3px);
+}
+body:has(.mh:not(.mh--embed)) #scatola .box,
+body:has(.mh:not(.mh--embed)) .mz-light .fpk__card,
+.hz-light .crew__card,
+body .hz-light .voice { border-image-source: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 7 7' shape-rendering='crispEdges' fill='%23231f20'><rect x='2' y='0' width='3' height='1'/><rect x='2' y='6' width='3' height='1'/><rect x='0' y='2' width='1' height='3'/><rect x='6' y='2' width='1' height='3'/><rect x='1' y='1' width='2' height='1'/><rect x='1' y='2' width='1' height='1'/><rect x='4' y='1' width='2' height='1'/><rect x='5' y='2' width='1' height='1'/><rect x='1' y='4' width='1' height='1'/><rect x='1' y='5' width='2' height='1'/><rect x='5' y='4' width='1' height='1'/><rect x='4' y='5' width='2' height='1'/></svg>") !important; }
+body:has(.mh:not(.mh--embed)) .fpk__top,
+body:has(.mh:not(.mh--embed)) .mz-light .fpk__card p,
+body:has(.mh:not(.mh--embed)) .mz-light .fpk__card h3 { border-image-source: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 7 7' shape-rendering='crispEdges' fill='%2314173a'><rect x='2' y='0' width='3' height='1'/><rect x='2' y='6' width='3' height='1'/><rect x='0' y='2' width='1' height='3'/><rect x='6' y='2' width='1' height='3'/><rect x='1' y='1' width='2' height='1'/><rect x='1' y='2' width='1' height='1'/><rect x='4' y='1' width='2' height='1'/><rect x='5' y='2' width='1' height='1'/><rect x='1' y='4' width='1' height='1'/><rect x='1' y='5' width='2' height='1'/><rect x='5' y='4' width='1' height='1'/><rect x='4' y='5' width='2' height='1'/></svg>") !important; }
+body:has(.mh:not(.mh--embed)) .fpk__arrow,
+body:has(.mh:not(.mh--embed)) .dsel__pick,
+body:has(.mh:not(.mh--embed)) .dsel__arrow,
+body:has(.mh:not(.mh--embed)) .dsel__face,
+body:has(.mh:not(.mh--embed)) .tt__board,
+body:has(.mh:not(.mh--embed)) .tt__tile,
+body:has(.mh:not(.mh--embed)) .tt__cards,
+body:has(.mh:not(.mh--embed)) .tt__big,
+body:has(.mh:not(.mh--embed)) .tt__btn,
+body:has(.mh:not(.mh--embed)) .foe-scan__tabs button,
+body:has(.mh:not(.mh--embed)) .foe-scan__screen,
+body:has(.mh:not(.mh--embed)) .relics,
+body:has(.mh:not(.mh--embed)) .lancio__form input,
+body:has(.mh:not(.mh--embed)) .lancio__form .btn,
+body:has(.mh:not(.mh--embed)) .dfan__chips button { border-image-source: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 7 7' shape-rendering='crispEdges' fill='%230a0d24'><rect x='2' y='0' width='3' height='1'/><rect x='2' y='6' width='3' height='1'/><rect x='0' y='2' width='1' height='3'/><rect x='6' y='2' width='1' height='3'/><rect x='1' y='1' width='2' height='1'/><rect x='1' y='2' width='1' height='1'/><rect x='4' y='1' width='2' height='1'/><rect x='5' y='2' width='1' height='1'/><rect x='1' y='4' width='1' height='1'/><rect x='1' y='5' width='2' height='1'/><rect x='5' y='4' width='1' height='1'/><rect x='4' y='5' width='2' height='1'/></svg>") !important; }
+body:has(.mh:not(.mh--embed)) .mi__facts li,
+body:has(.mh:not(.mh--embed)) .foe-flip__front { border-image-source: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 7 7' shape-rendering='crispEdges' fill='%23394587'><rect x='2' y='0' width='3' height='1'/><rect x='2' y='6' width='3' height='1'/><rect x='0' y='2' width='1' height='3'/><rect x='6' y='2' width='1' height='3'/><rect x='1' y='1' width='2' height='1'/><rect x='1' y='2' width='1' height='1'/><rect x='4' y='1' width='2' height='1'/><rect x='5' y='2' width='1' height='1'/><rect x='1' y='4' width='1' height='1'/><rect x='1' y='5' width='2' height='1'/><rect x='5' y='4' width='1' height='1'/><rect x='4' y='5' width='2' height='1'/></svg>") !important; }
+body:has(.mh:not(.mh--embed)) .foe-flip__back,
+body:has(.mh:not(.mh--embed)) .foe-scan__tabs button[aria-selected='true'],
+body:has(.mh:not(.mh--embed)) .dfan__chips button.on { border-image-source: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 7 7' shape-rendering='crispEdges' fill='%232ec4b6'><rect x='2' y='0' width='3' height='1'/><rect x='2' y='6' width='3' height='1'/><rect x='0' y='2' width='1' height='3'/><rect x='6' y='2' width='1' height='3'/><rect x='1' y='1' width='2' height='1'/><rect x='1' y='2' width='1' height='1'/><rect x='4' y='1' width='2' height='1'/><rect x='5' y='2' width='1' height='1'/><rect x='1' y='4' width='1' height='1'/><rect x='1' y='5' width='2' height='1'/><rect x='5' y='4' width='1' height='1'/><rect x='4' y='5' width='2' height='1'/></svg>") !important; }
+body:has(.mh:not(.mh--embed)) .fpk__arrow,
+body:has(.mh:not(.mh--embed)) .dsel__arrow,
+body:has(.mh:not(.mh--embed)) .tt__tile,
+body:has(.mh:not(.mh--embed)) .tt__btn,
+body:has(.mh:not(.mh--embed)) .foe-scan__tabs button { clip-path: polygon(calc(100% - 6px) 0px, 6px 0px, 6px 3px, 3px 3px, 3px 6px, 0px 6px, 0px calc(100% - 6px), 3px calc(100% - 6px), 3px calc(100% - 3px), 6px calc(100% - 3px), 6px 100%, 9px 100%, 9px calc(100% + 3px), calc(100% - 3px) calc(100% + 3px), calc(100% - 3px) 100%, 100% 100%, 100% calc(100% - 3px), calc(100% + 3px) calc(100% - 3px), calc(100% + 3px) 9px, 100% 9px, 100% 6px, calc(100% - 3px) 6px, calc(100% - 3px) 3px, calc(100% - 6px) 3px); }
+body:has(.mh:not(.mh--embed)) .mi__facts li,
+body:has(.mh:not(.mh--embed)) .dsel__pick,
+body:has(.mh:not(.mh--embed)) .tt__big,
+body:has(.mh:not(.mh--embed)) .foe-flip__front,
+body:has(.mh:not(.mh--embed)) .foe-flip__back,
+body:has(.mh:not(.mh--embed)) .lancio__form .btn { clip-path: polygon(calc(100% - 3px) 3px, calc(100% - 6px) 3px, calc(100% - 6px) 0px, 6px 0px, 6px 3px, 3px 3px, 3px 6px, 0px 6px, 0px calc(100% - 6px), 3px calc(100% - 6px), 3px calc(100% - 3px), 4px calc(100% - 3px), 4px calc(100% - 2px), 6px calc(100% - 2px), 6px 100%, 7px 100%, 7px calc(100% + 1px), 10px calc(100% + 1px), 10px calc(100% + 4px), calc(100% - 2px) calc(100% + 4px), calc(100% - 2px) calc(100% + 1px), calc(100% + 1px) calc(100% + 1px), calc(100% + 1px) calc(100% - 2px), calc(100% + 4px) calc(100% - 2px), calc(100% + 4px) 10px, calc(100% + 1px) 10px, calc(100% + 1px) 7px, 100% 7px, 100% 6px, calc(100% - 2px) 6px, calc(100% - 2px) 4px, calc(100% - 3px) 4px); }
+body:has(.mh:not(.mh--embed)) .foe-scan__screen { clip-path: polygon(calc(100% - 3px) 3px, calc(100% - 6px) 3px, calc(100% - 6px) 0px, 6px 0px, 6px 3px, 3px 3px, 3px 6px, 0px 6px, 0px calc(100% - 6px), 3px calc(100% - 6px), 3px calc(100% - 3px), 5px calc(100% - 3px), 5px calc(100% - 1px), 6px calc(100% - 1px), 6px 100%, 8px 100%, 8px calc(100% + 2px), 11px calc(100% + 2px), 11px calc(100% + 5px), calc(100% - 1px) calc(100% + 5px), calc(100% - 1px) calc(100% + 2px), calc(100% + 2px) calc(100% + 2px), calc(100% + 2px) calc(100% - 1px), calc(100% + 5px) calc(100% - 1px), calc(100% + 5px) 11px, calc(100% + 2px) 11px, calc(100% + 2px) 8px, 100% 8px, 100% 6px, calc(100% - 1px) 6px, calc(100% - 1px) 5px, calc(100% - 3px) 5px); }
+body:has(.mh:not(.mh--embed)) .tt__board,
+body:has(.mh:not(.mh--embed)) .tt__cards,
+body:has(.mh:not(.mh--embed)) .relics { clip-path: polygon(calc(100% - 3px) 3px, calc(100% - 6px) 3px, calc(100% - 6px) 0px, 6px 0px, 6px 3px, 3px 3px, 3px 6px, 0px 6px, 0px calc(100% - 6px), 3px calc(100% - 6px), 3px calc(100% - 3px), 6px calc(100% - 3px), 6px 100%, 9px 100%, 9px calc(100% + 3px), 12px calc(100% + 3px), 12px calc(100% + 6px), 100% calc(100% + 6px), 100% calc(100% + 3px), calc(100% + 3px) calc(100% + 3px), calc(100% + 3px) 100%, calc(100% + 6px) 100%, calc(100% + 6px) 12px, calc(100% + 3px) 12px, calc(100% + 3px) 9px, 100% 9px, 100% 6px, calc(100% - 3px) 6px); }
+/* intestazione della carta, aperta sotto: angoli a gradino solo in alto */
+body:has(.mh:not(.mh--embed)) .mz-light .fpk__card h3 { border-image-width: 9px 9px 0 9px !important; clip-path: polygon(6px 0, calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px, 100% 100%, 0 100%, 0 6px, 3px 6px, 3px 3px, 6px 3px); }
+.hz-light .voice:hover { border-image-source: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 7 7' shape-rendering='crispEdges' fill='%2313675f'><rect x='2' y='0' width='3' height='1'/><rect x='2' y='6' width='3' height='1'/><rect x='0' y='2' width='1' height='3'/><rect x='6' y='2' width='1' height='3'/><rect x='1' y='1' width='2' height='1'/><rect x='1' y='2' width='1' height='1'/><rect x='4' y='1' width='2' height='1'/><rect x='5' y='2' width='1' height='1'/><rect x='1' y='4' width='1' height='1'/><rect x='1' y='5' width='2' height='1'/><rect x='5' y='4' width='1' height='1'/><rect x='4' y='5' width='2' height='1'/></svg>") !important; }
+/* le caselle del turno hanno il numero che sporge dall'angolo: niente ritaglio, il fondo resta dentro la cornice */
+body:has(.mh:not(.mh--embed)) .tt__tile { clip-path: none; background-clip: padding-box; }
