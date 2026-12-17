@@ -15,8 +15,8 @@ body .site-header.site-header::after { content: none; }
   body .site-header .nav a { white-space: nowrap; }
   body .site-header .container { padding-block: 16px; }
 }
-body:has(.mh) { --paper: #fffaf0; overflow-x: clip; }
-body:has(.mh) #ds-sky { display: none; }
+body:has(.mh:not(.mh--embed)) { --paper: #fffaf0; overflow-x: clip; }
+body:has(.mh:not(.mh--embed)) #ds-sky { display: none; }
 .mh .mh__stage { background: linear-gradient(transparent 8%, rgba(84, 36, 102, .48) 76%, transparent); }
 .paper-orbit {
   position: absolute;
@@ -40,12 +40,12 @@ body:has(.mh) #ds-sky { display: none; }
 .mission-intro .mi__pitch { color: #f3f4ff; text-wrap: balance; }
 .mission-intro .mi__facts li { color: white; background: #1a2050; border-color: #394587; }
 .mission-intro .mi__facts b { color: #ffcd49; }
-body:has(.mh) :is(.mz-light, #dreamspacer, #item, #scatola)::before,
-body:has(.mh) :is(.mz-light, #dreamspacer, #item, #scatola)::after {
+body:has(.mh:not(.mh--embed)) :is(.mz-light, #dreamspacer, #item, #scatola)::before,
+body:has(.mh:not(.mh--embed)) :is(.mz-light, #dreamspacer, #item, #scatola)::after {
   background: var(--paper);
   mask: url(/img/marsylvania/merge.png) repeat-x center / 256px 96px;
 }
-body:has(.mh) :is(.mz-light, #dreamspacer, #item, #scatola)::after { transform: scaleY(-1); }
+body:has(.mh:not(.mh--embed)) :is(.mz-light, #dreamspacer, #item, #scatola)::after { transform: scaleY(-1); }
 #dreamspacer .crew-story { margin: 24px auto 0; text-align: center; color: #14173a; }
 #dreamspacer .crew-story h3 { font: 28px var(--font-pixel); margin: 0 0 6px; }
 #dreamspacer .crew-story strong { color: #13675f; }
@@ -57,8 +57,8 @@ body:has(.mh) :is(.mz-light, #dreamspacer, #item, #scatola)::after { transform: 
 #dreamspacer .dsel__stage { container-type: inline-size; }
 #dreamspacer .dsel__stage .dsel__arrow { top: 36cqw; }
 #mission-sky { pointer-events: none; position: fixed; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
-body:has(.mh) :is(#missione,#turno,#nemici) { position: relative; }
-body:has(.mh) :is(#missione,#turno,#nemici,#scatola,#lancio,#dreamspacer,#cosa) h2 { text-align: center; text-wrap: balance; }
+body:has(.mh:not(.mh--embed)) :is(#missione,#turno,#nemici) { position: relative; }
+body:has(.mh:not(.mh--embed)) :is(#missione,#turno,#nemici,#scatola,#lancio,#dreamspacer,#cosa) h2 { text-align: center; text-wrap: balance; }
 
 @media (max-width: 480px) {
   #dreamspacer h2.pixel { font-size: clamp(24px, 8vw, 36px) !important; }
@@ -68,12 +68,12 @@ body:has(.mh) :is(#missione,#turno,#nemici,#scatola,#lancio,#dreamspacer,#cosa) 
   #dreamspacer .dsel__roster { width: 100%; }
   #dreamspacer .dsel__pick { min-width: 0; }
 }
-body:has(.mh) main { overflow-x: clip; }
+body:has(.mh:not(.mh--embed)) main { overflow-x: clip; }
 
-body:has(.mh) #scatola::after { display: none; }
-body:has(.mh) #scatola:has(+ #lancio.lancio--mission) { margin-bottom: 0; }
-body:has(.mh) #lancio.lancio--mission { background: var(--paper); color: #14173a; border-top: 0; }
-body:has(.mh) #lancio.lancio--mission :is(.consent, .lancio__count, .form-msg) { color: #343a56; }
-body:has(.mh) #lancio.lancio--mission a { color: #13675f; }
+body:has(.mh:not(.mh--embed)) #scatola::after { display: none; }
+body:has(.mh:not(.mh--embed)) #scatola:has(+ #lancio.lancio--mission) { margin-bottom: 0; }
+body:has(.mh:not(.mh--embed)) #lancio.lancio--mission { background: var(--paper); color: #14173a; border-top: 0; }
+body:has(.mh:not(.mh--embed)) #lancio.lancio--mission :is(.consent, .lancio__count, .form-msg) { color: #343a56; }
+body:has(.mh:not(.mh--embed)) #lancio.lancio--mission a { color: #13675f; }
 /* il numero di iscritti in fondo alla pagina: blu scuro sulla fascia chiara (lo script lo colora color crema) */
-body:has(.mh) #lancio.lancio--mission .lancio__count strong { color: #14173a !important; font-weight: 700; }
+body:has(.mh:not(.mh--embed)) #lancio.lancio--mission .lancio__count strong { color: #14173a !important; font-weight: 700; }

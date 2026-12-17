@@ -10,6 +10,7 @@ import { tables, testers, tablePath } from '../../data/playtests';
 import { aperto, OGGI, dataBreve } from '../../data/edition';
 import PaperSky from '../../components/PaperSky.astro';
 import PortalFX from '../../components/PortalFX.astro';
+import MarsHero from '../../components/MarsHero.astro';
 
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
@@ -121,10 +122,7 @@ const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)
 
   {flag && (
     <section class="flag" aria-labelledby="flag-t">
-      <div class="flag__art"><picture>
-        <source media="(max-width: 760px)" srcset={flag.banner.replace('banner.webp', 'banner-home-fade-m.webp')} />
-        <img src={flag.banner.replace('banner.webp', 'banner-home-fade.webp')} alt={flag.bannerAlt?.[lang] ?? ''} width="1600" height="960" loading="eager" />
-      </picture></div>
+      <div class="flag__art"><MarsHero lang={lang} g={flag} embed /></div>
       <div class="container flag__in">
         <div class="flag__text">
           <p class="flag__kicker"><span class="flag__dot" aria-hidden="true"></span>{L('Missione di punta · Kickstarter in arrivo', 'Flagship mission · Kickstarter coming')}</p>
