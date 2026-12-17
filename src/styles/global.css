@@ -2597,7 +2597,7 @@ body:has(.portal-hero) .portal-hero .door { background: rgba(14, 16, 48, .78); b
 body:has(.portal-hero) .flag { background: none; border: 0; overflow: visible; }
 body:has(.portal-hero) .flag__art { overflow: visible; background: none; }
 body:has(.portal-hero) .flag__art::after { content: none; }
-body .flag .mh.mh--embed { height: 100%; background: none; border: 0; --px: clamp(1px, .112vw, 1.9px); }
+body .flag .mh.mh--embed { height: 100%; background: none; border: 0; --px: clamp(1.15px, .155vw, 2.6px); }
 body .flag .mh.mh--embed .mh__stage { height: 100%; background: none; }
 body .flag .mh.mh--embed .mh__crew { bottom: 17%; padding: 0 3%; gap: clamp(4px, 1.6vw, 26px); }
 body:has(.portal-hero) .flag__in { z-index: 3; }
@@ -2700,3 +2700,5 @@ body:has(.portal-hero) .news { padding-block: 40px 52px; }
 /* home: il pianeta del banner sta tutto sotto al testo e ai pulsanti della missione */
 @media (min-width: 761px) { body:has(.portal-hero) .flag__in { padding-bottom: clamp(48px, 4vw, 72px); } }
 @media (max-width: 760px) { body:has(.portal-hero) .flag__in { padding-top: calc(var(--mh-tail, 90px) * .8); } }
+/* le vecchie regole per l'immagine della missione (larghezza e sfumatura a sinistra) non valgono per gli sprite del banner vero */
+body .flag .flag__art .mh img { width: auto; height: 100%; margin: 0; object-fit: initial; object-position: initial; -webkit-mask-image: none; mask-image: none; }
