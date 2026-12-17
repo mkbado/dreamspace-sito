@@ -31,7 +31,6 @@ const slides = h.slides?.length ? h.slides : [...games, ...rpgs, ...settings].ma
   alt: x.kind === 'rpg' ? x.cardAlt : x.imageAlt ?? { it: '', en: '' },
   link: { it: itemPath('it', x), en: itemPath('en', x) },
 }));
-const fmt = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString(lang === 'it' ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const flag = games.find((g) => g.slug === 'marsylvania');
 const voices = tables.filter(table => table.story?.[lang]);
 
@@ -58,11 +57,10 @@ const inFront = <T extends { slug: string }>(list: T[], slug: string) => {
 // già uscito al pubblico (anche nell'edizione privata, che mostra tutto): aperto o con la data d'uscita passata
 const isOut = (x: any) => x?.pubblico?.stato === 'aperto' || (!!x?.pubblico?.apre && x.pubblico.apre <= OGGI);
 const coverOf = (x: any) => localImg(x.kind === 'game' ? (x.thumb ?? x.image) : (x.cover && x.kind === 'novel' ? x.cover : (x.cardImage ?? x.image ?? x.cover)), lang);
-// Le tre porte della home: davanti il titolo di punta di ogni sezione, dietro scorrono sfocati quelli non ancora usciti
+// Le tre porte della home: davanti il titolo di punta di ogni sezione, dietro, fermi e sfocati, quelli non ancora usciti
 const door = (key: string, href: string, title: string, list: any[], leadSlug: string, badge: string, count: string, desc: string, cta: string) => {
   const lead = list.find((x) => x.slug === leadSlug) ?? list[0];
   const reel = list.filter((x) => x !== lead && !isOut(x)).map(coverOf).filter(Boolean);
-  while (reel.length && reel.length < 4) reel.push(...reel.slice(0, 4 - reel.length));
   return { key, href, title, lead: coverOf(lead), badge, reel, count, desc, cta };
 };
 const xmas = oneshots.find((x) => x.slug === 'la-scomparsa-di-babbo-natale');
@@ -82,9 +80,6 @@ const doors = [
     L('Le storie dietro le avventure, un capitolo alla settimana, da leggere online.', 'The stories behind the adventures, a chapter a week, to read online.'),
     L('Leggi online', 'Read online')),
 ];
-// edizione pubblica: niente novità che portano a pagine non ancora aperte
-const closedSlugs = new Set([...games, ...rpgs, ...settings, ...oneshots, ...novels].filter((x) => !aperto(x)).map((x) => x.slug));
-const newsShown = news.filter((n) => !n.link?.[lang] || !n.link[lang].split('/').some((part) => closedSlugs.has(part)));
 const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)));
 ---
 <Base lang={lang} title={lang === 'it' ? 'Dreamspace Ltd — Giochi da tavolo, GDR e romanzi' : 'Dreamspace Ltd — Board games, RPGs and novels'} altPath={`/${otherLang(lang)}/`} spaceIntro>
@@ -102,8 +97,8 @@ const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)
       <a class={`door door--${d.key}`} href={d.href}>
         <span class="door__stage" aria-hidden="true">
           {d.reel.length > 0 && (
-            <span class="door__reel"><span class="door__track" style={`--n:${d.reel.length}`}>
-              {[...d.reel, ...d.reel].map((src) => <img src={src} alt="" width="96" height="120" loading="lazy" />)}
+            <span class="door__reel"><span class="door__track door__track--still">
+              {[...new Set(d.reel)].slice(0, 4).map((src) => <img src={src} alt="" width="96" height="120" loading="lazy" />)}
             </span></span>
           )}
           <span class="door__lead"><img src={d.lead} alt="" width="160" height="200" loading="eager" /><em class="door__badge">{d.badge}</em></span>
@@ -128,12 +123,7 @@ const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)
           <p class="flag__kicker"><span class="flag__dot" aria-hidden="true"></span>{L('Missione di punta · Kickstarter in arrivo', 'Flagship mission · Kickstarter coming')}</p>
           <h2 id="flag-t" class="pixel flag__title"><a href={itemPath(lang, flag)}>{itemTitle(lang, flag)}</a></h2>
           <p class="flag__pitch">{flag.pitch[lang]}</p>
-          <ul class="flag__facts">
-            <li><b>{flag.players}</b><span>{L('giocatori', 'players')}</span></li>
-            <li><b>{flag.minutes}′</b><span>{L('a partita', 'per game')}</span></li>
-            <li><b>{flag.age}</b><span>{L('età', 'age')}</span></li>
-          </ul>
-          <div class="row" style="gap: 14px;">
+          <div class="row flag__btns" style="gap: 14px;">
             <a class="btn btn--orange btn--big" href="#lista">{L('Avvisami al lancio', 'Notify me at launch')}</a>
             <a class="btn btn--line btn--big" href={itemPath(lang, flag)}>{L('Scopri il gioco', 'Discover the game')}</a>
           </div>
@@ -143,7 +133,7 @@ const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)
   )}
 
   {read && (
-   <div class="hz-light hz-light--read">
+   <div class="hz-read">
     <section class="container tonight" aria-labelledby="tonight-t">
       <p class="label home-kicker">{L('Stasera si legge', 'Tonight’s reading')}</p>
       <div class="tonight__box">
@@ -169,25 +159,6 @@ const soon = novels.filter((n) => !n.chapters.some((c) => chapterOnline(c, lang)
     </section>
    </div>
   )}
-
-  <section id="novita" class="container news" aria-labelledby="news-t">
-    <p class="label home-kicker">{L('Dagli archivi', 'From the archives')}</p>
-    <h2 id="news-t" class="pixel h2">{L('Novità', 'News')}</h2>
-    <div class="news__grid">
-      {newsShown.map((n) => (
-        <article class="ncard">
-          {n.image && (n.link?.[lang]
-            ? <a class="ncard__media" href={n.link[lang]} tabindex="-1" aria-hidden="true"><img src={localImg(n.image, lang)} width="960" height="600" alt="" loading="lazy" /></a>
-            : <div class="ncard__media"><img src={localImg(n.image, lang)} width="960" height="600" alt="" loading="lazy" /></div>)}
-          <div class="ncard__body">
-            <p class="ncard__date"><time datetime={n.date}>{fmt(n.date)}</time></p>
-            <h3>{n.link?.[lang] ? <a href={n.link[lang]}>{n.title[lang]}</a> : n.title[lang]}</h3>
-            <p>{n.text[lang]}</p>
-          </div>
-        </article>
-      ))}
-    </div>
-  </section>
 
   {site.crew && (
    <div class="hz-light">

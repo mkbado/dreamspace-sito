@@ -142,7 +142,6 @@ const year = new Date().getFullYear();
         <nav aria-label="Dreamspace">
           <span class="label muted" style="font-size: 12px;">Dreamspace</span>
           <a href={pagePath(lang, 'chi-siamo')}>{t(lang, 'nav.about')}</a>
-          <a href={`/${lang}/#novita`}>{t(lang, 'footer.news')}</a>
           <a href={site.email ? `mailto:${site.email}` : '#'}>{t(lang, 'footer.contact')}</a>
           <a href={site.kofi || `/${lang}/#sostienici`} target={site.kofi ? '_blank' : undefined} rel={site.kofi ? 'noopener' : undefined}>{t(lang, 'nav.support')}</a>
         </nav>

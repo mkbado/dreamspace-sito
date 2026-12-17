@@ -44,7 +44,8 @@ const mins = readingMinutes(c.text[lang]);
   <div class="rd-progress" aria-hidden="true"><i></i></div>
   <nav class="container crumbs nv-crumbs" aria-label={L('Percorso', 'Breadcrumb')}><a href={`/${lang}/`}>{t(lang, 'crumb.home')}</a> › <a href={novelsPath(lang)}>{t(lang, 'nav.novels')}</a> › <a href={novelPath(lang, n)}>{n.title[lang]}</a> › {c.label[lang]}</nav>
   <article class={`rd rd--${n.skin}`} data-novel={n.slug} data-chapter={c.slug}>
-    <header class="rd__head">
+    {/* con la copertina del capitolo si parte subito da lei: il frontespizio resta solo per i lettori di schermo */}
+    <header class={`rd__head${c.image ? ' rd__head--cover' : ''}`}>
       <p class="rd__kicker"><a href={novelPath(lang, n)}>{n.title[lang]}</a> · {c.label[lang]}</p>
       <h1 class="rd__title">{c.title[lang]}</h1>
       {c.portrait && <img class="rd__portrait" src={c.portrait} alt={c.narrator?.[lang] || ''} width="220" height="260" />}
