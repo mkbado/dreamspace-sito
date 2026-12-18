@@ -1,9 +1,25 @@
 /* Dreamspace Ltd — stile pixel art */
-/* Titoli: carattere ricavato dalla scritta DREAMSPACE del logo (solo maiuscole) */
+/* Titoli: BM army, il carattere del logo originale (con le lettere accentate aggiunte: tools/font/bmarmy).
+   È disegnato su una griglia di 12 pixel: è nitido a 12, 24, 36, 48, 60, 72 px. */
 @font-face {
-  font-family: 'Dreamspace Display';
-  src: url('../fonts/DreamspaceDisplay.woff2') format('woff2');
+  font-family: 'BM army';
+  src: url('../fonts/BMarmy.woff2') format('woff2');
   font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+/* Testi: DePixel (ingoFonts). Griglia di circa 8,8 px: nitido a 17,6 px (pixel da 2) e 26,4 px (pixel da 3). */
+@font-face {
+  font-family: 'DePixel';
+  src: url('../fonts/DePixelKlein.woff2') format('woff2');
+  font-weight: 100 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DePixel';
+  src: url('../fonts/DePixelHalbfett.woff2') format('woff2');
+  font-weight: 600 900;
   font-style: normal;
   font-display: swap;
 }
@@ -24,9 +40,9 @@
   --mute: #9aa3d6;
   --soft: #c9cef0;
   --text-dim: #4a4f7a;
-  --font-pixel: 'Dreamspace Display', 'Chakra Petch', sans-serif;
-  --font-label: 'Chakra Petch', system-ui, sans-serif;
-  --font-body: 'Chakra Petch', system-ui, sans-serif;
+  --font-pixel: 'BM army', 'DePixel', sans-serif;
+  --font-label: 'DePixel', system-ui, sans-serif;
+  --font-body: 'DePixel', system-ui, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -36,7 +52,7 @@ body {
   background: var(--night);
   color: var(--cream);
   font-family: var(--font-body);
-  font-size: 17px;
+  font-size: 17.6px;
   line-height: 1.55;
 }
 img { max-width: 100%; height: auto; display: block; }
@@ -358,7 +374,7 @@ a:hover { color: #7fe3d9; }
 }
 
 /* Pagine di testo (Chi siamo, Privacy, Note legali) */
-.prose { max-width: 720px; font-size: 18px; line-height: 1.65; }
+.prose { max-width: 720px; font-size: 18px; line-height: 1.65; overflow-wrap: anywhere; }
 .prose h2 { font-family: var(--font-pixel); font-size: 28px; line-height: 1.2; margin: 40px 0 12px; scroll-margin-top: 90px; }
 .prose h2:first-child { margin-top: 0; }
 .prose p, .prose ul { margin: 0 0 16px; }
@@ -1497,7 +1513,7 @@ a.rd__nav-i:hover { background: rgba(0, 0, 0, .06); }
 /* ===================== MERIGGIO IN PIXEL ART ===================== */
 .skin-fiaba { --fb-cream: #f8e6b8; --fb-parch: #f3dcaa; --fb-ink: #3b2a1a; --fb-ink-2: #5c4630; --fb-gold: #c98a1e; --fb-sun: #f5c14b;
   --fb-leaf: #5f7a35; --fb-forest: #3f6f73; --fb-rose: #c46a5a; --fb-line: #8a5a2b;
-  --fb-title: var(--font-pixel); --fb-caps: var(--font-label); --fb-text: var(--font-body, 'Chakra Petch', system-ui, sans-serif);
+  --fb-title: var(--font-pixel); --fb-caps: var(--font-label); --fb-text: var(--font-body, 'DePixel', system-ui, sans-serif);
   background: #8fc4b0 linear-gradient(180deg, #86c2ad 0%, #a9d3bd 40%, #f3dcaa 100%) fixed; font-variant-ligatures: none; }
 #ds-meadow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; image-rendering: pixelated; }
 .skin-fiaba [class^="fb-"], .skin-fiaba [class*=" fb-"], .skin-fiaba [class^="mg-"], .skin-fiaba [class*=" mg-"] { border-radius: 0 !important; }
@@ -2949,3 +2965,6 @@ html body:has(.portal-hero) .signup { clip-path: polygon(100% 6px, calc(100% - 3
 .nl__check { display: flex; align-items: center; gap: 10px; font-size: 17px; cursor: pointer; }
 .nl__check input { width: 20px; height: 20px; accent-color: var(--teal); }
 .unsub__row input[type=email] { min-height: 45px; padding: 10px 14px; border: 3px solid var(--black); background: var(--cream); color: var(--ink, #14173a); font: inherit; font-size: 16px; }
+/* modulo «Avvisami» della pagina del gioco: campo e pulsante alti uguali, allineati sulla stessa riga */
+html body .lancio__form :is(input[type=email], .btn) { height: 54px !important; min-height: 54px; box-sizing: border-box; }
+html body .lancio__form .btn { display: inline-flex; align-items: center; justify-content: center; }
