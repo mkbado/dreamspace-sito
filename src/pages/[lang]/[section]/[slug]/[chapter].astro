@@ -64,7 +64,7 @@ const mins = readingMinutes(c.text[lang]);
         {prev ? <a class="rd__nav-i" href={hrefOf(prev)}><small>← {prev.label[lang]}</small><b>{prev.title[lang]}</b></a> : <span />}
         {next && (chapterOut(next, lang)
           ? <a class="rd__nav-i rd__nav-i--next" href={hrefOf(next)}><small>{next.label[lang]} →</small><b>{next.title[lang]}</b></a>
-          : <div class="rd__nav-i rd__nav-i--next rd__nav-i--soon"><small>{next.label[lang]} · {L('prossima puntata', 'next episode')}</small><b>{next.title[lang]}</b><a href={`/${lang}/#lista`}>{L('Avvisami quando esce', 'Tell me when it’s out')} →</a></div>)}
+          : <div class="rd__nav-i rd__nav-i--next rd__nav-i--soon"><small>{next.label[lang]} · {next.annunciato ? L('in arrivo', 'coming soon') : L('prossima puntata', 'next episode')}</small><b>{next.title[lang]}</b><a href={`/${lang}/#lista`}>{L('Avvisami quando esce', 'Tell me when it’s out')} →</a></div>)}
       </div>
       <p class="rd__all"><a href={novelPath(lang, n)}>{L('Tutti i capitoli', 'All chapters')}</a>{c.pdf?.[lang] && <> · <a href={c.pdf[lang]} download>{L('Questo capitolo in PDF', 'This chapter as PDF')}</a></>}</p>
     </footer>

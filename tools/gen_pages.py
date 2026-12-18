@@ -125,7 +125,8 @@ novel = [
     B('ongoing', 'Numero di capitoli non ancora deciso (non mostra il totale)'),
     B('breve', 'Romanzo breve diviso in parti (Racconti di Dreamspace)'),
     O('chapters', 'Capitoli', [
-        S('slug', 'Indirizzo del capitolo (slug)'), {'name': 'apre', 'label': 'Esce sul sito pubblico il giorno (vuoto = subito)', 'type': 'date'}, L('label', 'Etichetta (es. Capitolo 1)'), L('title', 'Titolo'),
+        S('slug', 'Indirizzo del capitolo (slug)'), {'name': 'apre', 'label': 'Esce sul sito pubblico il giorno (vuoto = subito)', 'type': 'date'},
+        B('soloAnnuncio', 'Sul sito pubblico solo annunciato: copertina, titolo e «In arrivo» (togli la spunta per pubblicarlo)'), L('label', 'Etichetta (es. Capitolo 1)'), L('title', 'Titolo'),
         L('narrator', 'Protagonista (es. Ruggero Alberti, capitano di fanteria)'), IMG('portrait', 'Ritratto del protagonista (facoltativo)'),
         IMG('image', 'Illustrazione d’apertura (facoltativa)'), L('intro', 'Presentazione breve', 'text'), L('pdf', 'PDF da scaricare', 'file'),
         O('text', 'Testo del capitolo (vuoto = in arrivo)', [{'name': 'it', 'label': 'Italiano (Markdown: * * * = cambio scena; ![didascalia](immagine "largo|destra|sinistra"))', 'type': 'text'}, {'name': 'en', 'label': 'English (Markdown)', 'type': 'text'}]),

@@ -3394,6 +3394,9 @@ content:
     - name: apre
       label: Esce sul sito pubblico il giorno (vuoto = subito)
       type: date
+    - name: soloAnnuncio
+      label: 'Sul sito pubblico solo annunciato: copertina, titolo e «In arrivo» (togli la spunta per pubblicarlo)'
+      type: boolean
     - name: label
       label: Etichetta (es. Capitolo 1)
       type: object

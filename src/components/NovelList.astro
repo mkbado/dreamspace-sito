@@ -33,7 +33,7 @@ const nextIdx = win.next;
       return (
         <li class={`nv-card${live ? ' is-out' : ''}${i === nextIdx ? ' is-next' : ''}`} data-chapter={c.slug}>
           {online ? <a class="nv-card__link" href={chapterPath(lang, n, c)} aria-label={`${c.label[lang]}: ${c.title[lang]}`}></a> : live && <a class="nv-card__link" href={c.pdf[lang]} aria-label={`${c.label[lang]}: ${c.title[lang]} (PDF)`}></a>}
-          {(c.image || c.portrait) && live && <div class="nv-card__img"><img src={c.image || c.portrait} alt="" loading="lazy" /></div>}
+          {(c.image || c.portrait) && (live || c.annunciato) && <div class={`nv-card__img${live ? '' : ' nv-card__img--soon'}`}><img src={localImg(c.image || c.portrait, lang)} alt="" loading="lazy" /></div>}
           <div class="nv-card__body">
             <p class="nv-card__label">{c.label[lang]}{online && <> · {readingMinutes(c.text[lang])} min</>}</p>
             <h3 class="nv-card__title">{c.title[lang]}</h3>
@@ -42,7 +42,7 @@ const nextIdx = win.next;
             <p class="nv-card__actions">
               {online && <span class="nv-card__read">{L('Leggi online', 'Read online')} →</span>}
               {live && c.pdf?.[lang] && <a class="nv-card__pdf" href={c.pdf[lang]} download>PDF</a>}
-              {!live && <span class="nv-card__soon">{i === nextIdx ? L('Prossima puntata', 'Next episode') : L('In arrivo', 'Coming soon')}</span>}
+              {!live && <span class="nv-card__soon">{c.annunciato ? L('In arrivo', 'Coming soon') : i === nextIdx ? L('Prossima puntata', 'Next episode') : L('In arrivo', 'Coming soon')}</span>}
               <span class="nv-card__done" hidden>✓ {L('letto', 'read')}</span>
             </p>
           </div>

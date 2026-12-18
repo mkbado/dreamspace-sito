@@ -12,7 +12,8 @@
  *     "carte": ["Pixel, Dreamspace Assistant"]                        // solo queste carte ITEM (Marsylvania)
  *   }
  *
- *   e ogni capitolo di un romanzo può avere "apre": "2027-01-08" per uscire da solo quel giorno.
+ *   e ogni capitolo di un romanzo può avere "apre": "2027-01-08" per uscire da solo quel giorno,
+ *   oppure "soloAnnuncio": true per restare annunciato (copertina e titolo, «In arrivo») finché non lo si toglie.
  *
  * Quello che non è aperto non finisce proprio nell'edizione pubblica: niente pagina, niente testi, niente PDF.
  * Al suo posto c'è la copertina sfocata con la scritta IN LAVORAZIONE e il modulo per essere avvisati.
@@ -44,6 +45,8 @@ export const dataBreve = (d: string, lang: 'it' | 'en') =>
   new Date(d + 'T12:00:00').toLocaleDateString(lang === 'it' ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'long' });
 
 type Raw = Record<string, any>;
+/** sul sito pubblico il capitolo è solo annunciato: «solo annuncio» spuntato, oppure data d'uscita nel futuro */
+const capitoloChiuso = (c: Raw) => !!c.soloAnnuncio || (!!c.apre && !uscito(c.apre));
 const VUOTO = { it: '', en: '' };
 
 /** campi che servono alla copertina «in lavorazione»: tutto il resto non entra nell'edizione pubblica */
@@ -74,7 +77,8 @@ export function perEdizione(x: Raw): Raw {
       .map((c: Raw) => ({ ...c, cards: (c.cards ?? []).filter((k: Raw) => carte.includes(k.name)) }))
       .filter((c: Raw) => c.cards.length);
   }
-  // capitoli non ancora usciti: restano annunciati, senza testo né PDF
-  if (Array.isArray(y.chapters)) y.chapters = y.chapters.map((c: Raw) => (c.apre && !uscito(c.apre) ? { ...c, text: VUOTO, pdf: VUOTO } : c));
+  // capitoli non ancora usciti (data futura o «solo annuncio»): restano annunciati con copertina e titolo,
+  // senza presentazione, testo né PDF
+  if (Array.isArray(y.chapters)) y.chapters = y.chapters.map((c: Raw) => (capitoloChiuso(c) ? { ...c, narrator: VUOTO, intro: VUOTO, text: VUOTO, pdf: VUOTO, annunciato: true } : c));
   return y;
 }
