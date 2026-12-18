@@ -2937,3 +2937,15 @@ html body:has(.portal-hero) .btn--line:not(:hover), html body:has(.mh:not(.mh--e
 html body:has(.portal-hero) .signup { clip-path: polygon(100% 6px, calc(100% - 3px) 6px, calc(100% - 3px) 3px, calc(100% - 6px) 3px, calc(100% - 6px) 0px, 6px 0px, 6px 3px, 3px 3px, 3px 6px, 0px 6px, 0px calc(100% - 6px), 3px calc(100% - 6px), 3px calc(100% - 3px), 6px calc(100% - 3px), 6px 100%, 8px 100%, 8px calc(100% + 2px), 11px calc(100% + 2px), 11px calc(100% + 5px), 14px calc(100% + 5px), 14px calc(100% + 8px), calc(100% + 2px) calc(100% + 8px), calc(100% + 2px) calc(100% + 5px), calc(100% + 5px) calc(100% + 5px), calc(100% + 5px) calc(100% + 2px), calc(100% + 8px) calc(100% + 2px), calc(100% + 8px) 14px, calc(100% + 5px) 14px, calc(100% + 5px) 11px, calc(100% + 2px) 11px, calc(100% + 2px) 8px, 100% 8px) !important; }
 /* iscrizione riuscita: il messaggio «controlla la tua email» si vede bene */
 .form-msg.is-ok { display: block !important; margin-top: 10px !important; padding: 12px 14px; border-left: 4px solid var(--teal); background: rgba(46, 196, 182, .14); color: inherit !important; font-weight: 600; line-height: 1.45; }
+/* Lista newsletter: due linguette (preferenze / disiscrizione) e le sezioni da spuntare */
+.nl__tabs { display: flex; flex-wrap: wrap; gap: 0; border-bottom: 3px solid var(--black); }
+.nl__tab { padding: 10px 16px; border: 3px solid transparent; border-bottom: 0; background: none; color: var(--muted, #b9bfd8); font: inherit; font-weight: 600; cursor: pointer; margin-bottom: -3px; }
+.nl__tab[aria-selected='true'] { color: var(--cream); background: var(--night); border-color: var(--black); border-bottom: 3px solid var(--night); }
+.nl__tab:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.nl__panel { gap: 14px; }
+.nl__panel[hidden] { display: none !important; }
+.nl__sez { display: grid; gap: 10px; margin: 6px 0 0; padding: 0; border: 0; }
+.nl__sez legend { margin-bottom: 8px; color: var(--teal); }
+.nl__check { display: flex; align-items: center; gap: 10px; font-size: 17px; cursor: pointer; }
+.nl__check input { width: 20px; height: 20px; accent-color: var(--teal); }
+.unsub__row input[type=email] { min-height: 45px; padding: 10px 14px; border: 3px solid var(--black); background: var(--cream); color: var(--ink, #14173a); font: inherit; font-size: 16px; }

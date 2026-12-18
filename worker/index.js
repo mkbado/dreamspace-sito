@@ -27,6 +27,7 @@ export default {
     if (url.pathname === '/api/conteggio') return conteggio(url, env);
     if (url.pathname === '/api/accesso') return accesso(request, env);
     if (url.pathname === '/api/disiscrizione') return disiscrizione(request, env, ctx);
+    if (url.pathname === '/api/preferenze') return preferenze(request, env, ctx);
     if (url.pathname === '/admin/iscritti.csv') return esporta(url, env);
     if (url.pathname === '/robots.txt' && noindex) {
       return new Response('User-agent: *\nDisallow: /\n', { headers: { 'Content-Type': 'text/plain' } });
@@ -163,6 +164,42 @@ async function disiscrizione(request, env, ctx) {
       headers: { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ emailBlacklisted: true }),
     }).then((r) => { if (!r.ok && r.status !== 404) console.error('brevo disiscrizione', r.status); }).catch((e) => console.error('brevo disiscrizione', e && e.message)));
+  }
+  return json({ ok: true });
+}
+
+async function preferenze(request, env, ctx) {
+  // Pagina «Lista newsletter»: cambia le sezioni seguite da un iscritto (sostituisce le precedenti).
+  // Risponde sempre ok, così non si può usare per scoprire chi è iscritto; chi non è in lista non viene aggiunto.
+  if (request.method !== 'POST') return json({ ok: false, errore: 'metodo' }, 405);
+  let b;
+  try { b = await request.json(); } catch { return json({ ok: false, errore: 'modulo' }, 400); }
+  const email = String(b.email || '').trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 254) return json({ ok: false, errore: 'email' }, 400);
+  let sezioni = [...new Set([].concat(b.giochi || []).map(String).filter((x) => SEZIONI.includes(x) || x === 'tutto'))];
+  if (sezioni.includes('tutto') || SEZIONI.every((x) => sezioni.includes(x))) sezioni = ['tutto', ...SEZIONI];
+  if (!sezioni.length) return json({ ok: false, errore: 'sezione' }, 400);
+  if (env.DB) {
+    await env.DB.prepare(SCHEMA).run();
+    const r = await env.DB.prepare('SELECT lingua FROM iscritti WHERE email = ? LIMIT 1').bind(email).first();
+    if (r) {
+      // si toccano solo le sezioni; le righe dei singoli giochi (contatori della lista d'attesa) restano
+      const tutte = ['tutto', ...SEZIONI];
+      const del = env.DB.prepare('DELETE FROM iscritti WHERE email = ? AND interesse = ?');
+      const ins = env.DB.prepare('INSERT OR IGNORE INTO iscritti (email, interesse, lingua) VALUES (?, ?, ?)');
+      await env.DB.batch([...tutte.filter((x) => !sezioni.includes(x)).map((x) => del.bind(email, x)), ...sezioni.map((x) => ins.bind(email, x, r.lingua || 'it'))]);
+    }
+  }
+  if (env.BREVO_API_KEY) {
+    const api = (path, init = {}) => fetch('https://api.brevo.com/v3' + path, { ...init, headers: { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' } });
+    ctx.waitUntil((async () => {
+      const cur = await api('/contacts/' + encodeURIComponent(email));
+      if (!cur.ok) return; // non è un contatto: niente da aggiornare
+      const c = await cur.json();
+      if (c.emailBlacklisted) return; // disiscritto: non lo si riattiva da qui
+      const r = await api('/contacts/' + encodeURIComponent(email), { method: 'PUT', body: JSON.stringify({ attributes: { INTERESSI: sezioni.join(', ') } }) });
+      if (!r.ok) console.error('brevo preferenze', r.status);
+    })().catch((e) => console.error('brevo preferenze', e && e.message)));
   }
   return json({ ok: true });
 }

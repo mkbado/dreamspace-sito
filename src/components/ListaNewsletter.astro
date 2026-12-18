@@ -1,0 +1,162 @@
+---
+// Pagina «Lista newsletter»: chi è iscritto può cambiare le sezioni che segue (giochi da tavolo, giochi di ruolo, romanzi)
+// oppure disiscriversi del tutto. Il Worker risponde sempre «ok», così la pagina non rivela chi è iscritto.
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang; apri?: 'preferenze' | 'esci' }
+const { lang, apri = 'preferenze' } = Astro.props;
+const it = lang === 'it';
+const T = it
+  ? {
+      title: 'Lista newsletter', kicker: 'Ufficio NHR · Pratiche dei Dreamspacer',
+      intro: 'Qui puoi scegliere di quali sezioni del multiverso vuoi ricevere notizie, oppure uscire dalla lista.',
+      tabPref: 'Aggiorna le preferenze', tabOut: 'Disiscriviti',
+      prefP: 'Scrivi l’email con cui ti sei iscritto e scegli le sezioni che vuoi seguire: sostituiscono quelle di prima.',
+      email: 'La tua email', sections: 'Voglio ricevere notizie su',
+      all: 'Tutto Dreamspace', games: 'Giochi da tavolo', rpg: 'Giochi di ruolo', novels: 'Romanzi',
+      save: 'Salva le preferenze',
+      saved: 'Fatto! Se l’indirizzo è nella lista, da ora riceverai notizie solo sulle sezioni che hai scelto. Se non sei ancora iscritto, puoi farlo dal modulo in fondo alla home.',
+      pickOne: 'Scegli almeno una sezione. Se non vuoi più ricevere niente, usa «Disiscriviti».',
+      outP: 'Ci dispiace vederti andare. Scrivi l’email con cui ti sei iscritto: la togliamo dalla lista d’attesa e dalla newsletter di Dreamspace Ltd, e non ti scriveremo più.',
+      go: 'Disiscrivimi',
+      ask: 'Confermi? L’indirizzo {e} verrà tolto dalla lista e dalla newsletter. Potrai sempre iscriverti di nuovo.',
+      yes: 'Sì, disiscrivimi', no: 'No, resto',
+      done: 'Fatto. Le tue dimissioni sono state accettate: non riceverai più email da Dreamspace Ltd. Se cambi idea, la porta del portale resta aperta.',
+      bad: 'Questo indirizzo email non sembra valido.', err: 'Qualcosa è andato storto. Riprova tra poco o scrivici.',
+      sending: 'Invio in corso…', home: 'Torna alla home', alt: '/en/newsletter/',
+    }
+  : {
+      title: 'Newsletter list', kicker: 'NHR Office · Dreamspacer files',
+      intro: 'Here you can choose which parts of the multiverse you want to hear about, or leave the list.',
+      tabPref: 'Update preferences', tabOut: 'Unsubscribe',
+      prefP: 'Enter the email you signed up with and pick the sections you want to follow: they replace your previous ones.',
+      email: 'Your email', sections: 'Send me news about',
+      all: 'All of Dreamspace', games: 'Board games', rpg: 'Roleplaying games', novels: 'Novels',
+      save: 'Save preferences',
+      saved: 'Done! If the address is on the list, from now on you’ll only get news about the sections you picked. If you haven’t signed up yet, you can do it from the form at the bottom of the home page.',
+      pickOne: 'Pick at least one section. If you don’t want anything any more, use «Unsubscribe».',
+      outP: 'We’re sorry to see you go. Enter the email you signed up with: we’ll remove it from the Dreamspace Ltd waiting list and newsletter, and we won’t write to you again.',
+      go: 'Unsubscribe me',
+      ask: 'Are you sure? {e} will be removed from the list and the newsletter. You can always sign up again.',
+      yes: 'Yes, unsubscribe me', no: 'No, I’ll stay',
+      done: 'Done. Your resignation has been accepted: you won’t receive any more emails from Dreamspace Ltd. If you change your mind, the portal door stays open.',
+      bad: 'This email address doesn’t look valid.', err: 'Something went wrong. Please try again shortly or write to us.',
+      sending: 'Sending…', home: 'Back to home', alt: '/it/newsletter/',
+    };
+const sezioni = [
+  { v: 'giochi-da-tavolo', l: T.games },
+  { v: 'giochi-di-ruolo', l: T.rpg },
+  { v: 'romanzi', l: T.novels },
+];
+---
+<Base lang={lang} title={T.title} description={T.intro} altPath={T.alt} noindex>
+  <section class="container unsub">
+    <div class="unsub__box stack" data-nl data-apri={apri}>
+      <p class="label" style="margin:0;color:var(--teal);">{T.kicker}</p>
+      <h1 class="pixel h1" style="margin:0;">{T.title}</h1>
+      <p>{T.intro}</p>
+      <div class="nl__tabs" role="tablist">
+        <button type="button" role="tab" class="nl__tab" data-tab="preferenze" aria-selected={apri === 'preferenze' ? 'true' : 'false'}>{T.tabPref}</button>
+        <button type="button" role="tab" class="nl__tab" data-tab="esci" aria-selected={apri === 'esci' ? 'true' : 'false'}>{T.tabOut}</button>
+      </div>
+
+      <div class="nl__panel stack" data-panel="preferenze" hidden={apri !== 'preferenze'}>
+        <form class="unsub__form stack" data-pref novalidate>
+          <p>{T.prefP}</p>
+          <label class="label" for="nl-email">{T.email}</label>
+          <div class="unsub__row"><input id="nl-email" name="email" type="email" required autocomplete="email" placeholder={it ? 'nome@esempio.it' : 'name@example.com'} /></div>
+          <fieldset class="nl__sez">
+            <legend class="label">{T.sections}</legend>
+            <label class="nl__check"><input type="checkbox" name="giochi" value="tutto" data-all /> <b>{T.all}</b></label>
+            {sezioni.map((s) => <label class="nl__check"><input type="checkbox" name="giochi" value={s.v} /> {s.l}</label>)}
+          </fieldset>
+          <div class="unsub__row"><button class="btn btn--orange" type="submit">{T.save}</button></div>
+        </form>
+      </div>
+
+      <div class="nl__panel stack" data-panel="esci" hidden={apri !== 'esci'}>
+        <p data-step="1">{T.outP}</p>
+        <form class="unsub__form" data-step="1" data-out novalidate>
+          <label class="label" for="unsub-email">{T.email}</label>
+          <div class="unsub__row">
+            <input id="unsub-email" name="email" type="email" required autocomplete="email" placeholder={it ? 'nome@esempio.it' : 'name@example.com'} />
+            <button class="btn btn--line" type="submit">{T.go}</button>
+          </div>
+        </form>
+        <div class="unsub__ask" data-step="2" hidden>
+          <p data-ask></p>
+          <div class="unsub__row">
+            <button class="btn btn--orange" type="button" data-yes>{T.yes}</button>
+            <button class="btn btn--line" type="button" data-no>{T.no}</button>
+          </div>
+        </div>
+        <div data-step="3" hidden>
+          <p>{T.done}</p>
+          <a class="btn btn--line" href={`/${lang}/`}>{T.home}</a>
+        </div>
+      </div>
+      <p class="form-msg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+  <script is:inline define:vars={{ T }}>
+    (function () {
+      var root = document.querySelector('[data-nl]'); if (!root) return;
+      var out = root.querySelector('.form-msg');
+      var okEmail = function (v) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v); };
+      var setMsg = function (t, ok) { out.textContent = t; out.classList.toggle('is-ok', !!ok); };
+      // linguette
+      root.querySelectorAll('[data-tab]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          root.querySelectorAll('[data-tab]').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+          root.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== b.dataset.tab; });
+          setMsg('');
+        });
+      });
+      // email già nell'indirizzo (link dalle newsletter): ?email=…
+      var q = new URLSearchParams(location.search).get('email');
+      if (q) root.querySelectorAll('input[type=email]').forEach(function (i) { i.value = q; });
+      // preferenze: «Tutto» spunta o toglie le tre sezioni
+      var pref = root.querySelector('[data-pref]');
+      var all = pref.querySelector('[data-all]'), boxes = [].slice.call(pref.querySelectorAll('input[name=giochi]:not([data-all])'));
+      all.addEventListener('change', function () { boxes.forEach(function (b) { b.checked = all.checked; }); });
+      boxes.forEach(function (b) { b.addEventListener('change', function () { all.checked = boxes.every(function (x) { return x.checked; }); }); });
+      pref.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = (pref.email.value || '').trim().toLowerCase();
+        if (!okEmail(email)) { setMsg(T.bad); return; }
+        var giochi = boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
+        if (!giochi.length) { setMsg(T.pickOne); return; }
+        var btn = pref.querySelector('button[type=submit]'), label = btn.textContent;
+        btn.disabled = true; btn.textContent = T.sending;
+        fetch('/api/preferenze', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email: email, giochi: giochi }) })
+          .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+          .then(function (r) { if (r.ok) setMsg(T.saved, true); else setMsg(r.errore === 'email' ? T.bad : r.errore === 'sezione' ? T.pickOne : T.err); })
+          .catch(function () { setMsg(T.err); })
+          .finally(function () { btn.disabled = false; btn.textContent = label; });
+      });
+      // disiscrizione: email, conferma, fatto
+      var esci = root.querySelector('[data-panel="esci"]'), input = esci.querySelector('#unsub-email'), email = '';
+      var show = function (n) { esci.querySelectorAll('[data-step]').forEach(function (el) { el.hidden = el.dataset.step !== String(n) && !(n === 2 && el.dataset.step === '1' && el.tagName === 'P'); }); };
+      esci.querySelector('[data-out]').addEventListener('submit', function (e) {
+        e.preventDefault(); setMsg('');
+        email = (input.value || '').trim().toLowerCase();
+        if (!okEmail(email)) { setMsg(T.bad); return; }
+        esci.querySelector('[data-ask]').textContent = T.ask.replace('{e}', email);
+        show(2); esci.querySelector('[data-yes]').focus();
+      });
+      esci.querySelector('[data-no]').addEventListener('click', function () { show(1); setMsg(''); input.focus(); });
+      esci.querySelector('[data-yes]').addEventListener('click', function () {
+        var b = this; b.disabled = true; setMsg(T.sending);
+        fetch('/api/disiscrizione', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email: email }) })
+          .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+          .then(function (r) {
+            if (!r.ok) { setMsg(r.errore === 'email' ? T.bad : T.err); return; }
+            setMsg(''); show(3);
+            try { localStorage.removeItem('ds_iscritto'); } catch (e) {}
+          })
+          .catch(function () { setMsg(T.err); })
+          .finally(function () { b.disabled = false; });
+      });
+    })();
+  </script>
+</Base>
