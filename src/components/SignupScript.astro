@@ -23,8 +23,8 @@ const msg = {
         fetch(f.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
           .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
           .then(function (d) {
-            if (d.ok) { if (out) out.textContent = msg.ok; f.reset(); if (window.DS_arcade && btn) { var r = btn.getBoundingClientRect(); window.DS_arcade(r.left + r.width / 2, r.top + r.height / 2); } }
-            else if (out) out.textContent = msg[d.errore] || msg.other;
+            if (d.ok) { if (out) { out.textContent = msg.ok; out.classList.add('is-ok'); out.setAttribute('role', 'status'); } f.reset(); if (window.DS_arcade && btn) { var r = btn.getBoundingClientRect(); window.DS_arcade(r.left + r.width / 2, r.top + r.height / 2); } }
+            else if (out) { out.classList.remove('is-ok'); out.textContent = msg[d.errore] || msg.other; }
           })
           .catch(function () { if (out) out.textContent = msg.other; })
           .finally(function () { if (btn) { btn.disabled = false; btn.textContent = label; } });
@@ -32,7 +32,7 @@ const msg = {
     });
     // Conferma dopo l'invio senza JavaScript
     if (new URLSearchParams(location.search).get('iscritto') === '1') {
-      document.querySelectorAll('.form-msg').forEach(function (o) { o.textContent = msg.ok; });
+      document.querySelectorAll('.form-msg').forEach(function (o) { o.textContent = msg.ok; o.classList.add('is-ok'); });
     }
     // Numero reale di iscritti per gioco
     var slots = document.querySelectorAll('[data-count]');
