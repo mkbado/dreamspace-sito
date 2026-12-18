@@ -12,7 +12,13 @@ X0, X1, TOP = 26, 1005, 16           # stessa larghezza e stesso margine del log
 word = 'DREAMSPACE'
 total = sum(hm[cm[ord(c)]][0] for c in word) - 100   # senza lo spazio dopo l'ultima lettera
 s = (X1 - X0) / total
-CAP = 800; base = TOP + CAP * s
+CAP = 800
+# Effetto curvatura come nel logo originale: il bordo in alto è dritto, quello in basso fa un arco.
+# Le lettere ai lati sono alte H_LATI, quelle al centro H_CENTRO, e in mezzo l'altezza cambia come una parabola.
+H_LATI, H_CENTRO = 110.5, 73.0
+XC, HALF = (X0 + X1) / 2, (X1 - X0) / 2
+def alt(X): u = (X - XC) / HALF; return H_CENTRO + (H_LATI - H_CENTRO) * u * u
+base = TOP + H_LATI
 def glyph_path(ch, x0):
     rp = DecomposingRecordingPen(gs); gs[cm[ord(ch)]].draw(rp)
     d = []
@@ -20,7 +26,8 @@ def glyph_path(ch, x0):
         if op == 'moveTo': d.append('M')
         if op in ('moveTo', 'lineTo'):
             x, y = a[0]; x = round(x / 100) * 100; y = round(y / 100) * 100   # griglia di pixel esatta
-            d.append(f'{X0 + (x0 + x) * s:.3f},{base - y * s:.3f}')
+            X = X0 + (x0 + x) * s
+            d.append(f'{X:.3f},{TOP + (CAP - y) / CAP * alt(X):.3f}')
         elif op == 'closePath': d.append('Z')
     return ' '.join(d).replace('M ', 'M')
 paths = []; x = 0
@@ -29,9 +36,9 @@ for i, ch in enumerate(word):
     x += hm[cm[ord(ch)]][0]
 src = open(old).read()
 limited = re.search(r'<g id="limited"[^>]*>(.*?)\n  </g>', src, re.S).group(1)
-LIM_OLD_Y = 153; LIM_Y = round(base + 30)
+LIM_OLD_Y = 153; LIM_Y = 153   # LIMITED resta dov'era nel logo originale
 limited = limited.replace(f'{LIM_OLD_Y})', f'{LIM_Y})')
-H = LIM_Y + 23 + TOP                 # altezza totale con lo stesso margine sotto
+H = LIM_Y + 23 + 29                  # stessa altezza totale del logo originale (205)
 STAR = 'M4,0 5,0 5,2 6,2 6,3 7,3 7,4 9,4 9,5 7,5 7,6 6,6 6,7 5,7 5,9 4,9 4,7 3,7 3,6 2,6 2,5 0,5 0,4 2,4 2,3 3,3 3,2 4,2Z'
 def svg(name, color, star=False, tight=True, title=''):
     vb_y, vb_h = (12, LIM_Y + 23 + 4 - 12 + (77 if star else 0)) if tight else (0, H + (77 if star else 0))
@@ -49,4 +56,4 @@ svg('dreamspace-blu-stella.svg', '#101630', star=True, title='Dreamspace Limited
 svg('Dreamspace_Blu_Notte.svg', '#101630', tight=False, title='Dreamspace Limited - Blu notte')
 svg('Dreamspace_Crema.svg', '#FFF4DC', tight=False, title='Dreamspace Limited - Crema')
 svg('Dreamspace_Bianco.svg', '#FFFFFF', tight=False, title='Dreamspace Limited - Bianco')
-print('altezza', H, 'base', base, 'limited', LIM_Y, 'scala', s)
+print('altezza', H, 'limited', LIM_Y)

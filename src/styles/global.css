@@ -81,9 +81,9 @@ a:hover { color: #7fe3d9; }
 .site-header { border-bottom: 4px solid var(--black); background: var(--night); }
 .site-header .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; }
 .logo { display: inline-flex; align-items: center; text-decoration: none; padding: 4px 0; }
-.logo img { display: block; height: 33px; width: auto; }
+.logo img { display: block; height: 38px; width: auto; }
 .logo:hover img { filter: drop-shadow(0 0 6px rgba(4, 191, 185, .55)); }
-@media (max-width: 480px) { .logo img { height: 27px; } }
+@media (max-width: 480px) { .logo img { height: 30px; } }
 .logo b { font-family: var(--font-label); font-weight: 700; font-size: 24px; color: var(--cream); letter-spacing: 1px; }
 .logo span { font-family: var(--font-label); font-size: 13px; color: var(--night); }
 .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; font-family: var(--font-label); font-size: 14px; }
