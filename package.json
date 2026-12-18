@@ -6,7 +6,7 @@
     "dev": "astro dev",
     "build": "astro build && node tools/sitemap.mjs",
     "preview": "astro preview",
-    "build:pubblica": "EDIZIONE=pubblica astro build && node tools/pubblica-pulisci.mjs && node tools/sitemap.mjs"
+    "build:pubblica": "EDIZIONE=pubblica astro build && node tools/pubblica-pulisci.mjs && node tools/sitemap.mjs && node tools/indexnow.mjs"
   },
   "author": "",
   "license": "ISC",
