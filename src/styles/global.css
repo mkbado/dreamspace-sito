@@ -8,21 +8,6 @@
   font-style: normal;
   font-display: swap;
 }
-/* Testi: DePixel (ingoFonts). Griglia di circa 8,8 px: nitido a 17,6 px (pixel da 2) e 26,4 px (pixel da 3). */
-@font-face {
-  font-family: 'DePixel';
-  src: url('../fonts/DePixelKlein.woff2') format('woff2');
-  font-weight: 100 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'DePixel';
-  src: url('../fonts/DePixelHalbfett.woff2') format('woff2');
-  font-weight: 600 900;
-  font-style: normal;
-  font-display: swap;
-}
 :root {
   --night: #12163a;
   --night-2: #1a2050;
@@ -40,9 +25,9 @@
   --mute: #9aa3d6;
   --soft: #c9cef0;
   --text-dim: #4a4f7a;
-  --font-pixel: 'BM army', 'DePixel', sans-serif;
-  --font-label: 'DePixel', system-ui, sans-serif;
-  --font-body: 'DePixel', system-ui, sans-serif;
+  --font-pixel: 'BM army', 'Chakra Petch', sans-serif;
+  --font-label: 'Chakra Petch', system-ui, sans-serif;
+  --font-body: 'Chakra Petch', system-ui, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -52,7 +37,7 @@ body {
   background: var(--night);
   color: var(--cream);
   font-family: var(--font-body);
-  font-size: 17.6px;
+  font-size: 17px;
   line-height: 1.55;
 }
 img { max-width: 100%; height: auto; display: block; }
@@ -1513,7 +1498,7 @@ a.rd__nav-i:hover { background: rgba(0, 0, 0, .06); }
 /* ===================== MERIGGIO IN PIXEL ART ===================== */
 .skin-fiaba { --fb-cream: #f8e6b8; --fb-parch: #f3dcaa; --fb-ink: #3b2a1a; --fb-ink-2: #5c4630; --fb-gold: #c98a1e; --fb-sun: #f5c14b;
   --fb-leaf: #5f7a35; --fb-forest: #3f6f73; --fb-rose: #c46a5a; --fb-line: #8a5a2b;
-  --fb-title: var(--font-pixel); --fb-caps: var(--font-label); --fb-text: var(--font-body, 'DePixel', system-ui, sans-serif);
+  --fb-title: var(--font-pixel); --fb-caps: var(--font-label); --fb-text: var(--font-body, 'Chakra Petch', system-ui, sans-serif);
   background: #8fc4b0 linear-gradient(180deg, #86c2ad 0%, #a9d3bd 40%, #f3dcaa 100%) fixed; font-variant-ligatures: none; }
 #ds-meadow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; image-rendering: pixelated; }
 .skin-fiaba [class^="fb-"], .skin-fiaba [class*=" fb-"], .skin-fiaba [class^="mg-"], .skin-fiaba [class*=" mg-"] { border-radius: 0 !important; }
@@ -2968,215 +2953,3 @@ html body:has(.portal-hero) .signup { clip-path: polygon(100% 6px, calc(100% - 3
 /* modulo «Avvisami» della pagina del gioco: campo e pulsante alti uguali, allineati sulla stessa riga */
 html body .lancio__form :is(input[type=email], .btn) { height: 54px !important; min-height: 54px; box-sizing: border-box; }
 html body .lancio__form .btn { display: inline-flex; align-items: center; justify-content: center; }
-/* Tutto maiuscolo: i testi in DePixel come i titoli in BM army.
-   I campi dove si scrive (email, messaggi) restano come li scrive chi li compila. */
-:where(body) { text-transform: uppercase; }
-button, select, optgroup, .btn { text-transform: inherit; }
-input, textarea { text-transform: none; }
-/* inizio elenco caratteri a tema (generato da tools/stile/maiuscolo.py) */
-:where(.campaign__t,
-  .chapters a,
-  .chapters__soon,
-  .fb-atlas strong,
-  .fb-book h3,
-  .fb-book__dl,
-  .fb-book__seal,
-  .fb-btn,
-  .fb-chapters__n,
-  .fb-crumbs,
-  .fb-crumbs a,
-  .fb-ep.is-next .fb-ep__state,
-  .fb-ep.is-out .fb-ep__state,
-  .fb-ep__label,
-  .fb-ep__n,
-  .fb-h2,
-  .fb-hero-card h3,
-  .fb-kicker,
-  .fb-label,
-  .fb-motto footer,
-  .fb-path strong,
-  .fb-people strong,
-  .fb-postcard figcaption,
-  .fb-progress__txt,
-  .fb-quote figcaption,
-  .fb-scroll dt,
-  .fb-seals span,
-  .fb-tagline,
-  .fb-title,
-  .inv strong,
-  .mer-book p,
-  .mer-book__n,
-  .mer-chip,
-  .mer-motto p,
-  .mg-beast__btn,
-  .mg-beast__name,
-  .mo-atlas__all,
-  .mo-card h3,
-  .mo-chips button,
-  .mo-region h3,
-  .novel strong,
-  .nr-body,
-  .nr-btn,
-  .nr-chapters b,
-  .nr-chapters__s,
-  .nr-chapters__t,
-  .nr-crumbs,
-  .nr-crumbs a,
-  .nr-dl a,
-  .nr-dl span,
-  .nr-dossier__name,
-  .nr-dossier__text,
-  .nr-file strong,
-  .nr-file__n,
-  .nr-h2,
-  .nr-index button,
-  .nr-index button b,
-  .nr-lantern--wide figcaption,
-  .nr-lantern--wide figcaption strong,
-  .nr-lead,
-  .nr-link,
-  .nr-omen__lines p,
-  .nr-paper figcaption,
-  .nr-photo figcaption,
-  .nr-photo figcaption strong,
-  .nr-portrait span,
-  .nr-portrait strong,
-  .nr-portrait__dl a,
-  .nr-sheet dt,
-  .nr-small a,
-  .nr-spot__tip,
-  .nr-step figcaption,
-  .nr-step figcaption strong,
-  .nr-step__n,
-  .nr-tag,
-  .nr-title,
-  .nr-type,
-  .nv--fiaba .nv-card__title,
-  .nv-card__actions,
-  .nv-card__intro,
-  .nv-card__label,
-  .nv-card__title,
-  .nv-card__who,
-  .nv__kicker,
-  .nv__meta,
-  .nv__resume,
-  .nv__text,
-  .nv__title,
-  .portrait strong,
-  .pt--fiaba .pt__kicker,
-  .pt--fiaba .pt__tester,
-  .pt--fiaba .pt__tester i,
-  .pt--fiaba .pt__text,
-  .pt--fiaba .pt__title,
-  .pt--noir .pt__kicker,
-  .pt--noir .pt__moments li,
-  .pt--noir .pt__tester,
-  .pt--noir .pt__tester i,
-  .pt--noir .pt__text,
-  .pt--noir .pt__title,
-  .px-place figcaption,
-  .px-place figcaption strong,
-  .px-start,
-  .quotes--fiaba .quote blockquote,
-  .quotes--fiaba .quote figcaption,
-  .quotes--fiaba .quote figcaption span,
-  .quotes--fiaba .quotes__kicker,
-  .quotes--noir .quote blockquote,
-  .quotes--noir .quote figcaption,
-  .quotes--noir .quotes__kicker,
-  .rd,
-  .rd--fiaba,
-  .rd--fiaba .rd__fine,
-  .rd--fiaba .rd__kicker,
-  .rd--fiaba .rd__meta,
-  .rd--fiaba .rd__title,
-  .rd--noir .rd-break,
-  .rd--noir .rd-fig figcaption,
-  .rd--noir .rd__fine,
-  .rd--noir .rd__intro,
-  .rd--noir .rd__kicker,
-  .rd--noir .rd__meta,
-  .rd--noir .rd__nav-i b,
-  .rd--noir .rd__nav-i small,
-  .rd--noir .rd__title,
-  .rd--noir .rd__who,
-  .rd__fine,
-  .rd__kicker,
-  .rd__meta,
-  .rd__nav-i b,
-  .rd__nav-i small,
-  .rd__text .act-n,
-  .rd__text .sheet h2,
-  .rd__text .sheet-k,
-  .rd__text blockquote p:first-child,
-  .rd__title,
-  .serif,
-  .skin-fiaba,
-  .skin-fiaba #ds-mission,
-  .skin-fiaba .fb-atlas strong,
-  .skin-fiaba .fb-body,
-  .skin-fiaba .fb-book h3,
-  .skin-fiaba .fb-book__dl--soon,
-  .skin-fiaba .fb-book__dl:not(.fb-book__dl--soon),
-  .skin-fiaba .fb-book__seal,
-  .skin-fiaba .fb-btn,
-  .skin-fiaba .fb-crumbs,
-  .skin-fiaba .fb-crumbs a,
-  .skin-fiaba .fb-ep__n,
-  .skin-fiaba .fb-h2,
-  .skin-fiaba .fb-hero-card h3,
-  .skin-fiaba .fb-kicker,
-  .skin-fiaba .fb-label,
-  .skin-fiaba .fb-lead,
-  .skin-fiaba .fb-motto footer,
-  .skin-fiaba .fb-motto p,
-  .skin-fiaba .fb-path strong,
-  .skin-fiaba .fb-postcard figcaption,
-  .skin-fiaba .fb-progress__txt,
-  .skin-fiaba .fb-quote blockquote,
-  .skin-fiaba .fb-quote figcaption,
-  .skin-fiaba .fb-seals span,
-  .skin-fiaba .fb-tagline,
-  .skin-fiaba .mg-beast__btn,
-  .skin-fiaba .mg-people__body strong,
-  .skin-fiaba .mg-people__tag,
-  .skin-fiaba .nav a,
-  .skin-fiaba .nv--fiaba .nv__text,
-  .skin-fiaba .nv--fiaba .nv__title,
-  .skin-fiaba .nv-back a,
-  .skin-fiaba .nv-crumbs,
-  .skin-fiaba .pt--fiaba .pt__kicker,
-  .skin-fiaba .pt--fiaba .pt__moments li,
-  .skin-fiaba .pt--fiaba .pt__tester,
-  .skin-fiaba .pt--fiaba .pt__tester i,
-  .skin-fiaba .pt--fiaba .pt__text,
-  .skin-fiaba .pt--fiaba .pt__title,
-  .skin-fiaba .rd--fiaba .rd__title,
-  .skin-fiaba .site-footer span[style*="--orange"],
-  .skin-fiaba .site-header .btn--teal,
-  .skin-fiaba .thanks__kofi,
-  .skin-fiaba .thanks__text,
-  .skin-fiaba .thanks__title,
-  .skin-noir #ds-mission,
-  .skin-noir .nav a,
-  .skin-noir .nr-body,
-  .skin-noir .nr-chapters__t,
-  .skin-noir .nr-file small,
-  .skin-noir .nr-lead,
-  .skin-noir .nr-note p:last-child,
-  .skin-noir .nr-portrait strong,
-  .skin-noir .nr-sheet,
-  .skin-noir .nr-small,
-  .skin-noir .nr-tag,
-  .skin-noir .nr-warn p:last-child,
-  .skin-noir .nv-crumbs,
-  .skin-noir .site-footer span[style*="--orange"],
-  .skin-noir .site-header .btn--teal,
-  .skin-noir .thanks__kofi,
-  .skin-noir .thanks__title,
-  .tonight__page,
-  body:not(.skin-fiaba) .nv--fiaba .nv__title) { text-transform: none; }
-/* fine elenco caratteri a tema */
-/* in maiuscolo anche dove i testi in DePixel avevano il minuscolo esplicito o passano da variabili di tema */
-html body .voice__who { text-transform: uppercase; }
-.nv--stars :where(.nv__text, .nv__meta, .nv-card__intro, .nv-card__who, .nv-card__actions, a) { text-transform: uppercase; }

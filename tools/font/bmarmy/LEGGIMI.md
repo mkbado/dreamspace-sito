@@ -10,4 +10,3 @@ Per rigenerarlo dal file originale `BMarmy.TTF`:
 
 Le minuscole usano il disegno delle maiuscole: tutto quello che è scritto in BM army esce in maiuscolo.
 
-I testi usano DePixel (ingoFonts): `DePixelKlein.woff2` per il normale, `DePixelHalbfett.woff2` per il grassetto.
