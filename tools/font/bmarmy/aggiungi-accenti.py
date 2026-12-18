@@ -54,6 +54,12 @@ new('ellipsis', 0x2026, 900, None, art(['##.##.##', '##.##.##'], 2))
 new('periodcentered', 0xB7, 400, None, art(['##', '##'], 5))
 new('guillemotleft', 0xAB, 900, None, art(['..#..#', '.#..#.', '#..#..', '.#..#.', '..#..#'], 6))
 new('guillemotright', 0xBB, 900, None, art(['#..#..', '.#..#.', '..#..#', '.#..#.', '#..#..'], 6))
+# solo maiuscole, come la scritta del logo: le minuscole (anche accentate) usano il disegno della maiuscola
+for t in f['cmap'].tables:
+    if not t.isUnicode(): continue
+    for lo in list(t.cmap):
+        up = ord(chr(lo).upper()) if len(chr(lo).upper()) == 1 else lo
+        if up != lo and up in t.cmap: t.cmap[lo] = t.cmap[up]
 # nome della famiglia
 for r in f['name'].names:
     if r.nameID in (1, 16): r.string = 'BM army'
