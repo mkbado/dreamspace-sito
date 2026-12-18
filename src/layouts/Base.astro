@@ -12,6 +12,7 @@ import '../styles/global.css';
 import '../styles/mission.css';
 import { t, otherLang, langs, sections, type Lang } from '../i18n/ui';
 import { site, pagePath } from '../data/catalog';
+import { PUBBLICA } from '../data/edition';
 import SignupScript from '../components/SignupScript.astro';
 import DownloadGate from '../components/DownloadGate.astro';
 import DownloadThanks from '../components/DownloadThanks.astro';
@@ -165,7 +166,8 @@ const year = new Date().getFullYear();
   <SignupScript lang={lang} />
   <DownloadGate lang={lang} />
   <DownloadThanks lang={lang} />
-  {site.analyticsToken && (
+  {/* statistiche Cloudflare Web Analytics solo sul sito pubblico (dreamspaceltd.com): lo studio privato non le sporca */}
+  {PUBBLICA && site.analyticsToken && (
     <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.analyticsToken })}></script>
   )}
 </body>
