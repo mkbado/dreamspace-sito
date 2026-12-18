@@ -2953,3 +2953,37 @@ html body:has(.portal-hero) .signup { clip-path: polygon(100% 6px, calc(100% - 3
 /* modulo «Avvisami» della pagina del gioco: campo e pulsante alti uguali, allineati sulla stessa riga */
 html body .lancio__form :is(input[type=email], .btn) { height: 54px !important; min-height: 54px; box-sizing: border-box; }
 html body .lancio__form .btn { display: inline-flex; align-items: center; justify-content: center; }
+/* portale su telefono: entrata più corta e leggera (solo zoom e lampo, senza vortice) */
+#ds-intro.is-simple .ds-intro__img { transition-duration: .95s; will-change: transform; }
+#ds-intro.is-simple.is-entering .ds-intro__img { transform: scale(7); filter: none; }
+#ds-intro.is-simple .ds-intro__flash { transition: opacity .35s ease-in .6s; }
+/* telefono: link e pulsanti più facili da toccare (almeno 44 px di altezza utile) */
+@media (pointer: coarse) {
+  .site-footer a { display: inline-block; padding-block: 10px; }
+  .crew-story__link, .nv-card__pdf { min-height: 44px; display: inline-flex; align-items: center; }
+  .site-header nav a { padding-block: 10px; }
+}
+/* telefono e tablet: intestazione compatta (logo + pulsante Menu); il menu si apre sotto, con voci grandi da toccare */
+.nav-toggle { display: none; }
+@media (max-width: 1140px) {
+  html body .site-header .container { flex-wrap: nowrap; padding-block: 12px; position: relative; }
+  .nav-toggle { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; margin-left: auto;
+    font-family: var(--font-pixel); font-size: 15px; letter-spacing: .02em; color: #fff; background: transparent;
+    border: 3px solid #fff; cursor: pointer; }
+  .nav-toggle__icon, .nav-toggle__icon::before, .nav-toggle__icon::after { display: block; width: 18px; height: 3px; background: currentColor; }
+  .nav-toggle__icon { position: relative; }
+  .nav-toggle__icon::before, .nav-toggle__icon::after { content: ''; position: absolute; left: 0; }
+  .nav-toggle__icon::before { top: -6px; } .nav-toggle__icon::after { top: 6px; }
+  .nav-open .nav-toggle__icon { background: transparent; }
+  .nav-open .nav-toggle__icon::before { top: 0; transform: rotate(45deg); }
+  .nav-open .nav-toggle__icon::after { top: 0; transform: rotate(-45deg); }
+  html body .site-header .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; z-index: 70;
+    flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 20px;
+    background: var(--night); border-bottom: 4px solid var(--black); box-shadow: 0 12px 0 rgba(10, 13, 36, .35); }
+  html body .site-header.nav-open .nav { display: flex; }
+  html body .site-header .nav > a { padding: 14px 4px; border-bottom: 2px solid rgba(255, 255, 255, .12); font-size: 18px; }
+  html body .site-header .nav .lang { padding: 14px 4px; font-size: 18px; display: flex; gap: 12px; }
+  html body .site-header .nav .lang a { padding: 0 6px; }
+  html body .site-header .nav .btn { margin-top: 14px; justify-content: center; min-height: 48px; font-size: 17px; }
+}
+@media (min-width: 600px) and (max-width: 1140px) { html body .site-header .nav .btn { align-self: flex-start; min-width: 300px; } }

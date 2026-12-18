@@ -108,7 +108,8 @@ const year = new Date().getFullYear();
   <header class="site-header">
     <div class="container">
       <a class="logo" href={`/${lang}/`} aria-label="Dreamspace Ltd, Home"><img src={testiImg.logo} alt="" width="223" height="38" /></a>
-      <nav class="nav" aria-label={t(lang, 'nav.menu')}>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-principale"><span class="nav-toggle__icon" aria-hidden="true"></span>{lang === 'it' ? 'Menu' : 'Menu'}</button>
+      <nav class="nav" id="menu-principale" aria-label={t(lang, 'nav.menu')}>
         <a href={`/${lang}/${sections[lang].games}/`} aria-current={here.startsWith(`/${lang}/${sections[lang].games}/`) ? 'page' : undefined}>{t(lang, 'nav.games')}</a>
         <a href={`/${lang}/${sections[lang].rpg}/`} aria-current={here.startsWith(`/${lang}/${sections[lang].rpg}/`) ? 'page' : undefined}>{t(lang, 'nav.rpg')}</a>
         <a href={`/${lang}/${sections[lang].novels}/`}>{t(lang, 'nav.novels')}</a>
@@ -126,6 +127,18 @@ const year = new Date().getFullYear();
       </nav>
     </div>
   </header>
+  <script is:inline>
+    // telefono: il menu si apre e si chiude col pulsante «Menu»; si chiude anche toccando un link o fuori dal menu
+    (function () {
+      var h = document.querySelector('.site-header'); if (!h) return;
+      var b = h.querySelector('.nav-toggle'); if (!b) return;
+      function set(open) { h.classList.toggle('nav-open', open); b.setAttribute('aria-expanded', String(open)); }
+      b.addEventListener('click', function (e) { e.stopPropagation(); set(!h.classList.contains('nav-open')); });
+      h.querySelectorAll('.nav a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+      document.addEventListener('click', function (e) { if (!h.contains(e.target)) set(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+    })();
+  </script>
 
   <main>
     <slot />

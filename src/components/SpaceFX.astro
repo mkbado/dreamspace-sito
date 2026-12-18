@@ -94,9 +94,13 @@ const L = makeL(lang);
   var sctx = sky.getContext('2d');
   var W, H, stars = [], shooting = null, nextShoot = 0;
   var PALETTE = ['#fff4dc', '#fff4dc', '#fff4dc', '#3fc1b5', '#ffd23f', '#f26b1d'];
+  var lastW = 0, lastH = 0;
   function resize() {
     W = Math.ceil(innerWidth / S); H = Math.ceil(innerHeight / S);
     sky.width = W; sky.height = H;
+    // su telefono la barra dell'indirizzo che compare e sparisce cambia di poco l'altezza: le stelle restano dove sono
+    if (stars.length && W === lastW && Math.abs(H - lastH) < lastH * 0.3) return;
+    lastW = W; lastH = H;
     var n = Math.round((W * H) / 260);
     stars = [];
     for (var i = 0; i < n; i++) stars.push({
@@ -222,7 +226,10 @@ const L = makeL(lang);
     drawShip(cctx, Math.round(bx), Math.round(by), ship.a, 1, speed > 0.8 || ship.boost ? 2 + (Math.random() * 3 | 0) : 0, ship.hot);
   }
 
+  var touch = window.matchMedia('(pointer: coarse)').matches, lastT = 0;
   function frame(t) {
+    if (touch && t - lastT < 30) { requestAnimationFrame(frame); return; }
+    lastT = t;
     drawSky(t);
     if (useCursor) drawCursor();
     requestAnimationFrame(frame);
@@ -268,6 +275,12 @@ const L = makeL(lang);
   if (!intro) return;
   var img = intro.querySelector('.ds-intro__img');
   var done = false, going = false;
+  // su telefono e tablet: niente vortice WebGL, solo lo zoom nel portale (più leggero e più veloce)
+  var simple = window.matchMedia('(pointer: coarse), (max-width: 760px)').matches;
+  if (simple) intro.classList.add('is-simple');
+  // si entra sempre dall'inizio della home, anche se il browser ricorda una posizione
+  try { history.scrollRestoration = 'manual'; } catch (e) {}
+  window.scrollTo(0, 0);
   // centro del portale nell'immagine (in proporzione) e sua posizione sullo schermo
   var PX = 0.703, PY = 0.47;
   function portalPoint() {
@@ -287,6 +300,7 @@ const L = makeL(lang);
     if (done) return;
     done = true;
     try { localStorage.setItem('ds_portale', '1'); } catch (e) {}
+    window.scrollTo(0, 0);
     intro.classList.add('is-leaving');
     document.documentElement.classList.remove('ds-intro-on');
     if (useCursor && !ship.show) { ship.x = ship.tx = innerWidth / 2 / C; ship.y = ship.ty = innerHeight * 0.5 / C; ship.a = ship.ta = 0; ship.show = true; }
@@ -377,7 +391,7 @@ const L = makeL(lang);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
     // particelle: a riposo poche e lente, in entrata tante e velocissime
-    var n = prog > 0 ? 14 : (Math.random() < 0.35 ? 1 : 0);
+    var n = prog > 0 ? (simple ? 5 : 14) : (Math.random() < 0.35 ? 1 : 0);
     for (var i = 0; i < n; i++) spawn(c, R, prog > 0);
     fxc.clearRect(0, 0, fx.width, fx.height);
     // a riposo il portale luccica: scintille a croce che si accendono e si spengono lungo l'anello e dentro
@@ -413,7 +427,8 @@ const L = makeL(lang);
     requestAnimationFrame(loop);
   }
   function startFX() {
-    initGL(); sizeFX();
+    if (!simple) initGL();
+    sizeFX();
     addEventListener('resize', sizeFX);
     requestAnimationFrame(loop);
   }
@@ -427,7 +442,7 @@ const L = makeL(lang);
     intro.style.setProperty('--py', pt.y + 'px');
     intro.classList.add('is-entering');
     tEnter = performance.now();
-    setTimeout(finish, gl ? DUR + 150 : 1500);
+    setTimeout(finish, gl ? DUR + 150 : simple ? 1050 : 1500);
   }
   intro.querySelector('.ds-intro__skip').addEventListener('click', function (e) { e.stopPropagation(); finish(); });
   intro.addEventListener('click', enter);
