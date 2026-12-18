@@ -861,8 +861,8 @@
     {
       "chiave": "ui:list.ok",
       "zona": "Iscrizione alla lista",
-      "it": "Quasi fatto! Ti abbiamo mandato un’email: aprila (se non la trovi, guarda anche in Spam o Promozioni) e clicca «Conferma da qui» per completare l’iscrizione.",
-      "en": "Almost done! We’ve sent you an email: open it (if you can’t find it, check Spam or Promotions too) and click «Confirm here» to complete your subscription."
+      "it": "Quasi fatto! Ti abbiamo mandato un’email: aprila (se non la trovi, guarda anche in Spam o Promozioni) e clicca «Confermo» per completare l’iscrizione.",
+      "en": "Almost done! We’ve sent you an email: open it (if you can’t find it, check Spam or Promotions too) and click «Confirm» to complete your subscription."
     },
     {
       "chiave": "ui:list.errEmail",
