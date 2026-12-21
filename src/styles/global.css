@@ -2987,3 +2987,17 @@ html body .lancio__form .btn { display: inline-flex; align-items: center; justif
   html body .site-header .nav .btn { margin-top: 14px; justify-content: center; min-height: 48px; font-size: 17px; }
 }
 @media (min-width: 600px) and (max-width: 1140px) { html body .site-header .nav .btn { align-self: flex-start; min-width: 300px; } }
+/* telefono: le carte di «Cosa troviamo nella missione» grandi come le carte ITEM (240 px di larghezza, stesse proporzioni) */
+@media (max-width: 640px) {
+  html body .mz-light .fpk__card { width: 240px; height: 335px; min-height: 335px; margin-left: -120px; }
+  html body .mz-light .fpk__fan { height: 360px; }
+  html body .mz-light .fpk__frame { gap: 6px; padding: 0 14px 14px; }
+  html body .mz-light .fpk__top { margin-top: 14px; padding: 3px 5px; }
+  html body .mz-light .fpk__top::after { width: 48px; height: 14px; background: linear-gradient(90deg, #fff 0 12px, transparent 12px 18px, #fff 18px 30px, transparent 30px 36px, #fff 36px); }
+  html body .mz-light .fpk__icon { height: 78px; }
+  html body .mz-light .fpk__card .fpk__icon img { height: 54px; }
+  html body .mz-light .fpk__card .fpk__icon img[src*="feat-zampa"] { height: 58px; }
+  html body .mz-light .fpk__card h3 { font-size: 13px !important; padding: 5px 4px 1px !important; }
+  html body .mz-light .fpk__card p { font-size: 12px !important; line-height: 1.4 !important; padding: 6px 8px !important; }
+  html body .dfan .dfan__card { --w: 240px; }
+}

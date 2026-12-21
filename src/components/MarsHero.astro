@@ -14,12 +14,14 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
   <div class="mh__stage ds-banner">
     <canvas class="mh__cv" aria-hidden="true"></canvas>
     {!embed && <div class="mh__head">
-    <svg class="mh__title" viewBox="0 0 1000 250" role="img" aria-label={`${t1}: ${t2}`}>
+    <svg class="mh__title" viewBox="0 0 1000 170" role="img" aria-label={`${t1}: ${t2}`}>
+      {/* BM army alla sua larghezza naturale (niente textLength che schiaccia le lettere):
+          una lettera = 9 pixel di 1/12 em, quindi DREAMSPACE (89 pixel) è largo 1000 a 134,8 px */}
       <g font-family="'BM army', 'Chakra Petch', sans-serif">
-        <text x="8" y="158" font-size="172" textLength="992" lengthAdjust="spacingAndGlyphs" fill="#0a0d24">{t1}</text>
-        <text x="0" y="150" font-size="172" textLength="992" lengthAdjust="spacingAndGlyphs" fill="#fff4dc">{t1}</text>
-        <text x="6" y="240" font-size="70" textLength="992" lengthAdjust="spacingAndGlyphs" fill="#0a0d24">{t2}</text>
-        <text x="0" y="234" font-size="70" textLength="992" lengthAdjust="spacingAndGlyphs" fill="#f2c230">{t2}</text>
+        <text x="0" y="104" font-size="134.8" fill="#0a0d24" transform="translate(6 6)">{t1}</text>
+        <text x="0" y="104" font-size="134.8" fill="#fff4dc">{t1}</text>
+        <text x="500" y="164" text-anchor="middle" font-size={Math.min(60.9, 12000 / (t2.length * 9 - 1))} fill="#0a0d24" transform="translate(4 4)">{t2}</text>
+        <text x="500" y="164" text-anchor="middle" font-size={Math.min(60.9, 12000 / (t2.length * 9 - 1))} fill="#f2c230">{t2}</text>
       </g>
     </svg>
       {extras.map((x) => (
@@ -49,7 +51,7 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
   .mh__head { position: absolute; left: 50%; top: 10%; width: min(62%, 720px); transform: translateX(-50%); z-index: 2; }
   .mh__title { display: block; width: 100%; overflow: visible; pointer-events: none; }
   /* Pixel seduto sopra la scritta DREAMSPACE (sulla C) */
-  .mh .mh__head .mh__pet.mh-figure { position: absolute; left: 83.9%; translate: -61.6% 0; bottom: 74%; height: 3.4em; font-size: clamp(10px, 1vw, 17px); }
+  .mh .mh__head .mh__pet.mh-figure { position: absolute; left: 85.4%; translate: -61.6% 0; bottom: 91.7%; height: 3.4em; font-size: clamp(10px, 1vw, 17px); }
   .mh__crew { position: absolute; left: 0; right: 0; bottom: 17%; z-index: 1; display: flex; justify-content: center; align-items: flex-end; gap: clamp(4px, 1.6vw, 26px); padding: 0 3%; }
   .mh__char { position: relative; display: block; flex: none; height: clamp(96px, 13.5vw, 230px); padding: 0; background: none; border: 0; cursor: default; }
   .mh__char img { display: block; height: 100%; width: auto; image-rendering: pixelated; filter: drop-shadow(3px 3px 0 rgba(10, 13, 36, .38)); transition: transform .15s; }
@@ -220,7 +222,9 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
       x.clearRect(0, 0, W, LH);
       // pianeta
       const tall = W < LH * 1.2;
-      const R = tall ? 9 : 25, cx = Math.round(W * (tall ? 0.5 : 0.84)), cy = tall ? 64 : 42, spin = quick ? 0 : t * 0.05;
+      const R = tall ? 9 : 25, cx = Math.round(W * (tall ? 0.5 : 0.865)), cy = tall ? 64 : 42, spin = quick ? 0 : t * 0.05;
+      // su telefono la luna finiva in mezzo ai Dreamspacer: lì non si disegna
+      if (!tall) {
       const img = x.getImageData(cx - R - 2, cy - R - 2, 2 * R + 4, 2 * R + 4), d = img.data, S = 2 * R + 4;
       for (let py = 0; py < S; py++) for (let px = 0; px < S; px++) {
         const dx = px - R - 2 + 0.5, dy = py - R - 2 + 0.5, r2 = dx * dx + dy * dy;
@@ -235,6 +239,7 @@ const [t1, t2] = ['DREAMSPACE', (g.title || '').split(':').slice(1).join(':').tr
         const i = (py * S + px) * 4; d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = 255;
       }
       x.putImageData(img, cx - R - 2, cy - R - 2);
+      }
       // la superficie curva di Marsylvania, disegnata una volta sola per dimensione
       x.drawImage(ground, 0, 0);
       if (!quick) setTimeout(() => requestAnimationFrame(frame), 90);
