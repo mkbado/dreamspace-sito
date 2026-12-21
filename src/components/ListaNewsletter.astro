@@ -114,7 +114,7 @@ const sezioni = [
       });
       // email già nell'indirizzo (link dalle newsletter): ?email=…
       var q = new URLSearchParams(location.search).get('email');
-      if (q) root.querySelectorAll('input[type=email]').forEach(function (i) { i.value = q; });
+      if (q) { q = q.trim().replace(/ /g, '+'); root.querySelectorAll('input[type=email]').forEach(function (i) { i.value = q; }); }  // un «+» nell'indirizzo arriva come spazio
       // preferenze: «Tutto» spunta o toglie le tre sezioni
       var pref = root.querySelector('[data-pref]');
       var all = pref.querySelector('[data-all]'), boxes = [].slice.call(pref.querySelectorAll('input[name=giochi]:not([data-all])'));
