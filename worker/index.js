@@ -29,11 +29,15 @@ export default {
     if (url.pathname === '/api/disiscrizione') return disiscrizione(request, env, ctx);
     if (url.pathname === '/api/preferenze') return preferenze(request, env, ctx);
     if (url.pathname === '/admin/iscritti.csv') return esporta(url, env);
+    if (url.pathname === '/admin/scaricamenti') return scaricamenti(url, env);
     if (url.pathname === '/robots.txt' && noindex) {
       return new Response('User-agent: *\nDisallow: /\n', { headers: { 'Content-Type': 'text/plain' } });
     }
 
     let asset = await env.ASSETS.fetch(request);
+    if (!privato && env.DB && daContare(request, url, asset)) {
+      ctx.waitUntil(contaScaricamento(env, decodeURIComponent(url.pathname.split('/').pop())).catch((e) => console.error('scaricamenti', e && e.message)));
+    }
     // Pagina non trovata nella lingua giusta: /en/… (o browser in inglese fuori da /it/) → versione inglese
     if (asset.status === 404 && (request.method === 'GET' || request.method === 'HEAD')) {
       const en = url.pathname.startsWith('/en') || (!url.pathname.startsWith('/it') && /^en\b/i.test(request.headers.get('Accept-Language') || ''));
@@ -228,6 +232,48 @@ async function esporta(url, env) {
   const csv = ['email,interesse,lingua,creato', ...results.map((r) => [r.email, r.interesse, r.lingua, r.creato].map(esc).join(','))].join('\n');
   return new Response('\ufeff' + csv, {
     headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="iscritti-dreamspace.csv"', 'Cache-Control': 'no-store' },
+  });
+}
+
+// ---------- Contatore dei download ----------
+// Anonimo: per ogni file e giorno salva solo un numero (niente IP, email o cookie).
+const SCHEMA_SCARICAMENTI = `CREATE TABLE IF NOT EXISTS scaricamenti (
+  giorno TEXT NOT NULL,
+  file TEXT NOT NULL,
+  n INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (giorno, file)
+)`;
+
+function daContare(request, url, asset) {
+  if (request.method !== 'GET' || (asset.status !== 200 && asset.status !== 206)) return false;
+  if (!/^\/files\/.+\.(pdf|zip|epub)$/i.test(url.pathname)) return false;
+  // i lettori PDF chiedono il file a pezzi: conta solo il primo
+  const pezzo = request.headers.get('Range');
+  if (pezzo && !/^bytes=0-/.test(pezzo)) return false;
+  // motori di ricerca, anteprime dei social e strumenti automatici non sono lettori
+  const ua = request.headers.get('User-Agent') || '';
+  return !!ua && !/bot|crawl|spider|slurp|preview|facebookexternalhit|meta-external|whatsapp|curl|wget|python|headless/i.test(ua);
+}
+
+async function contaScaricamento(env, file) {
+  const giorno = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome' }).format(new Date());
+  await env.DB.prepare(SCHEMA_SCARICAMENTI).run();
+  await env.DB.prepare('INSERT INTO scaricamenti (giorno, file, n) VALUES (?, ?, 1) ON CONFLICT (giorno, file) DO UPDATE SET n = n + 1').bind(giorno, file).run();
+}
+
+async function scaricamenti(url, env) {
+  // Tabella dei download: /admin/scaricamenti?chiave=ADMIN_KEY
+  const key = (env.ADMIN_KEY || '').trim();
+  if (!key || url.searchParams.get('chiave') !== key) return new Response('Non autorizzato', { status: 401 });
+  if (!env.DB) return new Response('Database non collegato', { status: 503 });
+  await env.DB.prepare(SCHEMA_SCARICAMENTI).run();
+  const { results } = await env.DB.prepare('SELECT giorno, file, n FROM scaricamenti ORDER BY giorno DESC, file').all();
+  const esc = (v) => String(v).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+  const tot = {};
+  for (const r of results) tot[r.file] = (tot[r.file] || 0) + r.n;
+  const riga = (c) => `<tr>${c.map((x) => `<td>${esc(x)}</td>`).join('')}</tr>`;
+  return new Response(`<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Download</title><style>body{font:16px system-ui;margin:2rem;max-width:48rem}td,th{padding:.35rem .8rem .35rem 0;text-align:left;border-bottom:1px solid #ddd}</style><h1>Download</h1><h2>Totale per file</h2><table>${Object.entries(tot).sort((a, b) => b[1] - a[1]).map(riga).join('') || riga(['Ancora nessun download'])}</table><h2>Giorno per giorno</h2><table>${results.map((r) => riga([r.giorno, r.file, r.n])).join('')}</table></html>`, {
+    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer' },
   });
 }
 
