@@ -151,10 +151,10 @@
       "en": "The Dream-testers"
     },
     {
-      "chiave": "Amici e giocatori che si sono seduti al tavolo quando i giochi erano ancora prototipi. Ogni partita ci ha insegnato qualcosa.",
+      "chiave": "Tutti hanno dato la caccia al Lord Vampiro su Marsylvania. C’è chi ha messo alla prova anche gli altri prototipi e chi ha scoperto con noi il suo primo gioco di ruolo.",
       "zona": "Dream-tester",
-      "it": "Amici e giocatori che si sono seduti al tavolo quando i giochi erano ancora prototipi. Ogni partita ci ha insegnato qualcosa.",
-      "en": "Friends and players who sat down at the table while the games were still prototypes. Every session taught us something."
+      "it": "Tutti hanno dato la caccia al Lord Vampiro su Marsylvania. C’è chi ha messo alla prova anche gli altri prototipi e chi ha scoperto con noi il suo primo gioco di ruolo.",
+      "en": "Everyone here has hunted the Vampire Lord on Marsylvania. Some also tested our other prototypes, and some played their first roleplaying game with us."
     },
     {
       "chiave": "1 gioco provato",
@@ -193,76 +193,16 @@
       "en": "Previous Dreamspacer"
     },
     {
-      "chiave": "Pianeta",
-      "zona": "DreamspacerSelect",
-      "it": "Pianeta",
-      "en": "Planet"
-    },
-    {
-      "chiave": "Pronto!",
-      "zona": "DreamspacerSelect",
-      "it": "Pronto!",
-      "en": "Ready!"
-    },
-    {
-      "chiave": "Livello",
-      "zona": "DreamspacerSelect",
-      "it": "Livello",
-      "en": "Level"
-    },
-    {
-      "chiave": "Equipaggiamento iniziale",
-      "zona": "DreamspacerSelect",
-      "it": "Equipaggiamento iniziale",
-      "en": "Starting equip"
-    },
-    {
-      "chiave": "Briefcase · slot oggetti",
-      "zona": "DreamspacerSelect",
-      "it": "Briefcase · slot oggetti",
-      "en": "Briefcase · item slots"
-    },
-    {
-      "chiave": "bloccato",
-      "zona": "DreamspacerSelect",
-      "it": "bloccato",
-      "en": "locked"
-    },
-    {
-      "chiave": "Iniziale",
-      "zona": "DreamspacerSelect",
-      "it": "Iniziale",
-      "en": "Starter"
-    },
-    {
-      "chiave": "Magia",
-      "zona": "DreamspacerSelect",
-      "it": "Magia",
-      "en": "Spell"
-    },
-    {
-      "chiave": "Gli oggetti «Altro» possono andare in qualsiasi slot.",
-      "zona": "DreamspacerSelect",
-      "it": "Gli oggetti «Altro» possono andare in qualsiasi slot.",
-      "en": "«Other» items can go in any slot."
-    },
-    {
-      "chiave": "Abilità",
-      "zona": "DreamspacerSelect",
-      "it": "Abilità",
-      "en": "Abilities"
-    },
-    {
-      "chiave": "Passiva",
-      "zona": "DreamspacerSelect",
-      "it": "Passiva",
-      "en": "Passive"
-    },
-    {
       "chiave": "Dreamspacer successivo",
       "zona": "DreamspacerSelect",
       "it": "Dreamspacer successivo",
       "en": "Next Dreamspacer"
+    },
+    {
+      "chiave": "Leggi",
+      "zona": "DreamspacerSelect",
+      "it": "Leggi",
+      "en": "Read"
     },
     {
       "chiave": "scansione",
@@ -275,30 +215,6 @@
       "zona": "EnemyLab",
       "it": "Tipo rilevato",
       "en": "Type detected"
-    },
-    {
-      "chiave": "Incontro casuale",
-      "zona": "EnemyLab",
-      "it": "Incontro casuale",
-      "en": "Random encounter"
-    },
-    {
-      "chiave": "Cosa vi aspetta dietro la prossima casella coperta? Tirate i dadi e scopritelo.",
-      "zona": "EnemyLab",
-      "it": "Cosa vi aspetta dietro la prossima casella coperta? Tirate i dadi e scopritelo.",
-      "en": "What is waiting behind the next face-down tile? Roll the dice and find out."
-    },
-    {
-      "chiave": "🎲 Un altro incontro",
-      "zona": "EnemyLab",
-      "it": "🎲 Un altro incontro",
-      "en": "🎲 Another encounter"
-    },
-    {
-      "chiave": "Genera un incontro",
-      "zona": "EnemyLab",
-      "it": "Genera un incontro",
-      "en": "Generate an encounter"
     },
     {
       "chiave": "girale per leggerle",
@@ -379,6 +295,66 @@
       "en": "Open the sheets: stats, equipment and abilities"
     },
     {
+      "chiave": "Pianeta",
+      "zona": "Gioco da tavolo: schede dei Dreamspacer",
+      "it": "Pianeta",
+      "en": "Planet"
+    },
+    {
+      "chiave": "Livello",
+      "zona": "Gioco da tavolo: schede dei Dreamspacer",
+      "it": "Livello",
+      "en": "Level"
+    },
+    {
+      "chiave": "Equipaggiamento iniziale",
+      "zona": "Gioco da tavolo: schede dei Dreamspacer",
+      "it": "Equipaggiamento iniziale",
+      "en": "Starting equip"
+    },
+    {
+      "chiave": "Briefcase · slot oggetti",
+      "zona": "Gioco da tavolo: schede dei Dreamspacer",
+      "it": "Briefcase · slot oggetti",
+      "en": "Briefcase · item slots"
+    },
+    {
+      "chiave": "bloccato",
+      "zona": "Gioco da tavolo: schede dei Dreamspacer",
+      "it": "bloccato",
+      "en": "locked"
+    },
+    {
+      "chiave": "Iniziale",
+      "zona": "Gioco da tavolo: schede dei Dreamspacer",
+      "it": "Iniziale",
+      "en": "Starter"
+    },
+    {
+      "chiave": "Magia",
+      "zona": "Gioco da tavolo: schede dei Dreamspacer",
+      "it": "Magia",
+      "en": "Spell"
+    },
+    {
+      "chiave": "Gli oggetti «Altro» possono andare in qualsiasi slot.",
+      "zona": "Gioco da tavolo: schede dei Dreamspacer",
+      "it": "Gli oggetti «Altro» possono andare in qualsiasi slot.",
+      "en": "«Other» items can go in any slot."
+    },
+    {
+      "chiave": "Abilità",
+      "zona": "Gioco da tavolo: schede dei Dreamspacer",
+      "it": "Abilità",
+      "en": "Abilities"
+    },
+    {
+      "chiave": "Lista d’attesa aperta",
+      "zona": "Home",
+      "it": "Lista d’attesa aperta",
+      "en": "Waitlist open"
+    },
+    {
       "chiave": "Party game e giochi di carte: regole, carte e personaggi, in attesa del lancio.",
       "zona": "Home",
       "it": "Cacciatori di taglie, cene disastrose e dugonghi negli abissi. Scegliete la vostra prossima serata di gioco.",
@@ -391,6 +367,12 @@
       "en": "Discover the games"
     },
     {
+      "chiave": "Novità",
+      "zona": "Home",
+      "it": "Novità",
+      "en": "News"
+    },
+    {
       "chiave": "Campagne, mondi e avventure da scaricare gratis, pronte per il vostro tavolo.",
       "zona": "Home",
       "it": "Misteri occulti, mondi fantastici e avventure improbabili. Preparate i dadi, al resto pensiamo noi.",
@@ -401,6 +383,12 @@
       "zona": "Home",
       "it": "Esplora le avventure",
       "en": "Explore the adventures"
+    },
+    {
+      "chiave": "Online, gratis",
+      "zona": "Home",
+      "it": "Online, gratis",
+      "en": "Online, free"
     },
     {
       "chiave": "Le storie dietro le avventure, un capitolo alla settimana, da leggere online.",
@@ -419,24 +407,6 @@
       "zona": "Home",
       "it": "Missione di punta · Kickstarter in arrivo",
       "en": "Flagship mission · Kickstarter coming"
-    },
-    {
-      "chiave": "giocatori",
-      "zona": "Home",
-      "it": "giocatori",
-      "en": "players"
-    },
-    {
-      "chiave": "a partita",
-      "zona": "Home",
-      "it": "a partita",
-      "en": "per game"
-    },
-    {
-      "chiave": "età",
-      "zona": "Home",
-      "it": "età",
-      "en": "age"
     },
     {
       "chiave": "Avvisami al lancio",
@@ -481,28 +451,10 @@
       "en": "Buy Dreamspace a coffee"
     },
     {
-      "chiave": "Dagli archivi",
-      "zona": "Home",
-      "it": "Dagli archivi",
-      "en": "From the archives"
-    },
-    {
-      "chiave": "Novità",
-      "zona": "Home",
-      "it": "Novità",
-      "en": "News"
-    },
-    {
       "chiave": "Dal tavolo di prova",
       "zona": "Home",
       "it": "Dal tavolo di prova",
       "en": "From the test table"
-    },
-    {
-      "chiave": "Al tavolo",
-      "zona": "Home",
-      "it": "Al tavolo",
-      "en": "At the table"
     },
     {
       "chiave": "ui:home.kicker",
@@ -1123,6 +1075,24 @@
       "en": "Home"
     },
     {
+      "chiave": "Il pianeta animato ha bisogno di JavaScript.",
+      "zona": "MissionPlanet",
+      "it": "Il pianeta animato ha bisogno di JavaScript.",
+      "en": "The animated planet needs JavaScript."
+    },
+    {
+      "chiave": "Zona sicura",
+      "zona": "MissionPlanet",
+      "it": "Zona sicura",
+      "en": "Safe zone"
+    },
+    {
+      "chiave": "Pericolo",
+      "zona": "MissionPlanet",
+      "it": "Pericolo",
+      "en": "Danger"
+    },
+    {
       "chiave": "Iscrivimi",
       "zona": "Moduli «Avvisami» nelle schede",
       "it": "Iscrivimi",
@@ -1133,6 +1103,24 @@
       "zona": "Motori di ricerca",
       "it": "Avventure di giochi di ruolo e romanzi gratuiti, giochi da tavolo in arrivo. In italiano e in inglese.",
       "en": "Free roleplaying adventures and novels, upcoming board games. In Italian and English."
+    },
+    {
+      "chiave": "giorno all’uscita, il",
+      "zona": "One-shot (Babbo Natale)",
+      "it": "giorno all’uscita, il",
+      "en": "day to go, out on"
+    },
+    {
+      "chiave": "giorni all’uscita, il",
+      "zona": "One-shot (Babbo Natale)",
+      "it": "giorni all’uscita, il",
+      "en": "days to go, out on"
+    },
+    {
+      "chiave": "Esce oggi!",
+      "zona": "One-shot (Babbo Natale)",
+      "it": "Esce oggi!",
+      "en": "Out today!"
     },
     {
       "chiave": "Conosci gli elfi",
@@ -1175,24 +1163,6 @@
       "zona": "Pagina di un gioco da tavolo",
       "it": "Boss di Nuwa",
       "en": "Nuwa Boss"
-    },
-    {
-      "chiave": "Vista",
-      "zona": "Pagina di un gioco da tavolo",
-      "it": "Vista",
-      "en": "View"
-    },
-    {
-      "chiave": "Uno alla volta",
-      "zona": "Pagina di un gioco da tavolo",
-      "it": "Uno alla volta",
-      "en": "One at a time"
-    },
-    {
-      "chiave": "Tutti affiancati",
-      "zona": "Pagina di un gioco da tavolo",
-      "it": "Tutti affiancati",
-      "en": "All side by side"
     },
     {
       "chiave": "[Una riga su chi è e da dove viene]",
@@ -1465,16 +1435,16 @@
       "en": "Read online"
     },
     {
-      "chiave": "Prossima puntata",
-      "zona": "Romanzi: elenco capitoli",
-      "it": "Prossima puntata",
-      "en": "Next episode"
-    },
-    {
       "chiave": "In arrivo",
       "zona": "Romanzi: elenco capitoli",
       "it": "In arrivo",
       "en": "Coming soon"
+    },
+    {
+      "chiave": "Prossima puntata",
+      "zona": "Romanzi: elenco capitoli",
+      "it": "Prossima puntata",
+      "en": "Next episode"
     },
     {
       "chiave": "letto",
