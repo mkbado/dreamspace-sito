@@ -176,11 +176,11 @@ export interface Setting {
   novelTitleEn?: string;
   novel?: { kicker: L<string>; text: L<string> };
   landscapes?: { title: L<string>; list: { image: string; caption: L<string> }[] };
-  heroes: { title: L<string>; note: L<string>; list: { name: string; role: L<string>; image: string; alt: L<string>; bio: L<string> }[] };
+  heroes: { title: L<string>; note: L<string>; list: { art: string; name: string; role: L<string>; image: string; alt: L<string>; bio: L<string> }[] };
   peoples: { title: L<string>; list: { name: L<string>; text: L<string>; where: L<string>; image?: string; rare?: boolean }[]; more: L<string> };
   atlas: { title: L<string>; note?: L<string>; map?: string; mapEn?: string; mapAlt?: L<string>; list: { name: string; nameEn?: string; dir: L<string>; text: L<string>; image?: string; x?: number; y?: number; zoom?: number }[]; places?: { name: string; nameEn?: string; region: number; image?: string; x: number; y: number; text: L<string> }[] };
   quote: { text: L<string>; who: L<string> };
-  bestiary: { title: L<string>; text: L<string>; names: string[]; image?: string; imageAlt?: L<string> };
+  bestiary: { gallery: { name: L<string>; image: string; art: string; indirect: boolean }[]; title: L<string>; text: L<string>; names: string[]; image?: string; imageAlt?: L<string> };
   licence: L<string>;
 }
 

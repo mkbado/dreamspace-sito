@@ -21,21 +21,21 @@
   },
   "image": "/img/lorwyn/card.webp",
   "imageAlt": {
-    "it": "La copertina di Lorwyn a mosaico: le rovine di un antico anfiteatro di pietra al tramonto, con un ulivo, un grande arco e il sole che scende tra le nuvole",
-    "en": "The Lorwyn cover as a mosaic: the ruins of an ancient stone amphitheatre at sunset, with an olive tree, a great arch and the sun setting among swirling clouds"
+    "it": "Un arcobaleno sul prato attraversato da un torrente",
+    "en": "A rainbow above a stream winding through a meadow"
   },
   "banner": "/img/lorwyn/mo/copertina.webp",
   "bannerAlt": {
-    "it": "La copertina di Lorwyn a mosaico: le rovine di un antico anfiteatro di pietra al tramonto, con un ulivo, un grande arco e il sole che scende tra le nuvole",
-    "en": "The Lorwyn cover as a mosaic: the ruins of an ancient stone amphitheatre at sunset, with an olive tree, a great arch and the sun setting among swirling clouds"
+    "it": "Un arcobaleno sul prato attraversato da un torrente",
+    "en": "A rainbow above a stream winding through a meadow"
   },
   "tag": {
     "it": "Compatibile con la 5ª edizione · ambientazione, avventura e romanzo",
     "en": "Compatible with 5th edition · setting, adventure and novel"
   },
   "tagline": {
-    "it": "Un mondo fiabesco dove la gente non conosceva l'oscurità",
-    "en": "A fairytale world where people didn't know the darkness"
+    "it": "Il sole sfiora le colline e torna a salire. Qui nessuno conosce la notte.",
+    "en": "The sun brushes the hills and rises again. Here, no one knows the night."
   },
   "short": {
     "it": "Lorwyn: una fiaba di campagna con capre rubate, giganti smemorati e qualcosa di più antico che preme da sotto. Ambientazione, avventura, bestiario e romanzo.",
@@ -53,14 +53,14 @@
   "novelTitleEn": "The Guardians of Primalba",
   "intro": {
     "it": [
-      "A Lorwyn il sole scende piano fino a sfiorare le colline, resta lì qualche ora a tingere tutto d’oro, e poi torna a salire. Nessuno ha mai visto una stella. Nessuno ha mai avuto bisogno di una candela per trovare la strada di casa.",
+      "A Lorwyn le ombre si allungano sui campi e poi si ritirano. Nessuno vede mai una stella. A Primalba, anche chi rientra tardi dalla locanda trova la strada di casa senza una candela.",
       "È un mondo piccolo, da fiaba di campagna: campi, siepi, boschi fitti, cinque fiumi e un anello di montagne tutt’intorno. La cosa peggiore che possa capitare a un allevatore, di solito, è che gli spariscano le capre. Di solito.",
-      "L’avventura porta i personaggi da un furto di capre in un villaggio di cento anime alla cima di una montagna, dove vedranno la prima notte della storia del mondo."
+      "L’avventura porta i personaggi da un furto di capre in un villaggio di cento anime alla cima di una montagna, dove vedono la prima notte della storia del mondo."
     ],
     "en": [
-      "In Lorwyn the sun sinks slowly until it brushes the hills, lingers there a few hours gilding everything, and then climbs again. No one has ever seen a star. No one has ever needed a candle to find the way home.",
+      "In Lorwyn, shadows stretch across the fields and draw back again. No one ever sees a star. In Primalba, even the last to leave the inn find their way home without a candle.",
       "It is a small world, a country fairy tale: fields, hedges, thick woods, five rivers and a ring of mountains all around. The worst that usually happens to a farmer is that their goats go missing. Usually.",
-      "The adventure takes the characters from a goat theft in a village of a hundred souls to the top of a mountain, where they will see the first night in the history of the world."
+      "The adventure takes the characters from a goat theft in a village of a hundred souls to the top of a mountain, where they see the first night in the history of the world."
     ]
   },
   "motto": {
@@ -232,13 +232,14 @@
         },
         "image": "/img/lorwyn/mo/gz.webp",
         "alt": {
-          "it": "GZ a mosaico, appoggiato a un cancello di legno in mezzo al grano, con un corno e una corda arrotolata",
-          "en": "GZ as a mosaic, leaning on a wooden gate in the wheat, with a horn and a coiled rope"
+          "it": "GZ brandisce la spada tra le erbe piegate dal vento",
+          "en": "GZ wields a sword in windswept grass"
         },
         "bio": {
           "it": "Guardia di Primalba, 1,05 m di energia. A ogni raccolto la madre gli manda una cesta di mele e un biglietto: «Torna quando ti sei calmato». Non è ancora tornato.",
           "en": "Primalba’s guard, 1.05 m of energy. Every harvest his mother sends a basket of apples and a note: “Come home when you’ve calmed down.” He hasn’t gone home yet."
-        }
+        },
+        "art": "Mosquito Guard · Randy Gallegos"
       },
       {
         "name": "Panko Shine",
@@ -248,13 +249,14 @@
         },
         "image": "/img/lorwyn/mo/panko.webp",
         "alt": {
-          "it": "Panko a mosaico, accovacciato sulla riva di un laghetto accanto al liuto: sfiora l’acqua e il riflesso non è il suo",
-          "en": "Panko as a mosaic, crouching on the bank of a pond beside his lute: he touches the water and the reflection isn’t his"
+          "it": "Panko, un changeling dalle ali di falena, tende la mano verso una farfalla",
+          "en": "Panko, a moth-winged changeling, reaches for a butterfly"
         },
         "bio": {
-          "it": "Il suo liuto arrivò a Primalba un giorno prima di lui, con quel nome cucito sulla custodia. Se gli chiedi se il nome sia suo, pizzica tre note che vogliono dire: «Adesso è mio».",
-          "en": "His lute reached Primalba a day before he did, the name sewn on its case. Ask him if the name is his and he plucks three notes that mean: “It is now.”"
-        }
+          "it": "A Primalba arriva prima il liuto. Il giorno dopo si presenta Panko. Sulla custodia c’è un nome ricamato. È il suo? Panko pizzica tre note che vogliono dire «Adesso sì».",
+          "en": "The lute arrives in Primalba first. Panko shows up a day later. A name is stitched on the case. Is it his? Panko plucks three notes that mean “It is now.”"
+        },
+        "art": "Mothdust Changeling · Shelly Wan"
       },
       {
         "name": "Ignazio",
@@ -264,13 +266,14 @@
         },
         "image": "/img/lorwyn/mo/ignazio.webp",
         "alt": {
-          "it": "Ignazio a mosaico, nel mantello rosso con il bastone a campanelli, accanto a un braciere acceso davanti alle Colline degli Igniferi",
-          "en": "Ignazio as a mosaic, in a red cloak with his belled staff, beside a lit brazier in front of the Flamekin Hills"
+          "it": "Ignazio tra due bastoni incandescenti sotto il cielo stellato",
+          "en": "Ignazio between two glowing staffs beneath a starry sky"
         },
         "bio": {
-          "it": "Sacerdote della Brace, nato in carovana, ha fatto la cosa più scandalosa per un ignifero: si è fermato. La madre gli ha scritto «Un fuoco fermo si spegne»; lui le risponde con ricette di torta al miele.",
-          "en": "A priest of the Ember, born on the road, he did the most scandalous thing a Flamekin can do: he stopped. His mother wrote “A still fire goes out”; he replies with honey-cake recipes."
-        }
+          "it": "Sacerdote della Brace, Ignazio fa qualcosa di scandaloso per un ignifero. Si ferma. Sua madre gli scrive «Un fuoco fermo si spegne». Lui risponde con ricette di torta al miele.",
+          "en": "Ignazio, a priest of the Ember, does something scandalous for a Flamekin. He settles down. His mother writes, “A fire that stands still goes out.” He replies with honey cake recipes."
+        },
+        "art": "Pyroclast Consul · Christopher Moeller"
       },
       {
         "name": "Anacleto",
@@ -280,29 +283,31 @@
         },
         "image": "/img/lorwyn/mo/anacleto.webp",
         "alt": {
-          "it": "Anacleto a mosaico, enorme nel saio, si china verso una capretta accanto a una casetta col tetto di paglia",
-          "en": "Anacleto as a mosaic, huge in his habit, bending towards a little goat beside a thatched cottage"
+          "it": "Anacleto, gigante calvo con la barba intrecciata, al tramonto",
+          "en": "Anacleto, a bald giant with a braided beard, at sunset"
         },
         "bio": {
           "it": "Monaco di Brace Caduta, 2,20 m: più del doppio di un kithkin qualunque. In famiglia dicono che ci sia un gigante; sua madre sostiene che abbia solo mangiato troppa minestra.",
           "en": "A monk of Brace Caduta, 2.20 m tall: twice any Kithkin. The family says there’s a giant in the bloodline; his mother says he just ate too much soup."
-        }
+        },
+        "art": "Sunrise Sovereign · William O'Connor"
       },
       {
         "name": "Zrak",
         "role": {
           "it": "Chierico boggart",
-          "en": "Boggarts cleric"
+          "en": "Boggart cleric"
         },
         "image": "/img/lorwyn/mo/zrak.webp",
         "alt": {
-          "it": "Zrak a mosaico, con uno scudo rotondo, un bastone nodoso e il campanello al collo, davanti all’ingresso di una tana",
-          "en": "Zrak as a mosaic, with a round shield, a gnarled staff and a bell at his neck, in front of a burrow entrance"
+          "it": "Zrak sorride e solleva il braccio con uno strumento di metallo sul petto",
+          "en": "Zrak grins and raises an arm with a metal instrument on his chest"
         },
         "bio": {
-          "it": "Chierico del Caos e profeta del Rumore, per nomina propria. Espulso dal consiglio della tana per aver cantato durante una riunione, riammesso, ed espulso di nuovo per aver cantato durante la riammissione.",
-          "en": "Cleric of Chaos and prophet of Noise, self-appointed. Expelled from the burrow council for singing during a meeting, readmitted, and expelled again for singing at his readmission."
-        }
+          "it": "Chierico del Caos e profeta del Rumore per nomina propria. Il consiglio lo espelle perché canta durante le riunioni. Lo riammette. Zrak canta per festeggiare. Il consiglio lo espelle di nuovo.",
+          "en": "Self-appointed cleric of Chaos and prophet of Noise. The council expels him for singing during meetings. It lets him back in. Zrak sings to celebrate. The council expels him again."
+        },
+        "art": "Mudbutton Clanger · Larry MacDougall"
       }
     ]
   },
@@ -1054,133 +1059,461 @@
       "en": "From the bestiary"
     },
     "text": {
-      "it": "Creature di fuoco, d’acqua e di bosco, e la gente che incontrerete per strada. Passate sui nomi per vederle.",
-      "en": "Creatures of fire, water and wood, and the folk you will meet on the road. Hover over the names to see them."
+      "it": "Sfoglia le 44 schede del bestiario. Alcune illustrazioni mostrano il luogo o l’incontro in cui compare la creatura.",
+      "en": "Browse all 44 bestiary entries. Some illustrations show the setting or encounter in which the creature appears."
     },
     "names": [
       "Bollore",
-      "Ignifero cinereo",
+      "Cinghiale gigante",
+      "Creatura di fumo",
+      "Elementale di Magma",
+      "Iena gigante",
+      "Lupo",
+      "Lupo feroce",
+      "Ombra",
+      "Orco",
+      "Ragno gigante",
+      "Ratto gigante",
       "Rodiferro",
-      "Merrow torbido",
       "Sbuffo di lava",
-      "Sterpo",
-      "Spiritella",
-      "Troll rancido",
+      "Sciame di pesci voraci",
+      "Sciame di ragni",
       "Serpente di fuoco",
+      "Spiritella",
+      "Sterpo",
+      "Troll rancido",
+      "Popolano",
+      "Bandito",
+      "Guardia del casale",
+      "Cavaliere della Guardia",
+      "Boggart",
       "Boggart spinoso",
+      "Broirk, capetto",
+      "Prulb, sciamano",
       "Uvak Occhio Sguercio",
-      "Madama, la gigantessa",
+      "Zrak",
+      "Sentinella elfa",
       "Ginestra del Tasso Vecchio",
-      "Sciamana del tuono"
+      "Madama, la gigantessa",
+      "Adepto merrow",
+      "Mago delle maree",
+      "Merrow torbido",
+      "Monaco guardiano di Brace Caduta",
+      "Accolito del tuono",
+      "Sciamana del tuono",
+      "Ex sciamano di Brace Caduta",
+      "Ignifero cinereo",
+      "Lo Stregone degli Ossicini",
+      "Il barghest",
+      "L’Elementale della Tempesta",
+      "Cinigia"
     ],
-    "image": "/img/lorwyn/bestiario/sbuffo-di-lava.webp",
+    "image": "/img/lorwyn/bestiario/bollore.webp",
     "imageAlt": {
-      "it": "Uno sbuffo di lava a mosaico: una creaturina di fuoco con le ali da pipistrello che vola sorridente sopra le Colline degli Igniferi",
-      "en": "A lava puff as a mosaic: a little fire creature with bat wings flying and smiling over the Flamekin Hills"
+      "it": "Bollore tra lingue di fuoco",
+      "en": "Boiler surrounded by flames"
     },
     "gallery": [
-      {
-        "name": {
-          "it": "Sbuffo di lava",
-          "en": "Lava puff"
-        },
-        "image": "/img/lorwyn/bestiario/sbuffo-di-lava.webp"
-      },
       {
         "name": {
           "it": "Bollore",
           "en": "Boiler"
         },
-        "image": "/img/lorwyn/bestiario/bollore.webp"
+        "image": "/img/lorwyn/bestiario/bollore.webp",
+        "art": "Blistering Dieflyn · Scott Altmann",
+        "indirect": false
       },
       {
         "name": {
-          "it": "Ignifero cinereo",
-          "en": "Ash Flamekin"
+          "it": "Cinghiale gigante",
+          "en": "Giant boar"
         },
-        "image": "/img/lorwyn/bestiario/braciaro-cinereo.webp"
+        "image": "/img/lorwyn/bestiario/shm-202.webp",
+        "art": "Boartusk Liege · Jesper Ejsing",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "Creatura di fumo",
+          "en": "Smoke creature"
+        },
+        "image": "/img/lorwyn/bestiario/creatura-di-fumo.webp",
+        "art": "Soot Imp · Jesper Ejsing",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "Elementale di Magma",
+          "en": "Magma Elemental"
+        },
+        "image": "/img/lorwyn/bestiario/elementale-di-magma.webp",
+        "art": "Ashenmoor Gouger · Matt Cavotta",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "Iena gigante",
+          "en": "Giant hyena"
+        },
+        "image": "/img/lorwyn/bestiario/lrw-184.webp",
+        "art": "Lowland Oaf · Jeff Easley",
+        "indirect": true
+      },
+      {
+        "name": {
+          "it": "Lupo",
+          "en": "Wolf"
+        },
+        "image": "/img/lorwyn/bestiario/tlrw-10.webp",
+        "art": "Wolf · Pete Venters",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "Lupo feroce",
+          "en": "Dire wolf"
+        },
+        "image": "/img/lorwyn/bestiario/lrw-244.webp",
+        "art": "Wren's Run Packmaster · Mark Zug",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "Ombra",
+          "en": "Shadow"
+        },
+        "image": "/img/lorwyn/bestiario/eve-94.webp",
+        "art": "Restless Apparition · Jeff Easley",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "Orco",
+          "en": "Ogre"
+        },
+        "image": "/img/lorwyn/bestiario/lrw-184.webp",
+        "art": "Lowland Oaf · Jeff Easley",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "Ragno gigante",
+          "en": "Giant spider"
+        },
+        "image": "/img/lorwyn/bestiario/shm-117.webp",
+        "art": "Gloomwidow · Mark Tedin",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "Ratto gigante",
+          "en": "Giant rat"
+        },
+        "image": "/img/lorwyn/bestiario/mor-150.webp",
+        "art": "Rustic Clachan · Fred Fields",
+        "indirect": true
       },
       {
         "name": {
           "it": "Rodiferro",
           "en": "Ironbiter"
         },
-        "image": "/img/lorwyn/bestiario/rodiferro.webp"
+        "image": "/img/lorwyn/bestiario/rodiferro.webp",
+        "art": "Ingot Chewer · Kev Walker",
+        "indirect": false
       },
       {
         "name": {
-          "it": "Merrow torbido",
-          "en": "Murky Merrow"
+          "it": "Sbuffo di lava",
+          "en": "Lava puff"
         },
-        "image": "/img/lorwyn/bestiario/salmastro-torbido.webp"
+        "image": "/img/lorwyn/bestiario/eve-61.webp",
+        "art": "Rekindled Flame · Zoltan Boros & Gabor Szikszai",
+        "indirect": true
       },
       {
         "name": {
-          "it": "Sterpo",
-          "en": "Brushwalker"
+          "it": "Sciame di pesci voraci",
+          "en": "Swarm of ravenous fish"
         },
-        "image": "/img/lorwyn/bestiario/sterpo.webp"
+        "image": "/img/lorwyn/bestiario/lrw-90.webp",
+        "art": "Stonybrook Angler · Larry MacDougall",
+        "indirect": true
       },
       {
         "name": {
-          "it": "Spiritella",
-          "en": "Pixie"
+          "it": "Sciame di ragni",
+          "en": "Swarm of spiders"
         },
-        "image": "/img/lorwyn/bestiario/spiritella.webp"
-      },
-      {
-        "name": {
-          "it": "Troll rancido",
-          "en": "Rancid troll"
-        },
-        "image": "/img/lorwyn/bestiario/troll-rancido.webp"
+        "image": "/img/lorwyn/bestiario/sciame-di-ragni.webp",
+        "art": "Festercreep · Jeff Easley",
+        "indirect": false
       },
       {
         "name": {
           "it": "Serpente di fuoco",
           "en": "Fire snake"
         },
-        "image": "/img/lorwyn/bestiario/serpente-di-fuoco.webp"
+        "image": "/img/lorwyn/bestiario/serpente-di-fuoco.webp",
+        "art": "Fire-Belly Changeling · Randy Gallegos",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "Spiritella",
+          "en": "Pixie"
+        },
+        "image": "/img/lorwyn/bestiario/spiritella.webp",
+        "art": "Ringskipper · Heather Hudson",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "Sterpo",
+          "en": "Brushwalker"
+        },
+        "image": "/img/lorwyn/bestiario/lrw-199.webp",
+        "art": "Briarhorn · Nils Hamm",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "Troll rancido",
+          "en": "Rancid troll"
+        },
+        "image": "/img/lorwyn/bestiario/troll-rancido.webp",
+        "art": "Odious Trow · Warren Mahy",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "Popolano",
+          "en": "Commoner"
+        },
+        "image": "/img/lorwyn/bestiario/eve-3.webp",
+        "art": "Cenn's Enlistment · Matt Cavotta",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "Bandito",
+          "en": "Bandit"
+        },
+        "image": "/img/lorwyn/bestiario/lrw-142.webp",
+        "art": "Squeaking Pie Sneak · Jeff Miracola",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "Guardia del casale",
+          "en": "Farmstead guard"
+        },
+        "image": "/img/lorwyn/bestiario/mor-18.webp",
+        "art": "Mosquito Guard · Randy Gallegos",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "Cavaliere della Guardia",
+          "en": "Knight of the Guard"
+        },
+        "image": "/img/lorwyn/bestiario/mor-19.webp",
+        "art": "Order of the Golden Cricket · Mark Zug",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "Boggart",
+          "en": "Boggart"
+        },
+        "image": "/img/lorwyn/bestiario/lrw-154.webp",
+        "art": "Boggart Forager · Ron Spencer",
+        "indirect": false
       },
       {
         "name": {
           "it": "Boggart spinoso",
-          "en": "Spiny Boggarts"
+          "en": "Spiny Boggart"
         },
-        "image": "/img/lorwyn/bestiario/grufolo-spinoso.webp"
+        "image": "/img/lorwyn/bestiario/grufolo-spinoso.webp",
+        "art": "Prickly Boggart · Jesper Ejsing",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "Broirk, capetto",
+          "en": "Broirk, captain"
+        },
+        "image": "/img/lorwyn/bestiario/lrw-172.webp",
+        "art": "Goatnapper · Ron Spencer",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "Prulb, sciamano",
+          "en": "Prulb, shaman"
+        },
+        "image": "/img/lorwyn/bestiario/lrw-102.webp",
+        "art": "Boggart Harbinger · Steve Prescott",
+        "indirect": false
       },
       {
         "name": {
           "it": "Uvak Occhio Sguercio",
           "en": "Uvak Squint-Eye"
         },
-        "image": "/img/lorwyn/bestiario/uvak-occhio-sguercio.webp"
+        "image": "/img/lorwyn/bestiario/uvak-occhio-sguercio.webp",
+        "art": "Stinkdrinker Bandit · Brandon Dorman",
+        "indirect": false
       },
       {
         "name": {
-          "it": "Madama, la gigantessa",
-          "en": "Madama the giantess"
+          "it": "Zrak",
+          "en": "Zrak"
         },
-        "image": "/img/lorwyn/bestiario/madama-la-gigantessa.webp"
+        "image": "/img/lorwyn/bestiario/mor-95.webp",
+        "art": "Mudbutton Clanger · Larry MacDougall",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "Sentinella elfa",
+          "en": "Elven sentinel"
+        },
+        "image": "/img/lorwyn/bestiario/mor-115.webp",
+        "art": "Bramblewood Paragon · Jim Murray",
+        "indirect": false
       },
       {
         "name": {
           "it": "Ginestra del Tasso Vecchio",
           "en": "Ginestra of the Old Yew"
         },
-        "image": "/img/lorwyn/bestiario/ginestra-del-tasso-vecchio.webp"
+        "image": "/img/lorwyn/bestiario/mor-126.webp",
+        "art": "Heritage Druid · Larry MacDougall",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "Madama, la gigantessa",
+          "en": "Madama, the giantess"
+        },
+        "image": "/img/lorwyn/bestiario/madama-la-gigantessa.webp",
+        "art": "Hillcomber Giant · Ralph Horsley",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "Adepto merrow",
+          "en": "Merrow adept"
+        },
+        "image": "/img/lorwyn/bestiario/lrw-22.webp",
+        "art": "Judge of Currents · Dan Murayama Scott",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "Mago delle maree",
+          "en": "Tide mage"
+        },
+        "image": "/img/lorwyn/bestiario/mor-49.webp",
+        "art": "Sigil Tracer · Dan Murayama Scott",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "Merrow torbido",
+          "en": "Murky Merrow"
+        },
+        "image": "/img/lorwyn/bestiario/salmastro-torbido.webp",
+        "art": "Cache Raiders · Pete Venters",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "Monaco guardiano di Brace Caduta",
+          "en": "Guardian monk of Fallen Ember"
+        },
+        "image": "/img/lorwyn/bestiario/lrw-165.webp",
+        "art": "Flamekin Bladewhirl · Mark Zug",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "Accolito del tuono",
+          "en": "Thunder acolyte"
+        },
+        "image": "/img/lorwyn/bestiario/shm-96.webp",
+        "art": "Intimidator Initiate · Ralph Horsley",
+        "indirect": false
       },
       {
         "name": {
           "it": "Sciamana del tuono",
           "en": "Thunder shamaness"
         },
-        "image": "/img/lorwyn/bestiario/sciamana-del-tuono.webp"
+        "image": "/img/lorwyn/bestiario/sciamana-del-tuono.webp",
+        "art": "Outrage Shaman · Cole Eastburn",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "Ex sciamano di Brace Caduta",
+          "en": "Former shaman of Fallen Ember"
+        },
+        "image": "/img/lorwyn/bestiario/eve-62.webp",
+        "art": "Stigma Lasher · Aleksi Briclot",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "Ignifero cinereo",
+          "en": "Ash Flamekin"
+        },
+        "image": "/img/lorwyn/bestiario/braciaro-cinereo.webp",
+        "art": "Cinder Pyromancer · Greg Staples",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "Lo Stregone degli Ossicini",
+          "en": "The Knucklebone Sorcerer"
+        },
+        "image": "/img/lorwyn/bestiario/stregone-degli-ossicini.webp",
+        "art": "Knucklebone Witch · Jim Pavelec",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "Il barghest",
+          "en": "The barghest"
+        },
+        "image": "/img/lorwyn/bestiario/barghest.webp",
+        "art": "Hollowborn Barghest · Eric Fortune",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "L’Elementale della Tempesta",
+          "en": "The Storm Elemental"
+        },
+        "image": "/img/lorwyn/bestiario/elementale-della-tempesta.webp",
+        "art": "Thunderblust · Dan Murayama Scott",
+        "indirect": false
+      },
+      {
+        "name": {
+          "it": "Cinigia",
+          "en": "Cinigia"
+        },
+        "image": "/img/lorwyn/bestiario/eve-33.webp",
+        "art": "Ashling, the Extinguisher · Wayne Reynolds",
+        "indirect": false
       }
     ]
   },
   "licence": {
-    "it": "Lorwyn – Guida al mondo, Avventura e Bestiario è un contenuto non ufficiale (Fan Content) consentito dalla Fan Content Policy. Non approvato né sostenuto da Wizards. Parti dei materiali utilizzati sono proprietà di Wizards of the Coast. ©Wizards of the Coast LLC. Lorwyn è un piano di Magic: The Gathering; questa è un’opera di fan, gratuita e senza scopo di lucro, che racconta una storia e un’avventura originali sul suo sfondo. Unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC. Quest’opera include materiale tratto dal System Reference Document 5.1 («SRD 5.1») di Wizards of the Coast LLC, concesso in licenza Creative Commons Attribution 4.0 International (creativecommons.org/licenses/by/4.0).",
+    "it": "Lorwyn – Guida al mondo, Avventura e Bestiario è un contenuto non ufficiale (Fan Content) consentito dalla Fan Content Policy. Non approvato né sostenuto da Wizards. Parti dei materiali utilizzati sono proprietà di Wizards of the Coast. ©Wizards of the Coast LLC. Lorwyn è un piano di Magic: The Gathering; questa è un’opera di fan, gratuita e senza scopo di lucro, che racconta una storia e un’avventura originali sul suo sfondo. Lorwyn – Guida al mondo, Avventura e Bestiario is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC. Quest’opera include materiale tratto dal System Reference Document 5.1 («SRD 5.1») di Wizards of the Coast LLC, concesso in licenza Creative Commons Attribution 4.0 International (creativecommons.org/licenses/by/4.0).",
     "en": "Lorwyn – World Guide, Adventure and Bestiary is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC. Lorwyn is a plane of Magic: The Gathering; this is a free, non-commercial fan work that tells an original story and adventure against its backdrop. This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC, licensed under the Creative Commons Attribution 4.0 International License (creativecommons.org/licenses/by/4.0)."
   }
 }

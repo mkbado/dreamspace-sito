@@ -1,12 +1,13 @@
 ---
 import { makeL, img as testiImg } from '../data/testi';
-// Pagina di Lorwyn: stile a mosaico, tessere d’ocra, verde petrolio e oro.
+import '@fontsource/cinzel-decorative/latin-700.css';
+import '../styles/lorwyn.css';
 import Base from '../layouts/Base.astro';
 import Quotes from './Quotes.astro';
 import Playtest from './Playtest.astro';
-import MosaicFX from './MosaicFX.astro';
+
 import { t, sections, type Lang } from '../i18n/ui';
-import { site, tl, type Setting, novelFor, chapterOut, chapterOnline, chapterWindow } from '../data/catalog';
+import { tl, type Setting, novelFor, chapterOut, chapterOnline, chapterWindow } from '../data/catalog';
 import { chapterPath, novelPath } from '../data/paths';
 
 interface Props { lang: Lang; s: Setting; altPath: string }
@@ -26,44 +27,53 @@ const places = s.atlas.places ?? [];
 const nm = (o: { name: string; nameEn?: string }) => (lang === 'en' && o.nameEn ? o.nameEn : o.name);
 const atlasMap = lang === 'en' && s.atlas.mapEn ? s.atlas.mapEn : s.atlas.map;
 ---
-<Base lang={lang} title={s.title} description={s.short[lang]} altPath={altPath} ld={{ '@type': 'CreativeWork', name: s.title, description: s.short[lang] }} bodyClass="skin-fiaba" extraFonts>
-  <MosaicFX />
-  <!-- Copertina -->
-  <section class="fb-cover">
-    <div class="container" style="padding-top: 22px;">
-      <nav class="crumbs fb-crumbs" aria-label={L('Percorso', 'Breadcrumb')}><a href={`/${lang}/`}>{t(lang, 'crumb.home')}</a> › <a href={`/${lang}/${sections[lang].rpg}/`}>{t(lang, 'nav.rpg')}</a> › {s.title}</nav>
-    </div>
-    <div class="container mg-hero">
-    <figure class="mg-hero__cover">
-      <img src={s.banner} width="768" height="1152" alt={s.bannerAlt[lang]} fetchpriority="high" />
-    </figure>
-    <div class="fb-cover__body mg-hero__body">
-      <h1 class="sr-only">{s.title}</h1>
-      <p class="fb-kicker">{L('C’era una volta, in una valle sempre al sole…', 'Once upon a time, in a valley always in the sun…')}</p>
-      <p class="fb-tagline">{s.tagline[lang]}</p>
-      <span class="fb-divider" aria-hidden="true"></span>
-      <nav class="fb-paths" aria-label={L('Cosa trovi in Lorwyn', 'What you’ll find in Lorwyn')}>
-        <a href="#libri" class="fb-path">
-          <span class="fb-path__icon" aria-hidden="true">📜</span>
-          <strong>{L('I libri del gioco', 'The game books')}</strong>
-          <span>{L('Guida al mondo, avventura e bestiario per chi narra', 'World guide, adventure and bestiary for the storyteller')}</span>
-        </a>
-        {s.novel && (
-          <a href="#romanzo" class="fb-path">
-            <span class="fb-path__icon" aria-hidden="true">❦</span>
-            <strong>{L('Il romanzo a puntate', 'The serial novel')}</strong>
-            <span>{tl(lang, s.novelTitle, s.novelTitleEn)} · {L('un capitolo alla volta', 'one chapter at a time')}</span>
-          </a>
-        )}
-        <a href="#compagnia" class="fb-path">
-          <span class="fb-path__icon" aria-hidden="true">✦</span>
-          <strong>{L('La valle e i suoi eroi', 'The valley and its heroes')}</strong>
-          <span>{L('Personaggi, luoghi, genti e creature', 'Characters, places, peoples and creatures')}</span>
-        </a>
+<Base lang={lang} title={s.title} description={s.short[lang]} altPath={altPath} ld={{ '@type': 'CreativeWork', name: s.title, description: s.short[lang] }} bodyClass="skin-fiaba skin-lorwyn" extraFonts>
+
+  <div class="lw-sky" aria-hidden="true"><div></div></div>
+  <section class="lw-opening">
+    <div class="lw-copy">
+      <p class="lw-eyebrow">{L('Un’ambientazione per la quinta edizione','A setting for fifth edition')}</p>
+      <div aria-live="polite" aria-atomic="true">
+      <h1 data-dawn="Lorwyn" data-twilight={L('Landa Tenebrosa','Shadowmoor')}>Lorwyn</h1>
+      <p class="lw-sub" data-dawn={s.tagline[lang]} data-twilight={L('Le siepi sussurrano al buio. Tra i rovi, qualcosa conosce il tuo nome.','The hedges whisper in the dark. Something in the briars knows your name.')}>{s.tagline[lang]}</p>
+      </div>
+      <div class="lw-switch" role="group" aria-label={L('Luce della valle','Light in the valley')}>
+        <button type="button" aria-pressed="true" data-light="day">☀ {L('Giorno','Day')}</button>
+        <button type="button" aria-pressed="false" data-light="dusk">☾ {L('Crepuscolo','Twilight')}</button>
+      </div>
+      <nav class="lw-nav" aria-label={s.title}>
+        <a href="#libri">{L('I manuali','Books')}</a>
+        <a href="#compagnia">{L('I Guardiani','Guardians')}</a>
+        <a href="#atlante">{L('Atlante','Atlas')}</a>
+        {s.novel && <a href="#romanzo">{L('Romanzo','Novel')}</a>}
       </nav>
     </div>
-    </div>
+    <figure class="lw-window">
+      <img src={s.banner} alt={s.bannerAlt[lang]} width="626" height="457" fetchpriority="high" />
+      <img class="lw-night" src="/img/lorwyn/mo/ombra.webp" alt={L('Il pascolo tra i rovi al crepuscolo','Thorny pasture at twilight')} aria-hidden="true" width="626" height="457" />
+      <div aria-hidden="true" class="lw-sun"></div>
+      {Array.from({length:18},(_,i)=><i aria-hidden="true" style={{left:(7+(i*47)%85)+'%',top:(18+(i*23)%74)+'%',animationDelay:(-i*.67)+'s'}}></i>)}
+    </figure>
   </section>
+  <script>
+    const lights = document.querySelectorAll<HTMLButtonElement>('[data-light]');
+    function illuminate(mode:string) {
+      const night = mode === 'dusk';
+      document.body.classList.toggle('lw-dusk', night);
+      document.querySelectorAll<HTMLElement>('.lw-copy [data-dawn]').forEach(el=>{
+        el.textContent = (night ? el.dataset.twilight : el.dataset.dawn) || '';
+      });
+      lights.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.light===mode)));
+      document.querySelectorAll('.lw-window img').forEach((el,i)=>el.setAttribute('aria-hidden',String(i!==Number(night))));
+
+    }
+    try { if(localStorage.getItem('lorwyn.light')==='dusk') illuminate('dusk'); } catch {}
+    lights.forEach(b=>b.addEventListener('click',()=>{
+      const mode=b.dataset.light!;
+      illuminate(mode);
+      try { localStorage.setItem('lorwyn.light', mode); } catch {}
+    }));
+  </script>
 
   <!-- Presentazione -->
   <section class="container fb-intro">
@@ -98,7 +108,7 @@ const atlasMap = lang === 'en' && s.atlas.mapEn ? s.atlas.mapEn : s.atlas.map;
           const f = b.file?.[lang] || b.file?.it;
           return (
             <article class={`fb-book fb-book--${i % 4}`}>
-              {b.cover && <div class="fb-book__cover"><img src={lang === 'en' && b.coverEn ? b.coverEn : b.cover} alt="" loading="lazy" width="640" height="640" /><span class="fb-book__seal">{roman[i] ?? b.n}</span></div>}
+              {b.cover && <div class="fb-book__cover"><img src={lang === 'en' && b.coverEn ? b.coverEn : b.cover} alt={b.title[lang]} loading="lazy" width="640" height="640" /><span class="fb-book__seal">{roman[i] ?? b.n}</span></div>}
               <div class="fb-book__body">
                 <p class="fb-label">{L('Libro', 'Book')} {roman[i] ?? b.n}</p>
                 <h3>{b.title[lang]}</h3>
@@ -121,7 +131,7 @@ const atlasMap = lang === 'en' && s.atlas.mapEn ? s.atlas.mapEn : s.atlas.map;
       <div class="container stack" style="gap: 48px;">
         <div class="fb-novel-head">
           <div class="fb-novel-cover">
-            <img src={novelBook?.cover || s.image} alt={L(`La copertina di ${tl(lang, s.novelTitle, s.novelTitleEn)}: i cinque protagonisti, di spalle, guardano la valle di Lorwyn sotto il sole`, `The cover of ${tl(lang, s.novelTitle, s.novelTitleEn)}: the five heroes, seen from behind, look out over the valley of Lorwyn under the sun`)} loading="lazy" width="768" height="1152" />
+            <img src={novelBook?.cover || s.image} alt={L("Il lupo e il gufo", "The wolf and the owl")} loading="lazy" width="768" height="1152" />
           </div>
           <div class="stack" style="flex: 1 1 380px; min-width: 0; gap: 16px;">
             <p class="fb-kicker">{s.novel.kicker[lang]}</p>
@@ -182,21 +192,44 @@ const atlasMap = lang === 'en' && s.atlas.mapEn ? s.atlas.mapEn : s.atlas.map;
     <div class="fb-heroes">
       {s.heroes.list.map((h) => (
         <article class="fb-hero-card">
-          <div class="fb-portrait"><img src={h.image} alt={h.alt[lang]} loading="lazy" width="640" height="640" /></div>
+          <button type="button" class="fb-portrait" data-portrait aria-label={L('Ingrandisci','Enlarge') + ' ' + h.name}><img src={h.image} alt={h.alt[lang]} loading="lazy" width="640" height="476" /></button>
           <h3>{h.name}</h3>
           <p class="fb-label">{h.role[lang]}</p>
           <p class="fb-body">{h.bio[lang]}</p>
+          <small class="lw-source">{h.art}</small>
         </article>
       ))}
     </div>
   </section>
+
+  <dialog class="lw-detail" aria-labelledby="lw-name">
+    <button type="button" aria-label={L('Chiudi','Close')}>×</button>
+    <img alt="" />
+    <h3 id="lw-name"></h3>
+    <p></p>
+  </dialog>
+  <script>
+    const detail=document.querySelector<HTMLDialogElement>('.lw-detail')!;
+    detail.querySelector('button')!.onclick=()=>detail.close();
+    detail.onclick=e=>{ if(e.target===detail) detail.close() };
+    document.querySelectorAll<HTMLButtonElement>('[data-portrait]').forEach(btn=>{
+      btn.onclick=()=>{
+        const art=btn.querySelector('img')!, card=btn.closest('article')!;
+        detail.querySelector('img')!.src=art.src;
+        detail.querySelector('img')!.alt=art.alt;
+        detail.querySelector('h3')!.textContent=card.querySelector('h3')!.textContent;
+        detail.querySelector('p')!.textContent=card.querySelector('.lw-source')!.textContent;
+        detail.showModal();
+      };
+    });
+  </script>
 
   <!-- Paesaggi -->
   {s.landscapes && s.landscapes.list.length > 0 && (
     <section class="fb-band fb-band--meadow">
       <div class="container stack" style="gap: 32px;">
         <div class="fb-head">
-          <p class="fb-kicker">{L('Tessera dopo tessera', 'Tile by tile')}</p>
+          <p class="fb-kicker">{L('Oltre la siepe', 'Beyond the hedge')}</p>
           <h2 class="fb-h2">{s.landscapes.title[lang]}</h2>
         </div>
         <div class="fb-mosaic">
@@ -222,7 +255,7 @@ const atlasMap = lang === 'en' && s.atlas.mapEn ? s.atlas.mapEn : s.atlas.map;
       <div class="mg-peoples">
         {s.peoples.list.map((p) => (
           <article class={`mg-people${p.rare ? ' is-rare' : ''}`}>
-            {p.image && <div class="mg-people__img"><img src={p.image} alt="" loading="lazy" width="640" height="640" /></div>}
+            {p.image && <div class="mg-people__img"><img src={p.image} alt={p.name[lang]} loading="lazy" width="640" height="640" /></div>}
             <div class="mg-people__body">
               {p.rare && <span class="mg-people__tag">{L('Stirpe rara', 'Rare lineage')}</span>}
               <strong>{p.name[lang]}</strong>
@@ -268,7 +301,7 @@ const atlasMap = lang === 'en' && s.atlas.mapEn ? s.atlas.mapEn : s.atlas.map;
       <ol class="mo-atlas__regions">
         {s.atlas.list.map((r, ri) => (
           <li class="mo-region" data-region-item={ri} data-x={r.x ?? 50} data-y={r.y ?? 50} data-zoom={r.zoom ?? 1}>
-            {r.image && <img class="mo-region__img" src={r.image} alt="" loading="lazy" width="640" height="640" />}
+            {r.image && <img class="mo-region__img" src={r.image} alt={nm(r)} loading="lazy" width="640" height="640" />}
             <div class="mo-region__body">
               <span class="fb-label">{r.dir[lang]}</span>
               <h3>{nm(r)}</h3>
@@ -312,6 +345,7 @@ const atlasMap = lang === 'en' && s.atlas.mapEn ? s.atlas.mapEn : s.atlas.map;
         const p = data[i]; if (!p) return;
         lastFocus = from;
         (card.querySelector('[data-card-img]') as HTMLImageElement).src = p.i;
+        (card.querySelector('[data-card-img]') as HTMLImageElement).alt = p.n;
         card.querySelector('[data-card-region]')!.textContent = p.r;
         card.querySelector('[data-card-name]')!.textContent = p.n;
         card.querySelector('[data-card-text]')!.textContent = p.t;
@@ -352,49 +386,51 @@ const atlasMap = lang === 'en' && s.atlas.mapEn ? s.atlas.mapEn : s.atlas.map;
   </section>
 
   <!-- Bestiario -->
-  <section class="fb-band fb-band--forest">
-    <div class="container stack" style="gap: 22px; align-items: center; text-align: center;">
-      {s.bestiary.image && <figure class="mg-beast" data-beast-fig><img src={s.bestiary.image} alt={s.bestiary.imageAlt?.[lang] ?? ''} loading="lazy" width="640" height="640" data-beast-img />{s.bestiary.gallery?.length ? <figcaption class="mg-beast__name" data-beast-cap>{s.bestiary.gallery[0].name[lang]}</figcaption> : null}</figure>}
-      <p class="fb-kicker">{L('Nel bosco, dopo il tramonto che non arriva', 'In the woods, after the sunset that never comes')}</p>
-      <h2 class="fb-h2">{s.bestiary.title[lang]}</h2>
-      <p class="fb-body" style="max-width: 720px;">{s.bestiary.text[lang]}</p>
-      <div class="fb-seals">
-        {s.bestiary.gallery?.length
-          ? s.bestiary.gallery.map((g, i) => <button type="button" class={`mg-beast__btn${i === 0 ? ' is-on' : ''}`} data-img={g.image} data-name={g.name[lang]} aria-pressed={i === 0 ? 'true' : 'false'}>{g.name[lang]}</button>)
-          : s.bestiary.names.map((n) => <span>{n}</span>)}
+  <section class="fb-band fb-band--forest" id="bestiario">
+    <div class="container lw-bestiary">
+      <figure class="mg-beast" data-beast-fig>
+        <img src={s.bestiary.image} alt={s.bestiary.imageAlt?.[lang]} loading="lazy" width="616" height="452" data-beast-img />
+        <figcaption class="mg-beast__name" data-beast-cap aria-live="polite">{s.bestiary.gallery[0].art}</figcaption>
+      </figure>
+      <div class="lw-index">
+        <p class="fb-kicker">{L('Nel bosco, dopo il tramonto che non arriva', 'In the woods, after the sunset that never comes')}</p>
+        <h2 class="fb-h2">{s.bestiary.title[lang]}</h2>
+        <p class="fb-body">{s.bestiary.text[lang]}</p>
+        <div class="lw-control">
+          <button type="button" aria-label={L('Precedente','Previous')} data-step="-1">‹</button>
+          <select aria-label={s.bestiary.title[lang]}>
+            {[[0,19,L('Bestie e creature','Beasts and creatures')],[19,40,L('Gente di Lorwyn','Folk of Lorwyn')],[40,44,L('Antagonisti','Antagonists')]].map(([a,b,label])=>(
+              <optgroup label={String(label)}>
+                {s.bestiary.gallery.slice(Number(a),Number(b)).map(g=><option data-img={g.image} data-art={g.art} data-context={g.indirect?'1':'0'}>{g.name[lang]}</option>)}
+              </optgroup>
+            ))}
+          </select>
+          <button type="button" aria-label={L('Successivo','Next')} data-step="1">›</button>
+        </div>
+        <small data-position>1 / {s.bestiary.gallery.length}</small>
       </div>
     </div>
   </section>
-
   <script>
-    const fig = document.querySelector('[data-beast-fig]');
-    const img = fig?.querySelector('[data-beast-img]');
-    const cap = fig?.querySelector('[data-beast-cap]');
-    const btns = [...document.querySelectorAll('.mg-beast__btn')];
-    if (img && btns.length) {
-      btns.forEach((b) => { const p = new Image(); p.src = b.dataset.img; });
-      const show = (b) => {
-        if (b.classList.contains('is-on')) return;
-        btns.forEach((x) => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-        img.classList.add('is-fading');
-        setTimeout(() => { img.src = b.dataset.img; img.alt = b.dataset.name; if (cap) cap.textContent = b.dataset.name; img.classList.remove('is-fading'); }, 140);
-      };
-      btns.forEach((b) => { b.addEventListener('mouseenter', () => show(b)); b.addEventListener('focus', () => show(b)); b.addEventListener('click', () => show(b)); });
+    const host=document.querySelector<HTMLElement>('.lw-bestiary')!;
+    const pick=host.querySelector('select')!;
+    const art=host.querySelector<HTMLImageElement>('[data-beast-img]')!;
+    const cap=host.querySelector<HTMLElement>('[data-beast-cap]')!;
+    const counter=host.querySelector<HTMLElement>('[data-position]')!;
+    function choose(){
+      const entry=pick.selectedOptions[0];
+      art.src=entry.dataset.img!;
+      art.alt=entry.text+' — '+entry.dataset.art;
+      cap.textContent=entry.dataset.art!;
+      counter.textContent=(pick.selectedIndex+1)+' / '+pick.length+(entry.dataset.context==='1'?(document.documentElement.lang.startsWith('it')?' · Incontro o ambiente':' · Encounter or habitat'):'');
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches)art.animate([{opacity:.55},{opacity:1}],{duration:270});
     }
+    pick.onchange=choose;
+    host.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(btn=>btn.onclick=()=>{
+      pick.selectedIndex=(pick.selectedIndex+Number(btn.dataset.step)+pick.length)%pick.length;
+      choose();
+    });
   </script>
-
-  <!-- Donazioni -->
-  <section id="sostienici" class="fb-band fb-band--sun">
-    <div class="container stack" style="gap: 14px; align-items: center; text-align: center;">
-      <img class="mo-coins" src={testiImg.monete} alt="" loading="lazy" width="640" height="640" />
-      <p class="fb-kicker">{L('Una moneta per il cantastorie', 'A coin for the storyteller')}</p>
-      <h2 class="fb-h2">{L('Ti è piaciuta la fiaba?', 'Enjoyed the fairy tale?')}</h2>
-      <p class="fb-body" style="max-width: 600px;">{L('Offri un caffè agli autori: aiuta a scrivere l’Atto II.', 'Buy the authors a coffee: it helps write Act II.')}</p>
-      {site.kofi
-        ? <a class="fb-btn" href={site.kofi} target="_blank" rel="noopener">{t(lang, 'kofi.button')}</a>
-        : <span class="fb-btn" aria-disabled="true" style="opacity: .55;">{L('Ko-fi in arrivo', 'Ko-fi coming soon')}</span>}
-    </div>
-  </section>
 
   <p slot="licence" class="fb-small" style="margin: 0;">{s.licence[lang]}</p>
 </Base>
