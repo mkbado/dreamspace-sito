@@ -1,7 +1,7 @@
 ---
 // Passaggio tra i "mondi" del sito:
 // - verso il Circolo: l'oscurità si allarga come inchiostro dal punto del clic
-// - verso Lorwyn: un sole a pixel si allarga dal clic e, all'arrivo, si ritira in alto a destra
+// - verso Lorwyn: un sole dorato si allarga dal clic e, all'arrivo, si ritira in alto a destra
 // - verso Intolleranti: un bicchiere si rovescia e l'aranciata cola sulla pagina
 // - verso Dungeons & Dugongs: splash, l'acqua sale e poi si ritira
 // - verso le pagine Dreamspace: lo schermo si riempie di pixel
@@ -50,25 +50,15 @@
     }
     ctx.globalAlpha = 1;
   }
-  // sole a pixel: un disco a gradini con il bordo dorato e i raggi
   function sunDisc(cx, cy, r, t) {
-    var B = 8, rim = '#e9a93b', core = FILL.fiaba;
-    for (var y = Math.floor((cy - r) / B) * B; y <= cy + r; y += B) {
-      var dy = y + B / 2 - cy; if (Math.abs(dy) > r) continue;
-      var dx = Math.round(Math.sqrt(r * r - dy * dy) / B) * B; if (dx <= 0) continue;
-      var x0 = Math.round((cx - dx) / B) * B, w = dx * 2;
-      ctx.fillStyle = core; ctx.fillRect(x0, y, w, B);
-      ctx.fillStyle = rim; ctx.fillRect(x0, y, B, B); ctx.fillRect(x0 + w - B, y, B, B);
-      if (Math.abs(dy) > r - 2 * B) { ctx.fillRect(x0, y, w, B); }
-    }
-    ctx.fillStyle = '#f5c14b';
-    for (var k = 0; k < 12; k++) {
-      var a = k * Math.PI / 6 + t * 0.0012, len = 3 + (k % 2) * 2;
-      for (var j = 0; j < len; j++) {
-        var d = r + 16 + j * B;
-        ctx.fillRect(Math.round((cx + Math.cos(a) * d) / B) * B, Math.round((cy + Math.sin(a) * d) / B) * B, B, B);
-      }
-    }
+    var glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+    glow.addColorStop(0, '#fff3cd');
+    glow.addColorStop(.85, '#f4c778');
+    glow.addColorStop(1, 'rgba(255,222,140,0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
   }
   // acqua: sale dal basso con un'onda a gradini, poi si ritira verso il basso; bolle e schizzi
   var drops = [];
