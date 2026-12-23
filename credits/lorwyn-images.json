@@ -1,0 +1,1544 @@
+{
+  "sources": {
+    "lrw-279": {
+      "card": "Vivid Meadow",
+      "set": "Lorwyn",
+      "number": "279",
+      "artist": "Rob Alexander",
+      "id": "a535790b-d416-4807-bca0-acf6b192101c",
+      "url": "https://scryfall.com/card/lrw/279/vivid-meadow?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/a/5/a535790b-d416-4807-bca0-acf6b192101c.jpg?1783942846",
+      "files": [
+        "public/img/lorwyn/mo/copertina.webp",
+        "public/img/lorwyn/card.webp",
+        "public/img/og/lorwyn.jpg",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=2,31,67",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=2,88",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=2,31,67",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=2,90",
+        "public/files/lorwyn/Lorwyn_Personaggi_pronti.pdf#pages=2",
+        "public/files/lorwyn/Lorwyn_Ready_Characters.pdf#pages=2"
+      ]
+    },
+    "ecl-165": {
+      "card": "Aurora Awakener",
+      "set": "Lorwyn Eclipsed",
+      "number": "165",
+      "artist": "Paolo Parente",
+      "id": "913977c2-73f9-466b-bd01-827c1736e070",
+      "url": "https://scryfall.com/card/ecl/165/aurora-awakener?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/9/1/913977c2-73f9-466b-bd01-827c1736e070.jpg?1783904435",
+      "files": [
+        "public/img/slides/meriggio.webp"
+      ]
+    },
+    "eve-179": {
+      "card": "Springjack Pasture",
+      "set": "Eventide",
+      "number": "179",
+      "artist": "Terese Nielsen",
+      "id": "c02df7f4-c664-48bd-9508-f0b4298b1ef8",
+      "url": "https://scryfall.com/card/eve/179/springjack-pasture?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/c/0/c02df7f4-c664-48bd-9508-f0b4298b1ef8.jpg?1783942654",
+      "files": [
+        "public/img/lorwyn/mo/ombra.webp",
+        "public/img/lorwyn/romanzo/95.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=22,61",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=6",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=22,61",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=6"
+      ]
+    },
+    "lrw-265": {
+      "card": "Wanderer's Twig",
+      "set": "Lorwyn",
+      "number": "265",
+      "artist": "Dave Dorman",
+      "id": "8ea7b2c0-c641-478f-b8d9-17aa17fa1cbe",
+      "url": "https://scryfall.com/card/lrw/265/wanderers-twig?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/8/e/8ea7b2c0-c641-478f-b8d9-17aa17fa1cbe.jpg?1783942849",
+      "files": [
+        "public/img/lorwyn/mo/monete.webp"
+      ]
+    },
+    "eve-150": {
+      "card": "Fable of Wolf and Owl",
+      "set": "Eventide",
+      "number": "150",
+      "artist": "Heather Hudson",
+      "id": "be364b69-aa59-420c-a613-b1d0b303a4e5",
+      "url": "https://scryfall.com/card/eve/150/fable-of-wolf-and-owl?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/b/e/be364b69-aa59-420c-a613-b1d0b303a4e5.jpg?1783942661",
+      "files": [
+        "public/img/lorwyn/mo/copertina-romanzo.webp"
+      ]
+    },
+    "lrw-286": {
+      "card": "Island",
+      "set": "Lorwyn",
+      "number": "286",
+      "artist": "Warren Mahy",
+      "id": "5885738f-a51d-418c-b194-0ba8ef6af556",
+      "url": "https://scryfall.com/card/lrw/286/island?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/5/8/5885738f-a51d-418c-b194-0ba8ef6af556.jpg?1783942844",
+      "files": [
+        "public/img/lorwyn/mo/valle.webp",
+        "public/img/lorwyn/mo/lagune.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=10,16,18",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=10,16,18"
+      ]
+    },
+    "lrw-285": {
+      "card": "Plains",
+      "set": "Lorwyn",
+      "number": "285",
+      "artist": "Omar Rayyan",
+      "id": "5bd5900e-100c-44e8-97e9-b0c15379fea1",
+      "url": "https://scryfall.com/card/lrw/285/plains?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/5/b/5bd5900e-100c-44e8-97e9-b0c15379fea1.jpg?1783942843",
+      "files": [
+        "public/img/lorwyn/libri/guida.webp",
+        "public/img/lorwyn/libri/guida-en.webp",
+        "public/img/lorwyn/mo/valtrifoglio.webp",
+        "public/img/lorwyn/mo/spigadoro.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=1,13,18",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=46",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=1,13,18",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=49",
+        "public/files/lorwyn/Lorwyn_Personaggi_pronti.pdf#pages=1",
+        "public/files/lorwyn/Lorwyn_Ready_Characters.pdf#pages=1"
+      ]
+    },
+    "lrw-274": {
+      "card": "Spinerock Knoll",
+      "set": "Lorwyn",
+      "number": "274",
+      "artist": "Steve Prescott",
+      "id": "dec6abed-8fbb-4d3e-8f89-64ea1b3913db",
+      "url": "https://scryfall.com/card/lrw/274/spinerock-knoll?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/d/e/dec6abed-8fbb-4d3e-8f89-64ea1b3913db.jpg?1783942847",
+      "files": [
+        "public/img/lorwyn/libri/avventura.webp",
+        "public/img/lorwyn/libri/avventura-en.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=14",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=1,100",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=14",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=1,102"
+      ]
+    },
+    "mor-138": {
+      "card": "Walker of the Grove",
+      "set": "Morningtide",
+      "number": "138",
+      "artist": "Todd Lockwood",
+      "id": "e2675b8b-a321-4982-b1d9-5c55d27b9bfd",
+      "url": "https://scryfall.com/card/mor/138/walker-of-the-grove?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/e/2/e2675b8b-a321-4982-b1d9-5c55d27b9bfd.jpg?1783942775",
+      "files": [
+        "public/img/lorwyn/libri/bestiario.webp",
+        "public/img/lorwyn/libri/bestiario-en.webp",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=1,59",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=1,59"
+      ]
+    },
+    "mor-18": {
+      "card": "Mosquito Guard",
+      "set": "Morningtide",
+      "number": "18",
+      "artist": "Randy Gallegos",
+      "id": "5e5bca35-5098-4100-815b-de141c82eb6a",
+      "url": "https://scryfall.com/card/mor/18/mosquito-guard?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/5/e/5e5bca35-5098-4100-815b-de141c82eb6a.jpg?1783942803",
+      "files": [
+        "public/img/lorwyn/mo/gz.webp",
+        "public/img/lorwyn/romanzo/danfer-al-cancello-di-legno.webp",
+        "public/img/lorwyn/bestiario/mor-18.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=8,57,58",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=23,89",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=29",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=8,57,58",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=26,91",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=29",
+        "public/files/lorwyn/Lorwyn_Personaggi_pronti.pdf#pages=3",
+        "public/files/lorwyn/Lorwyn_Ready_Characters.pdf#pages=3"
+      ]
+    },
+    "lrw-72": {
+      "card": "Merrow Commerce",
+      "set": "Lorwyn",
+      "number": "72",
+      "artist": "Steve Ellis",
+      "id": "3ad0c3b4-fd24-44ad-8b30-4176f07be3d6",
+      "url": "https://scryfall.com/card/lrw/72/merrow-commerce?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/3/a/3ad0c3b4-fd24-44ad-8b30-4176f07be3d6.jpg?1783942900",
+      "files": [
+        "public/img/lorwyn/mo/sassaiolo.webp",
+        "public/img/lorwyn/mo/salmastri.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=7,22,26,27,38",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=56,61",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=7,22,26,27,38",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=58,63"
+      ]
+    },
+    "lrw-271": {
+      "card": "Secluded Glen",
+      "set": "Lorwyn",
+      "number": "271",
+      "artist": "Terese Nielsen",
+      "id": "9e4afa65-7933-4a64-b50f-a9a9f832b112",
+      "url": "https://scryfall.com/card/lrw/271/secluded-glen?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/9/e/9e4afa65-7933-4a64-b50f-a9a9f832b112.jpg?1783942847",
+      "files": [
+        "public/img/lorwyn/mo/forra-delle-lucciole.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=21,45",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=21,45"
+      ]
+    },
+    "lrw-275": {
+      "card": "Vivid Crag",
+      "set": "Lorwyn",
+      "number": "275",
+      "artist": "Martina Pilcerova",
+      "id": "539001dc-69f0-42c0-b5c3-37d7b12eb79e",
+      "url": "https://scryfall.com/card/lrw/275/vivid-crag?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/5/3/539001dc-69f0-42c0-b5c3-37d7b12eb79e.jpg?1783942847",
+      "files": [
+        "public/img/lorwyn/mo/monte-fumalto.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=14,29",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=4,72",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=14,29",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=4,74"
+      ]
+    },
+    "mor-147": {
+      "card": "Murmuring Bosk",
+      "set": "Morningtide",
+      "number": "147",
+      "artist": "John Avon",
+      "id": "7d4f8cc7-3d02-4cf2-920f-2cc32b58f397",
+      "url": "https://scryfall.com/card/mor/147/murmuring-bosk?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/7/d/7d4f8cc7-3d02-4cf2-920f-2cc32b58f397.jpg?1783942774",
+      "files": [
+        "public/img/lorwyn/mo/bosco-delle-voci.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=19",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=19"
+      ]
+    },
+    "ecl-10": {
+      "card": "Clachan Festival",
+      "set": "Lorwyn Eclipsed",
+      "number": "10",
+      "artist": "Kev Fang",
+      "id": "324b5234-ffbf-4801-a475-8f693679ae2f",
+      "url": "https://scryfall.com/card/ecl/10/clachan-festival?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/3/2/324b5234-ffbf-4801-a475-8f693679ae2f.jpg?1783904510",
+      "files": [
+        "public/img/lorwyn/mo/locanda-del-boccale.webp",
+        "public/img/lorwyn/mo/borgoceppo.webp",
+        "public/img/lorwyn/romanzo/71.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=7,18,26,27",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=17,52",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=26",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=7,18,26,27",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=20,54",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=26"
+      ]
+    },
+    "shm-281": {
+      "card": "Wooded Bastion",
+      "set": "Shadowmoor",
+      "number": "281",
+      "artist": "Christopher Moeller",
+      "id": "7e088fe6-e47a-4e27-b07e-ec35db045359",
+      "url": "https://scryfall.com/card/shm/281/wooded-bastion?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/7/e/7e088fe6-e47a-4e27-b07e-ec35db045359.jpg?1783942705",
+      "files": [
+        "public/img/lorwyn/mo/torre-della-gigantessa.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=13",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=29",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=13",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=32"
+      ]
+    },
+    "eve-15": {
+      "card": "Springjack Shepherd",
+      "set": "Eventide",
+      "number": "15",
+      "artist": "Thomas Denmark",
+      "id": "e25991e3-4b83-4521-ab2b-c11b1fa9d0bd",
+      "url": "https://scryfall.com/card/eve/15/springjack-shepherd?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/e/2/e25991e3-4b83-4521-ab2b-c11b1fa9d0bd.jpg?1783942693",
+      "files": [
+        "public/img/lorwyn/mo/terragni.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=32",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=32"
+      ]
+    },
+    "lrw-167": {
+      "card": "Flamekin Harbinger",
+      "set": "Lorwyn",
+      "number": "167",
+      "artist": "Steve Prescott",
+      "id": "f330c0f4-13d2-4432-9ced-f044bef98ec8",
+      "url": "https://scryfall.com/card/lrw/167/flamekin-harbinger?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/f/3/f330c0f4-13d2-4432-9ced-f044bef98ec8.jpg?1783942876",
+      "files": [
+        "public/img/lorwyn/mo/braciari.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=35",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=35"
+      ]
+    },
+    "lrw-229": {
+      "card": "Lys Alana Huntmaster",
+      "set": "Lorwyn",
+      "number": "229",
+      "artist": "Pete Venters",
+      "id": "8d21f992-f982-415e-9d77-d11d8c931741",
+      "url": "https://scryfall.com/card/lrw/229/lys-alana-huntmaster?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/8/d/8d21f992-f982-415e-9d77-d11d8c931741.jpg?1783942860",
+      "files": [
+        "public/img/lorwyn/mo/radicati.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=27,41",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=27,40"
+      ]
+    },
+    "lrw-155": {
+      "card": "Boggart Shenanigans",
+      "set": "Lorwyn",
+      "number": "155",
+      "artist": "Warren Mahy",
+      "id": "1b3c0ea9-270d-4738-9462-7f48fecb4bf4",
+      "url": "https://scryfall.com/card/lrw/155/boggart-shenanigans?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/1/b/1b3c0ea9-270d-4738-9462-7f48fecb4bf4.jpg?1783942879",
+      "files": [
+        "public/img/lorwyn/mo/grufoli.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=25,27,43",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=25,27,43"
+      ]
+    },
+    "lrw-51": {
+      "card": "Amoeboid Changeling",
+      "set": "Lorwyn",
+      "number": "51",
+      "artist": "Nils Hamm",
+      "id": "068518d2-f061-4061-b208-158e991156b6",
+      "url": "https://scryfall.com/card/lrw/51/amoeboid-changeling?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/0/6/068518d2-f061-4061-b208-158e991156b6.jpg?1783942906",
+      "files": [
+        "public/img/lorwyn/mo/sembianti.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=46",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=46"
+      ]
+    },
+    "mor-27": {
+      "card": "Wandering Graybeard",
+      "set": "Morningtide",
+      "number": "27",
+      "artist": "Nils Hamm",
+      "id": "ea5c82f9-4bc5-4326-92c0-d2aa4b4838a5",
+      "url": "https://scryfall.com/card/mor/27/wandering-graybeard?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/e/a/ea5c82f9-4bc5-4326-92c0-d2aa4b4838a5.jpg?1783942802",
+      "files": [
+        "public/img/lorwyn/mo/giganti.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=49",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=49"
+      ]
+    },
+    "lrw-239": {
+      "card": "Treefolk Harbinger",
+      "set": "Lorwyn",
+      "number": "239",
+      "artist": "Larry MacDougall",
+      "id": "9ef45cdc-2e1c-40c7-8978-b09a50f511fb",
+      "url": "https://scryfall.com/card/lrw/239/treefolk-harbinger?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/9/e/9ef45cdc-2e1c-40c7-8978-b09a50f511fb.jpg?1783942856",
+      "files": [
+        "public/img/lorwyn/mo/arborei.webp",
+        "public/img/lorwyn/romanzo/l2-025-olmo-cavo.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=19,51",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=53",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=19,51",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=55"
+      ]
+    },
+    "lrw-67": {
+      "card": "Glen Elendra Pranksters",
+      "set": "Lorwyn",
+      "number": "67",
+      "artist": "Omar Rayyan",
+      "id": "2a71800f-3e67-4cfb-a3b1-8c073a91b909",
+      "url": "https://scryfall.com/card/lrw/67/glen-elendra-pranksters?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/2/a/2a71800f-3e67-4cfb-a3b1-8c073a91b909.jpg?1783942901",
+      "files": [
+        "public/img/lorwyn/mo/spiritelli.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=53",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=53"
+      ]
+    },
+    "mor-17": {
+      "card": "Meadowboon",
+      "set": "Morningtide",
+      "number": "17",
+      "artist": "Steven Belledin",
+      "id": "a7f7a4e9-08c3-4600-9eb5-03ed01ea0738",
+      "url": "https://scryfall.com/card/mor/17/meadowboon?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/a/7/a7f7a4e9-08c3-4600-9eb5-03ed01ea0738.jpg?1783942803",
+      "files": [
+        "public/img/lorwyn/mo/sorgivi.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=55",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=55"
+      ]
+    },
+    "lrw-283": {
+      "card": "Plains",
+      "set": "Lorwyn",
+      "number": "283",
+      "artist": "Fred Fields",
+      "id": "6e5db4d0-61f4-4cc6-89c4-02a2060b556d",
+      "url": "https://scryfall.com/card/lrw/283/plains?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/6/e/6e5db4d0-61f4-4cc6-89c4-02a2060b556d.jpg?1783942844",
+      "files": [
+        "public/img/lorwyn/mo/valle-dei-rovi.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=12,18",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=4",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=12,18",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=4"
+      ]
+    },
+    "lrw-296": {
+      "card": "Mountain",
+      "set": "Lorwyn",
+      "number": "296",
+      "artist": "Wayne Reynolds",
+      "id": "dd842290-fd0d-419d-b793-bd84b43f5d9a",
+      "url": "https://scryfall.com/card/lrw/296/mountain?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/d/d/dd842290-fd0d-419d-b793-bd84b43f5d9a.jpg?1783942841",
+      "files": [
+        "public/img/lorwyn/mo/colline-rosse.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=14,27",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=66",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=14,27",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=68"
+      ]
+    },
+    "shm-275": {
+      "card": "Mistveil Plains",
+      "set": "Shadowmoor",
+      "number": "275",
+      "artist": "Rob Alexander",
+      "id": "af06f923-0c89-42ae-a4a8-618be7f39cce",
+      "url": "https://scryfall.com/card/shm/275/mistveil-plains?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/a/f/af06f923-0c89-42ae-a4a8-618be7f39cce.jpg?1783942706",
+      "files": [
+        "public/img/lorwyn/mo/valle-della-scodella.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=10,15",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=10,15"
+      ]
+    },
+    "lrw-284": {
+      "card": "Plains",
+      "set": "Lorwyn",
+      "number": "284",
+      "artist": "Larry MacDougall",
+      "id": "6e6d4bb5-9da7-4d21-9cdc-1732ea61121a",
+      "url": "https://scryfall.com/card/lrw/284/plains?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/6/e/6e6d4bb5-9da7-4d21-9cdc-1732ea61121a.jpg?1783942844",
+      "files": [
+        "public/img/lorwyn/mo/piana-di-spigadoro.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=13,17,18",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=13,17,18"
+      ]
+    },
+    "lrw-299": {
+      "card": "Forest",
+      "set": "Lorwyn",
+      "number": "299",
+      "artist": "Rob Alexander",
+      "id": "081c1f03-3251-42dc-b356-3454ebdabc2e",
+      "url": "https://scryfall.com/card/lrw/299/forest?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/0/8/081c1f03-3251-42dc-b356-3454ebdabc2e.jpg?1783942839",
+      "files": [
+        "public/img/lorwyn/mo/selvamaggiore.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=13,19",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=13,19"
+      ]
+    },
+    "lrw-300": {
+      "card": "Forest",
+      "set": "Lorwyn",
+      "number": "300",
+      "artist": "Steve Prescott",
+      "id": "5f608a10-6bd4-4579-a08a-f7e2da383794",
+      "url": "https://scryfall.com/card/lrw/300/forest?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/5/f/5f608a10-6bd4-4579-a08a-f7e2da383794.jpg?1783942840",
+      "files": [
+        "public/img/lorwyn/mo/selva-dei-secolari.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=16,20",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=16,20"
+      ]
+    },
+    "lrw-295": {
+      "card": "Mountain",
+      "set": "Lorwyn",
+      "number": "295",
+      "artist": "Martina Pilcerova",
+      "id": "3f0e0823-cbf3-4cf7-8fe1-a032cf33ee66",
+      "url": "https://scryfall.com/card/lrw/295/mountain?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/3/f/3f0e0823-cbf3-4cf7-8fe1-a032cf33ee66.jpg?1783942841",
+      "files": [
+        "public/img/lorwyn/mo/le-spalle.webp"
+      ]
+    },
+    "lrw-294": {
+      "card": "Mountain",
+      "set": "Lorwyn",
+      "number": "294",
+      "artist": "Larry MacDougall",
+      "id": "83beeef7-2bb5-4c3a-9be4-79a968696d65",
+      "url": "https://scryfall.com/card/lrw/294/mountain?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/8/3/83beeef7-2bb5-4c3a-9be4-79a968696d65.jpg?1783942841",
+      "files": [
+        "public/img/lorwyn/mo/monti-senzafine.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=21,23",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=21,23"
+      ]
+    },
+    "mor-150": {
+      "card": "Rustic Clachan",
+      "set": "Morningtide",
+      "number": "150",
+      "artist": "Fred Fields",
+      "id": "19bc170c-4a84-4c07-b481-b50b82f62f44",
+      "url": "https://scryfall.com/card/mor/150/rustic-clachan?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/1/9/19bc170c-4a84-4c07-b481-b50b82f62f44.jpg?1783942773",
+      "files": [
+        "public/img/lorwyn/mo/primalba.webp",
+        "public/img/lorwyn/romanzo/17.webp",
+        "public/img/lorwyn/romanzo/01.webp",
+        "public/img/lorwyn/bestiario/mor-150.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=6,12,17,26,29",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=13,14",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=17",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=6,12,17,26,29",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=16,17",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=17"
+      ]
+    },
+    "mor-80": {
+      "card": "Stinkdrinker Bandit",
+      "set": "Morningtide",
+      "number": "80",
+      "artist": "Brandon Dorman",
+      "id": "4d9818ad-db8d-41e2-945f-a8b487c2df76",
+      "url": "https://scryfall.com/card/mor/80/stinkdrinker-bandit?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/4/d/4d9818ad-db8d-41e2-945f-a8b487c2df76.jpg?1783942788",
+      "files": [
+        "public/img/lorwyn/mo/gola-rancida.webp",
+        "public/img/lorwyn/bestiario/uvak-occhio-sguercio.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=13,23",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=21,27",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=35",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=13,23",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=24,29,30",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=35"
+      ]
+    },
+    "shm-271": {
+      "card": "Fire-Lit Thicket",
+      "set": "Shadowmoor",
+      "number": "271",
+      "artist": "Ralph Horsley",
+      "id": "0ab9d6ad-f819-4a1e-b4ff-8dc00791f0fd",
+      "url": "https://scryfall.com/card/shm/271/fire-lit-thicket?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/0/a/0ab9d6ad-f819-4a1e-b4ff-8dc00791f0fd.jpg?1783942707",
+      "files": [
+        "public/img/lorwyn/mo/bosco-torto.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=13",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=36",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=13",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=39"
+      ]
+    },
+    "lrw-298": {
+      "card": "Forest",
+      "set": "Lorwyn",
+      "number": "298",
+      "artist": "Omar Rayyan",
+      "id": "6d3a661e-d890-4211-bc9c-8266001ebfba",
+      "url": "https://scryfall.com/card/lrw/298/forest?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/6/d/6d3a661e-d890-4211-bc9c-8266001ebfba.jpg?1783942840",
+      "files": [
+        "public/img/lorwyn/mo/bosco-di-crestalta.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=13",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=13"
+      ]
+    },
+    "shm-272": {
+      "card": "Graven Cairns",
+      "set": "Shadowmoor",
+      "number": "272",
+      "artist": "Rob Alexander",
+      "id": "c355bf63-f456-43ad-a6df-6c2a17511f43",
+      "url": "https://scryfall.com/card/shm/272/graven-cairns?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/c/3/c355bf63-f456-43ad-a6df-6c2a17511f43.jpg?1783942707",
+      "files": [
+        "public/img/lorwyn/mo/brace-caduta.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=14,15",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=75",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=14,15",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=77"
+      ]
+    },
+    "mor-78": {
+      "card": "Squeaking Pie Grubfellows",
+      "set": "Morningtide",
+      "number": "78",
+      "artist": "Jim Pavelec",
+      "id": "81290ae9-9217-482a-ae1a-be1a0ef47b5d",
+      "url": "https://scryfall.com/card/mor/78/squeaking-pie-grubfellows?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/8/1/81290ae9-9217-482a-ae1a-be1a0ef47b5d.jpg?1783942789",
+      "files": [
+        "public/img/lorwyn/mo/tortastrilla.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=16,23",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=16,23"
+      ]
+    },
+    "lrw-268": {
+      "card": "Gilt-Leaf Palace",
+      "set": "Lorwyn",
+      "number": "268",
+      "artist": "Christopher Moeller",
+      "id": "cc4bbbb5-4218-4b2a-9ca2-de4d5f5dda19",
+      "url": "https://scryfall.com/card/lrw/268/gilt-leaf-palace?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/c/c/cc4bbbb5-4218-4b2a-9ca2-de4d5f5dda19.jpg?1783942847",
+      "files": [
+        "public/img/lorwyn/mo/biancofusto.webp",
+        "public/img/lorwyn/mo/altaradice.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=8,16,19,20",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=7,16,19,20"
+      ]
+    },
+    "lrw-277": {
+      "card": "Vivid Grove",
+      "set": "Lorwyn",
+      "number": "277",
+      "artist": "Howard Lyon",
+      "id": "6646babe-edd8-4367-ba8f-89af4f859dd8",
+      "url": "https://scryfall.com/card/lrw/277/vivid-grove?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/6/6/6646babe-edd8-4367-ba8f-89af4f859dd8.jpg?1783942846",
+      "files": [
+        "public/img/lorwyn/mo/selva-desta.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=10,19",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=10,19"
+      ]
+    },
+    "mor-1": {
+      "card": "Ballyrush Banneret",
+      "set": "Morningtide",
+      "number": "1",
+      "artist": "Ralph Horsley",
+      "id": "a029814e-d84d-43e5-b483-e918871b3333",
+      "url": "https://scryfall.com/card/mor/1/ballyrush-banneret?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/a/0/a029814e-d84d-43e5-b483-e918871b3333.jpg?1783942808",
+      "files": [
+        "public/img/lorwyn/mo/giuncheto.webp"
+      ]
+    },
+    "eve-177": {
+      "card": "Flooded Grove",
+      "set": "Eventide",
+      "number": "177",
+      "artist": "Dave Kendall",
+      "id": "4e45d16b-8320-4a9b-ad15-9687dfb52bed",
+      "url": "https://scryfall.com/card/eve/177/flooded-grove?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/4/e/4e45d16b-8320-4a9b-ad15-9687dfb52bed.jpg?1783942654",
+      "files": [
+        "public/img/lorwyn/mo/catino.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=10,20",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=10,20"
+      ]
+    },
+    "lrw-244": {
+      "card": "Wren's Run Packmaster",
+      "set": "Lorwyn",
+      "number": "244",
+      "artist": "Mark Zug",
+      "id": "3e97f29a-1551-4e75-80e8-2dd31cb6c0db",
+      "url": "https://scryfall.com/card/lrw/244/wrens-run-packmaster?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/3/e/3e97f29a-1551-4e75-80e8-2dd31cb6c0db.jpg?1783942855",
+      "files": [
+        "public/img/lorwyn/mo/macchia-delle-cince.webp",
+        "public/img/lorwyn/bestiario/lrw-244.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=19",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=13",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=19",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=13"
+      ]
+    },
+    "eve-180": {
+      "card": "Twilight Mire",
+      "set": "Eventide",
+      "number": "180",
+      "artist": "Rob Alexander",
+      "id": "ff619a09-4fe5-4341-9077-88a0a9f4fbf9",
+      "url": "https://scryfall.com/card/eve/180/twilight-mire?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/f/f/ff619a09-4fe5-4341-9077-88a0a9f4fbf9.jpg?1783942654",
+      "files": [
+        "public/img/lorwyn/mo/paludefonda.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=19",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=19"
+      ]
+    },
+    "lrw-7": {
+      "card": "Burrenton Forge-Tender",
+      "set": "Lorwyn",
+      "number": "7",
+      "artist": "Chuck Lukacs",
+      "id": "c000c3e4-d71a-43c8-8ded-f3da54bc088d",
+      "url": "https://scryfall.com/card/lrw/7/burrenton-forge-tender?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/c/0/c000c3e4-d71a-43c8-8ded-f3da54bc088d.jpg?1783942917",
+      "files": [
+        "public/img/lorwyn/mo/ferrasiepe.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=20",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=20"
+      ]
+    },
+    "lrw-266": {
+      "card": "Ancient Amphitheater",
+      "set": "Lorwyn",
+      "number": "266",
+      "artist": "Rob Alexander",
+      "id": "2ff3a82d-e794-4c3b-994d-b28b8eb7eac4",
+      "url": "https://scryfall.com/card/lrw/266/ancient-amphitheater?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/2/f/2ff3a82d-e794-4c3b-994d-b28b8eb7eac4.jpg?1783942848",
+      "files": [
+        "public/img/lorwyn/mo/anfiteatro.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=5,16,21",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=5,16,21"
+      ]
+    },
+    "mor-64": {
+      "card": "Frogtosser Banneret",
+      "set": "Morningtide",
+      "number": "64",
+      "artist": "Ralph Horsley",
+      "id": "78543dac-7367-429f-88a5-83cb803193ef",
+      "url": "https://scryfall.com/card/mor/64/frogtosser-banneret?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/7/8/78543dac-7367-429f-88a5-83cb803193ef.jpg?1783942792",
+      "files": [
+        "public/img/lorwyn/mo/saltarospo.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=21,23",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=21,23"
+      ]
+    },
+    "mor-95": {
+      "card": "Mudbutton Clanger",
+      "set": "Morningtide",
+      "number": "95",
+      "artist": "Larry MacDougall",
+      "id": "bc5e2771-ae35-4aff-a92d-7fc7f3ca915f",
+      "url": "https://scryfall.com/card/mor/95/mudbutton-clanger?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/b/c/bc5e2771-ae35-4aff-a92d-7fc7f3ca915f.jpg?1783942785",
+      "files": [
+        "public/img/lorwyn/mo/fangobotto.webp",
+        "public/img/lorwyn/mo/zrak.webp",
+        "public/img/lorwyn/bestiario/mor-95.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=21,23,44",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=10,97",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=36",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=21,23,44",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=10,99",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=36",
+        "public/files/lorwyn/Lorwyn_Personaggi_pronti.pdf#pages=11",
+        "public/files/lorwyn/Lorwyn_Ready_Characters.pdf#pages=11"
+      ]
+    },
+    "lrw-269": {
+      "card": "Howltooth Hollow",
+      "set": "Lorwyn",
+      "number": "269",
+      "artist": "John Franklin Howe",
+      "id": "5c678643-6640-49e1-a5b0-2954123bcabc",
+      "url": "https://scryfall.com/card/lrw/269/howltooth-hollow?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/5/c/5c678643-6640-49e1-a5b0-2954123bcabc.jpg?1783942847",
+      "files": [
+        "public/img/lorwyn/mo/fossa-del-latrato.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=22",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=22"
+      ]
+    },
+    "lrw-273": {
+      "card": "Shimmering Grotto",
+      "set": "Lorwyn",
+      "number": "273",
+      "artist": "Alan Pollack",
+      "id": "b5e85acc-ed12-4036-8193-739721c3e178",
+      "url": "https://scryfall.com/card/lrw/273/shimmering-grotto?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/b/5/b5e85acc-ed12-4036-8193-739721c3e178.jpg?1783942850",
+      "files": [
+        "public/img/lorwyn/mo/acquaferma.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=14,22",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=14,22"
+      ]
+    },
+    "eve-43": {
+      "card": "Soot Imp",
+      "set": "Eventide",
+      "number": "43",
+      "artist": "Jesper Ejsing",
+      "id": "85f50d1d-5694-4701-9755-a9d1e6dfae29",
+      "url": "https://scryfall.com/card/eve/43/soot-imp?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/8/5/85f50d1d-5694-4701-9755-a9d1e6dfae29.jpg?1783942686",
+      "files": [
+        "public/img/lorwyn/bestiario/creatura-di-fumo.webp",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=9",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=9"
+      ]
+    },
+    "eve-50": {
+      "card": "Cinder Pyromancer",
+      "set": "Eventide",
+      "number": "50",
+      "artist": "Greg Staples",
+      "id": "b6125689-0098-4e52-bed8-24840d22cdc1",
+      "url": "https://scryfall.com/card/eve/50/cinder-pyromancer?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/b/6/b6125689-0098-4e52-bed8-24840d22cdc1.jpg?1783942684",
+      "files": [
+        "public/img/lorwyn/bestiario/braciaro-cinereo.webp",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=47",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=48"
+      ]
+    },
+    "lrw-180": {
+      "card": "Ingot Chewer",
+      "set": "Lorwyn",
+      "number": "180",
+      "artist": "Kev Walker",
+      "id": "9ceb9ae9-d153-446f-8835-1c53672fc9ca",
+      "url": "https://scryfall.com/card/lrw/180/ingot-chewer?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/9/c/9ceb9ae9-d153-446f-8835-1c53672fc9ca.jpg?1783942873",
+      "files": [
+        "public/img/lorwyn/bestiario/rodiferro.webp",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=35",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=18",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=38",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=18"
+      ]
+    },
+    "eve-125": {
+      "card": "Odious Trow",
+      "set": "Eventide",
+      "number": "125",
+      "artist": "Warren Mahy",
+      "id": "bc2e0c36-645a-46c8-bd9e-4b8b591dfb58",
+      "url": "https://scryfall.com/card/eve/125/odious-trow?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/b/c/bc2e0c36-645a-46c8-bd9e-4b8b591dfb58.jpg?1783942667",
+      "files": [
+        "public/img/lorwyn/bestiario/troll-rancido.webp",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=54",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=25",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=56",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=25"
+      ]
+    },
+    "eve-63": {
+      "card": "Thunderblust",
+      "set": "Eventide",
+      "number": "63",
+      "artist": "Dan Murayama Scott",
+      "id": "d5872624-7994-468c-9e16-4a771a0dbcfa",
+      "url": "https://scryfall.com/card/eve/63/thunderblust?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/d/5/d5872624-7994-468c-9e16-4a771a0dbcfa.jpg?1783942681",
+      "files": [
+        "public/img/lorwyn/bestiario/elementale-della-tempesta.webp",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=10,82",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=49,54,55",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=10,84",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=49,54,55"
+      ]
+    },
+    "mor-74": {
+      "card": "Prickly Boggart",
+      "set": "Morningtide",
+      "number": "74",
+      "artist": "Jesper Ejsing",
+      "id": "55121b63-22a6-4923-82e9-c55f66742980",
+      "url": "https://scryfall.com/card/mor/74/prickly-boggart?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/5/5/55121b63-22a6-4923-82e9-c55f66742980.jpg?1783942790",
+      "files": [
+        "public/img/lorwyn/bestiario/grufolo-spinoso.webp",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=32",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=32"
+      ]
+    },
+    "lrw-20": {
+      "card": "Hillcomber Giant",
+      "set": "Lorwyn",
+      "number": "20",
+      "artist": "Ralph Horsley",
+      "id": "c0a785a2-462d-4321-9e48-eb98698b7591",
+      "url": "https://scryfall.com/card/lrw/20/hillcomber-giant?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/c/0/c0a785a2-462d-4321-9e48-eb98698b7591.jpg?1783942914",
+      "files": [
+        "public/img/lorwyn/bestiario/madama-la-gigantessa.webp",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=10,32,33,34",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=39",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=10,35,36,37",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=39"
+      ]
+    },
+    "eve-59": {
+      "card": "Outrage Shaman",
+      "set": "Eventide",
+      "number": "59",
+      "artist": "Cole Eastburn",
+      "id": "8bf2b2fb-d521-42ea-a6de-f80054b8a4a6",
+      "url": "https://scryfall.com/card/eve/59/outrage-shaman?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/8/b/8bf2b2fb-d521-42ea-a6de-f80054b8a4a6.jpg?1783942683",
+      "files": [
+        "public/img/lorwyn/bestiario/sciamana-del-tuono.webp",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=45",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=46"
+      ]
+    },
+    "mor-37": {
+      "card": "Inspired Sprite",
+      "set": "Morningtide",
+      "number": "37",
+      "artist": "Michael Sutfin",
+      "id": "0960dc0a-907b-4e02-a0b5-dd2613be8e65",
+      "url": "https://scryfall.com/card/mor/37/inspired-sprite?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/0/9/0960dc0a-907b-4e02-a0b5-dd2613be8e65.jpg?1783942799",
+      "files": [
+        "public/img/lorwyn/romanzo/92.webp"
+      ]
+    },
+    "shm-82": {
+      "card": "Blistering Dieflyn",
+      "set": "Shadowmoor",
+      "number": "82",
+      "artist": "Scott Altmann",
+      "id": "5720a5b2-60ca-49f9-83e8-b801471c92ea",
+      "url": "https://scryfall.com/card/shm/82/blistering-dieflyn?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/5/7/5720a5b2-60ca-49f9-83e8-b801471c92ea.jpg?1783942751",
+      "files": [
+        "public/img/lorwyn/bestiario/bollore.webp",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=68",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=7",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=70",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=7"
+      ]
+    },
+    "eve-18": {
+      "card": "Cache Raiders",
+      "set": "Eventide",
+      "number": "18",
+      "artist": "Pete Venters",
+      "id": "fe945308-f103-4d36-b279-98102e3de123",
+      "url": "https://scryfall.com/card/eve/18/cache-raiders?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/f/e/fe945308-f103-4d36-b279-98102e3de123.jpg?1783942693",
+      "files": [
+        "public/img/lorwyn/bestiario/salmastro-torbido.webp",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=62",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=42",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=65",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=43"
+      ]
+    },
+    "mor-62": {
+      "card": "Festercreep",
+      "set": "Morningtide",
+      "number": "62",
+      "artist": "Jeff Easley",
+      "id": "614a9456-0ebf-4fba-b085-225f8c7e4a98",
+      "url": "https://scryfall.com/card/mor/62/festercreep?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/6/1/614a9456-0ebf-4fba-b085-225f8c7e4a98.jpg?1783942793",
+      "files": [
+        "public/img/lorwyn/bestiario/sciame-di-ragni.webp",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=24",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=21",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=27",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=21"
+      ]
+    },
+    "lrw-81": {
+      "card": "Ringskipper",
+      "set": "Lorwyn",
+      "number": "81",
+      "artist": "Heather Hudson",
+      "id": "72d3ae1f-5442-4725-a16a-502f13359a85",
+      "url": "https://scryfall.com/card/lrw/81/ringskipper?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/7/2/72d3ae1f-5442-4725-a16a-502f13359a85.jpg?1783942899",
+      "files": [
+        "public/img/lorwyn/bestiario/spiritella.webp",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=23",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=23"
+      ]
+    },
+    "lrw-164": {
+      "card": "Fire-Belly Changeling",
+      "set": "Lorwyn",
+      "number": "164",
+      "artist": "Randy Gallegos",
+      "id": "d4732342-71a4-4079-b549-f4454945273a",
+      "url": "https://scryfall.com/card/lrw/164/fire-belly-changeling?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/d/4/d4732342-71a4-4079-b549-f4454945273a.jpg?1783942877",
+      "files": [
+        "public/img/lorwyn/bestiario/serpente-di-fuoco.webp",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=22",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=22"
+      ]
+    },
+    "shm-180": {
+      "card": "Ashenmoor Gouger",
+      "set": "Shadowmoor",
+      "number": "180",
+      "artist": "Matt Cavotta",
+      "id": "80c7931f-e979-4f43-81dd-c34166526f87",
+      "url": "https://scryfall.com/card/shm/180/ashenmoor-gouger?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/8/0/80c7931f-e979-4f43-81dd-c34166526f87.jpg?1783942728",
+      "files": [
+        "public/img/lorwyn/bestiario/elementale-di-magma.webp",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=70",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=10",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=72",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=10"
+      ]
+    },
+    "lrw-120": {
+      "card": "Knucklebone Witch",
+      "set": "Lorwyn",
+      "number": "120",
+      "artist": "Jim Pavelec",
+      "id": "7d66b355-9aff-4cce-ae4a-42b233475dcf",
+      "url": "https://scryfall.com/card/lrw/120/knucklebone-witch?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/7/d/7d66b355-9aff-4cce-ae4a-42b233475dcf.jpg?1783942889",
+      "files": [
+        "public/img/lorwyn/bestiario/stregone-degli-ossicini.webp",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=10,44",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=49,50,51",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=10,47",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=49,50,51"
+      ]
+    },
+    "shm-68": {
+      "card": "Hollowborn Barghest",
+      "set": "Shadowmoor",
+      "number": "68",
+      "artist": "Eric Fortune",
+      "id": "544fba3c-0db4-4ac3-ac70-ae9a5468ab5d",
+      "url": "https://scryfall.com/card/shm/68/hollowborn-barghest?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/5/4/544fba3c-0db4-4ac3-ac70-ae9a5468ab5d.jpg?1783942754",
+      "files": [
+        "public/img/lorwyn/bestiario/barghest.webp",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=10",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=52,53",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=10",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=52,53"
+      ]
+    },
+    "mor-42": {
+      "card": "Mothdust Changeling",
+      "set": "Morningtide",
+      "number": "42",
+      "artist": "Shelly Wan",
+      "id": "95da9bc9-6ac5-432d-ac12-04088cc6c74d",
+      "url": "https://scryfall.com/card/mor/42/mothdust-changeling?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/9/5/95da9bc9-6ac5-432d-ac12-04088cc6c74d.jpg?1783942798",
+      "files": [
+        "public/img/lorwyn/mo/panko.webp",
+        "public/img/lorwyn/romanzo/panko-e-il-riflesso-nel-laghetto.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=47",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=91",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=47",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=93",
+        "public/files/lorwyn/Lorwyn_Personaggi_pronti.pdf#pages=5",
+        "public/files/lorwyn/Lorwyn_Ready_Characters.pdf#pages=5"
+      ]
+    },
+    "mor-96": {
+      "card": "Pyroclast Consul",
+      "set": "Morningtide",
+      "number": "96",
+      "artist": "Christopher Moeller",
+      "id": "17a1c7c8-1acd-4219-a272-69e855517a74",
+      "url": "https://scryfall.com/card/mor/96/pyroclast-consul?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/1/7/17a1c7c8-1acd-4219-a272-69e855517a74.jpg?1783942785",
+      "files": [
+        "public/img/lorwyn/mo/ignazio.webp",
+        "public/img/lorwyn/romanzo/ignazio-braciaro-delle-colline-rosse.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=36,60",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=93",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=36,60",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=95",
+        "public/files/lorwyn/Lorwyn_Personaggi_pronti.pdf#pages=7",
+        "public/files/lorwyn/Lorwyn_Ready_Characters.pdf#pages=7"
+      ]
+    },
+    "lrw-192": {
+      "card": "Sunrise Sovereign",
+      "set": "Lorwyn",
+      "number": "192",
+      "artist": "William O'Connor",
+      "id": "b62a4703-9e8d-4164-a529-b2dbc4069aa8",
+      "url": "https://scryfall.com/card/lrw/192/sunrise-sovereign?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/b/6/b62a4703-9e8d-4164-a529-b2dbc4069aa8.jpg?1783942869",
+      "files": [
+        "public/img/lorwyn/mo/anacleto.webp",
+        "public/img/lorwyn/romanzo/anacleto-il-gigante-buono.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=50",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=95",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=50",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=97",
+        "public/files/lorwyn/Lorwyn_Personaggi_pronti.pdf#pages=9",
+        "public/files/lorwyn/Lorwyn_Ready_Characters.pdf#pages=9"
+      ]
+    },
+    "shm-202": {
+      "card": "Boartusk Liege",
+      "set": "Shadowmoor",
+      "number": "202",
+      "artist": "Jesper Ejsing",
+      "id": "318338f8-f52b-4b9a-8d38-08291bcc2e98",
+      "url": "https://scryfall.com/card/shm/202/boartusk-liege?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/3/1/318338f8-f52b-4b9a-8d38-08291bcc2e98.jpg?1783942723",
+      "files": [
+        "public/img/lorwyn/bestiario/shm-202.webp",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=8",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=8"
+      ]
+    },
+    "lrw-184": {
+      "card": "Lowland Oaf",
+      "set": "Lorwyn",
+      "number": "184",
+      "artist": "Jeff Easley",
+      "id": "cdaa7f6a-9639-4bee-aa12-20054d7975d5",
+      "url": "https://scryfall.com/card/lrw/184/lowland-oaf?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/c/d/cdaa7f6a-9639-4bee-aa12-20054d7975d5.jpg?1783942871",
+      "files": [
+        "public/img/lorwyn/bestiario/lrw-184.webp",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=11,15",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=11,15"
+      ]
+    },
+    "tlrw-10": {
+      "card": "Wolf",
+      "set": "Lorwyn Tokens",
+      "number": "10",
+      "artist": "Pete Venters",
+      "id": "02a80dc2-0811-4df0-95f1-dd80ce9e24de",
+      "url": "https://scryfall.com/card/tlrw/10/wolf?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/0/2/02a80dc2-0811-4df0-95f1-dd80ce9e24de.jpg?1783942837",
+      "files": [
+        "public/img/lorwyn/bestiario/tlrw-10.webp",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=19",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=6,12",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=22",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=6,12"
+      ]
+    },
+    "eve-94": {
+      "card": "Restless Apparition",
+      "set": "Eventide",
+      "number": "94",
+      "artist": "Jeff Easley",
+      "id": "dc6480d0-17c5-4ac2-afb2-4d44f089de22",
+      "url": "https://scryfall.com/card/eve/94/restless-apparition?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/d/c/dc6480d0-17c5-4ac2-afb2-4d44f089de22.jpg?1783942674",
+      "files": [
+        "public/img/lorwyn/bestiario/eve-94.webp",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=14",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=14"
+      ]
+    },
+    "shm-117": {
+      "card": "Gloomwidow",
+      "set": "Shadowmoor",
+      "number": "117",
+      "artist": "Mark Tedin",
+      "id": "99bda306-1e37-4359-a649-fcd8a5a7e2fc",
+      "url": "https://scryfall.com/card/shm/117/gloomwidow?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/9/9/99bda306-1e37-4359-a649-fcd8a5a7e2fc.jpg?1783942742",
+      "files": [
+        "public/img/lorwyn/bestiario/shm-117.webp",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=16",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=16"
+      ]
+    },
+    "eve-61": {
+      "card": "Rekindled Flame",
+      "set": "Eventide",
+      "number": "61",
+      "artist": "Zoltan Boros & Gabor Szikszai",
+      "id": "131c6377-4ed4-4a76-a9cb-be7ad17d76fd",
+      "url": "https://scryfall.com/card/eve/61/rekindled-flame?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/1/3/131c6377-4ed4-4a76-a9cb-be7ad17d76fd.jpg?1783942682",
+      "files": [
+        "public/img/lorwyn/bestiario/eve-61.webp",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=19",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=19"
+      ]
+    },
+    "lrw-90": {
+      "card": "Stonybrook Angler",
+      "set": "Lorwyn",
+      "number": "90",
+      "artist": "Larry MacDougall",
+      "id": "047709e7-c44f-47e4-a9cc-1d941264e454",
+      "url": "https://scryfall.com/card/lrw/90/stonybrook-angler?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/0/4/047709e7-c44f-47e4-a9cc-1d941264e454.jpg?1783942896",
+      "files": [
+        "public/img/lorwyn/bestiario/lrw-90.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=13",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=20",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=13",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=20"
+      ]
+    },
+    "lrw-199": {
+      "card": "Briarhorn",
+      "set": "Lorwyn",
+      "number": "199",
+      "artist": "Nils Hamm",
+      "id": "b734a0a8-aa21-4fc0-b20d-5fea172884f6",
+      "url": "https://scryfall.com/card/lrw/199/briarhorn?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/b/7/b734a0a8-aa21-4fc0-b20d-5fea172884f6.jpg?1783942868",
+      "files": [
+        "public/img/lorwyn/bestiario/lrw-199.webp",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=2,24",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=2,24"
+      ]
+    },
+    "eve-3": {
+      "card": "Cenn's Enlistment",
+      "set": "Eventide",
+      "number": "3",
+      "artist": "Matt Cavotta",
+      "id": "ab1c1375-9908-4fe8-960a-595b9b58cd10",
+      "url": "https://scryfall.com/card/eve/3/cenns-enlistment?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/a/b/ab1c1375-9908-4fe8-960a-595b9b58cd10.jpg?1783942695",
+      "files": [
+        "public/img/lorwyn/bestiario/eve-3.webp",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=27",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=27"
+      ]
+    },
+    "lrw-142": {
+      "card": "Squeaking Pie Sneak",
+      "set": "Lorwyn",
+      "number": "142",
+      "artist": "Jeff Miracola",
+      "id": "b7184715-3ed3-4f56-9bf3-ff431cca86be",
+      "url": "https://scryfall.com/card/lrw/142/squeaking-pie-sneak?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/b/7/b7184715-3ed3-4f56-9bf3-ff431cca86be.jpg?1783942883",
+      "files": [
+        "public/img/lorwyn/bestiario/lrw-142.webp",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=28",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=28"
+      ]
+    },
+    "mor-19": {
+      "card": "Order of the Golden Cricket",
+      "set": "Morningtide",
+      "number": "19",
+      "artist": "Mark Zug",
+      "id": "5d1c2f16-5661-4c17-8265-f4b88ff1e833",
+      "url": "https://scryfall.com/card/mor/19/order-of-the-golden-cricket?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/5/d/5d1c2f16-5661-4c17-8265-f4b88ff1e833.jpg?1783942804",
+      "files": [
+        "public/img/lorwyn/bestiario/mor-19.webp",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=30",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=30"
+      ]
+    },
+    "lrw-154": {
+      "card": "Boggart Forager",
+      "set": "Lorwyn",
+      "number": "154",
+      "artist": "Ron Spencer",
+      "id": "fbc26374-d8de-4740-b1ec-ac92cfedbebc",
+      "url": "https://scryfall.com/card/lrw/154/boggart-forager?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/f/b/fbc26374-d8de-4740-b1ec-ac92cfedbebc.jpg?1783942881",
+      "files": [
+        "public/img/lorwyn/bestiario/lrw-154.webp",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=31",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=31"
+      ]
+    },
+    "lrw-172": {
+      "card": "Goatnapper",
+      "set": "Lorwyn",
+      "number": "172",
+      "artist": "Ron Spencer",
+      "id": "78f32852-2a18-453d-910a-829c3a2b5b1b",
+      "url": "https://scryfall.com/card/lrw/172/goatnapper?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/7/8/78f32852-2a18-453d-910a-829c3a2b5b1b.jpg?1783942876",
+      "files": [
+        "public/img/lorwyn/bestiario/lrw-172.webp",
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=27,33",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=15",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=33",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=27,34",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=18",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=33"
+      ]
+    },
+    "lrw-102": {
+      "card": "Boggart Harbinger",
+      "set": "Lorwyn",
+      "number": "102",
+      "artist": "Steve Prescott",
+      "id": "8ea8d2b8-bcac-410d-aa5a-e4a74f7d5315",
+      "url": "https://scryfall.com/card/lrw/102/boggart-harbinger?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/8/e/8ea8d2b8-bcac-410d-aa5a-e4a74f7d5315.jpg?1783942893",
+      "files": [
+        "public/img/lorwyn/bestiario/lrw-102.webp",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=25,26",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=34",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=28,29",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=34"
+      ]
+    },
+    "mor-115": {
+      "card": "Bramblewood Paragon",
+      "set": "Morningtide",
+      "number": "115",
+      "artist": "Jim Murray",
+      "id": "3910f5b2-17da-41e4-bf40-1c40b513fa12",
+      "url": "https://scryfall.com/card/mor/115/bramblewood-paragon?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/3/9/3910f5b2-17da-41e4-bf40-1c40b513fa12.jpg?1783942781",
+      "files": [
+        "public/img/lorwyn/bestiario/mor-115.webp",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=38",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=37",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=41",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=37"
+      ]
+    },
+    "mor-126": {
+      "card": "Heritage Druid",
+      "set": "Morningtide",
+      "number": "126",
+      "artist": "Larry MacDougall",
+      "id": "a726acbd-724e-46c5-a4cf-4aee7c2abb16",
+      "url": "https://scryfall.com/card/mor/126/heritage-druid?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/a/7/a726acbd-724e-46c5-a4cf-4aee7c2abb16.jpg?1783942779",
+      "files": [
+        "public/img/lorwyn/bestiario/mor-126.webp",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=10,40",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=38",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=10,43",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=38"
+      ]
+    },
+    "lrw-22": {
+      "card": "Judge of Currents",
+      "set": "Lorwyn",
+      "number": "22",
+      "artist": "Dan Murayama Scott",
+      "id": "3073f3f5-bff8-4ec1-a68f-c83d63435843",
+      "url": "https://scryfall.com/card/lrw/22/judge-of-currents?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/3/0/3073f3f5-bff8-4ec1-a68f-c83d63435843.jpg?1783942913",
+      "files": [
+        "public/img/lorwyn/bestiario/lrw-22.webp",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=40",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=41"
+      ]
+    },
+    "mor-49": {
+      "card": "Sigil Tracer",
+      "set": "Morningtide",
+      "number": "49",
+      "artist": "Dan Murayama Scott",
+      "id": "7c9341e6-b899-418d-916f-550775af419f",
+      "url": "https://scryfall.com/card/mor/49/sigil-tracer?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/7/c/7c9341e6-b899-418d-916f-550775af419f.jpg?1783942796",
+      "files": [
+        "public/img/lorwyn/bestiario/mor-49.webp",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=78",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=41",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=80",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=42"
+      ]
+    },
+    "lrw-165": {
+      "card": "Flamekin Bladewhirl",
+      "set": "Lorwyn",
+      "number": "165",
+      "artist": "Mark Zug",
+      "id": "1b6ea1c8-ca58-4240-adb7-71cd49664414",
+      "url": "https://scryfall.com/card/lrw/165/flamekin-bladewhirl?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/1/b/1b6ea1c8-ca58-4240-adb7-71cd49664414.jpg?1783942876",
+      "files": [
+        "public/img/lorwyn/bestiario/lrw-165.webp",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=43",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=44"
+      ]
+    },
+    "shm-96": {
+      "card": "Intimidator Initiate",
+      "set": "Shadowmoor",
+      "number": "96",
+      "artist": "Ralph Horsley",
+      "id": "c19dd557-dd49-450d-8446-71ce351d4f52",
+      "url": "https://scryfall.com/card/shm/96/intimidator-initiate?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/c/1/c19dd557-dd49-450d-8446-71ce351d4f52.jpg?1783942747",
+      "files": [
+        "public/img/lorwyn/bestiario/shm-96.webp",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=44",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=45"
+      ]
+    },
+    "eve-62": {
+      "card": "Stigma Lasher",
+      "set": "Eventide",
+      "number": "62",
+      "artist": "Aleksi Briclot",
+      "id": "ce5d1fd4-0543-46ce-bcea-1695fc04e85b",
+      "url": "https://scryfall.com/card/eve/62/stigma-lasher?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/c/e/ce5d1fd4-0543-46ce-bcea-1695fc04e85b.jpg?1783942681",
+      "files": [
+        "public/img/lorwyn/bestiario/eve-62.webp",
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=71",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=46",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=73",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=47"
+      ]
+    },
+    "eve-33": {
+      "card": "Ashling, the Extinguisher",
+      "set": "Eventide",
+      "number": "33",
+      "artist": "Wayne Reynolds",
+      "id": "350580d8-45db-4428-a292-cc4802bf1e4d",
+      "url": "https://scryfall.com/card/eve/33/ashling-the-extinguisher?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/3/5/350580d8-45db-4428-a292-cc4802bf1e4d.jpg?1783942688",
+      "files": [
+        "public/img/lorwyn/bestiario/eve-33.webp",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=57",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=57"
+      ]
+    },
+    "lrw-276": {
+      "card": "Vivid Creek",
+      "set": "Lorwyn",
+      "number": "276",
+      "artist": "Fred Fields",
+      "id": "2e3c2935-84ee-446d-b247-2f574ea84a8f",
+      "url": "https://scryfall.com/card/lrw/276/vivid-creek?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/2/e/2e3c2935-84ee-446d-b247-2f574ea84a8f.jpg?1783942846",
+      "files": [
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=10,14,20,29",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=10,14,20,29"
+      ]
+    },
+    "lrw-280": {
+      "card": "Wanderwine Hub",
+      "set": "Lorwyn",
+      "number": "280",
+      "artist": "Warren Mahy",
+      "id": "ccec69de-7203-4810-a8ec-8748705ee3a2",
+      "url": "https://scryfall.com/card/lrw/280/wanderwine-hub?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/c/c/ccec69de-7203-4810-a8ec-8748705ee3a2.jpg?1783942845",
+      "files": [
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=10",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=10"
+      ]
+    },
+    "shm-280": {
+      "card": "Sunken Ruins",
+      "set": "Shadowmoor",
+      "number": "280",
+      "artist": "Warren Mahy",
+      "id": "9d91a31c-b70a-45bd-a8dd-48d49b277f24",
+      "url": "https://scryfall.com/card/shm/280/sunken-ruins?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/9/d/9d91a31c-b70a-45bd-a8dd-48d49b277f24.jpg?1783942705",
+      "files": [
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=16",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=16"
+      ]
+    },
+    "lrw-211": {
+      "card": "Fertile Ground",
+      "set": "Lorwyn",
+      "number": "211",
+      "artist": "Mark Tedin",
+      "id": "05edfbbc-34e8-4046-966c-3a979468b95e",
+      "url": "https://scryfall.com/card/lrw/211/fertile-ground?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/0/5/05edfbbc-34e8-4046-966c-3a979468b95e.jpg?1783942864",
+      "files": [
+        "public/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf#pages=30",
+        "public/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf#pages=30"
+      ]
+    },
+    "lrw-149": {
+      "card": "Ashling the Pilgrim",
+      "set": "Lorwyn",
+      "number": "149",
+      "artist": "Wayne Reynolds",
+      "id": "63056eb9-4257-4530-8ff4-6909a2cedf47",
+      "url": "https://scryfall.com/card/lrw/149/ashling-the-pilgrim?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/6/3/63056eb9-4257-4530-8ff4-6909a2cedf47.jpg?1783942881",
+      "files": [
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=10,74",
+        "public/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf#pages=56",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=10,76",
+        "public/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf#pages=56"
+      ]
+    },
+    "lrw-248": {
+      "card": "Gaddock Teeg",
+      "set": "Lorwyn",
+      "number": "248",
+      "artist": "Greg Staples",
+      "id": "32c16e1b-f4ce-409f-928a-42c666adac9d",
+      "url": "https://scryfall.com/card/lrw/248/gaddock-teeg?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/3/2/32c16e1b-f4ce-409f-928a-42c666adac9d.jpg?1783942856",
+      "files": [
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=10",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=10"
+      ]
+    },
+    "lrw-216": {
+      "card": "Guardian of Cloverdell",
+      "set": "Lorwyn",
+      "number": "216",
+      "artist": "Jesper Ejsing",
+      "id": "311c5f1d-7e3b-4397-b05b-f20bde2dc164",
+      "url": "https://scryfall.com/card/lrw/216/guardian-of-cloverdell?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/3/1/311c5f1d-7e3b-4397-b05b-f20bde2dc164.jpg?1783942863",
+      "files": [
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=40",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=43"
+      ]
+    },
+    "lrw-49": {
+      "card": "Wizened Cenn",
+      "set": "Lorwyn",
+      "number": "49",
+      "artist": "Kev Walker",
+      "id": "585f1c8e-6898-4def-8e3f-d45cd263f776",
+      "url": "https://scryfall.com/card/lrw/49/wizened-cenn?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/5/8/585f1c8e-6898-4def-8e3f-d45cd263f776.jpg?1783942908",
+      "files": [
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=48",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=52"
+      ]
+    },
+    "lrw-96": {
+      "card": "Whirlpool Whelm",
+      "set": "Lorwyn",
+      "number": "96",
+      "artist": "Cyril Van Der Haegen",
+      "id": "1934c34a-c163-4fac-a80d-8b17e8d64efa",
+      "url": "https://scryfall.com/card/lrw/96/whirlpool-whelm?utm_source=api",
+      "art_crop": "https://cards.scryfall.io/art_crop/front/1/9/1934c34a-c163-4fac-a80d-8b17e8d64efa.jpg?1783942895",
+      "files": [
+        "public/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf#pages=64,79",
+        "public/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf#pages=67,81"
+      ]
+    }
+  },
+  "originals": []
+}
