@@ -186,7 +186,7 @@ def frame(f):
     m=g[...,0]>=0; big=np.repeat(np.repeat(np.where(m[...,None],g,0).astype(np.uint8),U,0),U,1)[:,4:1084]; mb=np.repeat(np.repeat(m,U,0),U,1)[:,4:1084]
     im[mb]=big[mb]
     if f>=172: scrivi(im,'MEOWY XMAS!',540,41*U+U//2+U-25-U//2,10,WHITE,(f-172)//3+1 if f<203 else (10 if f<211 and False else (11 if f>=209 else 10)))
-    for t,y,k,f0,v in(('HAPPY HOLIDAYS',1348,8,224,1.15),('FROM OUR ASSISTANT',1428,5,240,.6),('DREAMSPACER PIXEL',1482,6,250,.8),('DREAMSPACELTD.COM',1560,4,263,.5)):
+    for t,y,k,f0,v in(('HAPPY HOLIDAYS',1376,8,224,1.15),('FROM OUR ASSISTANT',1460,5,240,.6),('DREAMSPACER PIXEL',1516,6,250,.8)):
         if f>=f0: scrivi(im,t,540,y,k,BG,int((f-f0)/v)+1)
     a=logo[...,3:];y,x=216,(1080-lw)//2;r=im[y:y+logo.shape[0],x:x+lw].astype(np.uint16)
     im[y:y+logo.shape[0],x:x+lw]=((logo[...,:3]*a+r*(255-a))//255).astype(np.uint8)
@@ -195,6 +195,6 @@ def frame(f):
 if __name__=='__main__':
     if len(sys.argv)>1:
         L=[int(x) for x in sys.argv[1].split(',')];o=np.concatenate([cv2.resize(frame(n),(360,640),interpolation=cv2.INTER_AREA) for n in L],1);cv2.imwrite('t.png',o[...,::-1]);sys.exit()
-    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','30','-i','-','-i','/mnt/user-data/uploads/99052c27-Meowy_Xmas_Pixel_Reel_1.mp4','-map','0:v','-map','1:a','-c:a','copy','-vf','scale=out_color_matrix=bt709:out_range=tv','-c:v','libx264','-preset','slow','-crf','14','-tune','animation','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart','Meowy_Xmas_Pixel_Reel_v3.mp4'],stdin=subprocess.PIPE)
+    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','30','-i','-','-i','/mnt/user-data/uploads/99052c27-Meowy_Xmas_Pixel_Reel_1.mp4','-map','0:v','-map','1:a','-c:a','copy','-vf','scale=out_color_matrix=bt709:out_range=tv','-c:v','libx264','-preset','slow','-crf','14','-tune','animation','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart','Meowy_Xmas_Pixel_Reel_v4.mp4'],stdin=subprocess.PIPE)
     for n in range(N): p.stdin.write(frame(n).tobytes())
     p.stdin.close();p.wait()
