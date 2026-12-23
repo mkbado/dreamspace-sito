@@ -31,7 +31,7 @@ def build2(L):
     logo=rows[1]; i=next(n for n,r in enumerate(rows) if 'divisore.png' in r); tail=rows[i:]
     s0=re.search(r'(<p [^>]*>)(Buone feste|Happy holidays).*?</p>','\n'.join(tail)).group(0)
     tail='\n'.join(tail).replace(s0,re.sub(r'>.*</p>','>'+sign.replace('\\','')+'</p>',s0,1) if 0 else p(sign,15,'#c9cef0','left',0))
-    return '\n'.join([head,logo,full(img('pixel-meowy-xmas.gif',600,va)),row(a),full(img('natale-hero-'+L+'.jpg',600,cov,url)),row(b),full(img('hero-marsylvania-4.jpg',600,ha,mars)),row(c,'34px 44px 26px'),tail])
+    return '\n'.join([head,logo,full(img('pixel-meowy-xmas-2.gif',600,va)),row(a),full(img('natale-hero-'+L+'.jpg',600,cov,url)),row(b),full(img('hero-marsylvania-4.jpg',600,ha,mars)),row(c,'34px 44px 26px'),tail])
 for L in ('it','en'):
     for n,fn in (('natale',build),('pixel',build2)):
         t=fn(L); open(f'/home/claude/mail/{n}-{L}.html','w').write(t); print(n,L,len(t),hashlib.sha256(t.encode()).hexdigest(),'½' in t)
