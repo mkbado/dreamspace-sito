@@ -847,52 +847,70 @@
       "en": "Waiting list open: be the first to sign up."
     },
     {
-      "chiave": "C’era una volta, in una valle sempre al sole…",
+      "chiave": "Un’ambientazione per la quinta edizione",
       "zona": "Lorwyn",
-      "it": "C’era una volta, in una valle sempre al sole…",
-      "en": "Once upon a time, in a valley always in the sun…"
+      "it": "Un’ambientazione per la quinta edizione",
+      "en": "A setting for fifth edition"
     },
     {
-      "chiave": "Cosa trovi in Lorwyn",
+      "chiave": "Landa Tenebrosa",
       "zona": "Lorwyn",
-      "it": "Cosa trovi in Lorwyn",
-      "en": "What you’ll find in Lorwyn"
+      "it": "Landa Tenebrosa",
+      "en": "Shadowmoor"
     },
     {
-      "chiave": "I libri del gioco",
+      "chiave": "Le siepi sussurrano al buio. Tra i rovi, qualcosa conosce il tuo nome.",
       "zona": "Lorwyn",
-      "it": "I libri del gioco",
-      "en": "The game books"
+      "it": "Le siepi sussurrano al buio. Tra i rovi, qualcosa conosce il tuo nome.",
+      "en": "The hedges whisper in the dark. Something in the briars knows your name."
     },
     {
-      "chiave": "Guida al mondo, avventura e bestiario per chi narra",
+      "chiave": "Luce della valle",
       "zona": "Lorwyn",
-      "it": "Guida al mondo, avventura e bestiario per chi narra",
-      "en": "World guide, adventure and bestiary for the storyteller"
+      "it": "Luce della valle",
+      "en": "Light in the valley"
     },
     {
-      "chiave": "Il romanzo a puntate",
+      "chiave": "Giorno",
       "zona": "Lorwyn",
-      "it": "Il romanzo a puntate",
-      "en": "The serial novel"
+      "it": "Giorno",
+      "en": "Day"
     },
     {
-      "chiave": "un capitolo alla volta",
+      "chiave": "Crepuscolo",
       "zona": "Lorwyn",
-      "it": "un capitolo alla volta",
-      "en": "one chapter at a time"
+      "it": "Crepuscolo",
+      "en": "Twilight"
     },
     {
-      "chiave": "La valle e i suoi eroi",
+      "chiave": "I manuali",
       "zona": "Lorwyn",
-      "it": "La valle e i suoi eroi",
-      "en": "The valley and its heroes"
+      "it": "I manuali",
+      "en": "Books"
     },
     {
-      "chiave": "Personaggi, luoghi, genti e creature",
+      "chiave": "I Guardiani",
       "zona": "Lorwyn",
-      "it": "Personaggi, luoghi, genti e creature",
-      "en": "Characters, places, peoples and creatures"
+      "it": "I Guardiani",
+      "en": "Guardians"
+    },
+    {
+      "chiave": "Atlante",
+      "zona": "Lorwyn",
+      "it": "Atlante",
+      "en": "Atlas"
+    },
+    {
+      "chiave": "Romanzo",
+      "zona": "Lorwyn",
+      "it": "Romanzo",
+      "en": "Novel"
+    },
+    {
+      "chiave": "Il pascolo tra i rovi al crepuscolo",
+      "zona": "Lorwyn",
+      "it": "Il pascolo tra i rovi al crepuscolo",
+      "en": "Thorny pasture at twilight"
     },
     {
       "chiave": "La regola d’oro per raccontare Lorwyn",
@@ -905,6 +923,12 @@
       "zona": "Lorwyn",
       "it": "Per chi narra · la biblioteca della valle",
       "en": "For the storyteller · the valley library"
+    },
+    {
+      "chiave": "I libri del gioco",
+      "zona": "Lorwyn",
+      "it": "I libri del gioco",
+      "en": "The game books"
     },
     {
       "chiave": "Tutto il necessario per giocare Lorwyn con la 5ª edizione: il mondo, la prima avventura e le creature che la abitano.",
@@ -967,10 +991,10 @@
       "en": "The fellowship"
     },
     {
-      "chiave": "Tessera dopo tessera",
+      "chiave": "Oltre la siepe",
       "zona": "Lorwyn",
-      "it": "Tessera dopo tessera",
-      "en": "Tile by tile"
+      "it": "Oltre la siepe",
+      "en": "Beyond the hedge"
     },
     {
       "chiave": "Chi abita la valle",
@@ -1009,22 +1033,34 @@
       "en": "In the woods, after the sunset that never comes"
     },
     {
-      "chiave": "Una moneta per il cantastorie",
+      "chiave": "Precedente",
       "zona": "Lorwyn",
-      "it": "Una moneta per il cantastorie",
-      "en": "A coin for the storyteller"
+      "it": "Precedente",
+      "en": "Previous"
     },
     {
-      "chiave": "Ti è piaciuta la fiaba?",
+      "chiave": "Bestie e creature",
       "zona": "Lorwyn",
-      "it": "Ti è piaciuta la fiaba?",
-      "en": "Enjoyed the fairy tale?"
+      "it": "Bestie e creature",
+      "en": "Beasts and creatures"
     },
     {
-      "chiave": "Offri un caffè agli autori: aiuta a scrivere l’Atto II.",
+      "chiave": "Gente di Lorwyn",
       "zona": "Lorwyn",
-      "it": "Offri un caffè agli autori: aiuta a scrivere l’Atto II.",
-      "en": "Buy the authors a coffee: it helps write Act II."
+      "it": "Gente di Lorwyn",
+      "en": "Folk of Lorwyn"
+    },
+    {
+      "chiave": "Antagonisti",
+      "zona": "Lorwyn",
+      "it": "Antagonisti",
+      "en": "Antagonists"
+    },
+    {
+      "chiave": "Successivo",
+      "zona": "Lorwyn",
+      "it": "Successivo",
+      "en": "Next"
     },
     {
       "chiave": "ui:nav.games",
