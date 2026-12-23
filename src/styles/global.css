@@ -2989,16 +2989,27 @@ html body .lancio__form .btn { display: inline-flex; align-items: center; justif
 @media (min-width: 600px) and (max-width: 1140px) { html body .site-header .nav .btn { align-self: flex-start; min-width: 300px; } }
 /* telefono: le carte di «Cosa troviamo nella missione» grandi come le carte ITEM (240 px di larghezza, stesse proporzioni) */
 @media (max-width: 640px) {
-  html body .mz-light .fpk__card { width: 240px; height: 344px; min-height: 344px; margin-left: -120px; }
-  html body .mz-light .fpk__fan { height: 370px; }
-  html body .mz-light .fpk__frame { gap: 6px; padding: 0 14px 14px; }
-  html body .mz-light .fpk__top { margin-top: 14px; padding: 3px 5px; }
-  html body .mz-light .fpk__top::after { width: 48px; height: 14px; background: linear-gradient(90deg, #fff 0 12px, transparent 12px 18px, #fff 18px 30px, transparent 30px 36px, #fff 36px); }
-  html body .mz-light .fpk__icon { height: 78px; }
-  html body .mz-light .fpk__card .fpk__icon img { height: 54px; }
-  html body .mz-light .fpk__card .fpk__icon img[src*="feat-zampa"] { height: 58px; }
-  html body .mz-light .fpk__card h3 { font-size: 13px !important; padding: 5px 4px 1px !important; }
-  html body .mz-light .fpk__card p { font-size: 12px !important; line-height: 1.4 !important; padding: 6px 8px !important; }
   html body .dfan .dfan__card { --w: 240px; }
   html body .dfan .dfan__cards { height: 364px; }
+}
+
+/* «Cosa troviamo»: stesse carte degli Item, a misura finita (44x63 mm): barra fino ai bordi, stesso sfondo, stesso contorno */
+html body .mz-light .fpk__fan { --fw: 290px; }
+html body:has(.mz-light) .mz-light #cosa .fpk__card.fpk__card.fpk__card.fpk__card { width: var(--fw) !important; height: calc(var(--fw) * 1012 / 706); min-height: calc(var(--fw) * 1012 / 706) !important; margin-left: calc(var(--fw) / -2) !important; padding: 0 !important; border: 0 !important; border-image: none !important; clip-path: none !important; border-radius: 10px !important; background: #fff url('/img/marsylvania/carta-sfondo.webp') 0 0 / 100% 100% no-repeat !important; box-shadow: 0 0 0 3px #0a0d24, 6px 8px 0 3px #0a0d24 !important; }
+html body:has(.mz-light) .mz-light #cosa .fpk__card.fpk__card.fpk__card.fpk__card::before, html body:has(.mz-light) .mz-light #cosa .fpk__card.fpk__card.fpk__card.fpk__card::after { content: none !important; }
+html body:has(.mz-light) .mz-light #cosa .fpk__card.fpk__card.fpk__card.fpk__card .fpk__top { visibility: hidden; margin: 0 !important; padding: 0 !important; border: 0 !important; flex: 0 0 calc(var(--fw) * .117); height: calc(var(--fw) * .117); }
+html body:has(.mz-light) .mz-light #cosa .fpk__card.fpk__card.fpk__card.fpk__card .fpk__frame { gap: 8px; padding: 0 14px 16px; min-height: inherit; }
+html body:has(.mz-light) .mz-light #cosa .fpk__card.fpk__card.fpk__card.fpk__card .fpk__top { margin-bottom: 6px !important; }
+html body:has(.mz-light) .mz-light #cosa .fpk__card.fpk__card.fpk__card.fpk__card .fpk__icon { height: 116px; }
+html body:has(.mz-light) .mz-light #cosa .fpk__card.fpk__card.fpk__card.fpk__card .fpk__icon img { height: 84px; }
+html body:has(.mz-light) .mz-light #cosa .fpk__card.fpk__card.fpk__card.fpk__card h3 { font-size: 17px !important; }
+html body:has(.mz-light) .mz-light #cosa .fpk__card.fpk__card.fpk__card.fpk__card:is([data-pos='1'], [data-pos='-1']) { filter: brightness(.7) !important; }
+html body:has(.mz-light) .mz-light #cosa .fpk__card.fpk__card.fpk__card.fpk__card:is([data-pos='2'], [data-pos='-2']) { filter: brightness(.5) !important; }
+@media (max-width: 640px) {
+  html body .mz-light .fpk__fan { --fw: 240px; }
+  html body:has(.mz-light) .mz-light #cosa .fpk__card.fpk__card.fpk__card.fpk__card .fpk__frame { gap: 6px; padding: 0 11px 12px; }
+  html body:has(.mz-light) .mz-light #cosa .fpk__card.fpk__card.fpk__card.fpk__card .fpk__icon { height: 88px; }
+  html body:has(.mz-light) .mz-light #cosa .fpk__card.fpk__card.fpk__card.fpk__card .fpk__icon img { height: 62px; }
+  html body:has(.mz-light) .mz-light #cosa .fpk__card.fpk__card.fpk__card.fpk__card h3 { font-size: 13px !important; padding: 5px 4px 1px !important; }
+  html body:has(.mz-light) .mz-light #cosa .fpk__card.fpk__card.fpk__card.fpk__card p { font-size: 12px !important; line-height: 1.4 !important; padding: 6px 8px !important; }
 }
