@@ -1,0 +1,4 @@
+/meriggio /lorwyn 301
+/meriggio/* /lorwyn/:splat 301
+/en/meriggio /en/lorwyn 301
+/en/meriggio/* /en/lorwyn/:splat 301

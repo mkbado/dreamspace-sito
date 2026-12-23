@@ -10,7 +10,7 @@ ZONE = {
   'pages/[lang]/[section]/index.astro': 'Pagine elenco (Giochi da tavolo, Giochi di ruolo, Romanzi)', 'pages/[lang]/[section]/[slug].astro': 'Pagina di un gioco da tavolo',
   'components/BannerSpots.astro': 'Gioco da tavolo: banner con i personaggi', 'components/DreamspacerSheets.astro': 'Gioco da tavolo: schede dei Dreamspacer',
   'components/DreamTesters.astro': 'Dream-tester', 'components/Playtest.astro': 'Dream-tester', 'components/Quotes.astro': 'Citazioni',
-  'components/CircoloPage.astro': 'Il Circolo del Venerdì', 'components/SettingPage.astro': 'Meriggio', 'components/OneShotPage.astro': 'One-shot (Babbo Natale)',
+  'components/CircoloPage.astro': 'Il Circolo del Venerdì', 'components/SettingPage.astro': 'Lorwyn', 'components/OneShotPage.astro': 'One-shot (Babbo Natale)',
   'components/DownloadGate.astro': 'Download con iscrizione', 'components/DownloadThanks.astro': 'Download: grazie', 'components/NotifyBox.astro': 'Iscrizione alla lista',
   'components/NovelList.astro': 'Romanzi: elenco capitoli', 'components/NovelHome.astro': 'Romanzi: pagina del romanzo', 'pages/[lang]/[section]/[slug]/[chapter].astro': 'Romanzi: pagina di lettura',
 }
@@ -45,6 +45,6 @@ voci.sort(key=lambda v: v['zona'])
 data = json.load(open(P)) if os.path.exists(P) else {}
 data['voci'] = voci
 data.setdefault('immagini', {'logo': '/img/logo-dreamspace.svg', 'portale': '/img/home/portale.webp', 'insegna': '/img/home/insegna.svg',
-                             'carrozza': '/img/circolo/px/la-carrozza.png', 'monete': '/img/meriggio/mo/monete.webp'})
+                             'carrozza': '/img/circolo/px/la-carrozza.png', 'monete': '/img/lorwyn/mo/monete.webp'})
 json.dump(data, open(P, 'w'), ensure_ascii=False, indent=2)
 print('testi:', len(voci), '· modificati nel pannello e conservati:', sum(1 for v in voci if v['chiave'] in old and (old[v['chiave']]['it'] != v['chiave'] and not v['chiave'].startswith('ui:'))))

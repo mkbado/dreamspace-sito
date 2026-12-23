@@ -895,6 +895,186 @@
       "en": "Waiting list open: be the first to sign up."
     },
     {
+      "chiave": "C’era una volta, in una valle sempre al sole…",
+      "zona": "Lorwyn",
+      "it": "C’era una volta, in una valle sempre al sole…",
+      "en": "Once upon a time, in a valley always in the sun…"
+    },
+    {
+      "chiave": "Cosa trovi in Lorwyn",
+      "zona": "Lorwyn",
+      "it": "Cosa trovi in Lorwyn",
+      "en": "What you’ll find in Lorwyn"
+    },
+    {
+      "chiave": "I libri del gioco",
+      "zona": "Lorwyn",
+      "it": "I libri del gioco",
+      "en": "The game books"
+    },
+    {
+      "chiave": "Guida al mondo, avventura e bestiario per chi narra",
+      "zona": "Lorwyn",
+      "it": "Guida al mondo, avventura e bestiario per chi narra",
+      "en": "World guide, adventure and bestiary for the storyteller"
+    },
+    {
+      "chiave": "Il romanzo a puntate",
+      "zona": "Lorwyn",
+      "it": "Il romanzo a puntate",
+      "en": "The serial novel"
+    },
+    {
+      "chiave": "un capitolo alla volta",
+      "zona": "Lorwyn",
+      "it": "un capitolo alla volta",
+      "en": "one chapter at a time"
+    },
+    {
+      "chiave": "La valle e i suoi eroi",
+      "zona": "Lorwyn",
+      "it": "La valle e i suoi eroi",
+      "en": "The valley and its heroes"
+    },
+    {
+      "chiave": "Personaggi, luoghi, genti e creature",
+      "zona": "Lorwyn",
+      "it": "Personaggi, luoghi, genti e creature",
+      "en": "Characters, places, peoples and creatures"
+    },
+    {
+      "chiave": "La regola d’oro per raccontare Lorwyn",
+      "zona": "Lorwyn",
+      "it": "La regola d’oro per raccontare Lorwyn",
+      "en": "The golden rule for telling Lorwyn"
+    },
+    {
+      "chiave": "Per chi narra · la biblioteca della valle",
+      "zona": "Lorwyn",
+      "it": "Per chi narra · la biblioteca della valle",
+      "en": "For the storyteller · the valley library"
+    },
+    {
+      "chiave": "Tutto il necessario per giocare Lorwyn con la 5ª edizione: il mondo, la prima avventura e le creature che la abitano.",
+      "zona": "Lorwyn",
+      "it": "Tutto il necessario per giocare Lorwyn con la 5ª edizione: il mondo, la prima avventura e le creature che la abitano.",
+      "en": "Everything you need to play Lorwyn with 5th edition: the world, the first adventure and the creatures that live in it."
+    },
+    {
+      "chiave": "Libro",
+      "zona": "Lorwyn",
+      "it": "Libro",
+      "en": "Book"
+    },
+    {
+      "chiave": "Puntate uscite",
+      "zona": "Lorwyn",
+      "it": "Puntate uscite",
+      "en": "Episodes out"
+    },
+    {
+      "chiave": "la storia continua",
+      "zona": "Lorwyn",
+      "it": "la storia continua",
+      "en": "the story continues"
+    },
+    {
+      "chiave": "Inizia a leggere",
+      "zona": "Lorwyn",
+      "it": "Inizia a leggere",
+      "en": "Start reading"
+    },
+    {
+      "chiave": "Avvisami alla prima puntata",
+      "zona": "Lorwyn",
+      "it": "Avvisami alla prima puntata",
+      "en": "Tell me when it starts"
+    },
+    {
+      "chiave": "Avvisami delle nuove puntate",
+      "zona": "Lorwyn",
+      "it": "Avvisami delle nuove puntate",
+      "en": "Notify me of new episodes"
+    },
+    {
+      "chiave": "Leggi →",
+      "zona": "Lorwyn",
+      "it": "Leggi →",
+      "en": "Read →"
+    },
+    {
+      "chiave": "Altri capitoli",
+      "zona": "Lorwyn",
+      "it": "Altri capitoli",
+      "en": "More chapters"
+    },
+    {
+      "chiave": "La compagnia",
+      "zona": "Lorwyn",
+      "it": "La compagnia",
+      "en": "The fellowship"
+    },
+    {
+      "chiave": "Tessera dopo tessera",
+      "zona": "Lorwyn",
+      "it": "Tessera dopo tessera",
+      "en": "Tile by tile"
+    },
+    {
+      "chiave": "Chi abita la valle",
+      "zona": "Lorwyn",
+      "it": "Chi abita la valle",
+      "en": "Who lives in the valley"
+    },
+    {
+      "chiave": "Stirpe rara",
+      "zona": "Lorwyn",
+      "it": "Stirpe rara",
+      "en": "Rare lineage"
+    },
+    {
+      "chiave": "Per sentieri e colline",
+      "zona": "Lorwyn",
+      "it": "Per sentieri e colline",
+      "en": "Along paths and hills"
+    },
+    {
+      "chiave": "Chiudi la scheda",
+      "zona": "Lorwyn",
+      "it": "Chiudi la scheda",
+      "en": "Close the card"
+    },
+    {
+      "chiave": "Tutta la mappa",
+      "zona": "Lorwyn",
+      "it": "Tutta la mappa",
+      "en": "Whole map"
+    },
+    {
+      "chiave": "Nel bosco, dopo il tramonto che non arriva",
+      "zona": "Lorwyn",
+      "it": "Nel bosco, dopo il tramonto che non arriva",
+      "en": "In the woods, after the sunset that never comes"
+    },
+    {
+      "chiave": "Una moneta per il cantastorie",
+      "zona": "Lorwyn",
+      "it": "Una moneta per il cantastorie",
+      "en": "A coin for the storyteller"
+    },
+    {
+      "chiave": "Ti è piaciuta la fiaba?",
+      "zona": "Lorwyn",
+      "it": "Ti è piaciuta la fiaba?",
+      "en": "Enjoyed the fairy tale?"
+    },
+    {
+      "chiave": "Offri un caffè agli autori: aiuta a scrivere l’Atto II.",
+      "zona": "Lorwyn",
+      "it": "Offri un caffè agli autori: aiuta a scrivere l’Atto II.",
+      "en": "Buy the authors a coffee: it helps write Act II."
+    },
+    {
       "chiave": "ui:nav.games",
       "zona": "Menu",
       "it": "Giochi da tavolo",
@@ -941,186 +1121,6 @@
       "zona": "Menu",
       "it": "Home",
       "en": "Home"
-    },
-    {
-      "chiave": "C’era una volta, in una valle sempre al sole…",
-      "zona": "Meriggio",
-      "it": "C’era una volta, in una valle sempre al sole…",
-      "en": "Once upon a time, in a valley always in the sun…"
-    },
-    {
-      "chiave": "Cosa trovi in Meriggio",
-      "zona": "Meriggio",
-      "it": "Cosa trovi in Meriggio",
-      "en": "What you’ll find in Meriggio"
-    },
-    {
-      "chiave": "I libri del gioco",
-      "zona": "Meriggio",
-      "it": "I libri del gioco",
-      "en": "The game books"
-    },
-    {
-      "chiave": "Guida al mondo, avventura e bestiario per chi narra",
-      "zona": "Meriggio",
-      "it": "Guida al mondo, avventura e bestiario per chi narra",
-      "en": "World guide, adventure and bestiary for the storyteller"
-    },
-    {
-      "chiave": "Il romanzo a puntate",
-      "zona": "Meriggio",
-      "it": "Il romanzo a puntate",
-      "en": "The serial novel"
-    },
-    {
-      "chiave": "un capitolo alla volta",
-      "zona": "Meriggio",
-      "it": "un capitolo alla volta",
-      "en": "one chapter at a time"
-    },
-    {
-      "chiave": "La valle e i suoi eroi",
-      "zona": "Meriggio",
-      "it": "La valle e i suoi eroi",
-      "en": "The valley and its heroes"
-    },
-    {
-      "chiave": "Personaggi, luoghi, genti e creature",
-      "zona": "Meriggio",
-      "it": "Personaggi, luoghi, genti e creature",
-      "en": "Characters, places, peoples and creatures"
-    },
-    {
-      "chiave": "La regola d’oro per raccontare Meriggio",
-      "zona": "Meriggio",
-      "it": "La regola d’oro per raccontare Meriggio",
-      "en": "The golden rule for telling Meriggio"
-    },
-    {
-      "chiave": "Per chi narra · la biblioteca della valle",
-      "zona": "Meriggio",
-      "it": "Per chi narra · la biblioteca della valle",
-      "en": "For the storyteller · the valley library"
-    },
-    {
-      "chiave": "Tutto il necessario per giocare Meriggio con la 5ª edizione: il mondo, la prima avventura e le creature che la abitano.",
-      "zona": "Meriggio",
-      "it": "Tutto il necessario per giocare Meriggio con la 5ª edizione: il mondo, la prima avventura e le creature che la abitano.",
-      "en": "Everything you need to play Meriggio with 5th edition: the world, the first adventure and the creatures that live in it."
-    },
-    {
-      "chiave": "Libro",
-      "zona": "Meriggio",
-      "it": "Libro",
-      "en": "Book"
-    },
-    {
-      "chiave": "Puntate uscite",
-      "zona": "Meriggio",
-      "it": "Puntate uscite",
-      "en": "Episodes out"
-    },
-    {
-      "chiave": "la storia continua",
-      "zona": "Meriggio",
-      "it": "la storia continua",
-      "en": "the story continues"
-    },
-    {
-      "chiave": "Inizia a leggere",
-      "zona": "Meriggio",
-      "it": "Inizia a leggere",
-      "en": "Start reading"
-    },
-    {
-      "chiave": "Avvisami alla prima puntata",
-      "zona": "Meriggio",
-      "it": "Avvisami alla prima puntata",
-      "en": "Tell me when it starts"
-    },
-    {
-      "chiave": "Avvisami delle nuove puntate",
-      "zona": "Meriggio",
-      "it": "Avvisami delle nuove puntate",
-      "en": "Notify me of new episodes"
-    },
-    {
-      "chiave": "Leggi →",
-      "zona": "Meriggio",
-      "it": "Leggi →",
-      "en": "Read →"
-    },
-    {
-      "chiave": "Altri capitoli",
-      "zona": "Meriggio",
-      "it": "Altri capitoli",
-      "en": "More chapters"
-    },
-    {
-      "chiave": "La compagnia",
-      "zona": "Meriggio",
-      "it": "La compagnia",
-      "en": "The fellowship"
-    },
-    {
-      "chiave": "Tessera dopo tessera",
-      "zona": "Meriggio",
-      "it": "Tessera dopo tessera",
-      "en": "Tile by tile"
-    },
-    {
-      "chiave": "Chi abita la valle",
-      "zona": "Meriggio",
-      "it": "Chi abita la valle",
-      "en": "Who lives in the valley"
-    },
-    {
-      "chiave": "Stirpe rara",
-      "zona": "Meriggio",
-      "it": "Stirpe rara",
-      "en": "Rare lineage"
-    },
-    {
-      "chiave": "Per sentieri e colline",
-      "zona": "Meriggio",
-      "it": "Per sentieri e colline",
-      "en": "Along paths and hills"
-    },
-    {
-      "chiave": "Chiudi la scheda",
-      "zona": "Meriggio",
-      "it": "Chiudi la scheda",
-      "en": "Close the card"
-    },
-    {
-      "chiave": "Tutta la mappa",
-      "zona": "Meriggio",
-      "it": "Tutta la mappa",
-      "en": "Whole map"
-    },
-    {
-      "chiave": "Nel bosco, dopo il tramonto che non arriva",
-      "zona": "Meriggio",
-      "it": "Nel bosco, dopo il tramonto che non arriva",
-      "en": "In the woods, after the sunset that never comes"
-    },
-    {
-      "chiave": "Una moneta per il cantastorie",
-      "zona": "Meriggio",
-      "it": "Una moneta per il cantastorie",
-      "en": "A coin for the storyteller"
-    },
-    {
-      "chiave": "Ti è piaciuta la fiaba?",
-      "zona": "Meriggio",
-      "it": "Ti è piaciuta la fiaba?",
-      "en": "Enjoyed the fairy tale?"
-    },
-    {
-      "chiave": "Offri un caffè agli autori: aiuta a scrivere l’Atto II.",
-      "zona": "Meriggio",
-      "it": "Offri un caffè agli autori: aiuta a scrivere l’Atto II.",
-      "en": "Buy the authors a coffee: it helps write Act II."
     },
     {
       "chiave": "Iscrivimi",
@@ -1614,7 +1614,7 @@
     "portale": "/img/home/portale-2.webp",
     "insegna": "/img/home/insegna.svg",
     "carrozza": "/img/circolo/px/la-carrozza.png",
-    "monete": "/img/meriggio/mo/monete.webp",
+    "monete": "/img/lorwyn/mo/monete.webp",
     "portaleSolo": "/img/home/portale-solo-2.webp"
   }
 }

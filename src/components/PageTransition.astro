@@ -1,7 +1,7 @@
 ---
 // Passaggio tra i "mondi" del sito:
 // - verso il Circolo: l'oscurità si allarga come inchiostro dal punto del clic
-// - verso Meriggio: un sole a pixel si allarga dal clic e, all'arrivo, si ritira in alto a destra
+// - verso Lorwyn: un sole a pixel si allarga dal clic e, all'arrivo, si ritira in alto a destra
 // - verso Intolleranti: un bicchiere si rovescia e l'aranciata cola sulla pagina
 // - verso Dungeons & Dugongs: splash, l'acqua sale e poi si ritira
 // - verso le pagine Dreamspace: lo schermo si riempie di pixel
@@ -19,7 +19,7 @@
 
   function skinOf(path) {
     if (/\/(il-circolo-del-venerdi|la-notte-del-coro)\//.test(path)) return 'noir';
-    if (/\/(meriggio|i-guardiani-di-primalba)\//.test(path)) return 'fiaba';
+    if (/\/(lorwyn|meriggio|i-guardiani-di-primalba)\//.test(path)) return 'fiaba';
     if (/\/la-scomparsa-di-babbo-natale\//.test(path)) return 'neve';
     if (/\/dungeons-and-dugongs\//.test(path)) return 'mare';
     if (/\/intolleranti\//.test(path)) return 'tavola';

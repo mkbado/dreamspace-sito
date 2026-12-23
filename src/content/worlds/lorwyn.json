@@ -1,11 +1,11 @@
 {
   "order": 1,
   "draft": false,
-  "slug": "meriggio",
+  "slug": "lorwyn",
   "pubblico": {
     "stato": "in-lavorazione"
   },
-  "title": "Meriggio",
+  "title": "Lorwyn",
   "playtest": {
     "testers": [
       "Giacomo",
@@ -15,19 +15,19 @@
       "Sebastiano"
     ],
     "text": {
-      "it": "L'avventura l'ha provata un gruppo di amici che gioca a D&D da anni e ama il fantasy. A Meriggio ha trovato quello che cercava: un tono irriverente ed eroi improvvisati!",
-      "en": "The adventure was experienced by a group of friends who have been playing D&D for years and love fantasy. In Meriggio they found what they were looking for: an irreverent tone and improvised heroes!"
+      "it": "L'avventura l'ha provata un gruppo di amici che gioca a D&D da anni e ama il fantasy. A Lorwyn ha trovato quello che cercava: un tono irriverente ed eroi improvvisati!",
+      "en": "The adventure was experienced by a group of friends who have been playing D&D for years and love fantasy. In Lorwyn they found what they were looking for: an irreverent tone and improvised heroes!"
     }
   },
-  "image": "/img/meriggio/card.webp",
+  "image": "/img/lorwyn/card.webp",
   "imageAlt": {
-    "it": "La copertina di Meriggio a mosaico: le rovine di un antico anfiteatro di pietra al tramonto, con un ulivo, un grande arco e il sole che scende tra le nuvole",
-    "en": "The Meriggio cover as a mosaic: the ruins of an ancient stone amphitheatre at sunset, with an olive tree, a great arch and the sun setting among swirling clouds"
+    "it": "La copertina di Lorwyn a mosaico: le rovine di un antico anfiteatro di pietra al tramonto, con un ulivo, un grande arco e il sole che scende tra le nuvole",
+    "en": "The Lorwyn cover as a mosaic: the ruins of an ancient stone amphitheatre at sunset, with an olive tree, a great arch and the sun setting among swirling clouds"
   },
-  "banner": "/img/meriggio/mo/copertina.webp",
+  "banner": "/img/lorwyn/mo/copertina.webp",
   "bannerAlt": {
-    "it": "La copertina di Meriggio a mosaico: le rovine di un antico anfiteatro di pietra al tramonto, con un ulivo, un grande arco e il sole che scende tra le nuvole",
-    "en": "The Meriggio cover as a mosaic: the ruins of an ancient stone amphitheatre at sunset, with an olive tree, a great arch and the sun setting among swirling clouds"
+    "it": "La copertina di Lorwyn a mosaico: le rovine di un antico anfiteatro di pietra al tramonto, con un ulivo, un grande arco e il sole che scende tra le nuvole",
+    "en": "The Lorwyn cover as a mosaic: the ruins of an ancient stone amphitheatre at sunset, with an olive tree, a great arch and the sun setting among swirling clouds"
   },
   "tag": {
     "it": "Compatibile con la 5ª edizione · ambientazione, avventura e romanzo",
@@ -38,8 +38,8 @@
     "en": "A fairytale world where people didn't know the darkness"
   },
   "short": {
-    "it": "Meriggio: una fiaba di campagna con capre rubate, giganti smemorati e qualcosa di più antico che preme da sotto. Ambientazione, avventura, bestiario e romanzo.",
-    "en": "Meriggio: a country fairy tale of stolen goats, forgetful giants and something older pressing from beneath. Setting, adventure, bestiary and novel."
+    "it": "Lorwyn: una fiaba di campagna con capre rubate, giganti smemorati e qualcosa di più antico che preme da sotto. Ambientazione, avventura, bestiario e romanzo.",
+    "en": "Lorwyn: a country fairy tale of stolen goats, forgetful giants and something older pressing from beneath. Setting, adventure, bestiary and novel."
   },
   "cardMeta": {
     "it": "compatibile 5ª edizione · livelli 1–5 · circa 10 sessioni",
@@ -50,15 +50,15 @@
     "en": "Explore the sunlit valleys"
   },
   "novelTitle": "I Guardiani di Primalba",
-  "novelTitleEn": "The Guardians of Firstdawn",
+  "novelTitleEn": "The Guardians of Primalba",
   "intro": {
     "it": [
-      "A Meriggio il sole scende piano fino a sfiorare le colline, resta lì qualche ora a tingere tutto d’oro, e poi torna a salire. Nessuno ha mai visto una stella. Nessuno ha mai avuto bisogno di una candela per trovare la strada di casa.",
+      "A Lorwyn il sole scende piano fino a sfiorare le colline, resta lì qualche ora a tingere tutto d’oro, e poi torna a salire. Nessuno ha mai visto una stella. Nessuno ha mai avuto bisogno di una candela per trovare la strada di casa.",
       "È un mondo piccolo, da fiaba di campagna: campi, siepi, boschi fitti, cinque fiumi e un anello di montagne tutt’intorno. La cosa peggiore che possa capitare a un allevatore, di solito, è che gli spariscano le capre. Di solito.",
       "L’avventura porta i personaggi da un furto di capre in un villaggio di cento anime alla cima di una montagna, dove vedranno la prima notte della storia del mondo."
     ],
     "en": [
-      "In Meriggio the sun sinks slowly until it brushes the hills, lingers there a few hours gilding everything, and then climbs again. No one has ever seen a star. No one has ever needed a candle to find the way home.",
+      "In Lorwyn the sun sinks slowly until it brushes the hills, lingers there a few hours gilding everything, and then climbs again. No one has ever seen a star. No one has ever needed a candle to find the way home.",
       "It is a small world, a country fairy tale: fields, hedges, thick woods, five rivers and a ring of mountains all around. The worst that usually happens to a farmer is that their goats go missing. Usually.",
       "The adventure takes the characters from a goat theft in a village of a hundred souls to the top of a mountain, where they will see the first night in the history of the world."
     ]
@@ -127,19 +127,19 @@
         "en": "World Guide"
       },
       "text": {
-        "it": "La storia, l’atlante, la vita quotidiana, le dieci stirpi giocabili e le regole proprie di Meriggio. I primi sei capitoli li possono leggere anche i giocatori.",
-        "en": "History, atlas, daily life, the ten playable lineages and Meriggio’s own rules. Players can read the first six chapters too."
+        "it": "La storia, l’atlante, la vita quotidiana, le dieci stirpi giocabili e le regole proprie di Lorwyn. I primi sei capitoli li possono leggere anche i giocatori.",
+        "en": "History, atlas, daily life, the ten playable lineages and Lorwyn’s own rules. Players can read the first six chapters too."
       },
       "action": {
         "it": "Scarica il PDF",
         "en": "Download the PDF"
       },
-      "cover": "/img/meriggio/libri/guida.webp",
+      "cover": "/img/lorwyn/libri/guida.webp",
       "file": {
-        "it": "/files/meriggio/Meriggio_Libro_1_Guida_al_mondo.pdf",
-        "en": "/files/meriggio/Meriggio_Book_1_World_Guide.pdf"
+        "it": "/files/lorwyn/Lorwyn_Libro_1_Guida_al_mondo.pdf",
+        "en": "/files/lorwyn/Lorwyn_Book_1_World_Guide.pdf"
       },
-      "coverEn": "/img/meriggio/libri/guida-en.webp"
+      "coverEn": "/img/lorwyn/libri/guida-en.webp"
     },
     {
       "n": "2",
@@ -149,16 +149,16 @@
       },
       "text": {
         "it": "I Guardiani di Primalba, Atto I: otto capitoli, quattro dungeon con mappa e missioni secondarie, dal livello 1 al 5. Con i cinque protagonisti del romanzo pronti da giocare.",
-        "en": "The Guardians of Firstdawn, Act I: eight chapters, four mapped dungeons and side quests, from level 1 to 5. With the five heroes of the novel ready to play."
+        "en": "The Guardians of Primalba, Act I: eight chapters, four mapped dungeons and side quests, from level 1 to 5. With the five heroes of the novel ready to play."
       },
       "action": {
         "it": "Scarica il PDF",
         "en": "Download the PDF"
       },
-      "cover": "/img/meriggio/libri/avventura.webp",
+      "cover": "/img/lorwyn/libri/avventura.webp",
       "file": {
-        "it": "/files/meriggio/Meriggio_Libro_2_Avventura.pdf",
-        "en": "/files/meriggio/Meriggio_Book_2_The_Adventure.pdf"
+        "it": "/files/lorwyn/Lorwyn_Libro_2_Avventura.pdf",
+        "en": "/files/lorwyn/Lorwyn_Book_2_The_Adventure.pdf"
       },
       "extra": {
         "action": {
@@ -166,11 +166,11 @@
           "en": "Ready-to-play characters (PDF)"
         },
         "file": {
-          "it": "/files/meriggio/Meriggio_Personaggi_pronti.pdf",
-          "en": "/files/meriggio/Meriggio_Ready_Characters.pdf"
+          "it": "/files/lorwyn/Lorwyn_Personaggi_pronti.pdf",
+          "en": "/files/lorwyn/Lorwyn_Ready_Characters.pdf"
         }
       },
-      "coverEn": "/img/meriggio/libri/avventura-en.webp"
+      "coverEn": "/img/lorwyn/libri/avventura-en.webp"
     },
     {
       "n": "3",
@@ -179,19 +179,19 @@
         "en": "The Bestiary"
       },
       "text": {
-        "it": "Oltre 40 schede di creature e personaggi non giocanti, dai lupi della Valle dei Rovi ai monaci di Brace Caduta.",
-        "en": "Over 40 stat blocks of creatures and NPCs, from the wolves of the Bramble Vale to the monks of Fallen Ember."
+        "it": "Oltre 40 schede di creature e personaggi non giocanti, dai lupi della Valle di Rovo ai monaci di Brace Caduta.",
+        "en": "Over 40 stat blocks of creatures and NPCs, from the wolves of the Bramblewood Vale to the monks of Fallen Ember."
       },
       "action": {
         "it": "Scarica il PDF",
         "en": "Download the PDF"
       },
-      "cover": "/img/meriggio/libri/bestiario.webp",
+      "cover": "/img/lorwyn/libri/bestiario.webp",
       "file": {
-        "it": "/files/meriggio/Meriggio_Libro_3_Bestiario.pdf",
-        "en": "/files/meriggio/Meriggio_Book_3_The_Bestiary.pdf"
+        "it": "/files/lorwyn/Lorwyn_Libro_3_Bestiario.pdf",
+        "en": "/files/lorwyn/Lorwyn_Book_3_The_Bestiary.pdf"
       },
-      "coverEn": "/img/meriggio/libri/bestiario-en.webp"
+      "coverEn": "/img/lorwyn/libri/bestiario-en.webp"
     },
     {
       "n": "❦",
@@ -200,8 +200,8 @@
         "en": "The Novel"
       },
       "text": {
-        "it": "I Guardiani di Primalba raccontati come romanzo a puntate, un capitolo alla volta. Il prologo lo narra Olmo Cavo, l’albero più vecchio del Bosco Torto.",
-        "en": "The Guardians of Firstdawn as a serial novel, one chapter at a time. The prologue is narrated by Hollow Elm, the oldest tree in the Crooked Wood."
+        "it": "I Guardiani di Primalba raccontati come romanzo a puntate, un capitolo alla volta. Il prologo lo narra Olmo Cavo, l’albero più vecchio del Bosco di Rovo.",
+        "en": "The Guardians of Primalba as a serial novel, one chapter at a time. The prologue is narrated by Hollow Elm, the oldest tree in the Bramblewood."
       },
       "action": {
         "it": "Vai ai capitoli",
@@ -211,13 +211,13 @@
         "it": "#romanzo",
         "en": "#romanzo"
       },
-      "cover": "/img/meriggio/mo/copertina-romanzo.webp"
+      "cover": "/img/lorwyn/mo/copertina-romanzo.webp"
     }
   ],
   "heroes": {
     "title": {
       "it": "I Guardiani di Primalba",
-      "en": "The Guardians of Firstdawn"
+      "en": "The Guardians of Primalba"
     },
     "note": {
       "it": "I protagonisti del romanzo, pronti da giocare.",
@@ -227,49 +227,49 @@
       {
         "name": "GZ",
         "role": {
-          "it": "Guerriero terragno",
-          "en": "Landfolk fighter"
+          "it": "Guerriero kithkin",
+          "en": "Kithkin fighter"
         },
-        "image": "/img/meriggio/mo/gz.webp",
+        "image": "/img/lorwyn/mo/gz.webp",
         "alt": {
           "it": "GZ a mosaico, appoggiato a un cancello di legno in mezzo al grano, con un corno e una corda arrotolata",
           "en": "GZ as a mosaic, leaning on a wooden gate in the wheat, with a horn and a coiled rope"
         },
         "bio": {
           "it": "Guardia di Primalba, 1,05 m di energia. A ogni raccolto la madre gli manda una cesta di mele e un biglietto: «Torna quando ti sei calmato». Non è ancora tornato.",
-          "en": "Firstdawn’s guard, 1.05 m of energy. Every harvest his mother sends a basket of apples and a note: “Come home when you’ve calmed down.” He hasn’t gone home yet."
+          "en": "Primalba’s guard, 1.05 m of energy. Every harvest his mother sends a basket of apples and a note: “Come home when you’ve calmed down.” He hasn’t gone home yet."
         }
       },
       {
         "name": "Panko Shine",
         "role": {
-          "it": "Bardo sembiante",
-          "en": "Semblant bard"
+          "it": "Bardo changeling",
+          "en": "Changeling bard"
         },
-        "image": "/img/meriggio/mo/panko.webp",
+        "image": "/img/lorwyn/mo/panko.webp",
         "alt": {
           "it": "Panko a mosaico, accovacciato sulla riva di un laghetto accanto al liuto: sfiora l’acqua e il riflesso non è il suo",
           "en": "Panko as a mosaic, crouching on the bank of a pond beside his lute: he touches the water and the reflection isn’t his"
         },
         "bio": {
           "it": "Il suo liuto arrivò a Primalba un giorno prima di lui, con quel nome cucito sulla custodia. Se gli chiedi se il nome sia suo, pizzica tre note che vogliono dire: «Adesso è mio».",
-          "en": "His lute reached Firstdawn a day before he did, the name sewn on its case. Ask him if the name is his and he plucks three notes that mean: “It is now.”"
+          "en": "His lute reached Primalba a day before he did, the name sewn on its case. Ask him if the name is his and he plucks three notes that mean: “It is now.”"
         }
       },
       {
         "name": "Ignazio",
         "role": {
-          "it": "Chierico braciaro",
-          "en": "Emberfolk cleric"
+          "it": "Chierico ignifero",
+          "en": "Flamekin cleric"
         },
-        "image": "/img/meriggio/mo/ignazio.webp",
+        "image": "/img/lorwyn/mo/ignazio.webp",
         "alt": {
-          "it": "Ignazio a mosaico, nel mantello rosso con il bastone a campanelli, accanto a un braciere acceso davanti alle Colline Rosse",
-          "en": "Ignazio as a mosaic, in a red cloak with his belled staff, beside a lit brazier in front of the Red Hills"
+          "it": "Ignazio a mosaico, nel mantello rosso con il bastone a campanelli, accanto a un braciere acceso davanti alle Colline degli Igniferi",
+          "en": "Ignazio as a mosaic, in a red cloak with his belled staff, beside a lit brazier in front of the Flamekin Hills"
         },
         "bio": {
-          "it": "Sacerdote della Brace, nato in carovana, ha fatto la cosa più scandalosa per un braciaro: si è fermato. La madre gli ha scritto «Un fuoco fermo si spegne»; lui le risponde con ricette di torta al miele.",
-          "en": "A priest of the Ember, born on the road, he did the most scandalous thing an Emberfolk can do: he stopped. His mother wrote “A still fire goes out”; he replies with honey-cake recipes."
+          "it": "Sacerdote della Brace, nato in carovana, ha fatto la cosa più scandalosa per un ignifero: si è fermato. La madre gli ha scritto «Un fuoco fermo si spegne»; lui le risponde con ricette di torta al miele.",
+          "en": "A priest of the Ember, born on the road, he did the most scandalous thing a Flamekin can do: he stopped. His mother wrote “A still fire goes out”; he replies with honey-cake recipes."
         }
       },
       {
@@ -278,23 +278,23 @@
           "it": "Monaco di sangue di gigante",
           "en": "Giant-blooded monk"
         },
-        "image": "/img/meriggio/mo/anacleto.webp",
+        "image": "/img/lorwyn/mo/anacleto.webp",
         "alt": {
           "it": "Anacleto a mosaico, enorme nel saio, si china verso una capretta accanto a una casetta col tetto di paglia",
           "en": "Anacleto as a mosaic, huge in his habit, bending towards a little goat beside a thatched cottage"
         },
         "bio": {
-          "it": "Monaco di Brace Caduta, 2,20 m: più del doppio di un terragno qualunque. In famiglia dicono che ci sia un gigante; sua madre sostiene che abbia solo mangiato troppa minestra.",
-          "en": "A monk of Brace Caduta, 2.20 m tall: twice any Landfolk. The family says there’s a giant in the bloodline; his mother says he just ate too much soup."
+          "it": "Monaco di Brace Caduta, 2,20 m: più del doppio di un kithkin qualunque. In famiglia dicono che ci sia un gigante; sua madre sostiene che abbia solo mangiato troppa minestra.",
+          "en": "A monk of Brace Caduta, 2.20 m tall: twice any Kithkin. The family says there’s a giant in the bloodline; his mother says he just ate too much soup."
         }
       },
       {
         "name": "Zrak",
         "role": {
-          "it": "Chierico grufolo",
-          "en": "Snufflefolk cleric"
+          "it": "Chierico boggart",
+          "en": "Boggarts cleric"
         },
-        "image": "/img/meriggio/mo/zrak.webp",
+        "image": "/img/lorwyn/mo/zrak.webp",
         "alt": {
           "it": "Zrak a mosaico, con uno scudo rotondo, un bastone nodoso e il campanello al collo, davanti all’ingresso di una tana",
           "en": "Zrak as a mosaic, with a round shield, a gnarled staff and a bell at his neck, in front of a burrow entrance"
@@ -312,8 +312,8 @@
       "en": "Serial novel · free"
     },
     "text": {
-      "it": "I Guardiani di Primalba raccontati come romanzo a puntate, pubblicato un capitolo alla volta. Il prologo lo narra Olmo Cavo, l’albero più vecchio del Bosco Torto.",
-      "en": "The Guardians of Firstdawn told as a serial novel, published one chapter at a time. The prologue is narrated by Hollow Elm, the oldest tree in the Crooked Wood."
+      "it": "I Guardiani di Primalba raccontati come romanzo a puntate, pubblicato un capitolo alla volta. Il prologo lo narra Olmo Cavo, l’albero più vecchio del Bosco di Rovo.",
+      "en": "The Guardians of Primalba told as a serial novel, published one chapter at a time. The prologue is narrated by Hollow Elm, the oldest tree in the Bramblewood."
     }
   },
   "landscapes": {
@@ -323,42 +323,42 @@
     },
     "list": [
       {
-        "image": "/img/meriggio/mo/sassaiolo.webp",
+        "image": "/img/lorwyn/mo/sassaiolo.webp",
         "caption": {
-          "it": "Il Sassaiolo, il fiume dei mercanti",
-          "en": "The Stonecaster, the merchants’ river"
+          "it": "Il Riopietroso, il fiume dei mercanti",
+          "en": "The Stonybrook, the merchants’ river"
         }
       },
       {
-        "image": "/img/meriggio/mo/forra-delle-lucciole.webp",
+        "image": "/img/lorwyn/mo/forra-delle-lucciole.webp",
         "caption": {
-          "it": "La Forra delle Lucciole, dove vivono gli spiritelli",
-          "en": "Firefly Gorge, home of the Sprites"
+          "it": "La Gola Elendra, dove vivono gli spiritelli",
+          "en": "Elendra Gorge, home of the Faeries"
         }
       },
       {
-        "image": "/img/meriggio/mo/monte-fumalto.webp",
+        "image": "/img/lorwyn/mo/monte-fumalto.webp",
         "caption": {
-          "it": "Il Monte Fumalto, dove arde la Prima Brace",
-          "en": "Mount Highsmoke, where the First Ember burns"
+          "it": "Il Monte Tanufel, dove arde la Prima Brace",
+          "en": "Mount Tanufel, where the First Ember burns"
         }
       },
       {
-        "image": "/img/meriggio/mo/bosco-delle-voci.webp",
+        "image": "/img/lorwyn/mo/bosco-delle-voci.webp",
         "caption": {
-          "it": "Il Bosco delle Voci, dove si radunano gli arborei",
-          "en": "The Wood of Voices, where the Treekin gather"
+          "it": "Il Bosco Sussurrante, dove si radunano i silvantropi",
+          "en": "The Whispering Wood, where the Treefolk gather"
         }
       },
       {
-        "image": "/img/meriggio/mo/locanda-del-boccale.webp",
+        "image": "/img/lorwyn/mo/locanda-del-boccale.webp",
         "caption": {
           "it": "La Locanda del Boccale, a Primalba",
-          "en": "The Tankard Inn, in Firstdawn"
+          "en": "The Tankard Inn, in Primalba"
         }
       },
       {
-        "image": "/img/meriggio/mo/torre-della-gigantessa.webp",
+        "image": "/img/lorwyn/mo/torre-della-gigantessa.webp",
         "caption": {
           "it": "La Torre della Gigantessa, dove abita Madama",
           "en": "The Giantess’s Tower, where Madama lives"
@@ -374,8 +374,8 @@
     "list": [
       {
         "name": {
-          "it": "Terragni",
-          "en": "Landfolk"
+          "it": "Kithkin",
+          "en": "Kithkin"
         },
         "text": {
           "it": "Contadini e allevatori, bassi e larghi di spalle. Contano le capre tre volte.",
@@ -385,29 +385,29 @@
           "it": "circa 30.000 · casali della pianura",
           "en": "about 30,000 · lowland farmsteads"
         },
-        "image": "/img/meriggio/mo/terragni.webp",
+        "image": "/img/lorwyn/mo/terragni.webp",
         "rare": false
       },
       {
         "name": {
-          "it": "Braciari",
-          "en": "Emberfolk"
+          "it": "Igniferi",
+          "en": "Flamekin"
         },
         "text": {
           "it": "Gente del fuoco, sempre in viaggio sui loro carri.",
           "en": "Fire folk, always on the move in their wagons."
         },
         "where": {
-          "it": "circa 3.000 · Colline Rosse, in carovana",
-          "en": "about 3,000 · Red Hills, in caravans"
+          "it": "circa 3.000 · Colline degli Igniferi, in carovana",
+          "en": "about 3,000 · Flamekin Hills, in caravans"
         },
-        "image": "/img/meriggio/mo/braciari.webp",
+        "image": "/img/lorwyn/mo/braciari.webp",
         "rare": false
       },
       {
         "name": {
-          "it": "Salmastri",
-          "en": "Brackfolk"
+          "it": "Merrow",
+          "en": "Merrow"
         },
         "text": {
           "it": "Gente d’acqua e di commerci, tra fiumi e lagune.",
@@ -417,13 +417,13 @@
           "it": "circa 10.000 · fiumi e lagune",
           "en": "about 10,000 · rivers and lagoons"
         },
-        "image": "/img/meriggio/mo/salmastri.webp",
+        "image": "/img/lorwyn/mo/salmastri.webp",
         "rare": false
       },
       {
         "name": {
-          "it": "Radicati",
-          "en": "Rootfolk"
+          "it": "Elfi",
+          "en": "Elves"
         },
         "text": {
           "it": "Gente dei boschi, alti e orgogliosi. Guardano tutti dall’alto in basso.",
@@ -433,13 +433,13 @@
           "it": "circa 20.000 · boschi",
           "en": "about 20,000 · woods"
         },
-        "image": "/img/meriggio/mo/radicati.webp",
+        "image": "/img/lorwyn/mo/radicati.webp",
         "rare": false
       },
       {
         "name": {
-          "it": "Grufoli",
-          "en": "Snufflefolk"
+          "it": "Boggart",
+          "en": "Boggarts"
         },
         "text": {
           "it": "Ladruncoli caotici e rumorosi, che fanno «viaggiare» le cose altrui.",
@@ -449,13 +449,13 @@
           "it": "40.000 o 50.000, dipende dal giorno · tane sotto le colline",
           "en": "40,000 or 50,000, depending on the day · burrows under the hills"
         },
-        "image": "/img/meriggio/mo/grufoli.webp",
+        "image": "/img/lorwyn/mo/grufoli.webp",
         "rare": false
       },
       {
         "name": {
-          "it": "Sembianti",
-          "en": "Semblants"
+          "it": "Changeling",
+          "en": "Changelings"
         },
         "text": {
           "it": "Mutaforma che prendono il volto di chi hanno accanto. Parlano a scatti, a fatica.",
@@ -465,7 +465,7 @@
           "it": "Ovunque, non visti",
           "en": "Everywhere, unseen"
         },
-        "image": "/img/meriggio/mo/sembianti.webp",
+        "image": "/img/lorwyn/mo/sembianti.webp",
         "rare": true
       },
       {
@@ -478,42 +478,42 @@
           "en": "Ancient, solitary and forgetful. Some only carry a little of their blood."
         },
         "where": {
-          "it": "Le Spalle, qualche torre",
-          "en": "The Shoulders, a few towers"
+          "it": "Boldwyr, qualche torre",
+          "en": "Boldwyr, a few towers"
         },
-        "image": "/img/meriggio/mo/giganti.webp",
+        "image": "/img/lorwyn/mo/giganti.webp",
         "rare": true
       },
       {
         "name": {
-          "it": "Arborei",
-          "en": "Treekin"
+          "it": "Silvantropi",
+          "en": "Treefolk"
         },
         "text": {
           "it": "Alberi che si sono svegliati. Lenti, saggi, e ricordano a pezzi.",
           "en": "Trees that woke up. Slow, wise, and they remember in pieces."
         },
         "where": {
-          "it": "Bosco delle Voci, boschi antichi",
-          "en": "Wood of Voices, ancient woods"
+          "it": "Bosco Sussurrante, boschi antichi",
+          "en": "Whispering Wood, ancient woods"
         },
-        "image": "/img/meriggio/mo/arborei.webp",
+        "image": "/img/lorwyn/mo/arborei.webp",
         "rare": true
       },
       {
         "name": {
           "it": "Spiritelli",
-          "en": "Sprites"
+          "en": "Faeries"
         },
         "text": {
           "it": "Alati, grandi quanto una mano. Capricciosi, e non hanno paura del buio.",
           "en": "Winged, the size of a hand. Fickle, and not afraid of the dark."
         },
         "where": {
-          "it": "Forra delle Lucciole",
-          "en": "Firefly Gorge"
+          "it": "Gola Elendra",
+          "en": "Elendra Gorge"
         },
-        "image": "/img/meriggio/mo/spiritelli.webp",
+        "image": "/img/lorwyn/mo/spiritelli.webp",
         "rare": true
       },
       {
@@ -529,13 +529,13 @@
           "it": "Nessun posto",
           "en": "Nowhere"
         },
-        "image": "/img/meriggio/mo/sorgivi.webp",
+        "image": "/img/lorwyn/mo/sorgivi.webp",
         "rare": true
       }
     ],
     "more": {
-      "it": "Le prime cinque sono le genti della valle. Le altre cinque sono stirpi rare: una sola per gruppo, e in ogni villaggio vi guarderanno a bocca aperta. A Meriggio non ci sono umani.",
-      "en": "The first five are the folk of the valley. The other five are rare lineages: only one per party, and every village will stare open-mouthed. There are no humans in Meriggio."
+      "it": "Le prime cinque sono le genti della valle. Le altre cinque sono stirpi rare: una sola per gruppo, e in ogni villaggio vi guarderanno a bocca aperta. A Lorwyn non ci sono umani.",
+      "en": "The first five are the folk of the valley. The other five are rare lineages: only one per party, and every village will stare open-mouthed. There are no humans in Lorwyn."
     }
   },
   "atlas": {
@@ -547,62 +547,62 @@
       "it": "Tocca un luogo sulla mappa per aprirne la scheda.",
       "en": "Tap a place on the map to open its card."
     },
-    "map": "/img/meriggio/mo/mappa.webp",
+    "map": "/img/lorwyn/mo/mappa.webp",
     "mapAlt": {
-      "it": "La mappa di Meriggio a mosaico, con i nomi: al centro la Piana di Spigadoro e il Catino dove si incontrano i fiumi, a ovest le Colline Rosse e il Monte Fumalto, a sud-ovest Primalba e la Valle dei Rovi, a est Selvamaggiore e le Spalle, tutt’intorno i Monti Senzafine",
-      "en": "The mosaic map of Meriggio, with names: in the centre the Goldenspike Plain and the Basin where the rivers meet, to the west the Red Hills and Mount Highsmoke, to the south-west Firstdawn and the Bramble Vale, to the east Greatwood and the Shoulders, all around the Endless Mountains"
+      "it": "La mappa di Lorwyn a mosaico, con i nomi: al centro la Pratograno e il Bacino delle Conchiglie dove si incontrano i fiumi, a ovest le Colline degli Igniferi e il Monte Tanufel, a sud-ovest Primalba e la Valle di Rovo, a est Selvamaggiore e Boldwyr, tutt’intorno i Endless Peaks",
+      "en": "The mosaic map of Lorwyn, with names: in the centre the Meadowgrain Plain and the Basin where the rivers meet, to the west the Flamekin Hills and Mount Tanufel, to the south-west Primalba and the Bramblewood Vale, to the east Great Wood and the Shoulders, all around the Endless Peaks"
     },
     "list": [
       {
-        "name": "Valle dei Rovi",
+        "name": "Valle di Rovo",
         "dir": {
           "it": "Sud-ovest",
           "en": "South-west"
         },
         "text": {
-          "it": "Terra di terragni, di siepi e di capre. Qui comincia l’avventura.",
-          "en": "Land of Landfolk, hedges and goats. The adventure starts here."
+          "it": "Terra di kithkin, di siepi e di capre. Qui comincia l’avventura.",
+          "en": "Land of Kithkin, hedges and goats. The adventure starts here."
         },
-        "image": "/img/meriggio/mo/valle-dei-rovi.webp",
+        "image": "/img/lorwyn/mo/valle-dei-rovi.webp",
         "x": 27,
         "y": 68,
         "zoom": 2.1,
-        "nameEn": "Bramble Vale"
+        "nameEn": "Bramblewood Vale"
       },
       {
-        "name": "Colline Rosse e Monte Fumalto",
+        "name": "Colline degli Igniferi e Monte Tanufel",
         "dir": {
           "it": "Ovest",
           "en": "West"
         },
         "text": {
-          "it": "Terra di braciari e di fuochi da custodire.",
-          "en": "Land of Emberfolk and fires to tend."
+          "it": "Terra di igniferi e di fuochi da custodire.",
+          "en": "Land of Flamekin and fires to tend."
         },
-        "image": "/img/meriggio/mo/colline-rosse.webp",
+        "image": "/img/lorwyn/mo/colline-rosse.webp",
         "x": 23,
         "y": 48,
         "zoom": 2.2,
-        "nameEn": "Red Hills and Mount Highsmoke"
+        "nameEn": "Flamekin Hills and Mount Tanufel"
       },
       {
-        "name": "Valle della Scodella",
+        "name": "Porringer Valley",
         "dir": {
           "it": "Nord-ovest",
           "en": "North-west"
         },
         "text": {
-          "it": "Un tempo la terra più ricca dei terragni. Oggi quasi vuota.",
-          "en": "Once the Landfolk’s richest land. Now almost empty."
+          "it": "Un tempo la terra più ricca dei kithkin. Oggi quasi vuota.",
+          "en": "Once the Kithkin’s richest land. Now almost empty."
         },
-        "image": "/img/meriggio/mo/valle-della-scodella.webp",
+        "image": "/img/lorwyn/mo/valle-della-scodella.webp",
         "x": 34,
         "y": 36,
         "zoom": 2,
-        "nameEn": "Bowl Valley"
+        "nameEn": "Porringer Valley"
       },
       {
-        "name": "Piana di Spigadoro",
+        "name": "Pratograno",
         "dir": {
           "it": "Centro",
           "en": "Centre"
@@ -611,11 +611,11 @@
           "it": "Il granaio del mondo.",
           "en": "The granary of the world."
         },
-        "image": "/img/meriggio/mo/piana-di-spigadoro.webp",
+        "image": "/img/lorwyn/mo/piana-di-spigadoro.webp",
         "x": 45,
         "y": 54,
         "zoom": 1.9,
-        "nameEn": "Goldenspike Plain"
+        "nameEn": "Meadowgrain Plain"
       },
       {
         "name": "Selvamaggiore",
@@ -627,11 +627,11 @@
           "it": "La grande foresta.",
           "en": "The great forest."
         },
-        "image": "/img/meriggio/mo/selvamaggiore.webp",
+        "image": "/img/lorwyn/mo/selvamaggiore.webp",
         "x": 60,
         "y": 64,
         "zoom": 2,
-        "nameEn": "Greatwood"
+        "nameEn": "Great Wood"
       },
       {
         "name": "Il Nord",
@@ -643,7 +643,7 @@
           "it": "Paludi, il bosco dei secolari e i casali di confine.",
           "en": "Marshes, the wood of the Ancients, the border farmsteads."
         },
-        "image": "/img/meriggio/mo/selva-dei-secolari.webp",
+        "image": "/img/lorwyn/mo/selva-dei-secolari.webp",
         "x": 62,
         "y": 24,
         "zoom": 1.9,
@@ -657,9 +657,9 @@
         },
         "text": {
           "it": "Le montagne dei giganti e la valle degli spiritelli.",
-          "en": "The mountains of the giants and the valley of the Sprites."
+          "en": "The mountains of the giants and the valley of the Faeries."
         },
-        "image": "/img/meriggio/mo/le-spalle.webp",
+        "image": "/img/lorwyn/mo/le-spalle.webp",
         "x": 78,
         "y": 58,
         "zoom": 1.9,
@@ -675,14 +675,14 @@
           "it": "Il luogo da cui le acque escono dal mondo.",
           "en": "Where the waters flow out of the world."
         },
-        "image": "/img/meriggio/mo/lagune.webp",
+        "image": "/img/lorwyn/mo/lagune.webp",
         "x": 50,
         "y": 80,
         "zoom": 2,
         "nameEn": "The South"
       },
       {
-        "name": "Monti Senzafine",
+        "name": "Endless Peaks",
         "dir": {
           "it": "Tutt’intorno",
           "en": "All around"
@@ -691,102 +691,102 @@
           "it": "Chiudono il mondo da ogni lato. Quello che c’è oltre non ha un nome.",
           "en": "They close the world on every side. What lies beyond has no name."
         },
-        "image": "/img/meriggio/mo/monti-senzafine.webp",
+        "image": "/img/lorwyn/mo/monti-senzafine.webp",
         "x": 50,
         "y": 50,
         "zoom": 1,
-        "nameEn": "Endless Mountains"
+        "nameEn": "Endless Peaks"
       }
     ],
     "places": [
       {
         "name": "Primalba",
         "region": 0,
-        "image": "/img/meriggio/mo/primalba.webp",
+        "image": "/img/lorwyn/mo/primalba.webp",
         "x": 25.4,
         "y": 63.9,
         "text": {
           "it": "Un villaggio di cento anime, con case tonde, un pozzo, una fucina e la Locanda del Boccale. Qui comincia l’avventura.",
           "en": "A village of a hundred souls: round houses, a well, a forge and the Tankard Inn. This is where the adventure begins."
         },
-        "nameEn": "Firstdawn"
+        "nameEn": "Primalba"
       },
       {
-        "name": "Valtrifoglio",
+        "name": "Cloverdell",
         "region": 0,
-        "image": "/img/meriggio/mo/valtrifoglio.webp",
+        "image": "/img/lorwyn/mo/valtrifoglio.webp",
         "x": 27,
         "y": 70.8,
         "text": {
           "it": "Un casale di mille abitanti tra colline di trifoglio, con staccionate bianche e il Ponte del Gigante, un arco di pietra costruito da qualcuno molto più grande.",
           "en": "A farmstead of a thousand people among hills of clover, with white fences and the Giant’s Bridge, a stone arch built by someone far bigger."
         },
-        "nameEn": "Cloverdale"
+        "nameEn": "Cloverdell"
       },
       {
-        "name": "Gola Rancida",
+        "name": "Beone Puzzolente",
         "region": 0,
-        "image": "/img/meriggio/mo/gola-rancida.webp",
+        "image": "/img/lorwyn/mo/gola-rancida.webp",
         "x": 22.3,
         "y": 60.3,
         "text": {
-          "it": "Una gola stretta che puzza di muffa, zolfo e spezie. Sotto si aprono le tane dei grufoli di Uvak Occhio Sguercio.",
-          "en": "A narrow gorge that stinks of mould, sulphur and spices. Beneath it lie the burrows of Uvak Squint-Eye’s Snufflefolk."
+          "it": "Una gola stretta che puzza di muffa, zolfo e spezie. Sotto si aprono le tane dei boggart di Uvak Occhio Sguercio.",
+          "en": "A narrow gorge that stinks of mould, sulphur and spices. Beneath it lie the burrows of Uvak Squint-Eye’s Boggarts."
         },
-        "nameEn": "Rancid Gorge"
+        "nameEn": "Stinkdrinker Warren"
       },
       {
-        "name": "Pietrariva",
+        "name": "Riopietroso",
         "region": 0,
-        "image": "/img/meriggio/mo/sassaiolo.webp",
+        "image": "/img/lorwyn/mo/sassaiolo.webp",
         "x": 34,
         "y": 69.6,
         "text": {
-          "it": "Il mercato galleggiante dei salmastri sul Sassaiolo: chiatte legate insieme, lanterne di carta, pontili. Si vende di tutto.",
-          "en": "The Brackfolk’s floating market on the Stonecaster: barges lashed together, paper lanterns, jetties. You can buy anything."
+          "it": "Il mercato galleggiante dei merrow sul Riopietroso: chiatte legate insieme, lanterne di carta, pontili. Si vende di tutto.",
+          "en": "The Merrow’s floating market on the Stonybrook: barges lashed together, paper lanterns, jetties. You can buy anything."
         },
-        "nameEn": "Stonebank"
+        "nameEn": "Stonybrook"
       },
       {
-        "name": "Bosco Torto",
+        "name": "Bosco di Rovo",
         "region": 0,
-        "image": "/img/meriggio/mo/bosco-torto.webp",
+        "image": "/img/lorwyn/mo/bosco-torto.webp",
         "x": 19.9,
         "y": 72.5,
         "text": {
           "it": "Un bosco antico dove i sentieri cambiano posto: chi li segue gira in tondo, chi segue l’acqua arriva a destinazione.",
           "en": "An ancient wood where the paths change places: those who follow them walk in circles, those who follow the water arrive."
         },
-        "nameEn": "Crooked Wood"
+        "nameEn": "Bramblewood"
       },
       {
-        "name": "Bosco di Crestalta",
+        "name": "Bosco di Poggia Cresta",
         "region": 0,
-        "image": "/img/meriggio/mo/bosco-di-crestalta.webp",
+        "image": "/img/lorwyn/mo/bosco-di-crestalta.webp",
         "x": 27.8,
         "y": 80.1,
         "text": {
-          "it": "Oltre la Lisca, più luminoso e più gentile del Bosco Torto. I terragni ci vanno a far legna, senza trattenersi troppo.",
-          "en": "Beyond the Fishbone, lighter and gentler than the Crooked Wood. The Landfolk go there to gather firewood, quickly."
+          "it": "Oltre la Pinnacarta, più luminoso e più gentile del Bosco di Rovo. I kithkin ci vanno a far legna, senza trattenersi troppo.",
+          "en": "Beyond the Paperfin, lighter and gentler than the Bramblewood. The Kithkin go there to gather firewood, quickly."
         },
-        "nameEn": "Highcrest Wood"
+        "nameEn": "Crestwood"
       },
       {
-        "name": "Monte Fumalto",
+        "name": "Monte Tanufel",
         "region": 1,
-        "image": "/img/meriggio/mo/monte-fumalto.webp",
+        "image": "/img/lorwyn/mo/monte-fumalto.webp",
         "x": 21.6,
         "y": 43.8,
         "text": {
           "it": "La montagna più alta dell’ovest, scura e solcata da vecchie colate. In un cratere sulla cima arde la Prima Brace.",
           "en": "The tallest mountain in the west, dark and scored by old lava flows. In a crater at the top burns the First Ember."
         },
-        "nameEn": "Mount Highsmoke"
+        "nameEn": "Mount Tanufel"
       },
       {
         "name": "Brace Caduta",
         "region": 1,
-        "image": "/img/meriggio/mo/brace-caduta.webp",
+        "image": "/img/lorwyn/mo/brace-caduta.webp",
         "x": 27.7,
         "y": 46.5,
         "text": {
@@ -796,177 +796,177 @@
         "nameEn": "Fallen Ember"
       },
       {
-        "name": "Torrecampana",
+        "name": "Dundoolin",
         "region": 2,
-        "image": "/img/meriggio/mo/valle-della-scodella.webp",
+        "image": "/img/lorwyn/mo/valle-della-scodella.webp",
         "x": 23,
         "y": 32.5,
         "text": {
           "it": "Il casale di Amerigo il Saldo, oggi una rovina attorno alla Torre della Campana mezza crollata. Nessuno ci mette piede.",
           "en": "Amerigo the Steadfast’s farmstead, now a ruin around the half-collapsed Bell Tower. Nobody sets foot there."
         },
-        "nameEn": "Bellspire"
+        "nameEn": "Dundoolin"
       },
       {
-        "name": "Tortastrilla",
+        "name": "Torta Pigolante",
         "region": 2,
-        "image": "/img/meriggio/mo/tortastrilla.webp",
+        "image": "/img/lorwyn/mo/tortastrilla.webp",
         "x": 27.8,
         "y": 28.7,
         "text": {
-          "it": "La tana dei grufoli cuochi. Alle loro feste si mangia il cibo più buono di Meriggio, e nessuno vuole sapere che cosa ci sia dentro.",
-          "en": "The burrow of the cook Snufflefolk. Their feasts have the best food in Meriggio, and nobody wants to know what is in it."
+          "it": "La tana dei boggart cuochi. Alle loro feste si mangia il cibo più buono di Lorwyn, e nessuno vuole sapere che cosa ci sia dentro.",
+          "en": "The burrow of the cook Boggarts. Their feasts have the best food in Lorwyn, and nobody wants to know what is in it."
         },
-        "nameEn": "Twistshriek"
+        "nameEn": "Squeaking Pie"
       },
       {
-        "name": "Biancofusto",
+        "name": "Blessed Nation",
         "region": 2,
-        "image": "/img/meriggio/mo/biancofusto.webp",
+        "image": "/img/lorwyn/mo/biancofusto.webp",
         "x": 39.2,
         "y": 38.9,
         "text": {
-          "it": "La città dei radicati sul Ramingo, di linfa indurita, vetro e pietra bianca. Per le sue strade si cammina parlando a voce bassa.",
-          "en": "The Rootfolk city on the Wanderer, built of hardened sap, glass and white stone. In its streets people speak softly."
+          "it": "La città degli elfi sul Vinoerrante, di linfa indurita, vetro e pietra bianca. Per le sue strade si cammina parlando a voce bassa.",
+          "en": "The Elves city on the Wanderwine, built of hardened sap, glass and white stone. In its streets people speak softly."
         },
-        "nameEn": "Whitetrunk"
+        "nameEn": "Blessed Nation"
       },
       {
-        "name": "Selva Desta",
+        "name": "Bosco Risveglio dell’Albero",
         "region": 2,
-        "image": "/img/meriggio/mo/selva-desta.webp",
+        "image": "/img/lorwyn/mo/selva-desta.webp",
         "x": 38.6,
         "y": 45.7,
         "text": {
           "it": "Il bosco dai tronchi bianchi: un bosco coltivato, in cui ogni albero cresce dove gli è stato ordinato.",
           "en": "The white-trunked wood: a cultivated wood, where every tree grows where it was told to."
         },
-        "nameEn": "Wakeful Wood"
+        "nameEn": "Waking-Tree Wood"
       },
       {
-        "name": "Giuncheto",
+        "name": "Ballyrush",
         "region": 2,
-        "image": "/img/meriggio/mo/giuncheto.webp",
+        "image": "/img/lorwyn/mo/giuncheto.webp",
         "x": 46.9,
         "y": 33.3,
         "text": {
-          "it": "Un casale terragno tra i canneti, che vive di vimini e di pesca e commercia più con i salmastri che con gli altri casali.",
-          "en": "A Landfolk farmstead among the reed beds, living on wicker and fishing, and trading more with the Brackfolk than with other farmsteads."
+          "it": "Un casale kithkin tra i canneti, che vive di vimini e di pesca e commercia più con i merrow che con gli altri casali.",
+          "en": "A Kithkin farmstead among the reed beds, living on wicker and fishing, and trading more with the Merrow than with other farmsteads."
         },
-        "nameEn": "Rushwick"
+        "nameEn": "Ballyrush"
       },
       {
-        "name": "Spigadoro",
+        "name": "Prateria Dorata",
         "region": 3,
-        "image": "/img/meriggio/mo/spigadoro.webp",
+        "image": "/img/lorwyn/mo/spigadoro.webp",
         "x": 52,
         "y": 46.2,
         "text": {
           "it": "Un casale nel cuore della piana. Poco lontano c’è il Prato, dove a ogni raccolto i casali mandano a gareggiare il loro cavaliere migliore.",
           "en": "A farmstead in the heart of the plain. Nearby lies the Meadow, where every harvest the farmsteads send their best rider to compete."
         },
-        "nameEn": "Goldenspike"
+        "nameEn": "Goldmeadow"
       },
       {
-        "name": "Borgoceppo",
+        "name": "Kinsbaile",
         "region": 3,
-        "image": "/img/meriggio/mo/borgoceppo.webp",
+        "image": "/img/lorwyn/mo/borgoceppo.webp",
         "x": 40.4,
         "y": 59.5,
         "text": {
-          "it": "Il casale più grande di Meriggio: cinquemila abitanti, mura, torri, ponti e un mercato che non chiude mai.",
-          "en": "The largest farmstead in Meriggio: five thousand people, walls, towers, bridges and a market that never closes."
+          "it": "Il casale più grande di Lorwyn: cinquemila abitanti, mura, torri, ponti e un mercato che non chiude mai.",
+          "en": "The largest farmstead in Lorwyn: five thousand people, walls, towers, bridges and a market that never closes."
         },
-        "nameEn": "Stumpton"
+        "nameEn": "Kinsbaile"
       },
       {
-        "name": "Il Catino",
+        "name": "Il Bacino delle Conchiglie",
         "region": 3,
-        "image": "/img/meriggio/mo/catino.webp",
+        "image": "/img/lorwyn/mo/catino.webp",
         "x": 35.3,
         "y": 63.3,
         "text": {
-          "it": "Dove i fiumi si incontrano, al centro del mondo: un lago tondo con in mezzo l’Isola Madreperla, dove si riuniscono i capicorrente dei salmastri.",
-          "en": "Where the rivers meet, at the centre of the world: a round lake with Mother-of-Pearl Island, where the Brackfolk’s current-chiefs gather."
+          "it": "Dove i fiumi si incontrano, al centro del mondo: un lago tondo con in mezzo l’Isola Bacino delle Conchiglie, dove si riuniscono i capicorrente dei merrow.",
+          "en": "Where the rivers meet, at the centre of the world: a round lake with Mother-of-Pearl Island, where the Merrow’s current-chiefs gather."
         },
-        "nameEn": "The Basin"
+        "nameEn": "The Shell Basin"
       },
       {
-        "name": "Macchia delle Cince",
+        "name": "Foresta Volo dello Scricciolo",
         "region": 4,
-        "image": "/img/meriggio/mo/macchia-delle-cince.webp",
+        "image": "/img/lorwyn/mo/macchia-delle-cince.webp",
         "x": 60,
         "y": 49.7,
         "text": {
-          "it": "Il lembo nord-occidentale della foresta, dove un branco di cacciatori radicati che cavalcano lupi ha una tenuta fortificata.",
-          "en": "The north-western fringe of the forest, where a pack of wolf-riding Rootfolk hunters keeps a fortified lodge."
+          "it": "Il lembo nord-occidentale della foresta, dove un branco di cacciatori elfi che cavalcano lupi ha una tenuta fortificata.",
+          "en": "The north-western fringe of the forest, where a pack of wolf-riding Elves hunters keeps a fortified lodge."
         },
-        "nameEn": "Titmouse Thicket"
+        "nameEn": "Wren’s Run"
       },
       {
-        "name": "Bosco delle Voci",
+        "name": "Bosco Sussurrante",
         "region": 4,
-        "image": "/img/meriggio/mo/bosco-delle-voci.webp",
+        "image": "/img/lorwyn/mo/bosco-delle-voci.webp",
         "x": 57.8,
         "y": 69.6,
         "text": {
-          "it": "Il cuore meridionale della foresta. Gli alberi parlano tra loro, sottovoce, ed è qui che si radunano gli arborei.",
-          "en": "The southern heart of the forest. The trees talk to each other softly, and this is where the Treekin gather."
+          "it": "Il cuore meridionale della foresta. Gli alberi parlano tra loro, sottovoce, ed è qui che si radunano i silvantropi.",
+          "en": "The southern heart of the forest. The trees talk to each other softly, and this is where the Treefolk gather."
         },
-        "nameEn": "Wood of Voices"
+        "nameEn": "Whispering Wood"
       },
       {
-        "name": "Paludefonda",
+        "name": "Palude Profonda",
         "region": 5,
-        "image": "/img/meriggio/mo/paludefonda.webp",
+        "image": "/img/lorwyn/mo/paludefonda.webp",
         "x": 47.8,
         "y": 18.6,
         "text": {
           "it": "Acquitrini e alberi morti rimasti in piedi. Si dice che vi cresca una linfa capace di guarire ogni male.",
           "en": "Bogs and dead trees still standing. They say a sap grows there that heals everything."
         },
-        "nameEn": "Deepmarsh"
+        "nameEn": "Deep Marsh"
       },
       {
-        "name": "Altaradice",
+        "name": "Lys Alana",
         "region": 5,
-        "image": "/img/meriggio/mo/altaradice.webp",
+        "image": "/img/lorwyn/mo/altaradice.webp",
         "x": 62.7,
         "y": 26.2,
         "text": {
-          "it": "La capitale dei radicati, nella Selva dei Secolari: palazzi cresciuti più che costruiti. I forestieri entrano solo su invito.",
-          "en": "The Rootfolk capital, in the Wood of the Ancients: palaces grown rather than built. Strangers enter only by invitation."
+          "it": "La capitale degli elfi, nella Bosco Foglia Dorata: palazzi cresciuti più che costruiti. I forestieri entrano solo su invito.",
+          "en": "The Elves capital, in the Gilt-Leaf Wood: palaces grown rather than built. Strangers enter only by invitation."
         },
-        "nameEn": "Highroot"
+        "nameEn": "Lys Alana"
       },
       {
-        "name": "Ferrasiepe",
+        "name": "Burrenton",
         "region": 5,
-        "image": "/img/meriggio/mo/ferrasiepe.webp",
+        "image": "/img/lorwyn/mo/ferrasiepe.webp",
         "x": 77.3,
         "y": 21.6,
         "text": {
-          "it": "Un casale di fabbri e minatori addossato alle montagne. Sopra, sul Colle delle Schegge, si riuniscono i massari.",
-          "en": "A farmstead of smiths and miners huddled against the mountains. Above it, on Splinter Hill, the stewards meet."
+          "it": "Un casale di fabbri e minatori addossato alle montagne. Sopra, sul Poggio Spina Rocciosa, si riuniscono i massari.",
+          "en": "A farmstead of smiths and miners huddled against the mountains. Above it, on Rockthorn Hill, the stewards meet."
         },
-        "nameEn": "Ironhedge"
+        "nameEn": "Burrenton"
       },
       {
-        "name": "Le Spalle",
+        "name": "Boldwyr",
         "region": 6,
-        "image": "/img/meriggio/mo/le-spalle.webp",
+        "image": "/img/lorwyn/mo/le-spalle.webp",
         "x": 71.9,
         "y": 74.1,
         "text": {
           "it": "I monti dell’est, che da lontano sembrano qualcuno sdraiato su un fianco. Ci vivono gli ultimi giganti.",
           "en": "The eastern mountains, which from far away look like someone lying on their side. The last giants live there."
         },
-        "nameEn": "The Shoulders"
+        "nameEn": "Boldwyr"
       },
       {
         "name": "Anfiteatro Antico",
         "region": 6,
-        "image": "/img/meriggio/mo/anfiteatro.webp",
+        "image": "/img/lorwyn/mo/anfiteatro.webp",
         "x": 78,
         "y": 36.5,
         "text": {
@@ -976,67 +976,67 @@
         "nameEn": "Ancient Amphitheatre"
       },
       {
-        "name": "Saltarospo",
+        "name": "Lancio della Rana",
         "region": 6,
-        "image": "/img/meriggio/mo/saltarospo.webp",
+        "image": "/img/lorwyn/mo/saltarospo.webp",
         "x": 80,
         "y": 46.7,
         "text": {
-          "it": "La tana dei grufoli più lunatici: ridono e piangono nella stessa frase.",
-          "en": "The burrow of the moodiest Snufflefolk: they laugh and cry in the same sentence."
+          "it": "La tana dei boggart più lunatici: ridono e piangono nella stessa frase.",
+          "en": "The burrow of the moodiest Boggarts: they laugh and cry in the same sentence."
         },
-        "nameEn": "Toadhop"
+        "nameEn": "Frogtosser"
       },
       {
-        "name": "Fangobotto",
+        "name": "Bottone Fangoso",
         "region": 6,
-        "image": "/img/meriggio/mo/fangobotto.webp",
+        "image": "/img/lorwyn/mo/fangobotto.webp",
         "x": 73.4,
         "y": 69.2,
         "text": {
           "it": "La tana più rumorosa e festaiola. Da qui vengono i Tana 41.",
           "en": "The noisiest, most festive burrow. Burrow 41 come from here."
         },
-        "nameEn": "Mudbottom"
+        "nameEn": "Mudbutton"
       },
       {
-        "name": "Forra delle Lucciole",
+        "name": "Gola Elendra",
         "region": 6,
-        "image": "/img/meriggio/mo/forra-delle-lucciole.webp",
+        "image": "/img/lorwyn/mo/forra-delle-lucciole.webp",
         "x": 87,
         "y": 61.3,
         "text": {
           "it": "Una valletta chiusa tra i monti, con un laghetto: la casa degli spiritelli.",
-          "en": "A small valley shut in among the mountains, with a little lake: the home of the Sprites."
+          "en": "A small valley shut in among the mountains, with a little lake: the home of the Faeries."
         },
-        "nameEn": "Firefly Gorge"
+        "nameEn": "Elendra Gorge"
       },
       {
-        "name": "Fossa del Latrato",
+        "name": "Conca del Dente Ululato",
         "region": 7,
-        "image": "/img/meriggio/mo/fossa-del-latrato.webp",
+        "image": "/img/lorwyn/mo/fossa-del-latrato.webp",
         "x": 53.1,
         "y": 83.3,
         "text": {
-          "it": "Una conca selvaggia tra il Lucente e le montagne. Nelle ore basse si sentono ululare bestie che nessuno ha mai visto bene.",
-          "en": "A wild hollow between the Shimmer and the mountains. In the low hours you hear beasts howling that nobody has ever seen clearly."
+          "it": "Una conca selvaggia tra la Branchiargentata e le montagne. Nelle ore basse si sentono ululare bestie che nessuno ha mai visto bene.",
+          "en": "A wild hollow between the Silvergill and the mountains. In the low hours you hear beasts howling that nobody has ever seen clearly."
         },
-        "nameEn": "Howling Hollow"
+        "nameEn": "Howling Fang Basin"
       },
       {
-        "name": "Acquaferma",
+        "name": "Velis Vel",
         "region": 7,
-        "image": "/img/meriggio/mo/acquaferma.webp",
+        "image": "/img/lorwyn/mo/acquaferma.webp",
         "x": 45.4,
         "y": 85.4,
         "text": {
-          "it": "Una caverna al limite del mondo, con uno stagno che non si increspa mai. I sembianti vi si riuniscono una volta per raccolto.",
-          "en": "A cave at the edge of the world, with a pool that never ripples. The Semblants gather there once every harvest."
+          "it": "Una caverna al limite del mondo, con uno stagno che non si increspa mai. I changeling vi si riuniscono una volta per raccolto.",
+          "en": "A cave at the edge of the world, with a pool that never ripples. The Changelings gather there once every harvest."
         },
-        "nameEn": "Stillwater"
+        "nameEn": "Velis Vel"
       }
     ],
-    "mapEn": "/img/meriggio/mo/mappa-en.webp"
+    "mapEn": "/img/lorwyn/mo/mappa-en.webp"
   },
   "quote": {
     "text": {
@@ -1044,8 +1044,8 @@
       "en": "Trees never lie. Sometimes, though, we choose not to tell the whole truth."
     },
     "who": {
-      "it": "Olmo Cavo, arboreo del Bosco Torto · dal prologo del romanzo",
-      "en": "Hollow Elm, Treekin of Bosco Torto · from the novel’s prologue"
+      "it": "Olmo Cavo, silvantropo del Bosco di Rovo · dal prologo del romanzo",
+      "en": "Hollow Elm, Treefolk of Bosco Torto · from the novel’s prologue"
     }
   },
   "bestiary": {
@@ -1059,24 +1059,24 @@
     },
     "names": [
       "Bollore",
-      "Braciaro cinereo",
+      "Ignifero cinereo",
       "Rodiferro",
-      "Salmastro torbido",
+      "Merrow torbido",
       "Sbuffo di lava",
       "Sterpo",
       "Spiritella",
       "Troll rancido",
       "Serpente di fuoco",
-      "Grufolo spinoso",
+      "Boggart spinoso",
       "Uvak Occhio Sguercio",
       "Madama, la gigantessa",
       "Ginestra del Tasso Vecchio",
       "Sciamana del tuono"
     ],
-    "image": "/img/meriggio/bestiario/sbuffo-di-lava.webp",
+    "image": "/img/lorwyn/bestiario/sbuffo-di-lava.webp",
     "imageAlt": {
-      "it": "Uno sbuffo di lava a mosaico: una creaturina di fuoco con le ali da pipistrello che vola sorridente sopra le Colline Rosse",
-      "en": "A lava puff as a mosaic: a little fire creature with bat wings flying and smiling over the Red Hills"
+      "it": "Uno sbuffo di lava a mosaico: una creaturina di fuoco con le ali da pipistrello che vola sorridente sopra le Colline degli Igniferi",
+      "en": "A lava puff as a mosaic: a little fire creature with bat wings flying and smiling over the Flamekin Hills"
     },
     "gallery": [
       {
@@ -1084,103 +1084,103 @@
           "it": "Sbuffo di lava",
           "en": "Lava puff"
         },
-        "image": "/img/meriggio/bestiario/sbuffo-di-lava.webp"
+        "image": "/img/lorwyn/bestiario/sbuffo-di-lava.webp"
       },
       {
         "name": {
           "it": "Bollore",
           "en": "Boiler"
         },
-        "image": "/img/meriggio/bestiario/bollore.webp"
+        "image": "/img/lorwyn/bestiario/bollore.webp"
       },
       {
         "name": {
-          "it": "Braciaro cinereo",
-          "en": "Ash Emberfolk"
+          "it": "Ignifero cinereo",
+          "en": "Ash Flamekin"
         },
-        "image": "/img/meriggio/bestiario/braciaro-cinereo.webp"
+        "image": "/img/lorwyn/bestiario/braciaro-cinereo.webp"
       },
       {
         "name": {
           "it": "Rodiferro",
           "en": "Ironbiter"
         },
-        "image": "/img/meriggio/bestiario/rodiferro.webp"
+        "image": "/img/lorwyn/bestiario/rodiferro.webp"
       },
       {
         "name": {
-          "it": "Salmastro torbido",
-          "en": "Murky Brackfolk"
+          "it": "Merrow torbido",
+          "en": "Murky Merrow"
         },
-        "image": "/img/meriggio/bestiario/salmastro-torbido.webp"
+        "image": "/img/lorwyn/bestiario/salmastro-torbido.webp"
       },
       {
         "name": {
           "it": "Sterpo",
           "en": "Brushwalker"
         },
-        "image": "/img/meriggio/bestiario/sterpo.webp"
+        "image": "/img/lorwyn/bestiario/sterpo.webp"
       },
       {
         "name": {
           "it": "Spiritella",
           "en": "Pixie"
         },
-        "image": "/img/meriggio/bestiario/spiritella.webp"
+        "image": "/img/lorwyn/bestiario/spiritella.webp"
       },
       {
         "name": {
           "it": "Troll rancido",
           "en": "Rancid troll"
         },
-        "image": "/img/meriggio/bestiario/troll-rancido.webp"
+        "image": "/img/lorwyn/bestiario/troll-rancido.webp"
       },
       {
         "name": {
           "it": "Serpente di fuoco",
           "en": "Fire snake"
         },
-        "image": "/img/meriggio/bestiario/serpente-di-fuoco.webp"
+        "image": "/img/lorwyn/bestiario/serpente-di-fuoco.webp"
       },
       {
         "name": {
-          "it": "Grufolo spinoso",
-          "en": "Spiny Snufflefolk"
+          "it": "Boggart spinoso",
+          "en": "Spiny Boggarts"
         },
-        "image": "/img/meriggio/bestiario/grufolo-spinoso.webp"
+        "image": "/img/lorwyn/bestiario/grufolo-spinoso.webp"
       },
       {
         "name": {
           "it": "Uvak Occhio Sguercio",
           "en": "Uvak Squint-Eye"
         },
-        "image": "/img/meriggio/bestiario/uvak-occhio-sguercio.webp"
+        "image": "/img/lorwyn/bestiario/uvak-occhio-sguercio.webp"
       },
       {
         "name": {
           "it": "Madama, la gigantessa",
           "en": "Madama the giantess"
         },
-        "image": "/img/meriggio/bestiario/madama-la-gigantessa.webp"
+        "image": "/img/lorwyn/bestiario/madama-la-gigantessa.webp"
       },
       {
         "name": {
           "it": "Ginestra del Tasso Vecchio",
           "en": "Ginestra of the Old Yew"
         },
-        "image": "/img/meriggio/bestiario/ginestra-del-tasso-vecchio.webp"
+        "image": "/img/lorwyn/bestiario/ginestra-del-tasso-vecchio.webp"
       },
       {
         "name": {
           "it": "Sciamana del tuono",
           "en": "Thunder shamaness"
         },
-        "image": "/img/meriggio/bestiario/sciamana-del-tuono.webp"
+        "image": "/img/lorwyn/bestiario/sciamana-del-tuono.webp"
       }
     ]
   },
   "licence": {
-    "it": "Meriggio è un’ambientazione non ufficiale ispirata al piano di Lorwyn di Magic: The Gathering. Nomi, luoghi, testi e illustrazioni sono stati riscritti da Dreamspace, e l’avventura è originale. Meriggio is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC. This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC, licensed under the Creative Commons Attribution 4.0 International License (creativecommons.org/licenses/by/4.0).",
-    "en": "Meriggio is an unofficial setting inspired by the plane of Lorwyn from Magic: The Gathering. Names, places, texts and illustrations have been rewritten by Dreamspace, and the adventure is original. Meriggio is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC. This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC, licensed under the Creative Commons Attribution 4.0 International License (creativecommons.org/licenses/by/4.0)."
+    "it": "Lorwyn – Guida al mondo, Avventura e Bestiario è un contenuto non ufficiale (Fan Content) consentito dalla Fan Content Policy. Non approvato né sostenuto da Wizards. Parti dei materiali utilizzati sono proprietà di Wizards of the Coast. ©Wizards of the Coast LLC. Lorwyn è un piano di Magic: The Gathering; questa è un’opera di fan, gratuita e senza scopo di lucro, che racconta una storia e un’avventura originali sul suo sfondo. Unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC. Quest’opera include materiale tratto dal System Reference Document 5.1 («SRD 5.1») di Wizards of the Coast LLC, concesso in licenza Creative Commons Attribution 4.0 International (creativecommons.org/licenses/by/4.0).",
+    "en": "Lorwyn – World Guide, Adventure and Bestiary is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC. Lorwyn is a plane of Magic: The Gathering; this is a free, non-commercial fan work that tells an original story and adventure against its backdrop. This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC, licensed under the Creative Commons Attribution 4.0 International License (creativecommons.org/licenses/by/4.0)."
   }
 }

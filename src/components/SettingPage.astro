@@ -1,6 +1,6 @@
 ---
 import { makeL, img as testiImg } from '../data/testi';
-// Pagina di Meriggio: stile a mosaico, tessere d’ocra, verde petrolio e oro.
+// Pagina di Lorwyn: stile a mosaico, tessere d’ocra, verde petrolio e oro.
 import Base from '../layouts/Base.astro';
 import Quotes from './Quotes.astro';
 import Playtest from './Playtest.astro';
@@ -42,7 +42,7 @@ const atlasMap = lang === 'en' && s.atlas.mapEn ? s.atlas.mapEn : s.atlas.map;
       <p class="fb-kicker">{L('C’era una volta, in una valle sempre al sole…', 'Once upon a time, in a valley always in the sun…')}</p>
       <p class="fb-tagline">{s.tagline[lang]}</p>
       <span class="fb-divider" aria-hidden="true"></span>
-      <nav class="fb-paths" aria-label={L('Cosa trovi in Meriggio', 'What you’ll find in Meriggio')}>
+      <nav class="fb-paths" aria-label={L('Cosa trovi in Lorwyn', 'What you’ll find in Lorwyn')}>
         <a href="#libri" class="fb-path">
           <span class="fb-path__icon" aria-hidden="true">📜</span>
           <strong>{L('I libri del gioco', 'The game books')}</strong>
@@ -80,7 +80,7 @@ const atlasMap = lang === 'en' && s.atlas.mapEn ? s.atlas.mapEn : s.atlas.map;
       </div>
       <blockquote class="fb-motto">
         <p>«{s.motto[lang]}»</p>
-        <footer>{L('La regola d’oro per raccontare Meriggio', 'The golden rule for telling Meriggio')}</footer>
+        <footer>{L('La regola d’oro per raccontare Lorwyn', 'The golden rule for telling Lorwyn')}</footer>
       </blockquote>
     </aside>
   </section>
@@ -91,7 +91,7 @@ const atlasMap = lang === 'en' && s.atlas.mapEn ? s.atlas.mapEn : s.atlas.map;
       <div class="fb-head">
         <p class="fb-kicker">{L('Per chi narra · la biblioteca della valle', 'For the storyteller · the valley library')}</p>
         <h2 class="fb-h2">{L('I libri del gioco', 'The game books')}</h2>
-        <p class="fb-body" style="max-width: 640px;">{L('Tutto il necessario per giocare Meriggio con la 5ª edizione: il mondo, la prima avventura e le creature che la abitano.', 'Everything you need to play Meriggio with 5th edition: the world, the first adventure and the creatures that live in it.')}</p>
+        <p class="fb-body" style="max-width: 640px;">{L('Tutto il necessario per giocare Lorwyn con la 5ª edizione: il mondo, la prima avventura e le creature che la abitano.', 'Everything you need to play Lorwyn with 5th edition: the world, the first adventure and the creatures that live in it.')}</p>
       </div>
       <div class="fb-books">
         {gameBooks.map((b, i) => {
@@ -121,7 +121,7 @@ const atlasMap = lang === 'en' && s.atlas.mapEn ? s.atlas.mapEn : s.atlas.map;
       <div class="container stack" style="gap: 48px;">
         <div class="fb-novel-head">
           <div class="fb-novel-cover">
-            <img src={novelBook?.cover || s.image} alt={L(`La copertina di ${tl(lang, s.novelTitle, s.novelTitleEn)}: i cinque protagonisti, di spalle, guardano la valle di Meriggio sotto il sole`, `The cover of ${tl(lang, s.novelTitle, s.novelTitleEn)}: the five heroes, seen from behind, look out over the valley of Meriggio under the sun`)} loading="lazy" width="768" height="1152" />
+            <img src={novelBook?.cover || s.image} alt={L(`La copertina di ${tl(lang, s.novelTitle, s.novelTitleEn)}: i cinque protagonisti, di spalle, guardano la valle di Lorwyn sotto il sole`, `The cover of ${tl(lang, s.novelTitle, s.novelTitleEn)}: the five heroes, seen from behind, look out over the valley of Lorwyn under the sun`)} loading="lazy" width="768" height="1152" />
           </div>
           <div class="stack" style="flex: 1 1 380px; min-width: 0; gap: 16px;">
             <p class="fb-kicker">{s.novel.kicker[lang]}</p>

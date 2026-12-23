@@ -305,7 +305,7 @@ content:
       options:
         media: images
     - name: monete
-      label: "Meriggio: le monete (donazioni)"
+      label: "Lorwyn: le monete (donazioni)"
       type: image
       options:
         media: images
