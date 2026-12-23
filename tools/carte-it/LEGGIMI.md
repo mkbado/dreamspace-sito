@@ -28,3 +28,7 @@ incorporati). `da-pdf/` le trasforma direttamente:
 - `it.py`: sulla copia senza testo riscrive il nome italiano (`nomi.json`) e il testo italiano (`testi.json`) con gli
   stessi caratteri, riusando le icone della carta. Prima va estratto il font dai PDF in `/tmp/ce` (vedi l'inizio del file).
 Gli alleati non erano nello zip: restano le carte vecchie, fatte con `run.py` e `titoli.py`.
+
+## Rifilo
+
+I PDF hanno 5 mm di abbondanza per lato. Dopo aver creato le carte (840×1172) lancia `rifila.py`: sul sito vanno solo le carte finite, 706×1012 (44×63 mm).

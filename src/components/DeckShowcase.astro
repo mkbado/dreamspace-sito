@@ -34,7 +34,7 @@ const posOf = (i: number) => { const n = fanCards.length; let p = (i - startAt +
           <div class="dfan__cards">
             {fanCards.map((k, i) => (
               <button type="button" class="dfan__card" id={k.id} data-i={i} data-key={k.key} data-n={k.n} data-tot={k.tot} data-pos={posOf(i)} tabindex={posOf(i) === 0 ? 0 : -1} data-type={k.type} data-text={k.text} data-icon={k.icon} aria-label={k.alt[lang]}>
-                <img src={cardImg(k.image, lang)} width="420" height="586" alt={k.alt[lang]} loading="lazy" />
+                <img src={cardImg(k.image, lang)} width="420" height="602" alt={k.alt[lang]} loading="lazy" />
               </button>
             ))}
           </div>
@@ -67,7 +67,7 @@ const posOf = (i: number) => { const n = fanCards.length; let p = (i - startAt +
             <div class="deck__strip">
               <button type="button" class="deck__arrow deck__arrow--prev" aria-label={lang === 'it' ? 'Carte precedenti' : 'Previous cards'}>◀</button>
               <ul class="deck__cards">
-                {c.cards.map((k) => <li><img src={cardImg(k.image, lang)} width="420" height="586" alt={k.alt[lang]} loading="lazy" /></li>)}
+                {c.cards.map((k) => <li><img src={cardImg(k.image, lang)} width="420" height="602" alt={k.alt[lang]} loading="lazy" /></li>)}
               </ul>
               <button type="button" class="deck__arrow deck__arrow--next" aria-label={lang === 'it' ? 'Carte successive' : 'Next cards'}>▶</button>
             </div>
@@ -87,7 +87,7 @@ const posOf = (i: number) => { const n = fanCards.length; let p = (i - startAt +
           <ul class="relics__cards">
             {it.relics.cards.map((k, i) => (
               <li style={`--d: ${i * 0.7}s;`}>
-                <div class="relic"><img src={cardImg(k.image, lang)} width="420" height="586" alt={k.alt[lang]} loading="lazy" /><span class="relic__shine" aria-hidden="true"></span></div>
+                <div class="relic"><img src={cardImg(k.image, lang)} width="420" height="602" alt={k.alt[lang]} loading="lazy" /><span class="relic__shine" aria-hidden="true"></span></div>
               </li>
             ))}
           </ul>
