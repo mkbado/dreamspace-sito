@@ -35,7 +35,7 @@ export default {
     }
 
     let asset = await env.ASSETS.fetch(request);
-    if (!privato && env.DB && daContare(request, url, asset)) {
+    if (!privato && env.DOMINIO && env.DB && daContare(request, url, asset)) {
       ctx.waitUntil(contaScaricamento(env, decodeURIComponent(url.pathname.split('/').pop())).catch((e) => console.error('scaricamenti', e && e.message)));
     }
     // Pagina non trovata nella lingua giusta: /en/… (o browser in inglese fuori da /it/) → versione inglese
