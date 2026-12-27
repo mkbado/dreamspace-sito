@@ -36,12 +36,13 @@ for i in range(1,8):                                   # nessuna sovrapposizione
     for j in range(1,i):col[i]=col[i].difference(col[j])
 import manifold3d as MF
 def est(p,z0,z1):   # estrusione sempre chiusa (manifold)
-    c=[np.array(a.coords)[:-1] for q in map(orient,poligoni(shapely.set_precision(p,.002))) for a in [q.exterior,*q.interiors]]
+    c=[np.array(a.coords)[:-1] for q in map(orient,poligoni(shapely.set_precision(p,.001))) for a in [q.exterior,*q.interiors]]
     return [MF.CrossSection(c).extrude(z1-z0).translate((0,0,z0))]
 def tri(m):
     m=m.to_mesh();return trimesh.Trimesh(m.vert_properties[:,:3],m.tri_verts,process=False)
 def U(l):return MF.Manifold.batch_boolean(l,MF.OpType.Add)
 tutti=unary_union(col[1:])
+col=[None]+[unary_union([q for q in poligoni(c.buffer(-.005,join_style=2))]) for c in col[1:]]   # stacca gli spigoli che si toccano appena
 # piedini a incastro sotto le due scarpe
 piedi=[box(22*PX,-2.2,30.5*PX,.4),box(62.5*PX,-2.2,70*PX,.4)]
 nero=U(est(sag.difference(tutti),0,RETRO)+est(sag,RETRO,CORPO)+est(unary_union(piedi),0,CORPO))
