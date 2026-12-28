@@ -3,23 +3,24 @@ sys.path.insert(0,'/tmp/pg');_b=sys.argv[1:];sys.argv=sys.argv[:1]
 import giraf as G
 from giraf import *
 os.chdir('/tmp/lg')
-BT=16;NB=34;N=BT*NB;B=lambda b:int(round(b*BT));V.SUOLO=-3.
-GIU=12;LATO=B(8);SU_=B(8.5);GIUS=B(16.5);CA=B(17.5);DA=B(22);PO=B(25.5);FN=B(26.5)
+BT=16;NB=36;N=BT*NB;B=lambda b:int(round(b*BT));V.SUOLO=-3.
+GIU=12;LATO=B(8.5);SU_=B(9);GIUS=B(18);CA=B(18.5);DA=B(23);PO=B(27);FN=B(28)
+ROT0,ROT1=38,118      # l'unica rotazione della miniatura
 ez=lambda f,a,d:io((f-a)/d)
 def cam(f):   # un solo movimento, lento, senza stacchi
     t=f/N;a=ez(f,LATO-8,46);b=ez(f,GIUS,46);c=ez(f,PO-6,50)
-    return camera(0,-10,58+10*a-4*c,415-20*io(f/LATO)+205*a-95*b-20*c,8+1.5*a,-9+18*t)
+    return camera(0,-10,58+14*a-3*c,415-20*io(f/LATO)+222*a-14*b-8*c,8+1.5*a,-9+11*t)
 def fig(f):
     x,y,z,sc=0.,-20.,-2.8,1.
     if f<GIU:z+=46*(1-(f/GIU)**2)
     k=int(f-GIU)
     if 0<=k<7:sc=[.93,.9,.95,1.02,1.02,1.01,1.][k]
-    t=ez(f,LATO,18);x=44*t;y=-20-20*t;z+=salto(f,LATO,18,16);k=int(f-LATO-18)
+    t=ez(f,LATO,18);x=50*t;y=-20-20*t;z+=salto(f,LATO,18,16);k=int(f-LATO-18)
     if 0<=k<6:sc=[.93,.92,.96,1.02,1.01,1.][k]
     return x,y,z,sc
 def carta(f):
     t=(f-CA)/26;p=1-(1-cl(t,0,1))**3;q=ez(f,PO,30);z=-60+132*p+1.8*np.sin((f-CA)*.09)*(1-q);k=1.22-.14*q
-    return -46.,-34.+2*q,z+( -3+44*k*np.sin(np.radians(70))-z)*q,5*np.sin((f-CA)*.05)*(1-q),k,84-14*q,4*q
+    return -50.,-34.+2*q,z+( -3+44*k*np.sin(np.radians(70))-z)*q,5*np.sin((f-CA)*.05)*(1-q),k,84-14*q,4*q
 def angoli(P,f):
     x,y,z,gy,k,gx,an=carta(f);a,b,c=map(np.radians,(gy,gx,an));P=np.c_[P*[63*k,88*k],np.zeros(len(P))]
     R3=np.array([[np.cos(c),-np.sin(c),0],[np.sin(c),np.cos(c),0],[0,0,1]])@np.array([[1,0,0],[0,np.cos(b),-np.sin(b)],[0,np.sin(b),np.cos(b)]])@np.array([[np.cos(a),0,np.sin(a)],[0,1,0],[-np.sin(a),0,np.cos(a)]])
@@ -46,10 +47,10 @@ def fiamme():
 rg=np.random.default_rng(8);FAV=[(CA+16+int(i*2.6),rg.uniform(-80,-10),rg.uniform(20,100),rg.uniform(-6,10),rg.uniform(14,30),FU[int(rg.integers(4))],rg.uniform(1.2,2.2)) for i in range(int((PO-CA)/2.6))]
 def scena(f):
     im=np.empty((1920,1080,3),np.uint8);C=cam(f);pianeta(im,C);lastra(im,C,'terrazza',0,-10,-29,400,580,0,26,76,(92,44,84),om=False)
-    x,y,z,sc=fig(f);st=lambda o:mini(im,C,x,y,z,alt=98,yaw=-4,schiac=sc,suolo=-3.,ss=2,ombra=o)
-    st(True);s=io((f-SU_)/24)*(1-io((f-GIUS)/22))
+    x,y,z,sc=fig(f);st=lambda o:mini(im,C,x,y,z,alt=98,yaw=-4+360*io((f-ROT0)/(ROT1-ROT0)),schiac=sc,suolo=-3.,ss=2,ombra=o)
+    st(True);s=io((f-SU_)/24)
     if s>.01:
-        a=74*s;lastra(im,C,'scheda',-8,46,-3+71.85*np.sin(np.radians(a)),200,143.7,0,1.6,3.5,gx=a);st(False)
+        a=74*s;lastra(im,C,'scheda',2,56,-3+86.2*np.sin(np.radians(a)),240,172.4,0,1.6,4.2,gx=a);st(False)
     if f>=CA:
         if not _ff:fiamme()
         q=_ff[int(f)];G.stampa(im,q[0])
