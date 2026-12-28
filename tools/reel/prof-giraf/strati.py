@@ -20,7 +20,7 @@ for dy,dx in((0,1),(1,0),(0,-1),(-1,0)):
     q=np.roll(liv,(dy,dx),(0,1));bordo|=liv&~q
 def plast(c):   # tinte da filamento: un po' piu' piene
     c=c.astype(float);m=c.mean(-1,keepdims=True);return np.clip(m+(c-m)*1.12,0,255).astype(np.uint8)
-col=plast(col);gr=np.load('/tmp/pg/gb.npy')[:,::-1];ar=gr[...,3]>128;colr=plast(up(gr[...,:3]));livr=(up((ar&~((np.abs(gr[...,:3].astype(int)-(45,54,77)).sum(-1)<20))).astype(np.uint8))>0)&sag;NERO=(33,33,39)
+col=plast(col);NERO=(33,33,39)
 SP=12;RI=3;BZ=11                # spessore sagoma, rilievo, altezza basetta (in sotto-voxel)
 NX,NZ=max(WW,2*RB*S+8),2*RB*S+8;NY=HH+BZ;ox=(NX-WW)//2;CZ=NZ//2
 CXF=(PAD+45.5)*S                # centro dei piedi
@@ -30,8 +30,8 @@ for z in range(CZ-SP//2,CZ+SP//2):
     a=V[z][sl];a[sag]=(*NERO,255)
 for i in range(RI):
     m=liv if i<RI-1 else liv&~bordo
-    a=V[CZ+SP//2+i][sl];a[m]=np.c_[col[m],np.full(m.sum(),255)]
-a=V[CZ-SP//2][sl];a[livr]=np.c_[colr[livr],np.full(livr.sum(),255)]      # retro a filo, come nell'STL
+    for z in(CZ+SP//2+i,CZ-SP//2-1-i):
+        a=V[z][sl];a[m]=np.c_[col[m],np.full(m.sum(),255)]
 zz,xx=np.mgrid[0:NZ,0:NX];r=np.hypot(xx-(CXF+ox),zz-CZ)
 for i in range(BZ):             # basetta con le righe di stampa e lo spigolo smussato
     y=NY-1-i;m=r<=RB*S-(1 if i%3==2 else 0)-(1 if i==BZ-1 else 0);V[:,y,:][m]=(*[c+(5 if i%3 else 0) for c in NERO],255)
