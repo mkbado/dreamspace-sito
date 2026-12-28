@@ -212,7 +212,7 @@ def testi(im,f):
                 n=None if (a==GIU and i==0) or a==TF else int((f-a)*1.1)+1;ct(im,GL,t,y,k,c,n);y+=5*k+34
     Y=1500;g=lambda s,e:s<=f<e;w=lambda s:int((f-s)*1.4)+1
     if g(B(2.5),TB): ct(im,DP,'TEACHER OF FIRES AND CURRENTS',Y,6,WHITE,w(B(2.5)))
-    if f>=TF+8: ct(im,DP,'MISSION TO MARSYLVANIA',Y,7,TEAL,w(TF+8))
+    if f>=TF+8: ct(im,DP,'READY TO EXPLORE MARSYLVANIA!',Y,7,TEAL,w(TF+8))
 def completo(f):
     # otturatore: tre istanti per fotogramma, cosi' i movimenti veloci scorrono
     global _ss
