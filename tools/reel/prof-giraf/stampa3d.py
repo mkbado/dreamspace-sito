@@ -10,10 +10,12 @@ BASE_R,BASE_H,FESS,GIOCO=20.,3.2,2.4,.12  # basetta, profondita' fessura, gioco 
 FIL=[('1_Nero',(33,33,39),[(45,54,77)]),('2_Marrone_scuro',(84,48,38),[(75,38,36),(111,66,42)]),('3_Cuoio',(168,92,60),[(156,82,56),(185,106,64)]),
  ('4_Rosso',(204,58,34),[(192,76,39),(192,41,61)]),('5_Arancione',(247,140,31),[(247,140,31),(225,151,57)]),('6_Giallo',(253,208,64),[(253,225,67),(247,184,86)]),
  ('7_Avorio',(246,233,212),[(246,233,212),(201,181,139)]),('8_Blu',(24,92,138),[(11,62,95),(34,111,150),(115,199,166)])]
-idx=np.full((H,W),-1)
-for i,(n,c,l) in enumerate(FIL):
-    for q in l:idx[al&(np.abs(g[...,:3].astype(int)-q).sum(-1)==0)]=i
-assert (idx[al]>=0).all()
+def indici(g):
+    a=g[...,3]>128;o=np.full((H,W),-1)
+    for i,(n,c,l) in enumerate(FIL):
+        for q in l:o[a&(np.abs(g[...,:3].astype(int)-q).sum(-1)==0)]=i
+    assert (o[a]>=0).all();return o
+idx=indici(g);idr=indici(np.load('gb.npy')[:,::-1])      # davanti e retro (specchiato: visto dal davanti)
 def celle(m):
     B=[]
     for y in range(H):
@@ -31,9 +33,13 @@ sag=unary_union([fig.buffer(.85,quad_segs=6),fuoco.buffer(2.3,quad_segs=6).buffe
 sag=sag.buffer(-.35).buffer(.35)                       # niente punte piu' sottili di un ugello
 sag=unary_union([Polygon(q.exterior,[r for r in q.interiors if Polygon(r).area>6]) for q in poligoni(sag)]).simplify(.01)
 sag=sag.intersection(box(-50,0,200,200));pz=poligoni(sag);print('pezzi della sagoma:',len(pz),[round(p.area) for p in pz]);sag=max(pz,key=lambda p:p.area)
-col=[None]+[celle(idx==i).buffer(.012,join_style=2).intersection(sag) for i in range(1,8)]
-for i in range(1,8):                                   # nessuna sovrapposizione tra colori
-    for j in range(1,i):col[i]=col[i].difference(col[j])
+def colori(idx):
+    col=[None]+[celle(idx==i).buffer(.012,join_style=2).intersection(sag) for i in range(1,8)]
+    for i in range(1,8):                               # nessuna sovrapposizione tra colori
+        for j in range(1,i):col[i]=col[i].difference(col[j])
+    t=unary_union(col[1:])                             # e stacca gli spigoli che si toccano appena
+    return [None]+[unary_union(poligoni(c.buffer(-.005,join_style=2))) for c in col[1:]],t
+col,_=colori(idx);ret,tutti=colori(idr)
 import manifold3d as MF
 def est(p,z0,z1):   # estrusione sempre chiusa (manifold)
     c=[np.array(a.coords)[:-1] for q in map(orient,poligoni(shapely.set_precision(p,.001))) for a in [q.exterior,*q.interiors]]
@@ -41,12 +47,10 @@ def est(p,z0,z1):   # estrusione sempre chiusa (manifold)
 def tri(m):
     m=m.to_mesh();return trimesh.Trimesh(m.vert_properties[:,:3],m.tri_verts,process=False)
 def U(l):return MF.Manifold.batch_boolean(l,MF.OpType.Add)
-tutti=unary_union(col[1:])
-col=[None]+[unary_union([q for q in poligoni(c.buffer(-.005,join_style=2))]) for c in col[1:]]   # stacca gli spigoli che si toccano appena
 # piedini a incastro sotto le due scarpe
 piedi=[box(22*PX,-2.2,30.5*PX,.4),box(62.5*PX,-2.2,70*PX,.4)]
 nero=U(est(sag.difference(tutti),0,RETRO)+est(sag,RETRO,CORPO)+est(unary_union(piedi),0,CORPO))
-parti=[nero]+[U(est(col[i],0,RETRO)+est(col[i],CORPO,CORPO+RIL)) for i in range(1,8)]
+parti=[nero]+[U(est(ret[i],0,RETRO)+est(col[i],CORPO,CORPO+RIL)) for i in range(1,8)]
 # basetta: disco con spigolo smussato e due fessure (coordinate proprie, appoggiata sul piano)
 cx=(22+70)/2*PX;prof=np.array([(0,0),(BASE_R-.3,0),(BASE_R,.3),(BASE_R,BASE_H-.6),(BASE_R-.6,BASE_H),(0,BASE_H)])
 disco=MF.CrossSection([prof]).revolve(160);tagli=[]
