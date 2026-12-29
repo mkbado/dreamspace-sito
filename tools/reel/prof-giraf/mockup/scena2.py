@@ -73,7 +73,7 @@ def spigolo(N,L,b,r=.012):          # spigoli arrotondati: prendono la luce come
         L.new(q.outputs['Normal'],n.inputs['Normal'])
     else:L.new(q.outputs['Normal'],b.inputs['Normal'])
 # ---------- tavolo e stanza
-FONDO=(196,187,217)
+FONDO=(198,207,221)
 def intonaco(N,L,b):          # superficie opaca con grana e lievi ondulazioni, come nei riferimenti
     tc=N.new('ShaderNodeTexCoord');p=None
     for sc__,di,de in((.16,.05,2),(9.,.0035,5)):
@@ -99,8 +99,8 @@ def ambiente(rot=200,forza=.55):MW.inputs['Rotation'].default_value=(0,0,math.ra
 # ---------- pezzi
 ST=lambda n,p,**k:mat(n,img=T+p,ro=.42,spec=.42,extra=lino,**k)
 grigio=mat('cartone',(222,218,210),ro=.85);bianco=mat('carta',(240,240,238),ro=.8)
-def scheda(x,y,ang=0,z=0,gx=0):return foglio('scheda',200,143.7,1.7,3.6,ST('sch','scheda.png'),grigio,x,y,z,ang,gx,lambda u,v:.35+.55*u*u*(1+.5*v)+.35*max(0,u*v)**2)
-def carta(x,y,ang=0,z=0,gx=0):return foglio('carta',63,90.3,.34,3.2,ST('car','carta.png'),bianco,x,y,z,ang,gx,(lambda u,v:.10+.75*u*u+.5*max(0,v)**3*max(0,u)) if gx==0 else (lambda u,v:.25*u*u),4.)
+def scheda(x,y,ang=0,z=0,gx=0):return foglio('scheda',200,143.7,1.7,3.6,ST('sch','scheda.png'),grigio,x,y,z,ang,gx,lambda u,v:.02+.16*u*u*(1+.5*v))
+def carta(x,y,ang=0,z=0,gx=0):return foglio('carta',63,90.3,.34,3.2,ST('car','carta.png'),bianco,x,y,z,ang,gx,(lambda u,v:.01+.16*u*u+.10*max(0,v)**3*max(0,u)) if gx==0 else (lambda u,v:.25*u*u),4.)
 FIL=[('1_Nero',(26,26,30)),('2_Marrone_scuro',(84,48,38)),('3_Cuoio',(168,92,60)),('4_Rosso',(206,52,30)),('5_Arancione',(247,136,28)),('6_Giallo',(253,206,60)),('7_Avorio',(244,232,212)),('8_Blu',(22,90,140))]
 def pla(N,L,b,fig=True):
     tc=N.new('ShaderNodeTexCoord');bu=N.new('ShaderNodeBump');bu.inputs['Distance'].default_value=.0032 if fig else .002
