@@ -22,6 +22,9 @@ s=w0/420.;X0,X1,Y0=int(41*s),int(385*s),int(40*s);CW=X1-X0;CH=int(CW*88/63)
 taglia=lambda a:a[Y0:Y0+CH,X0:X1].copy();BASE=taglia(MED);u=CW/346.
 Q=lambda x0,y0,x1,y1:tuple(int(v*u) for v in(x0-41,y0-40,x1-41,y1-40))            # riquadri nelle coordinate della prima anteprima
 BOX=Q(62,102,368,312);TXT=Q(62,343,368,493);ICO=Q(194,474,235,515)
+# residui delle illustrazioni rimasti nello sfondo: si ricostruiscono dai pixel vicini
+_i=BASE[BOX[1]+int(8*u):BOX[3]-int(8*u),BOX[0]+int(8*u):BOX[2]-int(8*u)];_a=_i.astype(int);_e=((_a[...,2]<232)|(_a[...,0]<150)|(_a[...,0]>_a[...,2]+2)|(_a[...,1]<_a[...,0]+1)&(_a[...,2]<253)|(np.abs(_a-cv2.medianBlur(_i,31)).sum(-1)>42)).astype(np.uint8)
+_e[:int(62*u)]=0;_q=np.hypot(*(np.mgrid[:_e.shape[0],:_e.shape[1]]-np.array([_e.shape[0]*.66,_e.shape[1]*.5])[:,None,None]));_e[_q>58*u]=0;_i[:]=cv2.inpaint(_i.copy(),cv2.dilate(_e,np.ones((5,5),np.uint8)),3,cv2.INPAINT_TELEA)
 # le lettere col bordo netto: nome (GL) e sottotipo (DP)
 def scritta(F,t,k,sp=1):
     w=sum(F[c][1] for c in t)+8;hh=max(np.array(F[c][0]).shape[0] for c in t);m=np.zeros((hh,w+8),np.uint8);x=0
@@ -33,14 +36,14 @@ def metti(im,m,cx,y,c,x=None):
 if "'" not in GL:GL["'"]=(np.array([[1,1],[1,1],[0,0],[0,0],[0,0]],np.uint8),3)
 if '?' not in GL:GL['?']=(np.array([[int(c) for c in r] for r in('01111110','11000111','00011110','00000000','00011000')],np.uint8),8)
 TEALC=tuple(int(v) for v in L_['Fly'][int(122*s),int(330*s)] ) if 0 else (62,163,187)
-SP_=[('Fiery_Ray',['FIERY RAY'],'ATTACK',(247,136,28),'FOR THE AGGRO','SPELLCASTER'),('Cryotherapy_Buff',['CRYOTHERAPY','BUFF'],'BUFF',(92,170,246),'FLEX FIRST,','FIGHT LATER'),
+SP_=[('Vampiric_Touch',['VAMPIRIC','TOUCH'],'ATTACK',(247,136,28),'FOR THE AGGRO','SPELLCASTER'),('Lycanthropy_Plus',['LYCANTHROPY','PLUS'],'BUFF',(92,170,246),'FLEX FIRST,','FIGHT LATER'),
      ('Alchemical_Healing',['ALCHEMICAL','HEALING'],'HEAL',(92,206,104),'FOR WHEN PLAN A','REALLY HURT'),('Witchs_Eye',["WITCH'S EYE"],'UTILITY',(176,112,236),'HELPS IN WEIRD','BUT USEFUL WAYS')]
 def carta_(f,nome,sub):
     a=taglia(L_[f]);im=BASE.copy();x0,y0,x1,y1=BOX
     # testo e icone in basso: dall'originale
     d=np.abs(a.astype(int)-BASE).sum(-1)>40;t=np.zeros(d.shape,bool);t[TXT[1]:TXT[3]+int(4*u),TXT[0]:TXT[2]]=True;im[t]=a[t]
     # illustrazione: tutto quello che cambia sotto il titolo
-    yt=int((133 if f=='Fiery_Ray' else 164)-40);yt=int(yt*u);r=np.zeros(d.shape,np.uint8);r[yt:y1-int(4*u),x0+int(20*u):x1-int(20*u)]=d[yt:y1-int(4*u),x0+int(20*u):x1-int(20*u)]
+    yt=int((133 if f=='Fiery_Ray' else 164)-40);yt=int(yt*u);yb=y1+int((9 if f=='Lycanthropy_Plus' else -4)*u);r=np.zeros(d.shape,np.uint8);r[yt:yb,x0+int(20*u):x1-int(20*u)]=d[yt:yb,x0+int(20*u):x1-int(20*u)]
     r=cv2.morphologyEx(r,cv2.MORPH_OPEN,np.ones((6,6),np.uint8));n_,l_,st_,_=cv2.connectedComponentsWithStats(cv2.dilate(r,np.ones((5,5),np.uint8)));r[np.isin(l_,[q for q in range(1,n_) if st_[q,4]<260*u])]=0;r=cv2.morphologyEx(r,cv2.MORPH_CLOSE,np.ones((9,9),np.uint8));yy,xx=np.nonzero(r);b=(xx.min(),yy.min(),xx.max()+1,yy.max()+1)
     m=r[b[1]:b[3],b[0]:b[2]].copy();ff=np.pad(m,1);cv2.floodFill(ff,None,(0,0),2);m=(ff[1:-1,1:-1]!=2);A_=a[b[1]:b[3],b[0]:b[2]]
     k=int(round(CW/346*1.86));y=y0+int(8*u);nb=[W,H,0,0]
@@ -59,9 +62,9 @@ def carta_(f,nome,sub):
 C=[carta_(a,b,c) for a,b,c,*_ in SP_]
 # ---------- montaggio (30 fps)
 S=770/CW;CX,CY=540,905                         # carta grande al centro
-A0=62;D1=[('ico',36,'SPELL ICON'),('nome',32,'NAME'),('sub',44,'SUBTYPE'),('art',28,'ART'),('costo',36,'MANA COST'),('eff',50,'EFFECT')];D2=[('nome',26,'NAME'),('sub',36,'SUBTYPE'),('art',18,'ART'),('costo',26,'MANA COST'),('eff',40,'EFFECT')]
+A0=62;D1=[('ico',36,'SPELL ICON'),('nome',32,'NAME'),('sub',44,'SUBTYPE'),('art',28,'ART'),('costo',36,'MANA COST'),('eff',50,'EFFECT')];D2=[('nome',26,'NAME'),('sub',36,'SUBTYPE'),('art',18,'ART'),('costo',26,'MANA COST'),('eff',40,'EFFECT')];DD=[D1,D2[:-1]+[('eff',78,'EFFECT')],D2,D2]   # il lupo ha un effetto lungo: piu' tempo per leggerlo
 IN=14;T=[];t=A0
-for i in range(4):T.append(t);t+=IN+sum(d[1] for d in(D1 if i==0 else D2))+4
+for i in range(4):T.append(t);t+=IN+sum(d[1] for d in DD[i])+4
 FI=t;N=FI+100
 def incolla(im,a,m,cx,cy,sc,ang=0,al=1.,buio=1.):
     M=cv2.getRotationMatrix2D((a.shape[1]/2,a.shape[0]/2),ang,sc);M[0,2]+=cx-a.shape[1]/2;M[1,2]+=cy-a.shape[0]/2;fl=cv2.INTER_AREA if sc<.6 else cv2.INTER_LINEAR
@@ -95,7 +98,8 @@ def scintille(im,f,i,t0):                      # particelle a pixel nel colore d
                 elif i==1 and j%3==0:cv2.rectangle(im,(x,y),(x+z-1,y+3*z),cc,-1);cv2.rectangle(im,(x-z,y+z),(x+2*z-1,y+2*z-1),cc,-1)
                 else:cv2.rectangle(im,(x,y),(x+z-1,y+z-1),cc,-1)
 def etichetta(im,t,x,y,c,k,sopra=True):        # targhetta attaccata al riquadro
-    m=scritta(GL,t,7,1);h,w=m.shape;w0=w+48;h0=h+36;x=int(min(max(40,x),W-40-w0));y=int(y-h0 if sopra else y);n=int(w0*min(1,k/5.));cv2.rectangle(im,(x-6,y-6),(x+n+6,y+h0+6),(22,20,52),-1);cv2.rectangle(im,(x,y),(x+n,y+h0),c,-1)
+    m=scritta(GL,t,7,1);h,w=m.shape;w0=w+48;h0=h+36;x=int(min(max(40,x-w0/2),W-40-w0))   # centrata sul riquadro
+    y=int(y-h0 if sopra else y);n=int(w0*min(1,k/5.));cv2.rectangle(im,(x-6,y-6),(x+n+6,y+h0+6),(22,20,52),-1);cv2.rectangle(im,(x,y),(x+n,y+h0),c,-1)
     if k>=4:metti(im,m,0,y+18,(22,20,52),x=x+24)
 def cornice(im,b,c,k):
     e=int(26*(1-back(k/8.)));x0,y0,x1,y1=b[0]-e,b[1]-e,b[2]+e,b[3]+e;g=9
@@ -108,7 +112,7 @@ def sotto(im,i,k):                             # battuta sul sottotipo: due righ
         n=int((k-6-j*8)*1.6)
         if n>0:metti(im,scritta(DP,t[:n],7,1),0,1500+j*62,(255,255,255),x=540-scritta(DP,t,7,1).shape[1]//2)
 def carta_grande(im,f,i):
-    k=f-T[i];D=D1 if i==0 else D2;c=C[i];dx=0;fine=(T[i+1] if i<3 else FI)
+    k=f-T[i];D=DD[i];c=C[i];dx=0;fine=(T[i+1] if i<3 else FI)
     dx=(1-back(k/IN))*1150 if i>0 else 0;f_=f-(fine-0);
     if f>=fine:dx=-io_((f-fine)/11.)*1250
     b0=0;q=k-IN;cur=None
@@ -118,7 +122,7 @@ def carta_grande(im,f,i):
     if cur is None or f>=fine:im=incolla(im,c['im'],c['m'],CX+dx,CY,S,0);return im
     n,d,t,q=cur;z=S;bu=1-.50*min(1,q/5. if D[0][0]==n else 1);im=incolla(im,c['im'],c['m'],CX+dx,CY,S,0,buio=bu)
     b=c[n];zz=S*(1+.10*back(q/7.));p=c['im'][max(0,b[1]):b[3],max(0,b[0]):b[2]];w,h=int((b[2]-b[0])*zz),int((b[3]-b[1])*zz);p=cv2.resize(p,(w,h),interpolation=cv2.INTER_LINEAR);x=int(CX+((b[0]+b[2])/2-CW/2)*S-w/2);y=int(CY+((b[1]+b[3])/2-CH/2)*S-h/2);x=min(max(24,x),W-24-w)
-    im=np.ascontiguousarray(im);im[y:y+h,x:x+w]=p;col=SP_[i][3];cornice(im,(x,y,x+w,y+h),col,q);so=n!='nome';etichetta(im,t,x-9,y-15,col,q)
+    im=np.ascontiguousarray(im);im[y:y+h,x:x+w]=p;col=SP_[i][3];cornice(im,(x,y,x+w,y+h),col,q);so=n!='nome';etichetta(im,t,x+w/2,y-15,col,q)
     if n=='sub' or (n in('art','costo','eff')):
         ks=sum(d_[1] for d_ in D[:[d_[0] for d_ in D].index('sub')]);sotto(im,i,k-IN-ks)
     return im
@@ -142,7 +146,7 @@ def frame(f):
         if i>0 and f-T[i]<11 and T[i]>A0+10:im=carta_grande(im,f,i-1)
         im=carta_grande(im,f,i if i>=0 else 3)
         if i>=0:
-            D=D1 if i==0 else D2;ka=T[i]+IN;
+            D=DD[i];ka=T[i]+IN;
             for n,d,_ in D:
                 if n=='art':im=np.ascontiguousarray(im);scintille(im,f,i,ka)
                 ka+=d
