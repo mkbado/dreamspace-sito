@@ -33,8 +33,8 @@ def metti(im,m,cx,y,c,x=None):
 if "'" not in GL:GL["'"]=(np.array([[1,1],[1,1],[0,0],[0,0],[0,0]],np.uint8),3)
 if '?' not in GL:GL['?']=(np.array([[int(c) for c in r] for r in('01111110','11000111','00011110','00000000','00011000')],np.uint8),8)
 TEALC=tuple(int(v) for v in L_['Fly'][int(122*s),int(330*s)] ) if 0 else (62,163,187)
-SP_=[('Fiery_Ray',['FIERY RAY'],'ATTACK',(247,136,28),'CAST IT INSTEAD OF','A NORMAL ATTACK'),('Cryotherapy_Buff',['CRYOTHERAPY','BUFF'],'BUFF',(92,170,246),'CAST IT AT THE START','OF A COMBAT ROUND'),
-     ('Alchemical_Healing',['ALCHEMICAL','HEALING'],'HEAL',(92,206,104),'CAST IT IN THE','RECOVERY PHASE'),('Witchs_Eye',["WITCH'S EYE"],'UTILITY',(176,112,236),'CAST IT WHEN','THE CARD SAYS SO')]
+SP_=[('Fiery_Ray',['FIERY RAY'],'ATTACK',(247,136,28),'FOR THE AGGRO','SPELLCASTER'),('Cryotherapy_Buff',['CRYOTHERAPY','BUFF'],'BUFF',(92,170,246),'FLEX FIRST,','FIGHT LATER'),
+     ('Alchemical_Healing',['ALCHEMICAL','HEALING'],'HEAL',(92,206,104),'FOR WHEN PLAN A','REALLY HURT'),('Witchs_Eye',["WITCH'S EYE"],'UTILITY',(176,112,236),'HELPS IN WEIRD','BUT USEFUL WAYS')]
 def carta_(f,nome,sub):
     a=taglia(L_[f]);im=BASE.copy();x0,y0,x1,y1=BOX
     # testo e icone in basso: dall'originale
@@ -102,7 +102,7 @@ def cornice(im,b,c,k):
     for q,cc in((g+5,(22,20,52)),(g,c)):
         cv2.rectangle(im,(x0-q,y0+g),(x0-(0 if cc==c else -0),y1-g),cc,-1);cv2.rectangle(im,(x1,y0+g),(x1+q,y1-g),cc,-1);cv2.rectangle(im,(x0+g,y0-q),(x1-g,y0),cc,-1);cv2.rectangle(im,(x0+g,y1),(x1-g,y1+q),cc,-1)
     for a,b_ in((x0,y0),(x1-g,y0),(x0,y1-g),(x1-g,y1-g)):cv2.rectangle(im,(a,b_),(a+g,b_+g),c,-1)
-def sotto(im,i,k):                             # quando si lancia: due righe sotto la carta
+def sotto(im,i,k):                             # battuta sul sottotipo: due righe sotto la carta
     a,b=SP_[i][4:6]
     for j,t in enumerate((a,b)):
         n=int((k-6-j*8)*1.6)
