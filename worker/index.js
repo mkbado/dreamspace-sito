@@ -51,6 +51,11 @@ export default {
     res.headers.set('X-Robots-Tag', 'noindex, nofollow');
     return res;
   },
+
+  // Promemoria a chi non ha confermato l'iscrizione. Spento finché la variabile PROMEMORIA non vale "si" e non c'è un cron in wrangler.jsonc.
+  async scheduled(evento, env, ctx) {
+    if (env.PROMEMORIA === 'si') ctx.waitUntil(promemoria(env));
+  },
 };
 
 // Password dello studio privato (nome utente qualsiasi)
@@ -161,6 +166,8 @@ async function disiscrizione(request, env, ctx) {
   if (env.DB) {
     await env.DB.prepare(SCHEMA).run();
     await env.DB.prepare('DELETE FROM iscritti WHERE email = ?').bind(email).run();
+    await env.DB.prepare(SCHEMA_PROMEMORIA).run();
+    await env.DB.prepare('DELETE FROM promemoria WHERE email = ?').bind(email).run();
   }
   if (env.BREVO_API_KEY) {
     ctx.waitUntil(fetch('https://api.brevo.com/v3/contacts/' + encodeURIComponent(email), {
@@ -280,11 +287,11 @@ async function scaricamenti(url, env) {
 // ---------- Brevo (newsletter e mail automatiche) ----------
 // Segreto: BREVO_API_KEY. Variabili: BREVO_LISTA_IT, BREVO_LISTA_EN (id delle liste), BREVO_DOI_IT, BREVO_DOI_EN (id dei modelli di conferma).
 // Se manca il segreto, il Worker salva solo nel database come prima.
-async function brevo(env, { email, giochi, lingua, invito = '' }) {
+async function brevo(env, { email, giochi, lingua, invito = '', modelloId = 0 }) {
   const api = (path, init = {}) => fetch('https://api.brevo.com/v3' + path, { ...init, headers: { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json', ...(init.headers || {}) } });
   const L = lingua === 'en' ? 'EN' : 'IT';
   // invito: un modello di conferma dedicato (es. «play24» → BREVO_DOI_PLAY24 per i contatti di Modena Play 2024); se non esiste si usa quello normale
-  const lista = Number(env['BREVO_LISTA_' + L]), modello = Number((invito && env['BREVO_DOI_' + invito.toUpperCase()]) || env['BREVO_DOI_' + L]);
+  const lista = Number(env['BREVO_LISTA_' + L]), modello = modelloId || Number((invito && env['BREVO_DOI_' + invito.toUpperCase()]) || env['BREVO_DOI_' + L]);
   if (!lista || !modello) return;
   const dominio = env.DOMINIO || 'dreamspaceltd.com';
   const interessi = giochi.join(', ');
@@ -305,4 +312,35 @@ async function brevo(env, { email, giochi, lingua, invito = '' }) {
   const c = await cur.json();
   const union = [...new Set(String(c.attributes?.INTERESSI || '').split(',').map((x) => x.trim()).filter(Boolean).concat(giochi))].join(', ');
   await api('/contacts/' + encodeURIComponent(email), { method: 'PUT', body: JSON.stringify({ attributes: { INTERESSI: union } }) });
+}
+
+// Un solo promemoria per persona, da 4 giorni dopo l'iscrizione, con un nuovo link di conferma.
+// Modelli: BREVO_PROMEMORIA_IT e BREVO_PROMEMORIA_EN. Chi ha confermato (o si è disiscritto) è già un contatto Brevo e non riceve nulla.
+const SCHEMA_PROMEMORIA = `CREATE TABLE IF NOT EXISTS promemoria (
+  email TEXT PRIMARY KEY,
+  esito TEXT NOT NULL,
+  creato TEXT NOT NULL DEFAULT (datetime('now'))
+)`;
+
+async function promemoria(env) {
+  if (!env.DB || !env.BREVO_API_KEY) return;
+  await env.DB.batch([env.DB.prepare(SCHEMA), env.DB.prepare(SCHEMA_PROMEMORIA)]);
+  // al massimo 20 per volta, per restare nei limiti del piano gratuito di Cloudflare
+  const { results } = await env.DB.prepare(`SELECT email, MAX(lingua) AS lingua, GROUP_CONCAT(interesse) AS interessi FROM iscritti
+    WHERE email NOT IN (SELECT email FROM promemoria) GROUP BY email HAVING MAX(creato) <= datetime('now', '-4 days') ORDER BY MIN(creato) LIMIT 20`).all();
+  for (const { email, lingua, interessi } of results) {
+    try {
+      const modelloId = Number(env['BREVO_PROMEMORIA_' + (lingua === 'en' ? 'EN' : 'IT')]);
+      if (!modelloId) continue;
+      const c = await fetch('https://api.brevo.com/v3/contacts/' + encodeURIComponent(email), { headers: { 'api-key': env.BREVO_API_KEY, Accept: 'application/json' } });
+      if (!c.ok && c.status !== 404) continue; // Brevo non risponde: si riprova il giorno dopo
+      // si segna prima di spedire: meglio un promemoria perso che due alla stessa persona
+      await env.DB.prepare('INSERT INTO promemoria (email, esito) VALUES (?, ?)').bind(email, c.ok ? 'confermato' : 'inviato').run();
+      if (c.ok) continue;
+      const giochi = String(interessi).split(',').filter((x) => SEZIONI.includes(x) || x === 'tutto');
+      await brevo(env, { email, giochi, lingua, modelloId });
+    } catch (e) {
+      console.error('promemoria', e && e.message);
+    }
+  }
 }
