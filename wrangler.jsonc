@@ -26,7 +26,9 @@
         { "pattern": "dreamspaceltd.com", "custom_domain": true },
         { "pattern": "www.dreamspaceltd.com", "custom_domain": true }
       ],
-      "vars": { "DOMINIO": "dreamspaceltd.com", "BREVO_LISTA_IT": "3", "BREVO_LISTA_EN": "4", "BREVO_DOI_IT": "1", "BREVO_DOI_EN": "2", "BREVO_DOI_PLAY24": "5" },
+      "vars": { "DOMINIO": "dreamspaceltd.com", "BREVO_LISTA_IT": "3", "BREVO_LISTA_EN": "4", "BREVO_DOI_IT": "1", "BREVO_DOI_EN": "2", "BREVO_DOI_PLAY24": "5", "PROMEMORIA": "si", "BREVO_PROMEMORIA_IT": "12", "BREVO_PROMEMORIA_EN": "10" },
+      // Promemoria a chi non conferma l'iscrizione: ogni giorno alle 15:30 UTC (16:30 in Italia, 17:30 con l'ora legale)
+      "triggers": { "crons": ["30 15 * * *"] },
       "d1_databases": [{ "binding": "DB", "database_name": "dreamspace-sito-db", "database_id": "62df89e4-ab88-4a24-96f9-2b4e8c82ef08" }]
     }
   }

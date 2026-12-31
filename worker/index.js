@@ -52,9 +52,9 @@ export default {
     return res;
   },
 
-  // Promemoria a chi non ha confermato l'iscrizione. Spento finché la variabile PROMEMORIA non vale "si" e non c'è un cron in wrangler.jsonc.
+  // Promemoria a chi non ha confermato l'iscrizione: ogni giorno (cron in wrangler.jsonc), dal 3 gennaio 2027. Si spegne togliendo PROMEMORIA.
   async scheduled(evento, env, ctx) {
-    if (env.PROMEMORIA === 'si') ctx.waitUntil(promemoria(env));
+    if (env.PROMEMORIA === 'si' && evento.scheduledTime >= Date.UTC(2027, 0, 3)) ctx.waitUntil(promemoria(env));
   },
 };
 
@@ -314,7 +314,8 @@ async function brevo(env, { email, giochi, lingua, invito = '', modelloId = 0 })
   await api('/contacts/' + encodeURIComponent(email), { method: 'PUT', body: JSON.stringify({ attributes: { INTERESSI: union } }) });
 }
 
-// Un solo promemoria per persona, da 4 giorni dopo l'iscrizione, con un nuovo link di conferma.
+// Un solo promemoria per persona, 7 giorni dopo l'iscrizione (la prima email), con un nuovo link di conferma.
+// Chi si è iscritto prima del 31/12/2026 lo riceve al primo giro, il 3 gennaio.
 // Modelli: BREVO_PROMEMORIA_IT e BREVO_PROMEMORIA_EN. Chi ha confermato (o si è disiscritto) è già un contatto Brevo e non riceve nulla.
 const SCHEMA_PROMEMORIA = `CREATE TABLE IF NOT EXISTS promemoria (
   email TEXT PRIMARY KEY,
@@ -327,7 +328,7 @@ async function promemoria(env) {
   await env.DB.batch([env.DB.prepare(SCHEMA), env.DB.prepare(SCHEMA_PROMEMORIA)]);
   // al massimo 20 per volta, per restare nei limiti del piano gratuito di Cloudflare
   const { results } = await env.DB.prepare(`SELECT email, MAX(lingua) AS lingua, GROUP_CONCAT(interesse) AS interessi FROM iscritti
-    WHERE email NOT IN (SELECT email FROM promemoria) GROUP BY email HAVING MAX(creato) <= datetime('now', '-4 days') ORDER BY MIN(creato) LIMIT 20`).all();
+    WHERE email NOT IN (SELECT email FROM promemoria) GROUP BY email HAVING MAX(creato) <= datetime('now', '-7 days') OR MAX(creato) < '2026-12-31' ORDER BY MIN(creato) LIMIT 20`).all();
   for (const { email, lingua, interessi } of results) {
     try {
       const modelloId = Number(env['BREVO_PROMEMORIA_' + (lingua === 'en' ? 'EN' : 'IT')]);
