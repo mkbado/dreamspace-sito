@@ -32,7 +32,10 @@ def scritta(F,t,k,sp=1):
         a=np.array(F[c][0],np.uint8);z=m[:,x:x+a.shape[1]];z[:a.shape[0]]|=a[:,:z.shape[1]];x+=F[c][1]
     co=np.flatnonzero(m.any(0));ro=np.flatnonzero(m.any(1));m=m[:ro[-1]+1,:max(co[-1]+1,1)] if len(co) else m[:,:1];return np.repeat(np.repeat(m,k,0),k,1)
 def metti(im,m,cx,y,c,x=None):
-    h,w=m.shape;x=int(cx-w/2) if x is None else int(x);y=int(y);a,b=max(0,-x),max(0,x+w-im.shape[1]);z=im[y:y+h,x+a:x+w-b];z[m[:z.shape[0],a:w-b]>0]=c;return x,y,x+w,y+h
+    h,w=m.shape;x=int(cx-w/2) if x is None else int(x);y=int(y)
+    if y<0:m=m[-y:];h=m.shape[0];y=0
+    if h<=0 or y>=im.shape[0]:return x,y,x+w,y
+    a,b=max(0,-x),max(0,x+w-im.shape[1]);z=im[y:y+h,x+a:x+w-b];z[m[:z.shape[0],a:w-b]>0]=c;return x,y,x+w,y+h
 if "'" not in GL:GL["'"]=(np.array([[1,1],[1,1],[0,0],[0,0],[0,0]],np.uint8),3)
 if '?' not in GL:GL['?']=(np.array([[int(c) for c in r] for r in('01111110','11000111','00011110','00000000','00011000')],np.uint8),8)
 TEALC=tuple(int(v) for v in L_['Fly'][int(122*s),int(330*s)] ) if 0 else (62,163,187)
@@ -158,8 +161,58 @@ def frame(f):
                 x,y=(315,765)[j%2],(812,1384)[j//2];im=np.ascontiguousarray(incolla(im,C[j]['im'],C[j]['m'],x,y+(1-a)*500,.375 if 0 else 392/CW,0));m=scritta(GL,SP_[j][2],6,1);yt=int(y+CH*345/CW/2+(1-a)*500)
         if k>16:metti(im,scritta(GL,"WHAT'S YOUR",12,1),540,322,(255,255,255));metti(im,scritta(GL,'STYLE?',15,1),540,412,TA.TEAL)
     im=np.ascontiguousarray(im);logo(im,176);return im
+# ---------- apertura: una carta per tipo di ITEM, poi zoom sulla Spell che si apre nel ventaglio
+PZT='/tmp/ce/zip/Carte_Equipaggiamento/'
+def intera(f):
+    o='/tmp/it/'+os.path.basename(f)[:-4]+'.png'
+    if not os.path.exists(o):os.makedirs('/tmp/it',exist_ok=True);subprocess.run(['pdftoppm','-r','514','-png','-singlefile',f,o[:-4]])
+    return taglia(cv2.imread(o)[...,::-1])
+_px=cv2.imread('/home/claude/dreamspace-sito/public/img/marsylvania/carte/pixel-dreamspace-assistant.webp')[...,::-1];_px=cv2.resize(_px,(CW,int(_px.shape[0]*CW/_px.shape[1])),interpolation=cv2.INTER_CUBIC);_d=(_px.shape[0]-CH);_px=_px[:CH] if _d>=0 else cv2.copyMakeBorder(_px,0,-_d,0,0,cv2.BORDER_REPLICATE)
+TI=[('WEAPON',intera(PZT+'Armi/Blessed_Blade.pdf'),212,840),('ARMOR',intera(PZT+'Armature/Alliance_Armor.pdf'),540,840),('ALLY',_px,868,840),('OTHER',intera(PZT+'Altro/Full-Energy_Drink.pdf'),376,1334),('SPELL',C[0]['im'],704,1334)]
+SI=292/CW;Z0,Z1,AP,AP1=92,114,122,140;SALTO=16;NT=AP1+N-SALTO            # zoom, pausa, apertura a ventaglio; poi il montaggio dal fotogramma SALTO
+rn=np.random.default_rng(3);SC=[(rn.uniform(0,6.28),rn.uniform(22,62),rn.integers(9,20)) for _ in range(70)]
+@lru_cache(2)
+def cielo(q):
+    im=fondo(-1).copy();stelle(im,q*12);im[270:600,930:1060]=TA.BG;return im   # niente stelle addosso al titolo
+def apertura(f):
+    z=io_((f-Z0)/(Z1-Z0));zo=z*(1-io_((f-AP)/(AP1-AP)));im=cielo(f//12);bz=1+.45*zo
+    if zo>0:im=cv2.warpAffine(im,np.float32([[bz,0,540*(1-bz)],[0,bz,CY*(1-bz)]]),(W,H),flags=cv2.INTER_NEAREST,borderMode=cv2.BORDER_REFLECT)
+    a0=fondo(0);al_=zo*.9;m=BG4<al_;im=im.copy();im[m&(a0!=np.array(TA.BG)).any(-1)]=a0[m&(a0!=np.array(TA.BG)).any(-1)]
+    sx,sy=TI[4][2:];k=S/SI;cam=1+(k-1)*z;fx,fy=540+(sx-540)*(1-z),0
+    X=lambda x:sx+(540-sx)*z+(x-sx)*cam*(1+.5*z);Y=lambda y:sy+(CY-sy)*z+(y-sy)*cam*(1+.5*z)
+    if f<AP:
+        for j,(t,a,x,y) in enumerate(TI):
+            q=f+10-j*9
+            if q<=0:continue
+            e=back(q/13.);im=incolla(im,a,C[0]['m'],X(x),Y(y)+(1-e)*260*(0 if z else 1),SI*cam*(.7+.3*e),(1-e)*(-14 if j%2 else 14),buio=1 if j==4 else 1-.55*min(1,max(0,(f-Z0+12)/10.)))
+            if q>7 and z<.35:
+                im=np.ascontiguousarray(im);m=scritta(GL,t,5,1);hh=min(1,(q-7)/5.);c=(TA.TEAL if j==4 and f>Z0-14 else (255,255,255));yy=int(Y(y)+CH*SI*cam/2+20+(1-hh)*18);metti(im,m,X(x),yy,c)
+        if Z0-14<=f<Z0+2:                                                  # la Spell viene scelta: cornice
+            im=np.ascontiguousarray(im);w,h=int(CW*SI),int(CH*SI);cornice(im,(sx-w//2,sy-h//2,sx+w//2,sy+h//2),TA.TEAL,f-Z0+14)
+    else:                                                                  # la carta si apre nelle quattro del ventaglio
+        for j in(3,2,1,0):
+            q=back((f-AP-j*1.2)/(AP1-AP-5.));im=incolla(im,C[j]['im'],C[j]['m'],540+(j-1.5)*150*q,CY+(1040+abs(j-1.5)*26-CY)*q,S+(.5-S)*q,(1.5-j)*9*q)
+        im=np.ascontiguousarray(im)
+        for i,(a,v,l) in enumerate(SC):
+            q=f-AP
+            if q<l:
+                rr=330+v*q*(1-q/l*.4);x,y=int(540+np.cos(a)*rr)//9*9,int(CY+np.sin(a)*rr*1.2)//9*9;g=9 if q<l*.6 else 5
+                if 0<x<W-20 and 0<y<H-20:cv2.rectangle(im,(x,y),(x+g-1,y+g-1),[SP_[i%4][3],(255,255,255)][i%5==0],-1)
+    im=np.ascontiguousarray(im)
+    def svela(im,v,fn):                                                    # titoli e logo entrano ed escono a retino, sul posto
+        if v<=0:return im
+        g=im.copy();fn(g)
+        if v>=1:return g
+        m=BG4<v;im[m]=g[m];return im
+    def t1(g):
+        metti(g,scritta(GL,'GAME ITEMS',13,1),540,312,(255,255,255))
+        for i,t in enumerate(('THE ARSENAL OF','YOUR DREAMSPACER')):metti(g,scritta(DP,t,7,1),540,432+i*64,TA.TEAL)
+    def t2(g):metti(g,scritta(GL,'FOUR KINDS',13,1),540,370,(255,255,255));metti(g,scritta(GL,'OF SPELLS',13,1),540,470,TA.TEAL)
+    im=svela(im,1-(f-Z0+4)/7.,t1);im=svela(im,(f-AP-7)/8.,t2);im=svela(im,1-(f-Z0+2)/6. if f<AP else (f-AP-4)/8.,lambda g:logo(g,176));return im
+monta=frame
+def frame(f):return apertura(f) if f<AP1 else monta(f-AP1+SALTO)
 if __name__=='__main__':
-    print('tempi',T,FI,N)
+    print('tempi',T,FI,N,'totale',NT)
     if _c[0]=='t':
         F_=[int(x) for x in _c[1].split(',')];k=int(_c[3]);fr=[cv2.resize(frame(i),None,fx=float(_c[2]),fy=float(_c[2]),interpolation=cv2.INTER_AREA) for i in F_]
         while len(fr)%k:fr.append(np.zeros_like(fr[0]))
